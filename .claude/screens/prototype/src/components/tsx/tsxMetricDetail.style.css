@@ -1,0 +1,605 @@
+/**
+ * tsxMetricDetail.style.css — style của *Metric Detail Workspace* (dùng chung 8 màn TSX).
+ *
+ * Prefix `tsxmd-` đảm bảo không xung đột với `tsx-shared-` (base nhóm TSX) hay các nhóm khác.
+ * File **tự chứa** (không phụ thuộc `tsx.shared.css`) để component có thể nhúng ở bất kỳ màn nào.
+ */
+
+.tsxmd-overlay {
+    --tsxmd-primary: #2563eb;
+    --tsxmd-primary-hover: #1d4ed8;
+    --tsxmd-success: #16a34a;
+    --tsxmd-error: #dc2626;
+    --tsxmd-warning: #d97706;
+    --tsxmd-bg: #f8fafc;
+    --tsxmd-card-bg: #ffffff;
+    --tsxmd-border: #e2e8f0;
+    --tsxmd-text: #1e293b;
+    --tsxmd-text-light: #64748b;
+    --tsxmd-radius: 8px;
+    --tsxmd-radius-lg: 12px;
+    --tsxmd-transition: 150ms ease;
+
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(15, 23, 42, 0.45);
+    color: var(--tsxmd-text);
+    font-family: inherit;
+}
+
+.tsxmd-panel {
+    display: flex;
+    flex-direction: column;
+    width: min(1080px, 100%);
+    max-height: 100%;
+    background: var(--tsxmd-card-bg);
+    border-radius: var(--tsxmd-radius-lg);
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+    overflow: hidden;
+}
+
+/* ── Z-CMD ───────────────────────────────────────────────────────── */
+.tsxmd-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--tsxmd-border);
+    flex-wrap: wrap;
+}
+
+.tsxmd-header__main {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.tsxmd-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.tsxmd-title__text {
+    min-width: 0;
+}
+
+.tsxmd-subtitle {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--tsxmd-text-light);
+}
+
+.tsxmd-header__actions {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.tsxmd-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.tsxmd-field__label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--tsxmd-text-light);
+}
+
+.tsxmd-select {
+    height: 32px;
+    padding: 0 8px;
+    border: 1px solid var(--tsxmd-border);
+    border-radius: var(--tsxmd-radius);
+    background: var(--tsxmd-card-bg);
+    color: var(--tsxmd-text);
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.tsxmd-code {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: #eff6ff;
+    color: var(--tsxmd-primary);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* ── Tabs ────────────────────────────────────────────────────────── */
+.tsxmd-tabs {
+    display: flex;
+    gap: 2px;
+    padding: 0 20px;
+    border-bottom: 1px solid var(--tsxmd-border);
+    background: var(--tsxmd-bg);
+    overflow-x: auto;
+}
+
+.tsxmd-tab {
+    padding: 10px 12px;
+    border: none;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--tsxmd-text-light);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color var(--tsxmd-transition), border-color var(--tsxmd-transition);
+}
+
+.tsxmd-tab:hover {
+    color: var(--tsxmd-text);
+}
+
+.tsxmd-tab.is-active {
+    color: var(--tsxmd-primary);
+    border-bottom-color: var(--tsxmd-primary);
+}
+
+/* ── Z-WORK ──────────────────────────────────────────────────────── */
+.tsxmd-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 16px 20px 20px;
+    background: var(--tsxmd-bg);
+}
+
+.tsxmd-content {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.tsxmd-card {
+    background: var(--tsxmd-card-bg);
+    border: 1px solid var(--tsxmd-border);
+    border-radius: var(--tsxmd-radius);
+    padding: 14px 16px;
+}
+
+.tsxmd-card--warn {
+    border-color: #fcd34d;
+    background: #fffbeb;
+}
+
+.tsxmd-section-title {
+    margin: 0 0 10px;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--tsxmd-text-light);
+}
+
+.tsxmd-value {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 0;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.tsxmd-value__status {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--tsxmd-text-light);
+}
+
+.tsxmd-hint {
+    margin: 6px 0 0;
+    font-size: 12.5px;
+    color: var(--tsxmd-text-light);
+}
+
+.tsxmd-list {
+    margin: 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* ── Bảng ────────────────────────────────────────────────────────── */
+.tsxmd-table-scroll {
+    overflow-x: auto;
+}
+
+.tsxmd-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.tsxmd-table th,
+.tsxmd-table td {
+    padding: 7px 10px;
+    text-align: left;
+    border-bottom: 1px solid var(--tsxmd-border);
+    vertical-align: top;
+}
+
+.tsxmd-table thead th {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--tsxmd-text-light);
+    white-space: nowrap;
+}
+
+.tsxmd-table tbody th {
+    font-weight: 600;
+}
+
+.tsxmd-table__text {
+    font-weight: 400;
+    color: var(--tsxmd-text-light);
+}
+
+.tsxmd-table td.is-missing,
+.tsxmd-table th.is-missing {
+    color: var(--tsxmd-text-light);
+    font-style: italic;
+}
+
+.tsxmd-formula {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    color: var(--tsxmd-text);
+    white-space: pre-wrap;
+}
+
+/* ── Deflist ─────────────────────────────────────────────────────── */
+.tsxmd-deflist {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.tsxmd-deflist__row {
+    display: grid;
+    grid-template-columns: minmax(140px, 220px) 1fr;
+    gap: 12px;
+    align-items: start;
+}
+
+.tsxmd-deflist__row dt {
+    font-size: 12.5px;
+    color: var(--tsxmd-text-light);
+}
+
+.tsxmd-deflist__row dd {
+    margin: 0;
+    font-size: 13px;
+    word-break: break-word;
+}
+
+/* ── Badge ───────────────────────────────────────────────────────── */
+.tsxmd-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: var(--tsxmd-text-light);
+    font-size: 11.5px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.tsxmd-badge.is-ok {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.tsxmd-badge.is-warn {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.tsxmd-badge.is-error {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* ── Biểu đồ lịch sử ────────────────────────────────────────────── */
+.tsxmd-chart {
+    width: 100%;
+    max-width: 360px;
+    height: auto;
+    margin-bottom: 12px;
+}
+
+.tsxmd-chart__line {
+    fill: none;
+    stroke: var(--tsxmd-primary);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+
+.tsxmd-chart__axis {
+    stroke: var(--tsxmd-border);
+    stroke-width: 1;
+}
+
+.tsxmd-chart__dot {
+    fill: var(--tsxmd-primary);
+    cursor: pointer;
+}
+
+.tsxmd-chart__dot.is-missing {
+    fill: #cbd5e1;
+}
+
+.tsxmd-chart__dot.is-current {
+    fill: var(--tsxmd-warning);
+    stroke: #fff;
+    stroke-width: 1.5;
+}
+
+.tsxmd-chart__label {
+    fill: var(--tsxmd-text-light);
+    font-size: 9px;
+    font-family: inherit;
+}
+
+/* ── Dòng bấm được ───────────────────────────────────────────────── */
+.tsxmd-row--clickable {
+    cursor: pointer;
+}
+
+.tsxmd-row--clickable:hover {
+    background: #f8fbff;
+}
+
+.tsxmd-row--clickable:focus-visible {
+    outline: 2px solid var(--tsxmd-primary);
+    outline-offset: -2px;
+}
+
+.tsxmd-row--clickable.is-current {
+    background: #eff6ff;
+}
+
+.tsxmd-table td.is-clickable {
+    color: var(--tsxmd-primary);
+}
+
+/* ── Nút trong bảng (mở chỉ tiêu khác) ─────────────────────────── */
+.tsxmd-link-button {
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--tsxmd-primary);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: underline dotted;
+    text-underline-offset: 3px;
+}
+
+.tsxmd-link-button:hover {
+    text-decoration: underline;
+}
+
+.tsxmd-link-button:focus-visible {
+    outline: 2px solid var(--tsxmd-primary);
+    outline-offset: 2px;
+}
+
+/* ── Toolbar (lọc · sắp xếp) ────────────────────────────────────── */
+.tsxmd-toolbar {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+.tsxmd-input {
+    height: 32px;
+    padding: 0 8px;
+    border: 1px solid var(--tsxmd-border);
+    border-radius: var(--tsxmd-radius);
+    background: var(--tsxmd-card-bg);
+    color: var(--tsxmd-text);
+    font-family: inherit;
+    font-size: 13px;
+    min-width: 220px;
+}
+
+.tsxmd-sort {
+    padding: 0;
+    border: none;
+    background: none;
+    color: inherit;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    cursor: pointer;
+}
+
+.tsxmd-sort:hover {
+    color: var(--tsxmd-primary);
+}
+
+/* ── Picker ──────────────────────────────────────────────────────── */
+.tsxmd-picker {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.tsxmd-picker__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 10px;
+}
+
+.tsxmd-picker__item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+        'code label'
+        'code desc';
+    gap: 2px 10px;
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--tsxmd-border);
+    border-radius: var(--tsxmd-radius);
+    background: var(--tsxmd-card-bg);
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color var(--tsxmd-transition), background var(--tsxmd-transition);
+}
+
+.tsxmd-picker__item:hover {
+    border-color: var(--tsxmd-primary);
+    background: #f8fbff;
+}
+
+.tsxmd-picker__item .tsxmd-code {
+    grid-area: code;
+    align-self: center;
+}
+
+.tsxmd-picker__label {
+    grid-area: label;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.tsxmd-picker__desc {
+    grid-area: desc;
+    font-size: 12px;
+    color: var(--tsxmd-text-light);
+}
+
+/* ── Trạng thái ──────────────────────────────────────────────────── */
+.tsxmd-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 32px 16px;
+}
+
+.tsxmd-state--error {
+    color: var(--tsxmd-error);
+}
+
+.tsxmd-state__text {
+    margin: 0;
+    font-size: 13px;
+}
+
+.tsxmd-skeleton {
+    width: 100%;
+    max-width: 420px;
+    height: 16px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+    background-size: 200% 100%;
+    animation: tsxmd-shimmer 1.2s infinite;
+}
+
+@keyframes tsxmd-shimmer {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* ── Button & link ───────────────────────────────────────────────── */
+.tsxmd-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 32px;
+    padding: 0 14px;
+    border-radius: var(--tsxmd-radius);
+    font-size: 13px;
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    transition: background var(--tsxmd-transition), border-color var(--tsxmd-transition);
+}
+
+.tsxmd-btn--outline {
+    background: transparent;
+    border: 1px solid var(--tsxmd-border);
+    color: var(--tsxmd-text);
+}
+
+.tsxmd-btn--outline:hover {
+    background: var(--tsxmd-bg);
+}
+
+.tsxmd-btn--primary {
+    background: var(--tsxmd-primary);
+    color: #fff;
+}
+
+.tsxmd-btn--primary:hover {
+    background: var(--tsxmd-primary-hover);
+}
+
+.tsxmd-link {
+    color: var(--tsxmd-primary);
+    font-size: 12.5px;
+    text-decoration: none;
+}
+
+.tsxmd-link:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+    .tsxmd-overlay {
+        padding: 0;
+    }
+
+    .tsxmd-panel {
+        width: 100%;
+        height: 100%;
+        border-radius: 0;
+    }
+
+    .tsxmd-deflist__row {
+        grid-template-columns: 1fr;
+        gap: 2px;
+    }
+}

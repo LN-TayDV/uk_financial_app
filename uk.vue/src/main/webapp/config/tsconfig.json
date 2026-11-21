@@ -1,0 +1,20 @@
+{
+  "extends": "../build/typescript/ts-config.base.json",
+  "compilerOptions": {
+    "baseUrl": ".."
+  },
+  "include": [
+    "../runtime/**/*.ts",
+    "../runtime/**/*.vue",
+    "../vue-ui/src/**/*.ts",
+    "../vue-ui/types/**/*.d.ts",
+    "env.d.ts",
+    "global-components.d.ts"
+  ],
+  "exclude": [
+    "../node_modules",
+    "../vue-ui/dist",
+    "../vue-ui/src/**/legacy-*.ts",
+    "../runtime/dist/**"
+  ]
+}

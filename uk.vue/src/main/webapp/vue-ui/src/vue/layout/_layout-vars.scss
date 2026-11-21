@@ -1,0 +1,10 @@
+/**
+ * レイアウト変数 — HR テーマと同期
+ */
+@use '../style/theme/hr-tokens' as hr;
+
+$uk_header_height: 48px;
+$uk_header_pg_area_height: 32px;
+$uk_panel_h_padding: 80px;
+$uk_header_bg: hr.$hr-header-bg;
+$uk_frame_border: hr.$hr-border-frame;

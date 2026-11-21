@@ -1,0 +1,29 @@
+/**
+ * NtsFixedTable — スクロール領域レイアウトのみ（見た目は fixed-table-shim）
+ */
+@use '../../theme/hr-tokens' as hr;
+
+@mixin fixed-table-scroll-inset($host: '.nts-fixed-table') {
+    #{$host} {
+        display: inline-flex;
+        flex-direction: column;
+        box-sizing: border-box;
+        max-width: 100%;
+        overflow: hidden;
+    }
+
+    #{$host} > .nts-fixed-body-container {
+        flex: 1 1 auto;
+        min-height: 0;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        overflow-x: hidden;
+        overflow-y: auto;
+        float: none;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: hr.$hr-bg-surface;
+    }
+}

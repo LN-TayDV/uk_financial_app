@@ -1,0 +1,233 @@
+/**
+ * Trạng thái nút — logic chung mọi variant
+ * normal → hover/focus → active/selected (không outline, chỉ bg/border/color)
+ */
+@use 'hr-tokens' as t;
+
+@mixin hr-btn-interaction-reset {
+    outline: none;
+    box-shadow: none;
+
+    &:not(:disabled):focus,
+    &:not(:disabled):focus-visible,
+    &:not(:disabled):active {
+        outline: none;
+        box-shadow: none;
+    }
+}
+
+/**
+ * ngoại hình + chuyển trạng thái (hover & focus cùng kiểu, active & selected cùng kiểu)
+ */
+@mixin hr-btn-appearance(
+    $bg,
+    $color,
+    $border,
+    $bg-hover,
+    $color-hover,
+    $border-hover,
+    $bg-pressed,
+    $color-pressed,
+    $border-pressed
+) {
+    @include hr-btn-interaction-reset;
+    background-color: $bg;
+    color: $color;
+    border-color: $border;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+
+    &:not(:disabled):hover,
+    &:not(:disabled):focus,
+    &:not(:disabled):focus-visible {
+        background-color: $bg-hover;
+        color: $color-hover;
+        border-color: $border-hover;
+    }
+
+    &:not(:disabled):active,
+    &.selected:not(:disabled) {
+        background-color: $bg-pressed;
+        color: $color-pressed;
+        border-color: $border-pressed;
+    }
+}
+
+/* ── Variant presets ─────────────────────────────────────────── */
+
+@mixin hr-btn-variant-default {
+    @include hr-btn-appearance(
+        #cfcfcf,
+        #545454,
+        transparent,
+        #eae8e8,
+        #545454,
+        transparent,
+        #d8d8d8,
+        #545454,
+        transparent
+    );
+}
+
+@mixin hr-btn-variant-proceed {
+    border-radius: t.$hr-radius-button;
+    min-height: t.$hr-btn-height;
+    @include hr-btn-appearance(
+        var(--hr-proceed-bg, #{t.$hr-proceed-bg}),
+        t.$hr-bg-surface,
+        transparent,
+        var(--hr-proceed-hover, #{t.$hr-proceed-hover}),
+        t.$hr-bg-surface,
+        transparent,
+        var(--hr-proceed-active, #{t.$hr-proceed-active}),
+        t.$hr-bg-surface,
+        transparent
+    );
+}
+
+@mixin hr-btn-variant-outline {
+    border: 1px solid var(--hr-primary-outline, #{t.$hr-primary-outline});
+    border-radius: t.$hr-radius-md;
+    @include hr-btn-appearance(
+        transparent,
+        var(--hr-primary-outline, #{t.$hr-primary-outline}),
+        var(--hr-primary-outline, #{t.$hr-primary-outline}),
+        var(--hr-primary-tint, #{t.$hr-primary-tint}),
+        var(--hr-primary-hover, #{t.$hr-primary-hover}),
+        var(--hr-primary-hover, #{t.$hr-primary-hover}),
+        var(--hr-primary-tint-hover, #{t.$hr-primary-tint-hover}),
+        var(--hr-primary-hover, #{t.$hr-primary-hover}),
+        var(--hr-primary-hover, #{t.$hr-primary-hover})
+    );
+}
+
+@mixin hr-btn-variant-table-selected {
+    @include hr-btn-appearance(
+        var(--hr-primary-tint, #{t.$hr-primary-tint}),
+        var(--hr-primary-outline, #{t.$hr-primary-outline}),
+        var(--hr-primary, #{t.$hr-primary}),
+        var(--hr-primary-tint-hover, #{t.$hr-primary-tint-hover}),
+        var(--hr-primary-hover, #{t.$hr-primary-hover}),
+        var(--hr-primary-hover, #{t.$hr-primary-hover}),
+        var(--hr-primary-tint-hover, #{t.$hr-primary-tint-hover}),
+        var(--hr-primary-hover, #{t.$hr-primary-hover}),
+        var(--hr-primary-hover, #{t.$hr-primary-hover})
+    );
+}
+
+@mixin hr-btn-variant-table-empty {
+    @include hr-btn-appearance(
+        t.$hr-bg-surface,
+        t.$hr-border-light,
+        t.$hr-border-light,
+        t.$hr-bg-surface,
+        t.$hr-border-light,
+        t.$hr-border-light,
+        t.$hr-bg-surface,
+        t.$hr-border-light,
+        t.$hr-border-light
+    );
+}
+
+@mixin hr-btn-variant-neutral {
+    border-radius: t.$hr-radius-button;
+    @include hr-btn-appearance(
+        #cfcfcf,
+        #545454,
+        transparent,
+        #eae8e8,
+        #545454,
+        transparent,
+        #b7b7b7,
+        #545454,
+        transparent
+    );
+}
+
+/* link 横長テキスト — %btn-default 系（icon タイルは別） */
+@mixin hr-btn-variant-link-text {
+    @include hr-btn-variant-neutral;
+}
+
+@mixin hr-btn-variant-ghost {
+    @include hr-btn-appearance(
+        transparent,
+        inherit,
+        transparent,
+        transparent,
+        inherit,
+        transparent,
+        transparent,
+        inherit,
+        transparent
+    );
+}
+
+@mixin hr-btn-variant-schedule {
+    @include hr-btn-appearance(
+        #fff,
+        #545454,
+        transparent,
+        t.$hr-schedule-hover-bg,
+        #545454,
+        transparent,
+        t.$hr-accent,
+        #fff,
+        transparent
+    );
+}
+
+@mixin hr-btn-variant-switch-off {
+    @include hr-btn-appearance(
+        #cfcfcf,
+        inherit,
+        transparent,
+        #eae8e8,
+        inherit,
+        transparent,
+        #d8d8d8,
+        inherit,
+        transparent
+    );
+}
+
+@mixin hr-btn-variant-switch-on {
+    @include hr-btn-appearance(
+        var(--hr-accent, #{t.$hr-accent}),
+        #fff,
+        transparent,
+        var(--hr-proceed-hover, #{t.$hr-proceed-hover}),
+        #fff,
+        transparent,
+        var(--hr-proceed-active, #{t.$hr-proceed-active}),
+        #fff,
+        transparent
+    );
+}
+
+@mixin hr-btn-variant-pill-off {
+    @include hr-btn-appearance(
+        t.$hr-bg-surface,
+        t.$hr-text-primary,
+        t.$hr-border,
+        var(--hr-primary-tint, #{t.$hr-primary-tint}),
+        t.$hr-text-primary,
+        var(--hr-primary-hover, #{t.$hr-primary-hover}),
+        var(--hr-primary-tint-hover, #{t.$hr-primary-tint-hover}),
+        t.$hr-text-primary,
+        var(--hr-primary-hover, #{t.$hr-primary-hover})
+    );
+}
+
+@mixin hr-btn-variant-pill-on {
+    @include hr-btn-appearance(
+        var(--hr-primary, #{t.$hr-primary}),
+        t.$hr-bg-surface,
+        t.$hr-bg-surface,
+        var(--hr-proceed-hover, #{t.$hr-proceed-hover}),
+        t.$hr-bg-surface,
+        t.$hr-bg-surface,
+        var(--hr-proceed-active, #{t.$hr-proceed-active}),
+        t.$hr-bg-surface,
+        t.$hr-bg-surface
+    );
+}

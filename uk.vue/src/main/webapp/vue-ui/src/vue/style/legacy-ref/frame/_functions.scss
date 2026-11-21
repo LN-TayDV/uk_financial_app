@@ -1,0 +1,155 @@
+div#master-wrapper {
+    div#master-content {
+        div[id^="functions-area"] {
+            padding: 5px 10px;
+            position: relative;
+            white-space: nowrap;
+            box-sizing: border-box;
+            min-height: 45px;
+
+            & > button.btn-error {
+                // margin-left: 25px;
+                vertical-align: middle;
+                position: absolute;
+                left: 10px;
+                // top: 40px;
+                bottom: -12px;
+                z-index: 10005;
+            }
+
+            .pg-name {
+                font-size: 18px;
+                letter-spacing: 5%;
+                font-weight: 500;
+                line-height: 30px;
+                position: relative;
+                overflow: hidden;
+                cursor: pointer;
+                color: #2b2e44;
+                padding-right: 2px;
+                border-bottom: solid 1px #B1B1B1;
+                margin: -5px -10px;
+                margin-bottom: 5px;
+                padding-left: 10px;
+
+                &.navigator {
+                    color: $selected-color;
+                    padding-left: 30px;
+
+                    & > svg {
+                        position: absolute;
+                        top: 5px;
+                        left: 0;
+                    }
+                }
+
+                & + .button-group {
+                    padding: 2px;
+                    position: relative;
+                    overflow: hidden;
+                    text-align: right;
+
+                    button {
+                        &:not(:first-child) {
+                            margin-left: 7px;
+                        }
+                    }
+                }
+
+                & > button.btn-error {
+                    margin-left: 25px;
+                    vertical-align: middle;
+                    padding: 0 12px;
+
+                    svg {
+                        margin-top: 3.5px;
+
+                        + span {
+                            line-height: 25px;
+                        }
+                    }
+                }
+            }
+
+            .button-group {
+                &::after {
+                    content: "";
+                    clear: both;
+                }
+
+                button {
+                    vertical-align: middle;
+
+                    &:not(.functional) {
+                        min-width: 90px;
+                    }
+                }
+            }
+
+            .floating-btn {
+                z-index: 9;
+                position: absolute;
+            }
+        }
+
+        & > div.one-panel,
+        & > div.once-panel,
+        & > div.single-panel {
+            div[id^="functions-area"] {
+                padding-left: 0;
+                padding-right: 0;
+            }
+        }
+
+        & > div.two-panel {
+            div[id^="functions-area"] {
+                margin-top: 20px !important;
+
+                .pg-name {
+                    span {
+                        font-size: 18px;
+                        font-weight: 500;
+                    }
+                }
+            }
+        }
+
+        & > div[id^="functions-area"] {
+            &:not(:last-child) {
+                border-bottom: solid 1px $frame_border_color;
+            }
+        }
+
+        div[id^="functions-area-bottom"] {
+            width: 100%;
+            padding: 10px 0;
+            white-space: nowrap;
+            background-color: #f1fdfb;
+            box-sizing: border-box;
+            position: relative;
+            text-align: center;
+            border-top: 1px solid #ccc;
+
+            button {
+                vertical-align: middle;
+            }
+
+            & > button.btn-error {
+                position: absolute;
+                top: -13px;
+                left: 10px;
+            }
+        }
+    }
+
+    &.modal {
+        & > div[id^="functions-area-bottom"] {
+            text-align: center;
+            border-top: solid 1px $frame_border_color;
+
+            & > button {
+                vertical-align: middle;
+            }
+        }
+    }
+}

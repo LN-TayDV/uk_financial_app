@@ -1,0 +1,218 @@
+{
+  "sheet": "R&D converter",
+  "nrows": 142,
+  "ncols": 7,
+  "cells_count": 279,
+  "sample": [
+    [
+      "A1",
+      {
+        "v": "R & D Converter",
+        "t": "text"
+      }
+    ],
+    [
+      "A2",
+      {
+        "v": "This spreadsheet converts R&D expenses from operating to capital expenses. It makes the appropriate adjustments to operating income, net",
+        "t": "text"
+      }
+    ],
+    [
+      "A3",
+      {
+        "v": "income, the book value of assets and the book value of equity.",
+        "t": "text"
+      }
+    ],
+    [
+      "A5",
+      {
+        "v": "Inputs",
+        "t": "text"
+      }
+    ],
+    [
+      "A6",
+      {
+        "v": "Over how many years do you want to amortize R&D expenses",
+        "t": "text"
+      }
+    ],
+    [
+      "F6",
+      {
+        "v": "5.0",
+        "t": "number"
+      }
+    ],
+    [
+      "G6",
+      {
+        "v": "! If in doubt, use the lookup table below",
+        "t": "text"
+      }
+    ],
+    [
+      "A7",
+      {
+        "v": "Enter the current year's R&D expense =",
+        "t": "text"
+      }
+    ],
+    [
+      "F7",
+      {
+        "v": "1594.0",
+        "t": "number"
+      }
+    ],
+    [
+      "G7",
+      {
+        "v": "The maximum allowed is ten years",
+        "t": "text"
+      }
+    ],
+    [
+      "A8",
+      {
+        "v": "Enter R& D expenses for past years: the number of years that you will need to enter will be determined by the amortization period",
+        "t": "text"
+      }
+    ],
+    [
+      "A9",
+      {
+        "v": "Do not input numbers in the first column (Year). It will get automatically updated  based on the input above.",
+        "t": "text"
+      }
+    ],
+    [
+      "A10",
+      {
+        "v": "Year",
+        "t": "text"
+      }
+    ],
+    [
+      "B10",
+      {
+        "v": "R& D Expenses",
+        "t": "text"
+      }
+    ],
+    [
+      "A11",
+      {
+        "v": "-1.0",
+        "t": "number"
+      }
+    ],
+    [
+      "B11",
+      {
+        "v": "1026.0",
+        "t": "number"
+      }
+    ],
+    [
+      "C11",
+      {
+        "v": "! Year -1 is the year prior to the current year",
+        "t": "text"
+      }
+    ],
+    [
+      "A12",
+      {
+        "v": "-2.0",
+        "t": "number"
+      }
+    ],
+    [
+      "B12",
+      {
+        "v": "698.0",
+        "t": "number"
+      }
+    ],
+    [
+      "C12",
+      {
+        "v": "! Year -2 is the two years prior to the current year",
+        "t": "text"
+      }
+    ],
+    [
+      "A13",
+      {
+        "v": "-3.0",
+        "t": "number"
+      }
+    ],
+    [
+      "B13",
+      {
+        "v": "399.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A14",
+      {
+        "v": "-4.0",
+        "t": "number"
+      }
+    ],
+    [
+      "B14",
+      {
+        "v": "211.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A15",
+      {
+        "v": "-5.0",
+        "t": "number"
+      }
+    ],
+    [
+      "B15",
+      {
+        "v": "89.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A22",
+      {
+        "v": "Output",
+        "t": "text"
+      }
+    ],
+    [
+      "A23",
+      {
+        "v": "Year",
+        "t": "text"
+      }
+    ],
+    [
+      "B23",
+      {
+        "v": "R&D Expense",
+        "t": "text"
+      }
+    ],
+    [
+      "C23",
+      {
+        "v": "Unamortized portion",
+        "t": "text"
+      }
+    ]
+  ]
+}

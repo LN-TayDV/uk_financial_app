@@ -1,0 +1,721 @@
+@import "_mgrid.scss";
+
+.tcell {
+	display: table-cell;
+}
+.mgrid-cell-tooltip-content {
+	position: absolute;
+	border: 1px solid #e9d9a7;
+	background-color: #ffffcc;
+	max-width: 300px;
+}
+.mgrid-col-filter-content {
+	position: absolute;
+	border: 1px solid #f2ecd9;
+	background-color: #ffffff;
+	width: 300px;
+}
+
+.mfilter {
+	position: relative;
+}
+
+.mfilter::after{
+	content: "";
+	display: inline-block;
+	position: absolute;
+	right: 1px;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 15px;
+	height: 10px;
+	background-repeat: no-repeat;
+	background-size: contain;
+	z-index: 2;
+	filter: brightness(0) invert(1);
+}
+
+.mgrid-filter-item-text {
+  display: inline-block;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.mfilter.flt-normal::after{
+	background-image: url("./images/icons/filter-3.png");
+	width: 20px; height: 15px;
+}
+
+.mfilter.flt-sort-asc::after{
+	background-image: url("./images/icons/sort-down.png");
+	width: 20px; height: 15px;
+}
+
+.mfilter.flt-sort-desc::after{
+	background-image: url("./images/icons/sort-asc.png");
+	width: 20px; height: 15px;
+}
+
+.mfilter.flt-filter::after{
+	background-image: url("./images/icons/flt-flter.png");
+	width: 18px; height: 13px;
+}
+
+.mfilter.flt-sort-filter-asc::after{
+	background-image: url("./images/icons/filter-down.png");
+	width: 20px; height: 15px;
+}
+
+.mfilter.flt-sort-filter-desc::after{
+	background-image: url("./images/icons/filter-up.png");
+	width: 20px; height: 15px;
+}
+
+
+.filter-sort-container {
+	position: relative;
+	margin-right: 15px;
+}
+.filter-sort-panel .filter-sort-item {
+	font-size: 13px;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	background: #fff;
+	user-select: none;
+	transition: background 0.1s;
+}
+
+.filter-sort-panel .filter-sort-item:hover {
+	background: #f3f3f3;
+}
+
+.filter-sort-panel .filter-sort-item.selected {
+	background: #e0e0e0;
+	font-weight: 600;
+}
+
+.filter-sort-panel .filter-sort-item.selected:hover {
+	background: #d5d5d5;
+}
+
+
+
+.filter-sort-item {
+	padding: 4px 0;
+	cursor: pointer;
+	font-size: 13px;
+	display: flex;
+	align-items: center;
+	gap: 16px;
+}
+
+.filter-sort-item:hover {
+	background: #e8f4fd;
+}
+
+.filter-sort-item .sort-icon {
+	font-weight: bold;
+}
+.filter-clear-current {
+	margin: 0 15px 4px;
+	border-bottom: 1px solid #e0e0e0;
+	width: 90%;
+}
+
+.filter-clear-current .btn-clear-current {
+	display: block;
+	width: 100%;
+	text-align: left;
+	padding: 4px 0 8px 7px;
+	border: none;
+	background: #fff;
+	color: #000000;
+	cursor: pointer;
+	font-size: 13px;
+}
+
+.filter-clear-current .btn-clear-current:hover {
+	background: #f3f3f3;
+}
+
+.filter-search {
+	width: 100%;
+	padding: 5px 15px;
+	/*margin-right: 15px;*/
+	box-sizing: border-box;
+
+}
+
+
+.filter-search input {
+	width: 100%;
+	padding: 6px 12px;
+	border: 1px solid #e0e0e0;
+	border-radius: 3px;
+	box-sizing: border-box;
+}
+
+.filter-search input:focus {
+	border-color: #2196f3 !important;
+	box-shadow: 0 0 0 2px rgba(33,150,243,.25);
+	outline: none !important;
+}
+
+.filter-time-input-container input {
+	width: 180% !important;
+	text-align: left !important;
+}
+
+.mgrid-filter-detail-dialog .filter-date-inputs input {
+	width: 170% !important;
+}
+.filter-search-input-container input {
+	width: 125% !important;
+	text-align: left !important;
+	padding: 5px 15px !important;
+	margin: 5px 0 5px 15px !important;
+}
+
+.filter-toggle {
+	position: relative;
+}
+
+.filter-toggle::before {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 2px;
+	transform: translateY(-50%);
+	width: 0;
+	height: 0;
+	border-style: solid;
+	border-width: 4px 0 4px 6px;
+	border-color: transparent transparent transparent #666;
+}
+
+.filter-toggle.open::before {
+	border-width: 6px 4px 0 4px;
+	border-color: #666 transparent transparent transparent;
+}
+
+.mgrid-filter-container .filter-buttons .filter-apply-btn,
+.mgrid-filter-detail-dialog .filter-apply-btn {
+	font-weight: 600;
+}
+
+.mgrid-filter-container .filter-buttons .filter-apply-btn:disabled,
+.mgrid-filter-detail-dialog .filter-apply-btn:disabled {
+	opacity: 0.5;
+	cursor: default;
+	pointer-events: none;
+	box-shadow: none;
+}
+
+.date-filter-tree > .filter-item {
+	position: relative;
+	padding-left: 18px;
+}
+
+.date-filter-tree > .filter-item .checkbox-wrapper {
+	margin-left: 17px;
+}
+.date-filter-tree > .filter-item::after {
+	width: 20px;
+}
+
+.date-filter-tree > .filter-item {
+  position: relative;
+  padding-left: 18px;
+}
+
+.date-filter-tree > .filter-item .checkbox-wrapper {
+  margin-left: 17px;
+}
+.date-filter-tree > .filter-item::after {
+  width: 20px;
+}
+
+.date-filter-tree .tree-node > .filter-item::before,
+.date-filter-tree .tree-node > .filter-item::after {
+	content: none;
+}
+
+.date-filter-tree .tree-node {
+	position: relative;
+}
+
+.date-filter-tree .tree-node > .filter-item {
+	position: relative;
+	padding-left: 18px;
+	height: 36px;
+	display: flex;
+	align-items: center;
+}
+
+.date-filter-tree .tree-node > .filter-item::after {
+	content: "";
+	position: absolute;
+	left: 4px;
+	top: 16px;
+	width: 15px;
+	border-bottom: 2px dotted #d9d9d9;
+}
+
+.date-filter-tree .tree-node > .filter-item::before {
+	content: "";
+	position: absolute;
+	left: 4px;
+	top: 0;
+	height: 18px;
+	border-left: 2px dotted #d9d9d9;
+}
+
+.date-filter-tree .tree-node > .filter-group-children {
+	padding-left: 20px;
+}
+
+.date-filter-tree > .tree-node.year-node {
+	position: relative;
+}
+.date-filter-tree > .tree-node.year-node:not(:last-child)::before {
+	content: "";
+	position: absolute;
+	left: 4px;
+	top: 0;
+	bottom: 0;
+	border-left: 2px dotted #d9d9d9;
+}
+.filter-type-combobox .ui-igcombo {
+	width: auto !important;
+}
+
+.date-filter-tree .year-node > .filter-group-children {
+	position: relative;
+}
+.date-filter-tree .year-node > .filter-group-children > .tree-node.month-node:not(:last-child)::before {
+	content: "";
+	position: absolute;
+	left: 4px;
+	top: 0;
+	bottom: 0;
+	border-left: 2px dotted #d9d9d9;
+}
+.date-filter-tree .year-node > .filter-group-children > .tree-node.month-node:first-child > .filter-item::before {
+	top: -15px !important;
+}
+
+.date-filter-tree .month-node > .filter-group-children > .filter-item {
+	padding-left: 26px;
+}
+
+.date-filter-tree .month-node > .filter-group-children > .filter-item:first-child::before {
+	top: -15px;
+	height: calc(100% + 18px);
+}
+
+.date-filter-tree .month-node > .filter-group-children > .filter-item:only-child::before {
+	top: -15px;
+	height:  30px;
+}
+
+.date-filter-tree .year-node > .filter-group-children > .tree-node.month-node:not(:last-child)::before {
+	content: "";
+	position: absolute;
+	left: 4px;
+	top: 0;
+	bottom: 0;
+	border-left: 2px dotted #d9d9d9;
+}
+
+.date-filter-tree .year-node > .filter-group-children > .tree-node.month-node:last-child::before,
+.date-filter-tree .year-node > .filter-group-children > .tree-node.month-node:only-child::before {
+	content: "";
+	position: absolute;
+	left: 4px;
+	top: 0;
+	height: 18px;
+	bottom: auto;
+	border-left: 2px dotted #d9d9d9;
+}
+.filter-advanced-menu {
+	position: absolute;
+	display: none;
+	flex-direction: column;
+	gap: 12px;
+	padding: 16px;
+	background-color: #ffffff;
+	border: 1px solid #e0e0e0;
+	border-radius: 8px;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+	z-index: 1000;
+	min-width: 280px;
+	max-width: 320px;
+	opacity: 0;
+	transform: translateY(-10px);
+	transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+}
+
+.filter-advanced-menu.show {
+	display: flex;
+	opacity: 1;
+	transform: translateY(0);
+}
+.mgrid-filter-detail-overlay {
+	position: fixed;
+	inset: 0;
+	background: rgba(0,0,0,0.25);
+	z-index: 9999;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.mgrid-filter-detail-dialog {
+	background: #fff;
+	min-width: 360px;
+	max-width: 520px;
+	min-height: 230px;
+	max-height: 1000px;
+	border-radius: 4px;
+	box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+}
+
+.mgrid-filter-detail-header {
+	font-weight: 600;
+	margin-bottom: 8px;
+	text-align: center;
+
+	background-color: #01956a;
+	color: #fff;
+	padding: 12px 16px;
+}
+.mgrid-filter-detail-body {
+	flex: 1;
+	overflow: auto;
+	margin-bottom: 12px;
+	padding: 12px 16px;
+}
+/* Scrollbar */
+.filter-advanced-menu::-webkit-scrollbar {
+	width: 6px;
+}
+.mgrid-filter-detail-footer {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	padding: 12px;
+}
+/* Option Select */
+.filter-option-select {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.filter-option-select label {
+	font-size: 13px;
+	font-weight: 600;
+	color: #333333;
+	margin-bottom: 2px;
+}
+
+.filter-type-dropdown {
+	padding: 8px 12px;
+	font-size: 13px;
+	border: 1px solid #d0d0d0;
+	border-radius: 6px;
+
+}
+
+
+/* Value Input */
+.filter-value-input {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.filter-value-input label {
+	font-size: 13px;
+	font-weight: 600;
+	color: #333333;
+	margin-bottom: 2px;
+}
+
+.filter-type-host{
+	width: 150px;
+}
+.filter-text-input {
+	width: 100%;
+	padding: 6px 12px;
+	border: 1px solid #ccc;
+	border-radius: 3px;
+	box-sizing: border-box;
+	transition: border-color .15s ease, box-shadow .15s ease;
+	outline: none;
+}
+
+.filter-text-input:focus {
+	border-color: #2196f3;
+	box-shadow: 0 0 0 2px rgba(33,150,243, .25);
+}
+
+/* Close Button */
+.filter-close-btn {
+	position: absolute;
+	top: 8px;
+	right: 8px;
+	width: 24px;
+	height: 24px;
+	border: none;
+	background-color: transparent;
+	color: #999999;
+	font-size: 20px;
+	cursor: pointer;
+	border-radius: 4px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition: background-color 0.2s, color 0.2s;
+	line-height: 1;
+	padding: 0;
+}
+
+.filter-close-btn:hover {
+	background-color: #f0f0f0;
+	color: #333333;
+}
+
+
+.filter-advanced-menu::-webkit-scrollbar-thumb {
+	background-color: #d0d0d0;
+	border-radius: 3px;
+}
+
+.filter-advanced-menu::-webkit-scrollbar-thumb:hover {
+	background-color: #b0b0b0;
+}
+
+
+/* đảm bảo không bị CSS cũ override */
+.btn-filter-detail{
+	display: flex !important;
+	align-items: center;
+	width: 100%;
+	box-sizing: border-box;
+	justify-content: flex-start;
+}
+
+.btn-filter-detail-text{
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.btn-filter-detail-icon{
+	margin-left: auto;
+	font-weight: 650;
+}
+
+
+/*hết của huy*/
+
+.filter-group-children {
+	padding-left: 20px;
+}
+.filter-group-year, .filter-group-month {
+	font-weight: 500;
+}
+
+.mgrid-filter-container {
+	display: flex;
+	flex-direction: column;
+	border-radius: 8px;
+}
+.filter-item {
+	display: flex;
+	position: relative;
+	padding-left: 18px;
+	height: 36px;
+}
+
+.filter-item::before {
+	content: "";
+	position: absolute;
+	left: 4px;
+	top: 0px;
+	width: 2px;
+	height: 100%;
+	border-left: 2px dotted #d9d9d9;
+}
+
+.filter-item::after {
+	content: "";
+	position: absolute;
+	left: 4px;
+	top: 16px;
+	width: 15px;
+	height: 2px;
+	border-bottom: 2px dotted #d9d9d9;
+}
+.mgrid-filter-container {
+	display: flex;
+	flex-direction: column;
+}
+
+.filter-list {
+	padding: 5px 15px;
+	margin: 0px 15px;
+	border: 1px solid lightgray;
+	box-sizing: border-box;
+	height: 200px;
+	overflow-y: auto;
+	overflow-x: hidden;
+}
+
+.filter-item {
+	display: flex;
+	cursor: pointer;
+	position: relative;
+	padding-left: 18px;
+	height: 36px;
+}
+
+.filter-item::before {
+	content: "";
+	position: absolute;
+	left: 4px;
+	top: 0px;
+	width: 2px;
+	height: 100%;
+	border-left: 2px dotted #d9d9d9;
+}
+
+.filter-item::after {
+	content: "";
+	position: absolute;
+	left: 4px;
+	top: 16px;
+	width: 15px;
+	height: 2px;
+	border-bottom: 2px dotted #d9d9d9;
+}
+
+.filter-item:first-child::before {
+	height: 50%;
+	top: 18px;
+}
+
+.filter-item:last-child::before {
+	height: 50%;
+	top: 0px;
+}
+.filter-item .ntsCheckBox input[type="checkbox"]:checked+span {
+	background: transparent;
+}
+.filter-item .checkbox-wrapper input[type="checkbox"]+span::before {
+	top: 8px;
+}
+.filter-item .checkbox-wrapper input[type="checkbox"]+span::after {
+	top: 13px;
+}
+.filter-item label {
+	cursor: pointer;
+}
+.filter-buttons {
+	padding: 5px 15px;
+	display: flex;
+	gap: 10px;
+	justify-content: end;
+}
+.filter-advance {
+	position: relative;
+	background-color: lightgray;
+	padding: 5px 15px;
+}
+.filter-advance-lb {
+	cursor: pointer;
+}
+.filter-advance::after {
+	content: ">";
+	color: black;
+	font-size: 1em;
+	position: absolute;
+	right: 10px;
+	top: 5px;
+}
+.filter-search-sort {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+
+}
+
+.filter-search-sort > div:first-child {
+	flex: 1; /* để ô search chiếm phần còn lại */
+}
+
+.sort-main-btn {
+	width: 28px;
+	height: 28px;
+	border: 1px solid #bbb;
+	border-radius: 4px;
+	background: #fff;
+	font-size: 10px;
+	text-align: center;
+	cursor: pointer;
+	padding: 0;
+}
+
+.sort-main-btn:hover {
+	background: #e8e8e8;
+}
+
+
+.sort-dropdown-menu {
+	position: absolute;
+	top: calc(100% + 4px);
+	left: 0;
+	right: auto;
+	background: #fff;
+	border: 1px solid #ccc;
+	box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+	z-index: 2000;
+	margin: 0;
+}
+
+.sort-option {
+	padding: 8px 12px;
+	cursor: pointer;
+	font-size: 13px;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.sort-option:hover {
+	background: #e8f4fd;
+}
+
+.sort-icon {
+	font-weight: bold;
+	min-width: 40px;
+}
+
+.sort-divider {
+	height: 1px;
+	background: #e0e0e0;
+	margin: 4px 0;
+}
+.mgrid table td > label.ntsCheckBox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  margin: 0 auto;
+}

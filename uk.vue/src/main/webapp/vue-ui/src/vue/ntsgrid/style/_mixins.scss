@@ -1,0 +1,20 @@
+/**
+ * ntsgrid — .nts-grid-wrapper / .nts-grid セレクタ共通化
+ */
+@mixin ntsgrid-td($suffix: '') {
+    .nts-grid-wrapper table tr td#{$suffix},
+    .nts-grid-wrapper table tr.ui-ig-altrecord td#{$suffix},
+    .nts-grid tr td#{$suffix},
+    .nts-grid tr.ui-ig-altrecord td#{$suffix} {
+        @content;
+    }
+}
+
+@mixin ntsgrid-td-hover($suffix: '') {
+    .nts-grid-wrapper table tr td#{$suffix}.ui-state-hover,
+    .nts-grid-wrapper table tr.ui-ig-altrecord td#{$suffix}.ui-state-hover,
+    .nts-grid tr td#{$suffix}.ui-state-hover,
+    .nts-grid tr.ui-ig-altrecord td#{$suffix}.ui-state-hover {
+        @content;
+    }
+}

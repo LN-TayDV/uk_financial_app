@@ -1,0 +1,60 @@
+/* SYS102-A — chỉ giữ layout riêng; bảng dùng .app-fin-table + .uk-app-grid-host chuẩn. */
+.sys102-a-page {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.sys102-a-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.sys102-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.sys102-section__title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.sys102-section__hint {
+    margin: 0;
+    font-size: 12px;
+    opacity: 0.75;
+}
+
+.sys102-ladder-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.sys102-field-error {
+    margin: 0;
+    font-size: 12px;
+    color: #b00020;
+}
+
+.sys102-preview {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin: 0;
+}
+
+.sys102-preview__label {
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+.sys102-preview__value {
+    font-size: 16px;
+}

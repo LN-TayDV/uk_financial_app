@@ -1,0 +1,48 @@
+{
+  "$schema": "fd-api-fixture",
+  "endpoint": "GET /api/v1/cf/baselines/min-cash",
+  "note": "UI fixture · contract ổn định cho BE — không phải TruthStore CERT",
+  "asOf": "2026-06-30",
+  "periodId": "2026-Q2",
+  "data": {
+    "field": "minCashSafetyBn",
+    "unit": "VND",
+    "grain": "scenario-param",
+    "baseline": {
+      "value": 2310000000,
+      "display": "2,31 tỷ",
+      "sourceClass": "D",
+      "source": "Miller-Orr (#180–182)",
+      "how": "derived from daily cash variance + transfer cost + interest (model)",
+      "quality": "model-suggested",
+      "provenance": {
+        "formulaRefs": ["#180", "#181", "#182"],
+        "inputsFrom": ["MAIN-DATA-03 publishedDraft balances"]
+      }
+    },
+    "altBaselines": [
+      {
+        "value": 1980000000,
+        "display": "1,98 tỷ",
+        "sourceClass": "D",
+        "source": "Baumol (#105)",
+        "quality": "model-suggested"
+      },
+      {
+        "value": 154230000000,
+        "display": "154,23 tỷ (operating cash ref)",
+        "sourceClass": "B",
+        "source": "Core banking statement · DATA-03 PublishedDraft",
+        "asOf": "2026-07-11",
+        "quality": "draft-ok",
+        "note": "Tham chiếu khả dụng — không dùng làm floor 13W trực tiếp"
+      }
+    ],
+    "links": {
+      "feedsDecision": ["MAIN-CF-02"],
+      "fedByIntake": ["MAIN-DATA-03"],
+      "setting": ["SET-CF-02"]
+    }
+  },
+  "errors": []
+}

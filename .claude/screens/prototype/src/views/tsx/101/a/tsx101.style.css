@@ -1,0 +1,10 @@
+/**
+ * TSX101A Styles — Metric yêu thích & dải kỳ mặc định (Favourite metrics & default range)
+ * R-fin-L-10 Param/Settings
+ * Base dùng chung: `../../tsx.shared.css` (class `tsx-shared-*`)
+ * Không hardcode màu — tất cả dùng biến CSS từ shared.
+ */
+
+/* Không cần class bổ sung — tất cả style đã có trong tsx.shared.css:
+   .tsx-shared-metric-code, .tsx-shared-code-link
+ */

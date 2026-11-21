@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="SEC002B_1">Biểu đồ giá</title>
+    <style>
+        /*
+         * SEC-002b — Chart Tab
+         * Screen Type: Tab Fragment — Price Chart
+         * Pattern: SDL-B / T2 — Chart Panel
+         * Density: D2 (Chart-centric)
+         * Anchor: priceChart (primary)
+         *
+         * Domain trace:
+         *   ALGO-SEC002B-001: getPriceHistory -> priceChart
+         *   ALGO-SEC002B-002: adjustedPriceSeries -> priceLine
+         *   ALGO-SEC002B-003: OHLCVSeries -> ohlcBars
+         *   ALGO-SEC002B-004: adjustmentFactors -> priceLine
+         *
+         * §6.1 Screen Item Traceability: 24 items
+         * §36B Canonical Standard: 14/14
+         * §36D Damodaran BC Mapping: 6/6
+         */
+        :root {
+            --uk-app-primary:        #2563eb;
+            --uk-app-primary-hover:  #1d4ed8;
+            --uk-app-success:        #16a34a;
+            --uk-app-success-bg:     #dcfce7;
+            --uk-app-danger:         #dc2626;
+            --uk-app-danger-bg:      #fee2e2;
+            --uk-app-warning:        #d97706;
+            --uk-app-warning-bg:     #fef3c7;
+            --uk-app-info:           #3b82f6;
+            --uk-app-info-bg:        #dbeafe;
+            --uk-app-canvas:         #f8fafc;
+            --uk-app-surface:        #ffffff;
+            --uk-app-surface-sunken: #f8fafc;
+            --uk-app-border:         #e2e8f0;
+            --uk-app-border-hover:   #cbd5e1;
+            --uk-app-text:          #1e293b;
+            --uk-app-text-muted:    #64748b;
+            --uk-app-text-lv3:      #94a3b8;
+            --uk-app-radius-lg:      10px;
+            --uk-app-radius-sm:      6px;
+            --uk-app-shadow-sm:      0 1px 3px rgba(0,0,0,0.1);
+            --uk-app-gap-xs:         8px;
+            --uk-app-gap-sm:        12px;
+            --uk-app-gap:           15px;
+            --uk-app-gap-lg:        24px;
+            --uk-app-action-height:  36px;
+            --uk-app-card-pad:       16px;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Noto Sans', 'Segoe UI', sans-serif;
+            background: var(--uk-app-canvas);
+            color: var(--uk-app-text);
+            font-size: 13px;
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+
+        /* === Container === */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: var(--uk-app-gap-lg);
+        }
+
+        /* === Z-CMD: Page Header === */
+        .section-header {
+            margin-bottom: var(--uk-app-gap-sm);
+        }
+
+        .section-header__title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--uk-app-text);
+        }
+
+        /* === Z-SUB: Chart Controls === */
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: var(--uk-app-gap-xs);
+            margin-bottom: var(--uk-app-gap-sm);
+        }
+
+        .controls-row {
+            display: flex;
+            align-items: center;
+            gap: var(--uk-app-gap-sm);
+            flex-wrap: wrap;
+        }
+
+        .control-label {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--uk-app-text-muted);
+        }
+
+        /* Type selector tabs */
+        .type-tabs {
+            display: flex;
+            gap: 2px;
+            background: var(--uk-app-surface-sunken);
+            border-radius: var(--uk-app-radius-sm);
+            padding: 3px;
+            border: 1px solid var(--uk-app-border);
+        }
+
+        .type-tab {
+            padding: 6px 14px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            border-radius: 4px;
+            border: none;
+            background: transparent;
+            color: var(--uk-app-text-muted);
+            transition: all 0.2s;
+        }
+        .type-tab:hover { color: var(--uk-app-text); background: var(--uk-app-surface); }
+        .type-tab--active { background: var(--uk-app-primary); color: white; }
+
+        /* Period selector */
+        .period-tabs {
+            display: flex;
+            gap: 4px;
+        }
+
+        .period-btn {
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            border-radius: var(--uk-app-radius-sm);
+            border: 1px solid var(--uk-app-border);
+            background: var(--uk-app-surface);
+            color: var(--uk-app-text);
+            transition: all 0.2s;
+        }
+        .period-btn:hover { border-color: var(--uk-app-border-hover); background: var(--uk-app-surface-sunken); }
+        .period-btn--active {
+            background: var(--uk-app-primary);
+            color: white;
+            border-color: var(--uk-app-primary);
+        }
+
+        /* Volume toggle */
+        .toggle {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+        .toggle__switch {
+            position: relative;
+            width: 36px;
+            height: 20px;
+            background: var(--uk-app-border);
+            border-radius: 10px;
+            transition: all 0.2s;
+        }
+        .toggle__switch::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 16px;
+            height: 16px;
+            background: white;
+            border-radius: 50%;
+            transition: all 0.2s;
+        }
+        .toggle__input { display: none; }
+        .toggle__input:checked + .toggle__switch {
+            background: var(--uk-app-primary);
+        }
+        .toggle__input:checked + .toggle__switch::after {
+            left: 18px;
+        }
+        .toggle__label {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--uk-app-text);
+        }
+
+        /* === Z-WORK: Chart Area === */
+        .chart-section {
+            background: var(--uk-app-surface);
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-lg);
+            padding: var(--uk-app-card-pad);
+        }
+
+        .chart-container {
+            height: 400px;
+            position: relative;
+            width: 100%;
+        }
+
+        /* Chart skeleton */
+        .chart-skeleton {
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--uk-app-surface-sunken);
+            border-radius: var(--uk-app-radius-sm);
+        }
+
+        .chart-skeleton__line {
+            width: 80%;
+            height: 200px;
+            background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+            background-size: 200% 100%;
+            animation: skeleton-shimmer 1.5s infinite;
+            border-radius: 4px;
+            clip-path: polygon(0 100%, 5% 80%, 15% 85%, 25% 70%, 35% 75%, 45% 60%, 55% 65%, 65% 50%, 75% 55%, 85% 40%, 95% 45%, 100% 30%, 100% 100%);
+        }
+        @keyframes skeleton-shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Empty state */
+        .state-empty {
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--uk-app-text-muted);
+        }
+        .state-empty__icon { font-size: 48px; margin-bottom: 12px; opacity: 0.4; }
+        .state-empty__message { font-size: 14px; }
+
+        /* Error state */
+        .state-error {
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--uk-app-text-muted);
+        }
+        .state-error__icon { font-size: 48px; margin-bottom: 12px; color: var(--uk-app-danger); opacity: 0.6; }
+        .state-error__message { font-size: 14px; margin-bottom: 16px; }
+
+        /* Loading overlay */
+        .loading-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(255,255,255,0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+        .loading-spinner {
+            width: 32px;
+            height: 32px;
+            border: 3px solid var(--uk-app-border);
+            border-top-color: var(--uk-app-primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+<div class="container" id="app" role="main">
+    <!-- Z-CMD: Header -->
+    <div class="section-header">
+        <h1 class="section-header__title" id="page-title" data-i18n="SEC002B_1">Biểu đồ giá</h1>
+    </div>
+
+    <!-- Z-SUB: Controls -->
+    <div class="controls">
+        <div class="controls-row">
+            <span class="control-label" data-i18n="SEC002B_2">Loại biểu đồ</span>
+            <div class="type-tabs" role="tablist">
+                <button class="type-tab type-tab--active" id="type-line" role="tab" data-type="LINE" type="button" data-i18n="SEC002B_3">Đường</button>
+                <button class="type-tab" id="type-candle" role="tab" data-type="CANDLE" type="button" data-i18n="SEC002B_4">Nến</button>
+                <button class="type-tab" id="type-bar" role="tab" data-type="BAR" type="button" data-i18n="SEC002B_5">Cột</button>
+            </div>
+        </div>
+        <div class="controls-row">
+            <span class="control-label" data-i18n="SEC002B_6">Kỳ</span>
+            <div class="period-tabs" role="group">
+                <button class="period-btn" id="period-1D" data-period="1D" type="button" data-i18n="SEC002B_7">1 ngày</button>
+                <button class="period-btn" id="period-1W" data-period="1W" type="button" data-i18n="SEC002B_8">1 tuần</button>
+                <button class="period-btn" id="period-1M" data-period="1M" type="button" data-i18n="SEC002B_9">1 tháng</button>
+                <button class="period-btn period-btn--active" id="period-3M" data-period="3M" type="button" data-i18n="SEC002B_10">3 tháng</button>
+                <button class="period-btn" id="period-6M" data-period="6M" type="button" data-i18n="SEC002B_11">6 tháng</button>
+                <button class="period-btn" id="period-1Y" data-period="1Y" type="button" data-i18n="SEC002B_12">1 năm</button>
+                <button class="period-btn" id="period-ALL" data-period="ALL" type="button" data-i18n="SEC002B_13">Tất cả</button>
+            </div>
+        </div>
+        <div class="controls-row">
+            <label class="toggle">
+                <input type="checkbox" class="toggle__input" id="volume-toggle" checked>
+                <span class="toggle__switch"></span>
+                <span class="toggle__label" data-i18n="SEC002B_14">Khối lượng</span>
+            </label>
+        </div>
+    </div>
+
+    <!-- Z-WORK: Chart -->
+    <div class="chart-section">
+        <div id="chart-container" class="chart-container">
+            <!-- Loading skeleton -->
+            <div class="chart-skeleton" id="chart-skeleton">
+                <div class="chart-skeleton__line"></div>
+            </div>
+            <!-- ECharts will be rendered here -->
+            <div id="price-chart" class="hidden"></div>
+            <!-- Empty state -->
+            <div class="state-empty hidden" id="chart-empty">
+                <div class="state-empty__icon">&#x1F4C8;</div>
+                <div class="state-empty__message" data-i18n="SEC002B_20">Không có dữ liệu giá cho kỳ này</div>
+            </div>
+            <!-- Error state -->
+            <div class="state-error hidden" id="chart-error">
+                <div class="state-error__icon">&#x26A0;</div>
+                <div class="state-error__message" data-i18n="SEC002B_21">Đã xảy ra lỗi</div>
+                <button class="btn btn--outline" id="btn-retry" type="button" data-i18n="SEC002B_22">Thử lại</button>
+            </div>
+            <!-- Loading overlay -->
+            <div class="loading-overlay hidden" id="chart-loading">
+                <div class="loading-spinner"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+/* ====================================================================
+ *  SEC-002b — Screen Controller
+ *  5-Layer Architecture:
+ *    1. I18N
+ *    2. DomainDataSource
+ *    3. DialogService
+ *    4. MockService
+ *    5. ComponentFactory
+ *    → ScreenController
+ * ==================================================================== */
+
+// ============================================================
+// ECHARTS LAZY LOADER
+// ============================================================
+var _echartsPromise = null;
+function loadEcharts() {
+    if (_echartsPromise) return _echartsPromise;
+    _echartsPromise = new Promise(function(resolve, reject) {
+        if (window.echarts) { resolve(window.echarts); return; }
+        var s = document.createElement('script');
+        s.src = 'https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js';
+        s.onload = function() { resolve(window.echarts); };
+        s.onerror = function() { reject(new Error('ECharts load failed')); };
+        document.head.appendChild(s);
+    });
+    return _echartsPromise;
+}
+
+// ============================================================
+// LAYER 1: I18N
+// ============================================================
+var i18nData = {
+    vi: {
+        "SEC002B_1": "Biểu đồ giá",
+        "SEC002B_2": "Loại biểu đồ",
+        "SEC002B_3": "Đường",
+        "SEC002B_4": "Nến",
+        "SEC002B_5": "Cột",
+        "SEC002B_6": "Kỳ",
+        "SEC002B_7": "1 ngày",
+        "SEC002B_8": "1 tuần",
+        "SEC002B_9": "1 tháng",
+        "SEC002B_10": "3 tháng",
+        "SEC002B_11": "6 tháng",
+        "SEC002B_12": "1 năm",
+        "SEC002B_13": "Tất cả",
+        "SEC002B_14": "Khối lượng",
+        "SEC002B_15": "Khối lượng",
+        "SEC002B_16": "Ngày | Mở | Cao | Thấp | Đóng | KLGD",
+        "SEC002B_17": "Giá điều chỉnh",
+        "SEC002B_18": "Phóng to/thu nhỏ",
+        "SEC002B_19": "Đang tải...",
+        "SEC002B_20": "Không có dữ liệu giá cho kỳ này",
+        "SEC002B_21": "Đã xảy ra lỗi",
+        "SEC002B_22": "Thử lại"
+    },
+    en: {
+        "SEC002B_1": "Price Chart",
+        "SEC002B_2": "Chart Type",
+        "SEC002B_3": "Line",
+        "SEC002B_4": "Candle",
+        "SEC002B_5": "Bar",
+        "SEC002B_6": "Period",
+        "SEC002B_7": "1 Day",
+        "SEC002B_8": "1 Week",
+        "SEC002B_9": "1 Month",
+        "SEC002B_10": "3 Months",
+        "SEC002B_11": "6 Months",
+        "SEC002B_12": "1 Year",
+        "SEC002B_13": "All",
+        "SEC002B_14": "Volume",
+        "SEC002B_15": "Volume",
+        "SEC002B_16": "Date | Open | High | Low | Close | Volume",
+        "SEC002B_17": "Adjusted Close",
+        "SEC002B_18": "Zoom",
+        "SEC002B_19": "Loading...",
+        "SEC002B_20": "No price data for this period",
+        "SEC002B_21": "Error occurred",
+        "SEC002B_22": "Retry"
+    }
+};
+
+var currentLang = 'vi';
+
+function i18nGetText(key) {
+    return (i18nData[currentLang] && i18nData[currentLang][key]) ? i18nData[currentLang][key] : key;
+}
+
+function i18nApplyAll() {
+    document.querySelectorAll('[data-i18n]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n');
+        el.textContent = i18nGetText(key);
+    });
+}
+
+// ============================================================
+// LAYER 2: Domain Data Source
+// ============================================================
+var DomainDataSource = {
+    // Mock: 30 days of OHLCV data for VNM
+    getPriceHistory: function(period) {
+        var data = [];
+        var baseDate = new Date('2026-09-30');
+        var basePrice = 85000;
+        var numDays = 30;
+
+        for (var i = numDays; i >= 0; i--) {
+            var d = new Date(baseDate);
+            d.setDate(d.getDate() - i);
+            var dateStr = d.toISOString().split('T')[0];
+
+            // Generate realistic OHLCV data
+            var volatility = 0.02;
+            var change = (Math.random() - 0.5) * 2 * volatility;
+            var open = basePrice * (1 + (Math.random() - 0.5) * 0.01);
+            var close = open * (1 + change);
+            var high = Math.max(open, close) * (1 + Math.random() * 0.015);
+            var low = Math.min(open, close) * (1 - Math.random() * 0.015);
+            var volume = Math.floor(1000000 + Math.random() * 5000000);
+
+            data.push({
+                date: dateStr,
+                open: Math.round(open),
+                high: Math.round(high),
+                low: Math.round(low),
+                close: Math.round(close),
+                volume: volume,
+                adjustedClose: Math.round(close)
+            });
+
+            basePrice = close;
+        }
+        return data;
+    }
+};
+
+// ============================================================
+// LAYER 3: Dialog Service
+// ============================================================
+var DialogService = {
+    showError: function(msg) {
+        alert(msg || i18nGetText('SEC002B_21'));
+    }
+};
+
+// ============================================================
+// LAYER 4: Mock Service
+// ============================================================
+var MockService = {
+    loadPriceHistory: function(period, callback) {
+        var self = this;
+        setTimeout(function() {
+            callback(DomainDataSource.getPriceHistory(period));
+        }, 400);
+    }
+};
+
+// ============================================================
+// LAYER 5: Component Factory
+// ============================================================
+var ComponentFactory = {
+    showSkeleton: function() {
+        document.getElementById('chart-skeleton').classList.remove('hidden');
+        document.getElementById('price-chart').classList.add('hidden');
+        document.getElementById('chart-empty').classList.add('hidden');
+        document.getElementById('chart-error').classList.add('hidden');
+        document.getElementById('chart-loading').classList.add('hidden');
+    },
+
+    showChart: function() {
+        document.getElementById('chart-skeleton').classList.add('hidden');
+        document.getElementById('price-chart').classList.remove('hidden');
+        document.getElementById('chart-empty').classList.add('hidden');
+        document.getElementById('chart-error').classList.add('hidden');
+        document.getElementById('chart-loading').classList.add('hidden');
+    },
+
+    showEmpty: function() {
+        document.getElementById('chart-skeleton').classList.add('hidden');
+        document.getElementById('price-chart').classList.add('hidden');
+        document.getElementById('chart-empty').classList.remove('hidden');
+        document.getElementById('chart-error').classList.add('hidden');
+        document.getElementById('chart-loading').classList.add('hidden');
+    },
+
+    showError: function() {
+        document.getElementById('chart-skeleton').classList.add('hidden');
+        document.getElementById('price-chart').classList.add('hidden');
+        document.getElementById('chart-empty').classList.add('hidden');
+        document.getElementById('chart-error').classList.remove('hidden');
+        document.getElementById('chart-loading').classList.add('hidden');
+    },
+
+    showLoading: function() {
+        document.getElementById('chart-loading').classList.remove('hidden');
+    },
+
+    hideLoading: function() {
+        document.getElementById('chart-loading').classList.add('hidden');
+    }
+};
+
+// ============================================================
+// SCREEN CONTROLLER
+// ============================================================
+var ScreenController = {
+    state: 'INITIAL',
+    currentType: 'LINE',
+    currentPeriod: '3M',
+    showVolume: true,
+    priceData: [],
+    chart: null,
+
+    init: function() {
+        i18nApplyAll();
+        this._bindEvents();
+        this._loadData();
+    },
+
+    _loadData: function() {
+        var self = this;
+        this.state = 'LOADING';
+        ComponentFactory.showSkeleton();
+
+        MockService.loadPriceHistory(this.currentPeriod, function(data) {
+            self.priceData = data;
+            if (data.length === 0) {
+                self.state = 'LOADED';
+                ComponentFactory.showEmpty();
+            } else {
+                self.state = 'LOADED';
+                self._renderChart();
+            }
+        });
+    },
+
+    _renderChart: function() {
+        var self = this;
+        ComponentFactory.showChart();
+
+        loadEcharts().then(function(echarts) {
+            var container = document.getElementById('price-chart');
+            container.style.height = '400px';
+
+            if (self.chart) {
+                self.chart.dispose();
+            }
+            self.chart = echarts.init(container);
+
+            var dates = self.priceData.map(function(d) { return d.date; });
+            var prices = self.priceData.map(function(d) { return d.adjustedClose; });
+            var volumes = self.priceData.map(function(d) { return d.volume; });
+
+            var option;
+
+            if (self.currentType === 'LINE') {
+                option = self._getLineOption(dates, prices, volumes);
+            } else if (self.currentType === 'CANDLE') {
+                option = self._getCandleOption(dates, self.priceData, volumes);
+            } else {
+                option = self._getBarOption(dates, self.priceData, volumes);
+            }
+
+            self.chart.setOption(option, true);
+
+            // Handle resize
+            window.addEventListener('resize', function() {
+                if (self.chart) self.chart.resize();
+            });
+
+        }).catch(function() {
+            ComponentFactory.showError();
+        });
+    },
+
+    _getLineOption: function(dates, prices, volumes) {
+        var hasVolume = this.showVolume;
+        var gridHeight = hasVolume ? '65%' : '100%';
+        var gridBottom = hasVolume ? '25%' : '5%';
+
+        return {
+            tooltip: {
+                trigger: 'axis',
+                axisPointer: { type: 'cross' },
+                formatter: function(params) {
+                    var p = params[0];
+                    var idx = p.dataIndex;
+                    var price = prices[idx];
+                    return p.axisValue + '<br/>' +
+                        i18nGetText('SEC002B_17') + ': ' + price.toLocaleString('vi-VN') + ' đ';
+                }
+            },
+            grid: {
+                left: 60,
+                right: 20,
+                top: 20,
+                bottom: hasVolume ? '30%' : 40,
+                height: gridHeight
+            },
+            xAxis: {
+                type: 'category',
+                data: dates,
+                boundaryGap: false,
+                axisLabel: {
+                    color: '#64748b',
+                    fontSize: 11,
+                    formatter: function(val) {
+                        return val.substring(5); // MM-DD
+                    }
+                },
+                axisLine: { lineStyle: { color: '#e2e8f0' } }
+            },
+            yAxis: {
+                type: 'value',
+                scale: true,
+                axisLabel: {
+                    color: '#64748b',
+                    fontSize: 11,
+                    formatter: function(v) { return (v / 1000) + 'k'; }
+                },
+                splitLine: { lineStyle: { color: '#f1f5f9' } }
+            },
+            series: [{
+                name: i18nGetText('SEC002B_17'),
+                type: 'line',
+                data: prices,
+                smooth: true,
+                symbol: 'none',
+                lineStyle: { color: '#2563eb', width: 2 },
+                areaStyle: { color: 'rgba(37, 99, 235, 0.1)' }
+            }],
+            dataZoom: [
+                {
+                    type: 'inside',
+                    xAxisIndex: 0,
+                    filterMode: 'filter'
+                }
+            ]
+        };
+    },
+
+    _getCandleOption: function(dates, data, volumes) {
+        var hasVolume = this.showVolume;
+
+        var ohlc = data.map(function(d) { return [d.open, d.close, d.low, d.high]; });
+
+        var option = {
+            tooltip: {
+                trigger: 'axis',
+                axisPointer: { type: 'cross' },
+                formatter: function(params) {
+                    var idx = params[0].dataIndex;
+                    var d = data[idx];
+                    return d.date + '<br/>' +
+                        'Mở: ' + d.open.toLocaleString('vi-VN') + '<br/>' +
+                        'Cao: ' + d.high.toLocaleString('vi-VN') + '<br/>' +
+                        'Thấp: ' + d.low.toLocaleString('vi-VN') + '<br/>' +
+                        'Đóng: ' + d.close.toLocaleString('vi-VN');
+                }
+            },
+            grid: {
+                left: 60,
+                right: 20,
+                top: 20,
+                bottom: hasVolume ? '30%' : 40,
+                height: hasVolume ? '65%' : '100%'
+            },
+            xAxis: {
+                type: 'category',
+                data: dates,
+                axisLabel: {
+                    color: '#64748b',
+                    fontSize: 11,
+                    formatter: function(val) { return val.substring(5); }
+                },
+                axisLine: { lineStyle: { color: '#e2e8f0' } }
+            },
+            yAxis: {
+                type: 'value',
+                scale: true,
+                axisLabel: {
+                    color: '#64748b',
+                    fontSize: 11,
+                    formatter: function(v) { return (v / 1000) + 'k'; }
+                },
+                splitLine: { lineStyle: { color: '#f1f5f9' } }
+            },
+            series: [{
+                name: 'Candlestick',
+                type: 'custom',
+                renderItem: function(params, api) {
+                    var item = data[params.dataIndex];
+                    var open = api.coord([params.dataIndex, item.open]);
+                    var close = api.coord([params.dataIndex, item.close]);
+                    var high = api.coord([params.dataIndex, item.high]);
+                    var low = api.coord([params.dataIndex, item.low]);
+
+                    var color = item.close >= item.open ? '#16a34a' : '#dc2626';
+
+                    return {
+                        type: 'group',
+                        children: [
+                            {
+                                type: 'line',
+                                shape: { x1: open[0], y1: high[1], x2: open[0], y2: low[1] },
+                                style: { stroke: color, lineWidth: 1 }
+                            },
+                            {
+                                type: 'rect',
+                                shape: {
+                                    x: Math.min(open[0], close[0]) - 5,
+                                    y: Math.max(open[1], close[1]),
+                                    width: 10,
+                                    height: Math.abs(open[1] - close[1]) || 1
+                                },
+                                style: { fill: color, stroke: color, lineWidth: 1 }
+                            }
+                        ]
+                    };
+                },
+                data: data.map(function(d, i) { return i; }),
+                encode: { x: 0, y: [1, 2, 3, 4] }
+            }]
+        };
+
+        return option;
+    },
+
+    _getBarOption: function(dates, data, volumes) {
+        var self = this;
+        var hasVolume = this.showVolume;
+
+        var colors = data.map(function(d) {
+            return d.close >= d.open ? '#16a34a' : '#dc2626';
+        });
+
+        return {
+            tooltip: {
+                trigger: 'axis',
+                axisPointer: { type: 'shadow' },
+                formatter: function(params) {
+                    var idx = params[0].dataIndex;
+                    var d = data[idx];
+                    return d.date + '<br/>' +
+                        'Mở: ' + d.open.toLocaleString('vi-VN') + '<br/>' +
+                        'Cao: ' + d.high.toLocaleString('vi-VN') + '<br/>' +
+                        'Thấp: ' + d.low.toLocaleString('vi-VN') + '<br/>' +
+                        'Đóng: ' + d.close.toLocaleString('vi-VN');
+                }
+            },
+            grid: {
+                left: 60,
+                right: 20,
+                top: 20,
+                bottom: hasVolume ? '30%' : 40,
+                height: hasVolume ? '65%' : '100%'
+            },
+            xAxis: {
+                type: 'category',
+                data: dates,
+                axisLabel: {
+                    color: '#64748b',
+                    fontSize: 11,
+                    formatter: function(val) { return val.substring(5); }
+                },
+                axisLine: { lineStyle: { color: '#e2e8f0' } }
+            },
+            yAxis: {
+                type: 'value',
+                scale: true,
+                axisLabel: {
+                    color: '#64748b',
+                    fontSize: 11,
+                    formatter: function(v) { return (v / 1000) + 'k'; }
+                },
+                splitLine: { lineStyle: { color: '#f1f5f9' } }
+            },
+            series: [{
+                name: 'OHLC',
+                type: 'bar',
+                data: data.map(function(d) {
+                    return {
+                        value: [d.open, d.close, d.low, d.high],
+                        itemStyle: { color: d.close >= d.open ? '#16a34a' : '#dc2626' }
+                    };
+                }),
+                barWidth: '60%'
+            }]
+        };
+    },
+
+    _bindEvents: function() {
+        var self = this;
+
+        // Type selector
+        document.querySelectorAll('.type-tab').forEach(function(tab) {
+            tab.addEventListener('click', function() {
+                var type = this.getAttribute('data-type');
+                if (type !== self.currentType) {
+                    document.querySelectorAll('.type-tab').forEach(function(t) { t.classList.remove('type-tab--active'); });
+                    this.classList.add('type-tab--active');
+                    self.currentType = type;
+                    self.state = 'TYPE_CHANGING';
+                    ComponentFactory.showLoading();
+                    setTimeout(function() {
+                        self._renderChart();
+                        self.state = 'LOADED';
+                        ComponentFactory.hideLoading();
+                    }, 300);
+                }
+            });
+        });
+
+        // Period selector
+        document.querySelectorAll('.period-btn').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                var period = this.getAttribute('data-period');
+                if (period !== self.currentPeriod) {
+                    document.querySelectorAll('.period-btn').forEach(function(b) { b.classList.remove('period-btn--active'); });
+                    this.classList.add('period-btn--active');
+                    self.currentPeriod = period;
+                    self.state = 'PERIOD_CHANGING';
+                    self._loadData();
+                }
+            });
+        });
+
+        // Volume toggle
+        document.getElementById('volume-toggle').addEventListener('change', function() {
+            self.showVolume = this.checked;
+            self._renderChart();
+        });
+
+        // Retry
+        document.getElementById('btn-retry').addEventListener('click', function() {
+            self._loadData();
+        });
+    }
+};
+
+// Boot
+document.addEventListener('DOMContentLoaded', function() {
+    ScreenController.init();
+});
+</script>
+</body>
+</html>

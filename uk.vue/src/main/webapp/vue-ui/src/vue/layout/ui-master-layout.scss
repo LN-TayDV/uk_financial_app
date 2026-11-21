@@ -1,0 +1,14 @@
+/**
+ * ui-master-layout — #master-content 高さ（header pg-area 有無）
+ * uk-vue-app は flex + useContentsAreaHeight に任せる
+ */
+@use './layout-vars' as layout;
+
+html:not(.uk-vue-app) div#master-content,
+html:not(.uk-vue-app) #master-content.master-content {
+    height: calc(100% - #{layout.$uk_header_height + 1px});
+}
+
+html:not(.uk-vue-app) div#master-wrapper > div#header:has(> .pg-area) ~ div#master-content {
+    height: calc(100% - #{layout.$uk_header_height + layout.$uk_header_pg_area_height + 1px});
+}

@@ -1,0 +1,1557 @@
+{
+  "metadata": {
+    "dataset_id": "damodaran_country_erp",
+    "name": "Damodaran Country Equity Risk Premiums",
+    "source_file": "fcffginzu.xlsx",
+    "source_sheet": "Country ERP",
+    "source_version": "Updated January 1, 2026",
+    "extracted_at": "2026-10-20T10:19:31.492103+00:00",
+    "record_count": 192,
+    "schema_version": "1.0"
+  },
+  "mature_market_erp": 0.0423,
+  "validation": {
+    "record_count": 192,
+    "duplicate_countries": 0,
+    "errors": [],
+    "valid": true
+  },
+  "records": [
+    {
+      "country": "Abu Dhabi",
+      "moodys_rating": "Aa2",
+      "adj_default_spread": 0.0042,
+      "equity_risk_premium": 0.0487,
+      "country_risk_premium": 0.0064,
+      "corporate_tax_rate": 0.09
+    },
+    {
+      "country": "Albania",
+      "moodys_rating": "Ba3",
+      "adj_default_spread": 0.0306,
+      "equity_risk_premium": 0.0889,
+      "country_risk_premium": 0.0466,
+      "corporate_tax_rate": 0.15
+    },
+    {
+      "country": "Algeria",
+      "moodys_rating": "NR",
+      "adj_default_spread": 0.0383,
+      "equity_risk_premium": 0.1006,
+      "country_risk_premium": 0.0583,
+      "corporate_tax_rate": 0.1007
+    },
+    {
+      "country": "Andorra (Principality of)",
+      "moodys_rating": "Baa1",
+      "adj_default_spread": 0.0136,
+      "equity_risk_premium": 0.063,
+      "country_risk_premium": 0.0207,
+      "corporate_tax_rate": 0.1
+    },
+    {
+      "country": "Angola",
+      "moodys_rating": "B3",
+      "adj_default_spread": 0.0552,
+      "equity_risk_premium": 0.12639999999999998,
+      "country_risk_premium": 0.0841,
+      "corporate_tax_rate": 0.25
+    },
+    {
+      "country": "Anguilla",
+      "moodys_rating": "NR",
+      "adj_default_spread": 0.04915183026184869,
+      "equity_risk_premium": 0.117176823349771,
+      "country_risk_premium": 0.074876823349771,
+      "corporate_tax_rate": 0.2652654754337485
+    },
+    {
+      "country": "Antigua & Barbuda",
+      "moodys_rating": "NR",
+      "adj_default_spread": 0.027785941866780777,
+      "equity_risk_premium": 0.08462849620618983,
+      "country_risk_premium": 0.04232849620618983,
+      "corporate_tax_rate": 0.31546691365656965
+    },
+    {
+      "country": "Argentina",
+      "moodys_rating": "Caa1",
+      "adj_default_spread": 0.0637,
+      "equity_risk_premium": 0.1394,
+      "country_risk_premium": 0.0971,
+      "corporate_tax_rate": 0.35
+    },
+    {
+      "country": "Armenia",
+      "moodys_rating": "Ba3",
+      "adj_default_spread": 0.0306,
+      "equity_risk_premium": 0.0889,
+      "country_risk_premium": 0.0466,
+      "corporate_tax_rate": 0.18
+    },
+    {
+      "country": "Aruba",
+      "moodys_rating": "Baa3",
+      "adj_default_spread": 0.0187,
+      "equity_risk_premium": 0.0708,
+      "country_risk_premium": 0.0285,
+      "corporate_tax_rate": 0.22
+    },
+    {
+      "country": "Australia",
+      "moodys_rating": "Aaa",
+      "adj_default_spread": 0.0,
+      "equity_risk_premium": 0.0423,
+      "country_risk_premium": 0.0,
+      "corporate_tax_rate": 0.3
+    },
+    {
+      "country": "Austria",
+      "moodys_rating": "Aa1",
+      "adj_default_spread": 0.0023,
+      "equity_risk_premium": 0.045899999999999996,
+      "country_risk_premium": 0.0036,
+      "corporate_tax_rate": 0.23
+    },
+    {
+      "country": "Azerbaijan",
+      "moodys_rating": "Baa3",
+      "adj_default_spread": 0.0187,
+      "equity_risk_premium": 0.0708,
+      "country_risk_premium": 0.0285,
+      "corporate_tax_rate": 0.2
+    },
+    {
+      "country": "Bahamas",
+      "moodys_rating": "B1",
+      "adj_default_spread": 0.0383,
+      "equity_risk_premium": 0.1006,
+      "country_risk_premium": 0.0583,
+      "corporate_tax_rate": 0.0
+    },
+    {
+      "country": "Bahrain",
+      "moodys_rating": "B2",
+      "adj_default_spread": 0.0467,
+      "equity_risk_premium": 0.11349999999999999,
+      "country_risk_premium": 0.0712,
+      "corporate_tax_rate": 0.0
+    },
+    {
+      "country": "Bangladesh",
+      "moodys_rating": "B2",
+      "adj_default_spread": 0.0467,
+      "equity_risk_premium": 0.11349999999999999,
+      "country_risk_premium": 0.0712,
+      "corporate_tax_rate": 0.275
+    },
+    {
+      "country": "Barbados",
+      "moodys_rating": "B2",
+      "adj_default_spread": 0.0467,
+      "equity_risk_premium": 0.11349999999999999,
+      "country_risk_premium": 0.0712,
+      "corporate_tax_rate": 0.09
+    },
+    {
+      "country": "Belarus",
+      "moodys_rating": "C",
+      "adj_default_spread": 0.175,
+      "equity_risk_premium": 0.3089,
+      "country_risk_premium": 0.2666,
+      "corporate_tax_rate": 0.25
+    },
+    {
+      "country": "Belgium",
+      "moodys_rating": "Aa3",
+      "adj_default_spread": 0.0051,
+      "equity_risk_premium": 0.0501,
+      "country_risk_premium": 0.0078,
+      "corporate_tax_rate": 0.25
+    },
+    {
+      "country": "Belize",
+      "moodys_rating": "Caa1",
+      "adj_default_spread": 0.0637,
+      "equity_risk_premium": 0.1394,
+      "country_risk_premium": 0.0971,
+      "corporate_tax_rate": 0.0
+    },
+    {
+      "country": "Benin",
+      "moodys_rating": "B1",
+      "adj_default_spread": 0.0383,
+      "equity_risk_premium": 0.1006,
+      "country_risk_premium": 0.0583,
+      "corporate_tax_rate": 0.3
+    },
+    {
+      "country": "Bermuda",
+      "moodys_rating": "A2",
+      "adj_default_spread": 0.0072,
+      "equity_risk_premium": 0.0533,
+      "country_risk_premium": 0.011,
+      "corporate_tax_rate": 0.0
+    },
+    {
+      "country": "Bolivia",
+      "moodys_rating": "Ca",
+      "adj_default_spread": 0.102,
+      "equity_risk_premium": 0.19770000000000001,
+      "country_risk_premium": 0.1554,
+      "corporate_tax_rate": 0.25
+    },
+    {
+      "country": "Bosnia and Herzegovina",
+      "moodys_rating": "B3",
+      "adj_default_spread": 0.0552,
+      "equity_risk_premium": 0.12639999999999998,
+      "country_risk_premium": 0.0841,
+      "corporate_tax_rate": 0.1
+    },
+    {
+      "country": "Botswana",
+      "moodys_rating": "Baa1",
+      "adj_default_spread": 0.0136,
+      "equity_risk_premium": 0.063,
+      "country_risk_premium": 0.0207,
+      "corporate_tax_rate": 0.22
+    },
+    {
+      "country": "Brazil",
+      "moodys_rating": "Ba1",
+      "adj_default_spread": 0.0213,
+      "equity_risk_premium": 0.07469999999999999,
+      "country_risk_premium": 0.0324,
+      "corporate_tax_rate": 0.34
+    },
+    {
+      "country": "British Virgin Islands",
+      "moodys_rating": "NR",
+      "adj_default_spread": 0.04915183026184869,
+      "equity_risk_premium": 0.117176823349771,
+      "country_risk_premium": 0.074876823349771,
+      "corporate_tax_rate": 0.2652654754337485
+    },
+    {
+      "country": "Brunei",
+      "moodys_rating": "NR",
+      "adj_default_spread": 0.0051,
+      "equity_risk_premium": 0.0501,
+      "country_risk_premium": 0.0078,
+      "corporate_tax_rate": 0.0502
+    },
+    {
+      "country": "Bulgaria",
+      "moodys_rating": "Baa1",
+      "adj_default_spread": 0.0136,
+      "equity_risk_premium": 0.063,
+      "country_risk_premium": 0.0207,
+      "corporate_tax_rate": 0.1
+    },
+    {
+      "country": "Burkina Faso",
+      "moodys_rating": "Caa1",
+      "adj_default_spread": 0.0637,
+      "equity_risk_premium": 0.1394,
+      "country_risk_premium": 0.0971,
+      "corporate_tax_rate": 0.275
+    },
+    {
+      "country": "Cambodia",
+      "moodys_rating": "B2",
+      "adj_default_spread": 0.0467,
+      "equity_risk_premium": 0.11349999999999999,
+      "country_risk_premium": 0.0712,
+      "corporate_tax_rate": 0.2
+    },
+    {
+      "country": "Cameroon",
+      "moodys_rating": "Caa1",
+      "adj_default_spread": 0.0637,
+      "equity_risk_premium": 0.1394,
+      "country_risk_premium": 0.0971,
+      "corporate_tax_rate": 0.33
+    },
+    {
+      "country": "Canada",
+      "moodys_rating": "Aaa",
+      "adj_default_spread": 0.0,
+      "equity_risk_premium": 0.0423,
+      "country_risk_premium": 0.0,
+      "corporate_tax_rate": 0.2614
+    },
+    {
+      "country": "Cape Verde",
+      "moodys_rating": "B2",
+      "adj_default_spread": 0.0467,
+      "equity_risk_premium": 0.11349999999999999,
+      "country_risk_premium": 0.0712,
+      "corporate_tax_rate": 0.2686
+    },
+    {
+      "country": "Cayman Islands",
+      "moodys_rating": "NR",
+      "adj_default_spread": 0.0051,
+      "equity_risk_premium": 0.0501,
+      "country_risk_premium": 0.0078,
+      "corporate_tax_rate": 0.0
+    },
+    {
+      "country": "Channel Islands",
+      "moodys_rating": "NR",
+      "adj_default_spread": 0.006804264459189996,
+      "equity_risk_premium": 0.052665467678857734,
+      "country_risk_premium": 0.010365467678857737,
+      "corporate_tax_rate": 0.25557231156583926
+    },
+    {
+      "country": "Chile",
+      "moodys_rating": "A2",
+      "adj_default_spread": 0.0072,
+      "equity_risk_premium": 0.0533,
+      "country_risk_premium": 0.011,
+      "corporate_tax_rate": 0.27
+    },
+    {
+      "country": "China",
+      "moodys_rating": "A1",
+      "adj_default_spread": 0.006,
+      "equity_risk_premium": 0.0514,
+      "country_risk_premium": 0.0091,
+      "corporate_tax_rate": 0.25
+    },
+    {
+      "country": "Colombia",
+      "moodys_rating": "Baa3",
+      "adj_default_spread": 0.0187,
+      "equity_risk_premium": 0.0708,
+      "country_risk_premium": 0.0285,
+      "corporate_tax_rate": 0.35
+    },
+    {
+      "country": "Congo (Democratic Republic of)",
+      "moodys_rating": "B3",
+      "adj_default_spread": 0.0552,
+      "equity_risk_premium": 0.12639999999999998,
+      "country_risk_premium": 0.0841,
+      "corporate_tax_rate": 0.3
+    },
+    {
+      "country": "Congo (Republic of)",
+      "moodys_rating": "Caa2",
+      "adj_default_spread": 0.0765,
+      "equity_risk_premium": 0.15889999999999999,
+      "country_risk_premium": 0.1166,
+      "corporate_tax_rate": 0.2686
+    },
+    {
+      "country": "Cook Islands",
+      "moodys_rating": "B1",
+      "adj_default_spread": 0.0383,
+      "equity_risk_premium": 0.1006,
+      "country_risk_premium": 0.0583,
+      "corporate_tax_rate": 0.2
+    },
+    {
+      "country": "Costa Rica",
+      "moodys_rating": "Ba2",
+      "adj_default_spread": 0.0256,
+      "equity_risk_premium": 0.0813,
+      "country_risk_premium": 0.039,
+      "corporate_tax_rate": 0.3
+    },
+    {
+      "country": "Croatia",
+      "moodys_rating": "A3",
+      "adj_default_spread": 0.0102,
+      "equity_risk_premium": 0.0578,
+      "country_risk_premium": 0.0155,
+      "corporate_tax_rate": 0.18
+    },
+    {
+      "country": "Cuba",
+      "moodys_rating": "Ca",
+      "adj_default_spread": 0.102,
+      "equity_risk_premium": 0.19770000000000001,
+      "country_risk_premium": 0.1554,
+      "corporate_tax_rate": 0.35
+    },
+    {
+      "country": "Curaçao",
+      "moodys_rating": "NR",
+      "adj_default_spread": 0.027785941866780777,
+      "equity_risk_premium": 0.08462849620618983,
+      "country_risk_premium": 0.04232849620618983,
+      "corporate_tax_rate": 0.31546691365656965
+    },
+    {
+      "country": "Cyprus",
+      "moodys_rating": "A3",
+      "adj_default_spread": 0.0102,
+      "equity_risk_premium": 0.0578,
+      "country_risk_premium": 0.0155,
+      "corporate_tax_rate": 0.125
+    },
+    {
+      "country": "Czech Republic",
+      "moodys_rating": "Aa3",
+      "adj_default_spread": 0.0051,
+      "equity_risk_premium": 0.0501,
+      "country_risk_premium": 0.0078,
+      "corporate_tax_rate": 0.21
+    },
+    {
+      "country": "Denmark",
+      "moodys_rating": "Aaa",
+      "adj_default_spread": 0.0,
+      "equity_risk_premium": 0.0423,
+      "country_risk_premium": 0.0,
+      "corporate_tax_rate": 0.22
+    },
+    {
+      "country": "Dominican Republic",
+      "moodys_rating": "Ba2",
+      "adj_default_spread": 0.0256,
+      "equity_risk_premium": 0.0813,
+      "country_risk_premium": 0.039,
+      "corporate_tax_rate": 0.27
+    },
+    {
+      "country": "Ecuador",
+      "moodys_rating": "Caa3",
+      "adj_default_spread": 0.085,
+      "equity_risk_premium": 0.1718,
+      "country_risk_premium": 0.1295,
+      "corporate_tax_rate": 0.25
+    },
+    {
+      "country": "Egypt",
+      "moodys_rating": "Caa1",
+      "adj_default_spread": 0.0637,
+      "equity_risk_premium": 0.1394,
+      "country_risk_premium": 0.0971,
+      "corporate_tax_rate": 0.225
+    },
+    {
+      "country": "El Salvador",
+      "moodys_rating": "B3",
+      "adj_default_spread": 0.0552,
+      "equity_risk_premium": 0.12639999999999998,
+      "country_risk_premium": 0.0841,
+      "corporate_tax_rate": 0.3
+    },
+    {
+      "country": "Estonia",
+      "moodys_rating": "A1",
+      "adj_default_spread": 0.006,
+      "equity_risk_premium": 0.0514,
+      "country_risk_premium": 0.0091,
+      "corporate_tax_rate": 0.2
+    },
+    {
+      "country": "Ethiopia",
+      "moodys_rating": "Caa2",
+      "adj_default_spread": 0.0765,
+      "equity_risk_premium": 0.15889999999999999,
+      "country_risk_premium": 0.1166,
+      "corporate_tax_rate": 0.3
+    },
+    {
+      "country": "Falkland Islands",
+      "moodys_rating": "NR",
+      "adj_default_spread": 0.027785941866780777,
+      "equity_risk_premium": 0.08462849620618983,
+      "country_risk_premium": 0.04232849620618983,
+      "corporate_tax_rate": 0.31546691365656965
+    },
+    {
+      "country": "Fiji",
+      "moodys_rating": "B1",
+      "adj_default_spread": 0.0383,
+      "equity_risk_premium": 0.1006,
+      "country_risk_premium": 0.0583,
+      "corporate_tax_rate": 0.25
+    },
+    {
+      "country": "Finland",
+      "moodys_rating": "Aa1",
+      "adj_default_spread": 0.0023,
+      "equity_risk_premium": 0.045899999999999996,
+      "country_risk_premium": 0.0036,
+      "corporate_tax_rate": 0.2
+    },
+    {
+      "country": "France",
+      "moodys_rating": "Aa3",
+      "adj_default_spread": 0.0051,
+      "equity_risk_premium": 0.0501,
+      "country_risk_premium": 0.0078,
+      "corporate_tax_rate": 0.2583
+    },
+    {
+      "country": "French Guiana",
+      "moodys_rating": "NR",
+      "adj_default_spread": 0.027785941866780777,
+      "equity_risk_premium": 0.08462849620618983,
+      "country_risk_premium": 0.04232849620618983,
+      "corporate_tax_rate": 0.31546691365656965
+    },
+    {
+      "country": "Gabon",
+      "moodys_rating": "Caa2",
+      "adj_default_spread": 0.0765,
+      "equity_risk_premium": 0.15889999999999999,
+      "country_risk_premium": 0.1166,
+      "corporate_tax_rate": 0.3
+    },
+    {
+      "country": "Gambia",
+      "moodys_rating": "NR",
+      "adj_default_spread": 0.0467,
+      "equity_risk_premium": 0.11349999999999999,
+      "country_risk_premium": 0.0712,
+      "corporate_tax_rate": 0.1136
+    },
+    {
+      "country": "Georgia",
+      "moodys_rating": "Ba2",
+      "adj_default_spread": 0.0256,
+      "equity_risk_premium": 0.0813,
+      "country_risk_premium": 0.039,
+      "corporate_tax_rate": 0.15
+    },
+    {
+      "country": "Germany",
+      "moodys_rating": "Aaa",
+      "adj_default_spread": 0.0,
+      "equity_risk_premium": 0.0423,
+      "country_risk_premium": 0.0,
+      "corporate_tax_rate": 0.2993
+    },
+    {
+      "country": "Ghana",
+      "moodys_rating": "Caa1",
+      "adj_default_spread": 0.0637,
+      "equity_risk_premium": 0.1394,
+      "country_risk_premium": 0.0971,
+      "corporate_tax_rate": 0.25
+    },
+    {
+      "country": "Gibraltar",
+      "moodys_rating": "NR",
+      "adj_default_spread": 0.006804264459189996,
+      "equity_risk_premium": 0.052665467678857734,
+      "country_risk_premium": 0.010365467678857737,
+      "corporate_tax_rate": 0.25557231156583926
+    },
+    {
+      "country": "Greece",
+      "moodys_rating": "Baa3",
+      "adj_default_spread": 0.0187,
+      "equity_risk_premium": 0.0708,
+      "country_risk_premium": 0.0285,
+      "corporate_tax_rate": 0.22
+    },
+    {
+      "country": "Greenland",
+      "moodys_rating": "Aaa",
+      "adj_default_spread": 0.0,
+      "equity_risk_premium": 0.0423,
+      "country_risk_premium": 0.0,
+      "corporate_tax_rate": 0.22
+    },
+    {
+      "country": "Guatemala",
+      "moodys_rating": "Ba1",
+      "adj_default_spread": 0.0213,
+      "equity_risk_premium": 0.07469999999999999,
+      "country_risk_premium": 0.0324,
+      "corporate_tax_rate": 0.25
+    },
+    {
+      "country": "Guernsey (States of)",
+      "moodys_rating": "A1",
+      "adj_default_spread": 0.006,
+      "equity_risk_premium": 0.0514,
+      "country_risk_premium": 0.0091,
+      "corporate_tax_rate": 0.0
+    },
+    {
+      "country": "Guinea",
+      "moodys_rating": "NR",
+      "adj_default_spread": 0.0765,
+      "equity_risk_premium": 0.15889999999999999,
+      "country_risk_premium": 0.1166,
+      "corporate_tax_rate": 0.159
+    },
+    {
+      "country": "Guinea-Bissau",
+      "moodys_rating": "NR",
+      "adj_default_spread": 0.0637,
+      "equity_risk_premium": 0.1394,
+      "country_risk_premium": 0.0971,
+      "corporate_tax_rate": 0.1395
+    },
+    {
+      "country": "Guyana",
+      "moodys_rating": "NR",
+      "adj_default_spread": 0.0136,
+      "equity_risk_premium": 0.063,
+      "country_risk_premium": 0.0207,
+      "corporate_tax_rate": 0.0631
+    },
+    {
+      "country": "Haiti",
+      "moodys_rating": "NR",
+      "adj_default_spread": 0.085,
+      "equity_risk_premium": 0.1718,
+      "country_risk_premium": 0.1295,
+      "corporate_tax_rate": 0.1719
+    },
+    {
+      "country": "Honduras",
+      "moodys_rating": "B1",
+      "adj_default_spread": 0.0383,
+      "equity_risk_premium": 0.1006,
+      "country_risk_premium": 0.0583,
+      "corporate_tax_rate": 0.3
+    },
+    {
+      "country": "Hong Kong",
+      "moodys_rating": "Aa3",
+      "adj_default_spread": 0.0051,
+      "equity_risk_premium": 0.0501,
+      "country_risk_premium": 0.0078,
+      "corporate_tax_rate": 0.165
+    },
+    {
+      "country": "Hungary",
+      "moodys_rating": "Baa2",
+      "adj_default_spread": 0.0162,
+      "equity_risk_premium": 0.0669,
+      "country_risk_premium": 0.0246,
+      "corporate_tax_rate": 0.09
+    },
+    {
+      "country": "Iceland",
+      "moodys_rating": "A1",
+      "adj_default_spread": 0.006,
+      "equity_risk_premium": 0.0514,
+      "country_risk_premium": 0.0091,
+      "corporate_tax_rate": 0.21
+    },
+    {
+      "country": "India",
+      "moodys_rating": "Baa3",
+      "adj_default_spread": 0.0187,
+      "equity_risk_premium": 0.0708,
+      "country_risk_premium": 0.0285,
+      "corporate_tax_rate": 0.3
+    },
+    {
+      "country": "Indonesia",
+      "moodys_rating": "Baa2",
+      "adj_default_spread": 0.0162,
+      "equity_risk_premium": 0.0669,
+      "country_risk_premium": 0.0246,
+      "corporate_tax_rate": 0.22
+    },
+    {
+      "country": "Iran",
+      "moodys_rating": "NR",
+      "adj_default_spread": 0.0637,
+      "equity_risk_premium": 0.1394,
+      "country_risk_premium": 0.0971,
+      "corporate_tax_rate": 0.1395
+    },
+    {
+      "country": "Iraq",
+      "moodys_rating": "Caa1",
+      "adj_default_spread": 0.0637,
+      "equity_risk_premium": 0.1394,
+      "country_risk_premium": 0.0971,
+      "corporate_tax_rate": 0.15
+    },
+    {
+      "country": "Ireland",
+      "moodys_rating": "Aa3",
+      "adj_default_spread": 0.0051,
+      "equity_risk_premium": 0.0501,
+      "country_risk_premium": 0.0078,
+      "corporate_tax_rate": 0.125
+    },
+    {
+      "country": "Isle of Man",
+      "moodys_rating": "Aa3",
+      "adj_default_spread": 0.0051,
+      "equity_risk_premium": 0.0501,
+      "country_risk_premium": 0.0078,
+      "corporate_tax_rate": 0.0
+    },
+    {
+      "country": "Israel",
+      "moodys_rating": "Baa1",
+      "adj_default_spread": 0.0136,
+      "equity_risk_premium": 0.063,
+      "country_risk_premium": 0.0207,
+      "corporate_tax_rate": 0.23
+    },
+    {
+      "country": "Italy",
+      "moodys_rating": "Baa2",
+      "adj_default_spread": 0.0162,
+      "equity_risk_premium": 0.0669,
+      "country_risk_premium": 0.0246,
+      "corporate_tax_rate": 0.2781
+    },
+    {
+      "country": "Ivory Coast",
+      "moodys_rating": "Ba2",
+      "adj_default_spread": 0.0256,
+      "equity_risk_premium": 0.0813,
+      "country_risk_premium": 0.039,
+      "corporate_tax_rate": 0.25
+    },
+    {
+      "country": "Jamaica",
+      "moodys_rating": "Ba3",
+      "adj_default_spread": 0.0306,
+      "equity_risk_premium": 0.0889,
+      "country_risk_premium": 0.0466,
+      "corporate_tax_rate": 0.25
+    },
+    {
+      "country": "Japan",
+      "moodys_rating": "A1",
+      "adj_default_spread": 0.006,
+      "equity_risk_premium": 0.0514,
+      "country_risk_premium": 0.0091,
+      "corporate_tax_rate": 0.2974
+    },
+    {
+      "country": "Jersey (States of)",
+      "moodys_rating": "Aa3",
+      "adj_default_spread": 0.0051,
+      "equity_risk_premium": 0.0501,
+      "country_risk_premium": 0.0078,
+      "corporate_tax_rate": 0.0
+    },
+    {
+      "country": "Jordan",
+      "moodys_rating": "Ba3",
+      "adj_default_spread": 0.0306,
+      "equity_risk_premium": 0.0889,
+      "country_risk_premium": 0.0466,
+      "corporate_tax_rate": 0.2
+    },
+    {
+      "country": "Kazakhstan",
+      "moodys_rating": "Baa1",
+      "adj_default_spread": 0.0136,
+      "equity_risk_premium": 0.063,
+      "country_risk_premium": 0.0207,
+      "corporate_tax_rate": 0.2
+    },
+    {
+      "country": "Kenya",
+      "moodys_rating": "Caa1",
+      "adj_default_spread": 0.0637,
+      "equity_risk_premium": 0.1394,
+      "country_risk_premium": 0.0971,
+      "corporate_tax_rate": 0.3
+    },
+    {
+      "country": "Korea, D.P.R.",
+      "moodys_rating": "NR",
+      "adj_default_spread": 0.102,
+      "equity_risk_premium": 0.19770000000000001,
+      "country_risk_premium": 0.1554,
+      "corporate_tax_rate": 0.1978
+    },
+    {
+      "country": "Kuwait",
+      "moodys_rating": "A1",
+      "adj_default_spread": 0.006,
+      "equity_risk_premium": 0.0514,
+      "country_risk_premium": 0.0091,
+      "corporate_tax_rate": 0.15
+    },
+    {
+      "country": "Kyrgyzstan",
+      "moodys_rating": "B3",
+      "adj_default_spread": 0.0552,
+      "equity_risk_premium": 0.12639999999999998,
+      "country_risk_premium": 0.0841,
+      "corporate_tax_rate": 0.1
+    },
+    {
+      "country": "Laos",
+      "moodys_rating": "Caa2",
+      "adj_default_spread": 0.0765,
+      "equity_risk_premium": 0.15889999999999999,
+      "country_risk_premium": 0.1166,
+      "corporate_tax_rate": 0.2
+    },
+    {
+      "country": "Latvia",
+      "moodys_rating": "A3",
+      "adj_default_spread": 0.0102,
+      "equity_risk_premium": 0.0578,
+      "country_risk_premium": 0.0155,
+      "corporate_tax_rate": 0.2
+    },
+    {
+      "country": "Lebanon",
+      "moodys_rating": "C",
+      "adj_default_spread": 0.175,
+      "equity_risk_premium": 0.3089,
+      "country_risk_premium": 0.2666,
+      "corporate_tax_rate": 0.17
+    },
+    {
+      "country": "Liberia",
+      "moodys_rating": "NR",
+      "adj_default_spread": 0.0765,
+      "equity_risk_premium": 0.15889999999999999,
+      "country_risk_premium": 0.1166,
+      "corporate_tax_rate": 0.159
+    },
+    {
+      "country": "Libya",
+      "moodys_rating": "NR",
+      "adj_default_spread": 0.0256,
+      "equity_risk_premium": 0.0813,
+      "country_risk_premium": 0.039,
+      "corporate_tax_rate": 0.0814
+    },
+    {
+      "country": "Liechtenstein",
+      "moodys_rating": "Aaa",
+      "adj_default_spread": 0.0,
+      "equity_risk_premium": 0.0423,
+      "country_risk_premium": 0.0,
+      "corporate_tax_rate": 0.125
+    },
+    {
+      "country": "Lithuania",
+      "moodys_rating": "A2",
+      "adj_default_spread": 0.0072,
+      "equity_risk_premium": 0.0533,
+      "country_risk_premium": 0.011,
+      "corporate_tax_rate": 0.15
+    },
+    {
+      "country": "Luxembourg",
+      "moodys_rating": "Aaa",
+      "adj_default_spread": 0.0,
+      "equity_risk_premium": 0.0423,
+      "country_risk_premium": 0.0,
+      "corporate_tax_rate": 0.2494
+    },
+    {
+      "country": "Macau",
+      "moodys_rating": "Aa3",
+      "adj_default_spread": 0.0051,
+      "equity_risk_premium": 0.0501,
+      "country_risk_premium": 0.0078,
+      "corporate_tax_rate": 0.25
+    },
+    {
+      "country": "Macedonia",
+      "moodys_rating": "Ba3",
+      "adj_default_spread": 0.0306,
+      "equity_risk_premium": 0.0889,
+      "country_risk_premium": 0.0466,
+      "corporate_tax_rate": 0.1
+    },
+    {
+      "country": "Madagascar",
+      "moodys_rating": "NR",
+      "adj_default_spread": 0.0552,
+      "equity_risk_premium": 0.12639999999999998,
+      "country_risk_premium": 0.0841,
+      "corporate_tax_rate": 0.1265
+    },
+    {
+      "country": "Malawi",
+      "moodys_rating": "NR",
+      "adj_default_spread": 0.085,
+      "equity_risk_premium": 0.1718,
+      "country_risk_premium": 0.1295,
+      "corporate_tax_rate": 0.1719
+    },
+    {
+      "country": "Malaysia",
+      "moodys_rating": "A3",
+      "adj_default_spread": 0.0102,
+      "equity_risk_premium": 0.0578,
+      "country_risk_premium": 0.0155,
+      "corporate_tax_rate": 0.24
+    },
+    {
+      "country": "Maldives",
+      "moodys_rating": "Caa2",
+      "adj_default_spread": 0.0765,
+      "equity_risk_premium": 0.15889999999999999,
+      "country_risk_premium": 0.1166,
+      "corporate_tax_rate": 0.15
+    },
+    {
+      "country": "Mali",
+      "moodys_rating": "Caa2",
+      "adj_default_spread": 0.0765,
+      "equity_risk_premium": 0.15889999999999999,
+      "country_risk_premium": 0.1166,
+      "corporate_tax_rate": 0.3
+    },
+    {
+      "country": "Malta",
+      "moodys_rating": "A2",
+      "adj_default_spread": 0.0072,
+      "equity_risk_premium": 0.0533,
+      "country_risk_premium": 0.011,
+      "corporate_tax_rate": 0.35
+    },
+    {
+      "country": "Martinique",
+      "moodys_rating": "NR",
+      "adj_default_spread": 0.04915183026184869,
+      "equity_risk_premium": 0.117176823349771,
+      "country_risk_premium": 0.074876823349771,
+      "corporate_tax_rate": 0.2652654754337485
+    },
+    {
+      "country": "Mauritius",
+      "moodys_rating": "Baa3",
+      "adj_default_spread": 0.0187,
+      "equity_risk_premium": 0.0708,
+      "country_risk_premium": 0.0285,
+      "corporate_tax_rate": 0.15
+    },
+    {
+      "country": "Mexico",
+      "moodys_rating": "Baa2",
+      "adj_default_spread": 0.0162,
+      "equity_risk_premium": 0.0669,
+      "country_risk_premium": 0.0246,
+      "corporate_tax_rate": 0.3
+    },
+    {
+      "country": "Moldova",
+      "moodys_rating": "B3",
+      "adj_default_spread": 0.0552,
+      "equity_risk_premium": 0.12639999999999998,
+      "country_risk_premium": 0.0841,
+      "corporate_tax_rate": 0.12
+    },
+    {
+      "country": "Monaco",
+      "moodys_rating": "NR",
+      "adj_default_spread": 0.0,
+      "equity_risk_premium": 0.0423,
+      "country_risk_premium": 0.0,
+      "corporate_tax_rate": 0.2
+    },
+    {
+      "country": "Mongolia",
+      "moodys_rating": "B1",
+      "adj_default_spread": 0.0383,
+      "equity_risk_premium": 0.1006,
+      "country_risk_premium": 0.0583,
+      "corporate_tax_rate": 0.25
+    },
+    {
+      "country": "Montenegro",
+      "moodys_rating": "B1",
+      "adj_default_spread": 0.0383,
+      "equity_risk_premium": 0.1006,
+      "country_risk_premium": 0.0583,
+      "corporate_tax_rate": 0.15
+    },
+    {
+      "country": "Montserrat",
+      "moodys_rating": "Baa3",
+      "adj_default_spread": 0.0187,
+      "equity_risk_premium": 0.0708,
+      "country_risk_premium": 0.0285,
+      "corporate_tax_rate": 0.3
+    },
+    {
+      "country": "Morocco",
+      "moodys_rating": "Ba1",
+      "adj_default_spread": 0.0213,
+      "equity_risk_premium": 0.07469999999999999,
+      "country_risk_premium": 0.0324,
+      "corporate_tax_rate": 0.33
+    },
+    {
+      "country": "Mozambique",
+      "moodys_rating": "Caa3",
+      "adj_default_spread": 0.085,
+      "equity_risk_premium": 0.1718,
+      "country_risk_premium": 0.1295,
+      "corporate_tax_rate": 0.32
+    },
+    {
+      "country": "Myanmar",
+      "moodys_rating": "NR",
+      "adj_default_spread": 0.102,
+      "equity_risk_premium": 0.19770000000000001,
+      "country_risk_premium": 0.1554,
+      "corporate_tax_rate": 0.1978
+    },
+    {
+      "country": "Namibia",
+      "moodys_rating": "B1",
+      "adj_default_spread": 0.0383,
+      "equity_risk_premium": 0.1006,
+      "country_risk_premium": 0.0583,
+      "corporate_tax_rate": 0.32
+    },
+    {
+      "country": "Nepal",
+      "moodys_rating": "Ba3",
+      "adj_default_spread": 0.0306,
+      "equity_risk_premium": 0.0889,
+      "country_risk_premium": 0.0466,
+      "corporate_tax_rate": 0.25
+    },
+    {
+      "country": "Netherlands",
+      "moodys_rating": "Aaa",
+      "adj_default_spread": 0.0,
+      "equity_risk_premium": 0.0423,
+      "country_risk_premium": 0.0,
+      "corporate_tax_rate": 0.258
+    },
+    {
+      "country": "Netherlands Antilles",
+      "moodys_rating": "NR",
+      "adj_default_spread": 0.04915183026184869,
+      "equity_risk_premium": 0.117176823349771,
+      "country_risk_premium": 0.074876823349771,
+      "corporate_tax_rate": 0.2652654754337485
+    },
+    {
+      "country": "New Zealand",
+      "moodys_rating": "Aaa",
+      "adj_default_spread": 0.0,
+      "equity_risk_premium": 0.0423,
+      "country_risk_premium": 0.0,
+      "corporate_tax_rate": 0.28
+    },
+    {
+      "country": "Nicaragua",
+      "moodys_rating": "B2",
+      "adj_default_spread": 0.0467,
+      "equity_risk_premium": 0.11349999999999999,
+      "country_risk_premium": 0.0712,
+      "corporate_tax_rate": 0.3
+    },
+    {
+      "country": "Niger",
+      "moodys_rating": "Caa3",
+      "adj_default_spread": 0.085,
+      "equity_risk_premium": 0.1718,
+      "country_risk_premium": 0.1295,
+      "corporate_tax_rate": 0.3
+    },
+    {
+      "country": "Nigeria",
+      "moodys_rating": "B3",
+      "adj_default_spread": 0.0552,
+      "equity_risk_premium": 0.12639999999999998,
+      "country_risk_premium": 0.0841,
+      "corporate_tax_rate": 0.3
+    },
+    {
+      "country": "Norway",
+      "moodys_rating": "Aaa",
+      "adj_default_spread": 0.0,
+      "equity_risk_premium": 0.0423,
+      "country_risk_premium": 0.0,
+      "corporate_tax_rate": 0.22
+    },
+    {
+      "country": "Oman",
+      "moodys_rating": "Baa3",
+      "adj_default_spread": 0.0187,
+      "equity_risk_premium": 0.0708,
+      "country_risk_premium": 0.0285,
+      "corporate_tax_rate": 0.15
+    },
+    {
+      "country": "Pakistan",
+      "moodys_rating": "Caa1",
+      "adj_default_spread": 0.0637,
+      "equity_risk_premium": 0.1394,
+      "country_risk_premium": 0.0971,
+      "corporate_tax_rate": 0.29
+    },
+    {
+      "country": "Palestinian Authority",
+      "moodys_rating": "NR",
+      "adj_default_spread": 0.013172608945359637,
+      "equity_risk_premium": 0.0623668644036819,
+      "country_risk_premium": 0.020066864403681904,
+      "corporate_tax_rate": 0.1612022550597852
+    },
+    {
+      "country": "Panama",
+      "moodys_rating": "Baa3",
+      "adj_default_spread": 0.0187,
+      "equity_risk_premium": 0.0708,
+      "country_risk_premium": 0.0285,
+      "corporate_tax_rate": 0.25
+    },
+    {
+      "country": "Papua New Guinea",
+      "moodys_rating": "B2",
+      "adj_default_spread": 0.0467,
+      "equity_risk_premium": 0.11349999999999999,
+      "country_risk_premium": 0.0712,
+      "corporate_tax_rate": 0.3
+    },
+    {
+      "country": "Paraguay",
+      "moodys_rating": "Baa3",
+      "adj_default_spread": 0.0187,
+      "equity_risk_premium": 0.0708,
+      "country_risk_premium": 0.0285,
+      "corporate_tax_rate": 0.1
+    },
+    {
+      "country": "Peru",
+      "moodys_rating": "Baa1",
+      "adj_default_spread": 0.0136,
+      "equity_risk_premium": 0.063,
+      "country_risk_premium": 0.0207,
+      "corporate_tax_rate": 0.295
+    },
+    {
+      "country": "Philippines",
+      "moodys_rating": "Baa2",
+      "adj_default_spread": 0.0162,
+      "equity_risk_premium": 0.0669,
+      "country_risk_premium": 0.0246,
+      "corporate_tax_rate": 0.25
+    },
+    {
+      "country": "Poland",
+      "moodys_rating": "A2",
+      "adj_default_spread": 0.0072,
+      "equity_risk_premium": 0.0533,
+      "country_risk_premium": 0.011,
+      "corporate_tax_rate": 0.19
+    },
+    {
+      "country": "Portugal",
+      "moodys_rating": "A3",
+      "adj_default_spread": 0.0102,
+      "equity_risk_premium": 0.0578,
+      "country_risk_premium": 0.0155,
+      "corporate_tax_rate": 0.315
+    },
+    {
+      "country": "Qatar",
+      "moodys_rating": "Aa2",
+      "adj_default_spread": 0.0042,
+      "equity_risk_premium": 0.0487,
+      "country_risk_premium": 0.0064,
+      "corporate_tax_rate": 0.1
+    },
+    {
+      "country": "Ras Al Khaimah (Emirate of)",
+      "moodys_rating": "A3",
+      "adj_default_spread": 0.0102,
+      "equity_risk_premium": 0.0578,
+      "country_risk_premium": 0.0155,
+      "corporate_tax_rate": 0.1894
+    },
+    {
+      "country": "Reunion",
+      "moodys_rating": "NR",
+      "adj_default_spread": 0.05067230446817149,
+      "equity_risk_premium": 0.11949308050536839,
+      "country_risk_premium": 0.07719308050536838,
+      "corporate_tax_rate": 0.27390173905276305
+    },
+    {
+      "country": "Romania",
+      "moodys_rating": "Baa3",
+      "adj_default_spread": 0.0187,
+      "equity_risk_premium": 0.0708,
+      "country_risk_premium": 0.0285,
+      "corporate_tax_rate": 0.16
+    },
+    {
+      "country": "Russia",
+      "moodys_rating": "NR",
+      "adj_default_spread": 0.0256,
+      "equity_risk_premium": 0.0813,
+      "country_risk_premium": 0.039,
+      "corporate_tax_rate": 0.0814
+    },
+    {
+      "country": "Rwanda",
+      "moodys_rating": "B2",
+      "adj_default_spread": 0.0467,
+      "equity_risk_premium": 0.11349999999999999,
+      "country_risk_premium": 0.0712,
+      "corporate_tax_rate": 0.28
+    },
+    {
+      "country": "Saint Lucia",
+      "moodys_rating": "NR",
+      "adj_default_spread": 0.04915183026184869,
+      "equity_risk_premium": 0.117176823349771,
+      "country_risk_premium": 0.074876823349771,
+      "corporate_tax_rate": 0.2652654754337485
+    },
+    {
+      "country": "Saudi Arabia",
+      "moodys_rating": "Aa3",
+      "adj_default_spread": 0.0051,
+      "equity_risk_premium": 0.0501,
+      "country_risk_premium": 0.0078,
+      "corporate_tax_rate": 0.2
+    },
+    {
+      "country": "Senegal",
+      "moodys_rating": "Caa1",
+      "adj_default_spread": 0.0637,
+      "equity_risk_premium": 0.1394,
+      "country_risk_premium": 0.0971,
+      "corporate_tax_rate": 0.3
+    },
+    {
+      "country": "Serbia",
+      "moodys_rating": "Ba2",
+      "adj_default_spread": 0.0256,
+      "equity_risk_premium": 0.0813,
+      "country_risk_premium": 0.039,
+      "corporate_tax_rate": 0.15
+    },
+    {
+      "country": "Sharjah",
+      "moodys_rating": "Ba1",
+      "adj_default_spread": 0.0213,
+      "equity_risk_premium": 0.07469999999999999,
+      "country_risk_premium": 0.0324,
+      "corporate_tax_rate": 0.1894
+    },
+    {
+      "country": "Sierra Leone",
+      "moodys_rating": "NR",
+      "adj_default_spread": 0.0552,
+      "equity_risk_premium": 0.12639999999999998,
+      "country_risk_premium": 0.0841,
+      "corporate_tax_rate": 0.1265
+    },
+    {
+      "country": "Singapore",
+      "moodys_rating": "Aaa",
+      "adj_default_spread": 0.0,
+      "equity_risk_premium": 0.0423,
+      "country_risk_premium": 0.0,
+      "corporate_tax_rate": 0.17
+    },
+    {
+      "country": "Slovakia",
+      "moodys_rating": "A3",
+      "adj_default_spread": 0.0102,
+      "equity_risk_premium": 0.0578,
+      "country_risk_premium": 0.0155,
+      "corporate_tax_rate": 0.21
+    },
+    {
+      "country": "Slovenia",
+      "moodys_rating": "A3",
+      "adj_default_spread": 0.0102,
+      "equity_risk_premium": 0.0578,
+      "country_risk_premium": 0.0155,
+      "corporate_tax_rate": 0.22
+    },
+    {
+      "country": "Solomon Islands",
+      "moodys_rating": "Caa1",
+      "adj_default_spread": 0.0637,
+      "equity_risk_premium": 0.1394,
+      "country_risk_premium": 0.0971,
+      "corporate_tax_rate": 0.3
+    },
+    {
+      "country": "Somalia",
+      "moodys_rating": "NR",
+      "adj_default_spread": 0.085,
+      "equity_risk_premium": 0.1718,
+      "country_risk_premium": 0.1295,
+      "corporate_tax_rate": 0.1719
+    },
+    {
+      "country": "South Africa",
+      "moodys_rating": "Ba2",
+      "adj_default_spread": 0.0256,
+      "equity_risk_premium": 0.0813,
+      "country_risk_premium": 0.039,
+      "corporate_tax_rate": 0.27
+    },
+    {
+      "country": "South Korea",
+      "moodys_rating": "Aa2",
+      "adj_default_spread": 0.0042,
+      "equity_risk_premium": 0.0487,
+      "country_risk_premium": 0.0064,
+      "corporate_tax_rate": 0.264
+    },
+    {
+      "country": "Spain",
+      "moodys_rating": "A3",
+      "adj_default_spread": 0.0102,
+      "equity_risk_premium": 0.0578,
+      "country_risk_premium": 0.0155,
+      "corporate_tax_rate": 0.25
+    },
+    {
+      "country": "Sri Lanka",
+      "moodys_rating": "Ca",
+      "adj_default_spread": 0.102,
+      "equity_risk_premium": 0.19770000000000001,
+      "country_risk_premium": 0.1554,
+      "corporate_tax_rate": 0.3
+    },
+    {
+      "country": "St. Maarten",
+      "moodys_rating": "Ba2",
+      "adj_default_spread": 0.0256,
+      "equity_risk_premium": 0.0813,
+      "country_risk_premium": 0.039,
+      "corporate_tax_rate": 0.2
+    },
+    {
+      "country": "St. Vincent & the Grenadines",
+      "moodys_rating": "B3",
+      "adj_default_spread": 0.0552,
+      "equity_risk_premium": 0.12639999999999998,
+      "country_risk_premium": 0.0841,
+      "corporate_tax_rate": 0.28
+    },
+    {
+      "country": "Sudan",
+      "moodys_rating": "NR",
+      "adj_default_spread": 0.175,
+      "equity_risk_premium": 0.3089,
+      "country_risk_premium": 0.2666,
+      "corporate_tax_rate": 0.309
+    },
+    {
+      "country": "Suriname",
+      "moodys_rating": "Caa1",
+      "adj_default_spread": 0.0637,
+      "equity_risk_premium": 0.1394,
+      "country_risk_premium": 0.0971,
+      "corporate_tax_rate": 0.36
+    },
+    {
+      "country": "Swaziland",
+      "moodys_rating": "B2",
+      "adj_default_spread": 0.0467,
+      "equity_risk_premium": 0.11349999999999999,
+      "country_risk_premium": 0.0712,
+      "corporate_tax_rate": 0.25
+    },
+    {
+      "country": "Sweden",
+      "moodys_rating": "Aaa",
+      "adj_default_spread": 0.0,
+      "equity_risk_premium": 0.0423,
+      "country_risk_premium": 0.0,
+      "corporate_tax_rate": 0.206
+    },
+    {
+      "country": "Switzerland",
+      "moodys_rating": "Aaa",
+      "adj_default_spread": 0.0,
+      "equity_risk_premium": 0.0423,
+      "country_risk_premium": 0.0,
+      "corporate_tax_rate": 0.1961
+    },
+    {
+      "country": "Syria",
+      "moodys_rating": "NR",
+      "adj_default_spread": 0.102,
+      "equity_risk_premium": 0.19770000000000001,
+      "country_risk_premium": 0.1554,
+      "corporate_tax_rate": 0.1978
+    },
+    {
+      "country": "Taiwan",
+      "moodys_rating": "Aa3",
+      "adj_default_spread": 0.0051,
+      "equity_risk_premium": 0.0501,
+      "country_risk_premium": 0.0078,
+      "corporate_tax_rate": 0.2
+    },
+    {
+      "country": "Tajikistan",
+      "moodys_rating": "B3",
+      "adj_default_spread": 0.0552,
+      "equity_risk_premium": 0.12639999999999998,
+      "country_risk_premium": 0.0841,
+      "corporate_tax_rate": 0.18
+    },
+    {
+      "country": "Tanzania",
+      "moodys_rating": "B1",
+      "adj_default_spread": 0.0383,
+      "equity_risk_premium": 0.1006,
+      "country_risk_premium": 0.0583,
+      "corporate_tax_rate": 0.3
+    },
+    {
+      "country": "Thailand",
+      "moodys_rating": "Baa1",
+      "adj_default_spread": 0.0136,
+      "equity_risk_premium": 0.063,
+      "country_risk_premium": 0.0207,
+      "corporate_tax_rate": 0.2
+    },
+    {
+      "country": "Togo",
+      "moodys_rating": "B3",
+      "adj_default_spread": 0.0552,
+      "equity_risk_premium": 0.12639999999999998,
+      "country_risk_premium": 0.0841,
+      "corporate_tax_rate": 0.27
+    },
+    {
+      "country": "Trinidad &' Tobago",
+      "moodys_rating": "Ba2",
+      "adj_default_spread": 0.0256,
+      "equity_risk_premium": 0.0813,
+      "country_risk_premium": 0.039,
+      "corporate_tax_rate": 0.3
+    },
+    {
+      "country": "Tunisia",
+      "moodys_rating": "Caa1",
+      "adj_default_spread": 0.0637,
+      "equity_risk_premium": 0.1394,
+      "country_risk_premium": 0.0971,
+      "corporate_tax_rate": 0.15
+    },
+    {
+      "country": "Turkey",
+      "moodys_rating": "Ba3",
+      "adj_default_spread": 0.0306,
+      "equity_risk_premium": 0.0889,
+      "country_risk_premium": 0.0466,
+      "corporate_tax_rate": 0.25
+    },
+    {
+      "country": "Turks & Caicos Islands",
+      "moodys_rating": "NR",
+      "adj_default_spread": 0.04915183026184869,
+      "equity_risk_premium": 0.117176823349771,
+      "country_risk_premium": 0.074876823349771,
+      "corporate_tax_rate": 0.2652654754337485
+    },
+    {
+      "country": "Uganda",
+      "moodys_rating": "B3",
+      "adj_default_spread": 0.0552,
+      "equity_risk_premium": 0.12639999999999998,
+      "country_risk_premium": 0.0841,
+      "corporate_tax_rate": 0.3
+    },
+    {
+      "country": "Ukraine",
+      "moodys_rating": "Ca",
+      "adj_default_spread": 0.102,
+      "equity_risk_premium": 0.19770000000000001,
+      "country_risk_premium": 0.1554,
+      "corporate_tax_rate": 0.18
+    },
+    {
+      "country": "United Arab Emirates",
+      "moodys_rating": "Aa2",
+      "adj_default_spread": 0.0042,
+      "equity_risk_premium": 0.0487,
+      "country_risk_premium": 0.0064,
+      "corporate_tax_rate": 0.09
+    },
+    {
+      "country": "United Kingdom",
+      "moodys_rating": "Aa3",
+      "adj_default_spread": 0.0051,
+      "equity_risk_premium": 0.0501,
+      "country_risk_premium": 0.0078,
+      "corporate_tax_rate": 0.25
+    },
+    {
+      "country": "United States",
+      "moodys_rating": "Aa1",
+      "adj_default_spread": 0.0023,
+      "equity_risk_premium": 0.0446,
+      "country_risk_premium": 0.0023,
+      "corporate_tax_rate": 0.25
+    },
+    {
+      "country": "Uruguay",
+      "moodys_rating": "Baa1",
+      "adj_default_spread": 0.0136,
+      "equity_risk_premium": 0.063,
+      "country_risk_premium": 0.0207,
+      "corporate_tax_rate": 0.25
+    },
+    {
+      "country": "Uzbekistan",
+      "moodys_rating": "Ba3",
+      "adj_default_spread": 0.0306,
+      "equity_risk_premium": 0.0889,
+      "country_risk_premium": 0.0466,
+      "corporate_tax_rate": 0.15
+    },
+    {
+      "country": "Venezuela",
+      "moodys_rating": "C",
+      "adj_default_spread": 0.175,
+      "equity_risk_premium": 0.3089,
+      "country_risk_premium": 0.2666,
+      "corporate_tax_rate": 0.34
+    },
+    {
+      "country": "Vietnam",
+      "moodys_rating": "Ba2",
+      "adj_default_spread": 0.0256,
+      "equity_risk_premium": 0.0813,
+      "country_risk_premium": 0.039,
+      "corporate_tax_rate": 0.2
+    },
+    {
+      "country": "Yemen",
+      "moodys_rating": "NR",
+      "adj_default_spread": 0.102,
+      "equity_risk_premium": 0.19770000000000001,
+      "country_risk_premium": 0.1554,
+      "corporate_tax_rate": 0.1978
+    },
+    {
+      "country": "Zambia",
+      "moodys_rating": "Caa2",
+      "adj_default_spread": 0.0765,
+      "equity_risk_premium": 0.15889999999999999,
+      "country_risk_premium": 0.1166,
+      "corporate_tax_rate": 0.3
+    },
+    {
+      "country": "Zimbabwe",
+      "moodys_rating": "NR",
+      "adj_default_spread": 0.0765,
+      "equity_risk_premium": 0.15889999999999999,
+      "country_risk_premium": 0.1166,
+      "corporate_tax_rate": 0.159
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+/**
+ * IgniteUI / jQuery UI — triệt tiêu vendor L1 (!important bắt buộc vì độ đặc hiệu DOM)
+ */
+
+/* nút trong suốt — tree expander / jQuery UI .ui-state-default */
+@mixin hr-vendor-transparent-control {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    outline: none;
+}
+
+/* Vue igCombo — overlay phủ toàn nút (ghi đè infragistics.ui.combo.css) */
+@mixin hr-combo-ignite-button-overlay($border-color) {
+    > .ui-igcombo-button {
+        float: none !important;
+        width: 100% !important;
+        border: 1px solid $border-color !important;
+        padding: 0 !important;
+        position: absolute !important;
+        top: 0;
+        left: 0;
+        height: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        background-color: transparent !important;
+        z-index: 2;
+        cursor: pointer;
+
+        &.ui-igcombo-button-ltr {
+            border-width: 1px !important;
+        }
+    }
+}
+
+/* igCombo — field ẩn (tương thích KO rendered) */
+@mixin hr-combo-ignite-hidden-fields {
+    > .ui-igcombo-clear {
+        display: none !important;
+    }
+
+    > .ui-igcombo-fieldholder.nts-combo-main-field {
+        display: none !important;
+    }
+}
+
+/* Cột checkbox treegrid — IgniteUI / base.css triệt tiêu độ đặc hiệu */
+@mixin hr-tree-grid-checkbox-host-layout {
+    thead th.tree-checkbox-col {
+        text-align: center !important;
+        padding: 0 !important;
+    }
+
+    tbody td.tree-checkbox-col {
+        position: relative;
+        text-align: center !important;
+        vertical-align: middle !important;
+        line-height: 1 !important;
+        padding: 0 !important;
+        overflow: visible;
+    }
+
+    tbody td.tree-checkbox-col .tree-checkbox-cell {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        text-align: center;
+    }
+
+    tbody td.tree-checkbox-col label.ntsCheckBox {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        float: none !important;
+        width: 19px !important;
+        height: 19px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        box-sizing: border-box;
+        cursor: pointer;
+        vertical-align: middle;
+        line-height: 1 !important;
+        background: transparent !important;
+
+        input[type='checkbox'] {
+            display: none !important;
+        }
+
+        &:focus {
+            outline: none !important;
+            box-shadow: none !important;
+        }
+    }
+}
+
+/* scroll listbox-hiring — IgniteUI scroll container */
+@mixin hr-listbox-hiring-scroll-host($bg, $thumb, $track-hover) {
+    .ui-iggrid-scrolldiv,
+    [id$='_grid_scrollContainer'] {
+        background-color: $bg !important;
+    }
+
+    [id$='_grid_scrollContainer'].list-box-hiring_grid_scrollContainer {
+        &::-webkit-scrollbar-thumb {
+            background: $thumb !important;
+            border-radius: 999px;
+        }
+
+        &:hover {
+            &::-webkit-scrollbar-track {
+                background: $track-hover !important;
+            }
+        }
+    }
+}

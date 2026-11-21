@@ -1,0 +1,218 @@
+{
+  "sheet": "NewShTermOptions",
+  "nrows": 54,
+  "ncols": 8,
+  "cells_count": 74,
+  "sample": [
+    [
+      "A1",
+      {
+        "v": "VALUING A SHORT TERM OPTION - WITH DIVIDEND ADJUSTMENT",
+        "t": "text"
+      }
+    ],
+    [
+      "A3",
+      {
+        "v": "This program calculates the value of a short term option (< 1 year)",
+        "t": "text"
+      }
+    ],
+    [
+      "A4",
+      {
+        "v": "adjusting for dividends by subtracting the present value of expected",
+        "t": "text"
+      }
+    ],
+    [
+      "A5",
+      {
+        "v": "dividend from the current value of the asset.",
+        "t": "text"
+      }
+    ],
+    [
+      "B7",
+      {
+        "v": "Assumptions",
+        "t": "text"
+      }
+    ],
+    [
+      "B8",
+      {
+        "v": "1. All the assumptions underlying the Black-Scholes model apply",
+        "t": "text"
+      }
+    ],
+    [
+      "B9",
+      {
+        "v": "2.The amount of the dividend and the ex-dividend date are known.",
+        "t": "text"
+      }
+    ],
+    [
+      "B11",
+      {
+        "v": "The user has to input the following variables",
+        "t": "text"
+      }
+    ],
+    [
+      "B12",
+      {
+        "v": "1. Current market value of the underlying asset",
+        "t": "text"
+      }
+    ],
+    [
+      "B13",
+      {
+        "v": "2. Variance in the ln(value) of the underlying asset",
+        "t": "text"
+      }
+    ],
+    [
+      "B14",
+      {
+        "v": "3. Strike price of the option",
+        "t": "text"
+      }
+    ],
+    [
+      "B15",
+      {
+        "v": "4. Riskless interest rate that corresponds to the life of the option",
+        "t": "text"
+      }
+    ],
+    [
+      "B16",
+      {
+        "v": "5. Time to expiration on the option",
+        "t": "text"
+      }
+    ],
+    [
+      "B17",
+      {
+        "v": "6. Expected dividends and date of ex-dividend payments.",
+        "t": "text"
+      }
+    ],
+    [
+      "B18",
+      {
+        "v": "Inputs relating to the underlying asset",
+        "t": "text"
+      }
+    ],
+    [
+      "B19",
+      {
+        "v": "Enter the current market value of the underlying asset",
+        "t": "text"
+      }
+    ],
+    [
+      "G19",
+      {
+        "v": "112.5",
+        "t": "number"
+      }
+    ],
+    [
+      "H19",
+      {
+        "v": "(in currency)",
+        "t": "text"
+      }
+    ],
+    [
+      "B21",
+      {
+        "v": "Enter the standard deviation in ln(market value) of the underlying asset",
+        "t": "text"
+      }
+    ],
+    [
+      "G21",
+      {
+        "v": "0.3",
+        "t": "number"
+      }
+    ],
+    [
+      "H21",
+      {
+        "v": "(in %)",
+        "t": "text"
+      }
+    ],
+    [
+      "B23",
+      {
+        "v": "Are any dividends expected during the option's lifetime?",
+        "t": "text"
+      }
+    ],
+    [
+      "G23",
+      {
+        "v": "Yes",
+        "t": "text"
+      }
+    ],
+    [
+      "H23",
+      {
+        "v": "(Yes or No)",
+        "t": "text"
+      }
+    ],
+    [
+      "B24",
+      {
+        "v": "If yes, enter the number of dividends expected",
+        "t": "text"
+      }
+    ],
+    [
+      "G24",
+      {
+        "v": "1.0",
+        "t": "number"
+      }
+    ],
+    [
+      "H24",
+      {
+        "v": "(in #)",
+        "t": "text"
+      }
+    ],
+    [
+      "G25",
+      {
+        "v": "(Maximum=4)",
+        "t": "text"
+      }
+    ],
+    [
+      "B26",
+      {
+        "v": "Enter the expected value and time till each dividend payments",
+        "t": "text"
+      }
+    ],
+    [
+      "B27",
+      {
+        "v": "Dividend #",
+        "t": "text"
+      }
+    ]
+  ]
+}

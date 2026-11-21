@@ -1,0 +1,368 @@
+PORTFOLIO MANAGEMENT:
+THEORY & PRACTICE
+
+LAST REVISED
+JANUARY 2006
+
+SCHULTZ COLLINS LAWSON CHAMBERS, INC.
+INVESTMENT COUNSEL
+455 MARKET STREET, SUITE 1450
+SAN FRANCISCO, CA 94105
+(415) 291-3000
+
+www.schultzcollins.com
+COPYRIGHT © 2000
+c:\documents and settings\patrick\my documents\investment policy\revised theory & practice 12-2005 pjc.doc
+
+TA B L E O F C O N T E N T S
+
+Preface ............................................................................................................................................ 1
+Obstacles To Prudent Investment Decision Making..................................................................... 2
+Basic Investment Concepts ........................................................................................................... 4
+Investment Objectives and the Investment Policy Statement ............................................ 4
+Investment Prudence............................................................................................................. 5
+Market Efficiency ................................................................................................................... 6
+Risk ....................................................................................................................................... 10
+Diversification ...................................................................................................................... 11
+Asset Allocation.................................................................................................................... 15
+Asset Classes And Asset Class Investing .................................................................................... 18
+U.S. Equities ......................................................................................................................... 18
+U.S. Fixed Income ................................................................................................................ 21
+International Equity.............................................................................................................. 23
+International Bonds ............................................................................................................. 26
+Real Estate ........................................................................................................................... 28
+Emerging Markets................................................................................................................ 34
+Dimensions of Risk and Return ................................................................................................... 39
+Aspects of the U.S. Money Management Industry............................................................. 39
+Value/Growth Asset Class Investing v. Undervalued Stock Picking ................................. 41
+The Historical Evidence: Is Value a Strong Law of Asset Pricing?..................................... 43
+The Small Company / Large Company Dimension ............................................................ 47
+The Three Factor Model: Empirical Results........................................................................ 50
+Factor Loading and Unsystematic risk ............................................................................... 54
+Building the Portfolio .................................................................................................................... 55
+The Risk / Return Continuum ............................................................................................. 56
+Starting In ................................................................................................................................ 60
+Defining Asset Class Weightings......................................................................................... 61
+Investment Strategies and Investment Vehicles ........................................................................ 63
+Active versus Passive Management ................................................................................... 64
+Active Management ............................................................................................................. 64
+Performance of Active Managers........................................................................................ 69
+Survivorship Bias ................................................................................................................. 72
+Performance Consistency.................................................................................................... 72
+Evaluating Active Manager Performance ........................................................................... 74
+Passive Management .......................................................................................................... 77
+Evaluating Passive Fund Performance............................................................................... 79
+
+Evaluating Active Fund Performance.................................................................................. 80
+Portfolio Management.................................................................................................................. 83
+Portfolio Management Strategies ....................................................................................... 84
+Theoretical Payoffs to Different Strategies ........................................................................ 84
+Impact of Trading Activity on Portfolio Returns.................................................................. 87
+Liquidity Costs of Portfolio Management Strategies ......................................................... 88
+Trading Decisions, ‘Best Execution’ and Loss of Investor Wealth .................................... 90
+Taxes, Inflation and Turnover.............................................................................................. 90
+Conclusion: Independent Investment Counsel ........................................................................... 94
+Investment Policy and the Prudent Investor Rule.............................................................. 95
+Our Approach to Portfolio Supervision................................................................................ 95
+
+P R E FAC E
+
+More money is better than less. The paradox of investing is that, although investors generally agree with
+this statement, the pursuit of more money is not always prudent. This paradox explains, in part, why Schultz
+Collins Lawson Chambers, Inc. [SCLC} is not a money management firm. Money managers often form
+portfolios (by trying to identify undervalued securities with above average prospects for future growth or
+income) in an attempt to provide customers with attractive performance results. The easiest way for a money
+manager to claim superior performance is to outperform either their peer group or a comparable objective
+benchmark. U.S. money managers, for example, may seek to beat the S&P 500 stock index. While this may
+sound like a good idea, many investors lack a clear understanding of the functional relationship between their
+personal and unique dollar-denominated investment goals and the index returns that they see in the Wall
+Street Journal or on the nightly business report. Is the return of the index sufficient to fund future
+consumption and wealth accumulation objectives? Does the risk of an index align with an investor’s risk
+tolerance? Is the money manager taking even greater risks relative to the index? Despite, or, perhaps
+because of the difficulty of interpreting personal goals in terms of risk and return, for many investors the
+investment problem reduces itself to finding a money management organization with a good track record—a
+manager who can “beat the market.” Curiously, however, a money manager’s primary goal (the speculative
+objective of beating the market) may bear only the most accidental and tangential relationship to the primary
+objective(s) of the investor—securing a retirement income, accumulating funds to pay college expenses,
+maintaining wealth sufficient to make gifts or bequests, and so forth. Prudent investment decision making is
+complex and extends well beyond the single dimension of historical track record.
+Rather than constructing investment programs to maximize percentage returns, SCLC helps investors
+create portfolios that are designed to discharge successfully the investor’s absolute dollar-denominated
+savings and consumption objectives (as opposed to the manager’s relative target return objectives). Such a
+task requires, of course, clear understanding of wealth accumulation, spending, gifting and bequest objectives.
+Beyond this, however, it requires that the risks and returns of the portfolio align with unique investor objectives
+rather than with abstract beat-the-market goals. Undoubtedly, portfolios must generate returns sufficient to
+support the legitimate needs and expectations of their owners; however, such a portfolio must be synchronized
+to the investor’s aspirations rather than designed to outperform a peer group. In the world of investment
+counsel, success is not measured by the finding the strategy that results, if all goes well, in the highest rate of
+return. Investment strategies desiged to maximize expected return may prove to be financial bonanzas or
+financial catastrophes. Investment strategies designed to enchance the probability that a critical goal will be
+successfully met, however, are more prudent and suitable for most investors. Prudent investment decision
+making begins when the discourse shifts from discussing how to maximize return to the process of discovering
+the risks and returns required to secure your economic future. If you don’t need to outperform the S&P 500 to
+have a secure economic future, why should you take the risks necessary to beat the market?
+Historically, the professional U.S. money management industry has offered investors a ‘treasure hunting’
+model.1 Although one can find examples of investment success, on average, the investor has not been well
+served by this model. Success under the treasure hunting model is a function of the manager’s skills in
+selecting undervalued securities and in timing price movements either between or within capital markets. A
+necessary, but not sufficient, condition for success under this model is an ability and a willingness to make
+correct and highly concentrated bets. For a variety of reasons, however, this ability has proved elusive.
+1 See, for example,
+
+Lakonishok, Josef, Shleifer, Andrei & Vishny, Robert W., “The Structure and Performance of the Money
+Management Industry,” Brookings Papers On Economic Activity (Brookings Institution, 1992), pp. 339-391. The authors
+remark: “…the industry looks very much like an unconcentrated, highly segmented, service-oriented industry for which
+perceptions of the qualities of individual firms vary widely over time and across customers. The structure of this industry is
+not unlike that of hair salons or trendy restaurants…Money managers who can provide a good story about their strategy
+have a comparative advantage. In fact, the product sold by the professional money managers is not just good performance
+but schmoozing, frequent discussion of investment strategies, and other forms of hand holding.”
+
+1
+
+In the following pages, SCLC offers a view of portfolio design and management based on a ‘prudence’
+model as opposed to a treasure hunting model. A prudence model seeks to identify the returns required to
+generate money sufficient to meet the wealth accumulation goals or cash flow liabilities that the portfolio must
+discharge. Returns above the risk-free rate require investors to take risk. However, investment risks must be
+consistent with the return objectives; and both risk and return must be measurable and consistent with
+investor needs and risk tolerance. Furthermore, a prudence model evaluates the evolution of the portfolio not
+solely in comparative terms (did I do better than a benchmark or a peer group?), but also in terms of progress
+towards achieving the desired objectives.
+O B STAC L E S TO P R U D E N T I N V E ST M E N T D E C I S I O N M A K I N G
+
+Many people find it difficult to make effective investment decisions. Investors face significant obstacles:
+Complexity - informed financial decisions require insight into abstruse financial, economic,
+and mathematical relationships; and may require serious introspection to define personal
+objectives;
+Uncertainty - decisions must be made without knowledge of future consequences. Good
+decisions do not guarantee successful outcomes; bad decisions may result in successful but
+lucky outcomes;
+Conflicting Objectives - an investment decision may facilitate progress towards one objective
+(e.g., support of a dependent) while, simultaneously, impeding progress towards an equally
+important objective (e.g., wealth accumulation);
+Lack of Perspective / Multiple Perspectives - issues may be difficult to resolve because
+differing perspectives on the same data set can lead to different conclusions. An investor who
+remembers the Great Depression may, upon reviewing stock market returns, reach
+conclusions entirely different from those of an investor who started accumulating wealth in
+the 1980’s;
+Information Overload - investors are deluged by an ever-deepening torrent of financial,
+economic legal and tax information. Deciding which data really matter may be close to
+impossible.
+To succeed, investors must surmount these obstacles. A general understanding of the fundamental nature
+of capital markets and investments is a necessary starting point. Recent advances in the scientific
+understanding of markets make it possible to deal with each of these obstacles systematically.
+This document provides an overview of relevant academic developments pertaining to financial economics
+and portfolio management. We first address some basic investment concepts that must be considered in
+formulating any successful investment program, such as investment prudence, market efficiency, risk,
+diversification, and asset allocation. We then proceed to a more detailed discussion of the mechanics of
+portfolio construction and wealth management:
+Characteristics of asset classes that may be included in a portfolio;
+Determinants of return:
+Defining portfolio structure;
+Selecting appropriate investment vehicles; and
+An overview of alternative portfolio management styles.
+As you read through this monograph, you will often note that there are no absolute “right” or “wrong”
+decisions. However, there are “bad” decisions; and these are primarily uninformed decisions.
+As
+
+2
+
+Independent Investment Counsel, SCLC’s primary jobs are (1) help you make good decisions by informing you
+of the merits and disadvantages of alternative investment elections; (2) help facilitate the implementation and
+supervision of your portfolio once you make the elections with which you are comfortable; and (3) help
+evaluate the economic consequences of your elections as the portfolio unfolds over time.
+SCLC’s website (www.schultzcollins.com) is a source for more information often at a greater level of detail.
+Previous issues of Investment Quarterly and Fiduciary Forum may be found on the websire and often provide
+more in depth discussions of topics addressed in this monograph, or of important investment issues not
+treated herein. Additionally, the website contains whitepapers, reprints of published articles, and links to other
+helpful information and resources.
+
+3
+
+B A S I C I N V E ST M E N T C O N C E P T S
+
+Certain basic concepts are necessarily incorporated into any investment program, whether or not the
+investor is aware of their significance. This section defines them and explains their importance:
+Investment objectives and the Investment Policy Statement;
+The Prudent Investor Rule;
+Market efficiency;
+Risk;
+Diversification;
+Asset allocation.
+INVESTMENT OBJECTIVES AND THE INVESTMENT POLICY STATEMENT
+Every investor has objectives, however loosely defined. When objectives are not clearly and consciously
+articulated, investors may make decisions that actively frustrate their attainment. When undertaking a
+program of investment, it is therefore wise to clarify investment objectives, so as to gain a clear understanding
+of what the portfolio is intended to accomplish.
+It is particularly important to distinguish between desired return and required return. Investors may
+believe that high rates of expected return are better than low rates of expected return (the “non –satiation
+principle” states that more money is always better than less). However, the connection between rates of
+return and spendable dollars is opaque. Higher rates of return entail greater risk (a greater dispersion in dollar
+wealth); and, therefore, greater uncertainty.2 Objectives must be translated into quantifiable economic
+measures so that the investor can determine his or her return requiements at the outset. Modern principles of
+financial economics suggest that return and risk are related; and, therefore any decision concerning required
+return is also a decision concerning risk. Risk is further defined as the level of uncertainty that the goal will, in
+fact, be reached. This risk is known as “shortfall risk.” Good decision making is possible only when the
+investor knows that the portfolio’s expected return is sufficient to the task and that the shortfall risk is within
+the bounds of prudence.
+It is apparent that mere labels and slogans [e.g., “growth,” “double-digit return,” “safety,” “low risk,”
+“balanced,” “all-weather portfolio,” “disciplined investing”] are too subjective and ill-defined for portfolio
+design. It is folly to Implement the portfolio process without understanding the return required for successful
+funding of your savings and consumption objectives, and without understanding of the likelihood of either
+2 Compound return (which determines the portfolio’s terminal wealth) is approximated, in lognormal distributions, by the
+
+following equation:
+Compound return = average return – ½(variance).
+Variance, which is the dispersion of the return generating density function about its mean, subtracts value from the
+portfolio; and, therefore, mitigating variance (or, standard deviation which is the square root of variance), makes the
+wealth-building process more certain. In fact, risk control strategies designed to mitigate variance may produce more
+spendable dollars than strategies seeking additional return. Strategies designed to maximize return over single time
+periods may be very risky if they ignore risk in their pursuit of high returns. Buying an investment because it has a good
+rate of return or a good track record is one-dimensional decision making. Investors seek portfolios that have a high
+probability of successfully discharging their legitimate needs and expectations. Although sounding like return
+maximization, this is, in reality, a very different concept and requires a very different approach to investing and wealth
+management.
+
+4
+
+exceeding or falling short of the objectives given the level of risk required to attain the expected return. In a
+nutshell, expected return must align with the target return at a risk level that allows for a good night’s sleep.
+The rational investor maximizes welfare not expected return. Furthermore, the rational investor monitors
+progress towards the goal (and makes appropriate adaptations as the future unfolds) rather than trusting in
+blind luck.
+It is best to set forth investment objectives in a written Investment Policy Statement. An Investment Policy
+Statement is the document that ‘operationalizes’ portfolio design and implementation by taking verbal
+expressions of economic objectives and translating them into quantifiable measures. It expresses the
+investment objectives unique to each investor, defines the strategy through which important economic goals
+will be attained, and puts forth a system through which progress may be monitored and measured. In this
+sense, investment policy comprises the set of guidelines and procedures that direct the long-term
+management of a (portfolio’s) assets.3
+An Investment Policy Statement can ensure that a portfolio is not seeking contradictory objectives from
+the outset. More important in practice, however, and with a greater beneficial effect on long term returns,
+adherence to the procedures set forth in a Policy Statement deters hasty, ill-considered reactions to market
+volatility.
+The principal reason for articulating long-term investment policy explicitly and in writing is
+to...protect the portfolio from ad hoc revisions of sound long-term policy, and to...hold to longterm policy when short-term exigencies are most distressing and the policy is most in doubt.
+History teaches that both investment managers and clients need help if they are to hold
+successfully to the discipline of long-term commitments. This means restraining themselves
+from reacting inappropriately to disconcerting short-term data and keeping themselves from
+taking those unwise actions that seem so “obvious” and urgent to optimists at market highs
+and to pessimists at market lows. The best shield for long-term policies against the
+outrageous attacks of acute short-term data and distress are knowledge and understanding
+committed to writing. All too often, investment policy is both vague and implicit, left to be
+“resolved” only in haste, when unusually distressing market conditions are putting the
+pressure on and when it is all too easy to make the wrong decision at the wrong time for the
+wrong reasons.”4
+
+INVESTMENT PRUDENCE
+Whether or not investors define their investment objectives and procedures in a written Investment Policy
+Statement, their chances for achieving a successful outcome are enhanced if they adopt a prudent investment
+approach. But what, exactly, constitutes prudence?
+Trustees and fiduciaries have long been legally required “to make such investments and only such
+investments as a prudent man would make of his own property.”5 For fiduciary investors, state trust and
+federal pension law govern what approaches are acceptable and defensible. Trust law is dynamic, as courts
+interpret legal requirements, and legislatures define and refine the trust investment process. Increasingly, trust
+law relies on developments in the academic community to ensure that individuals responsible for investing
+funds for others follow a sound decision making process.
+
+3.Bailey, Jeffrey V., “Investment Policy: The Missing Link,” Pension Fund Investment Management, ed. Frank J. Fabozzi
+(Probus Publishing Co., 1990) p.13.
+4 Ellis, Charles D., Investment Policy. Business One Irwin Homewood, Illinois (1985), pp. 53-54.
+5 Restatement of the Law, Second, of Trusts, §227 (1959)
+
+5
+
+Prior law restricted trustees’ investment flexibility, through the imposition of “legal lists” of approved
+investments, or implicit endorsement of investments used by most other trustees (“safety in numbers”). This
+approach meant that trustees could find safety from liability primarily in extremely low risk, low return
+investments, with the result that, after inflation and taxes, trust estates often depreciated in value. To correct
+this perverse result, trust law was restated in the 1990s. Many state legislatures have enacted trust law based
+on new Prudent Investor Standards promulgated by the Third Restatement of the Law (Trusts).6
+For example, the California Uniform Prudent Investor Act, which became effective on January 1, 1996,
+represents the state’s explicit endorsement of many of the concepts underlying Modern Portfolio Theory. The
+investment principles embodied in the Act have general application to any investor concerned with prudent
+wealth management:
+In evaluating the prudence of any individual investment, the investment must be
+considered as a component of the overall trust portfolio, rather than in isolation;
+The tradeoff between risk and return should be the fiduciary’s principal
+consideration;
+No investment is deemed imprudent per se; consequently, the trustee may invest in
+any instrument that would play an appropriate role in achieving the trust’s objectives,
+provided that it meets the requirements of prudent investing;
+Fiduciaries must diversify the trust’s investments;
+Trustees may delegate responsibilities for investment management to appropriately
+selected qualified third parties;
+The need for current income must be balanced with protection of purchasing power;
+A prudently managed portfolio avoids unjustified expenses.
+The updated and revised Prudent Investor Rule frees trustees from the straitjacket of low risk / low return
+investments, and gives them broad latitude to invest in essentially any asset. The price they pay for this liberty
+is adherence to standards of prudence that require use of appropriate care, skill and caution in the design,
+implementation and management of portfolios. A prudent asset management process considers
+diversification, asset allocation, risk management and cost control to be critical components of investment
+success for any modern portfolio. A prudent investment management process contemplates something more
+than looking for the investment or investment manager with the best track record.
+
+MARKET EFFICIENCY
+In a seminal work published in 1970, Eugene Fama argued that the U.S. stock market is efficient, in the
+sense that the current price of every security fully reflects all available information that could have possible
+bearing on its market valuation.7 This includes all knowledge of past price movements and all publicly
+available information such as that found in corporate financial statements, government and industry reports,
+management announcements, etc. This information cannot help anyone develop a trading strategy (after
+accounting for research and transaction costs) that generates abnormal or excess profits because the
+6 Restatement of the Law, Third, of Trusts - Prudent Investor Rule (1990)
+
+Uniform Prudent Investor Act National Conference of Commissioners on Uniform State Laws
+Chicago October 1994. Adopted by the State of California July 5, 1995
+7 Fama, Eugene, “Efficient Capital Markets: A Review of Theory and Empirical Work,” Journal of Finance (May, 1970), pp.
+383-417.
+
+6
+
+security’s current price already reflects known information. The rate of such incorporation has accelerated in
+recent years through widespread use of computer and communications technologies.8
+David Friedman9 draws a useful analogy between the investor confronting an efficient market and a
+commuter deciding whether to change lanes:
+When traffic gets heavy, your lane is always the slow one. You switch. A few minutes later, the
+battered blue pickup that was just behind you in the lane you left is in front of you. To
+understand why it is so difficult to follow a successful strategy of lane changing, consider that
+other people are also looking for a faster lane – and cars moving into a fast lane slow it down,
+just as people moving into a short line in the supermarket lengthen it. In equilibrium, all lanes
+are equally slow.
+Similarly, as each datum of new information becomes known to the markets, the first few traders to obtain
+it, gauge correctly its effect on prices, and execute trades accordingly stand to make a profit. In the terms of
+the traffic analogy, they gain a slight advantage in speed over other commuters by being the first few drivers to
+move into the faster lane. As the datum spreads – almost instantaneously – through the population of traders,
+the advantage of trading diminishes rapidly. It disappears altogether when prices fully reflect the new datum.
+By that point, however, trades based on that (no longer novel) datum are still working their way through
+broker/dealer back offices, en route to the trading floor. When these tardy trades are executed, they generate
+relative decrements to return, just as the last cohort of drivers to change lanes find their prior lane outpacing
+them.
+On the individual investor level, the same phenomenon plays out time and time again. When investors
+discover a manager with a good track record, that manager’s success is rapidly diluted by the hoard of
+investors rushing to chase returns. Assets under management rise dramatically (i.e., the trading ‘traffic lane’
+becomes clogged), the manager must work harder to apply market insights over a broader range of buys and
+sells, and, if the manager truly possesses skill, he or she will raise fees to reflect the fact that skillful managers
+are both highly valued and in short supply. At the end of the day the economic rents associated with
+investment skill are captured by the manager rather than by the investor. In short, the market-beating investor
+must be the lucky investor who discovers the skillful manager before there is data sufficient to confirm the
+skill. A neat trick given the fact that it is harder to pick a good manager than a good stock--there are now more
+mutual funds than stocks listed on the New York Stock Exhange!
+The implications of Fama’s argument are profound. If the market prices assets efficiently and rationally,
+then there are neither hidden nuggets of undervalued stocks, nor overvalued securities ripe for a fall, and
+attempts to beat the market are a futile waste of the investor’s time and money.
+Because the price of each security implicitly reflects the prices of all other securities, and all available
+information about all securities, prices are necessarily discounted for differential expected returns. That is,
+each security’s price includes information about (1) its unique expected return; (2) the expected returns
+available from all other securities; and (3) the degree of uncertainty (risk) surrounding each security’s return
+forecast. Each individual security’s price thus discounts for the unique risk/return factors of all securities (the
+decision to buy just one stock is also a decision to forgo the investment opportunity offered by ownership of all
+other stocks). Consequently, securities prices are net of risks unique to any specific investment.
+In an efficient market, all assets have the same risk-adjusted returns (the discount rate for more risky
+investments is higher than the discount rate for less risky investments). If a security offered a risk/reward
+tradeoff more attractive than that offered by the market as a whole, profit maximizing investors would,
+8 Froot, Kenneth A. and Perold, Andre F., “New Trading Practices and Short-Run Market Efficiency,” Working Paper #3498.
+National Bureau of Economic Research. Cambridge, MA (1990).
+9 Friedman, David, Hidden Order, Harper Collins Business, 1996, NY NY.
+
+7
+
+

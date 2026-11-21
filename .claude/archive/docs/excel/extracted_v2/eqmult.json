@@ -1,0 +1,563 @@
+{
+  "file": "eqmult",
+  "type": "xlsx",
+  "sheets": [
+    {
+      "sheet": "Sheet1",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {
+          "2": "Equity Multiples from a DDM"
+        },
+        "row_label_count": 0,
+        "col_label_count": 1
+      },
+      "formulas": [
+        {
+          "cell": "D8",
+          "formula": "=C8",
+          "semantic": "=C8"
+        },
+        {
+          "cell": "C13",
+          "formula": "=1",
+          "semantic": "=1"
+        },
+        {
+          "cell": "C14",
+          "formula": "=C13/G19",
+          "semantic": "=C13/G19"
+        },
+        {
+          "cell": "C15",
+          "formula": "=C13/C10",
+          "semantic": "=C13/C10"
+        },
+        {
+          "cell": "D18",
+          "formula": "=C4",
+          "semantic": "=C4"
+        },
+        {
+          "cell": "D19",
+          "formula": "=C5",
+          "semantic": "=C5"
+        },
+        {
+          "cell": "G19",
+          "formula": "=D19/(1-D20)",
+          "semantic": "=D19/(1-D20)"
+        },
+        {
+          "cell": "D20",
+          "formula": "=C6",
+          "semantic": "=C6"
+        },
+        {
+          "cell": "G20",
+          "formula": "=G19/C10",
+          "semantic": "=G19/C10"
+        },
+        {
+          "cell": "D21",
+          "formula": "=C7+C9*C8",
+          "semantic": "=C7+C9*C8"
+        },
+        {
+          "cell": "D23",
+          "formula": "=D5",
+          "semantic": "=D5"
+        },
+        {
+          "cell": "D24",
+          "formula": "=D6",
+          "semantic": "=D6"
+        },
+        {
+          "cell": "G24",
+          "formula": "=D23/(1-D24)",
+          "semantic": "=D23/(1-D24)"
+        },
+        {
+          "cell": "D25",
+          "formula": "=D7+D9*D8",
+          "semantic": "=D7+D9*D8"
+        },
+        {
+          "cell": "G25",
+          "formula": "=G24/D10",
+          "semantic": "=G24/D10"
+        },
+        {
+          "cell": "D27",
+          "formula": "=IF(D19=D21,C13*D18+(G19*C14)*(1+D19)^(D18-1)*(1+D23)*D24/((D25-D23)*(1+D21)^D18),(G19*C14)*D20*(1-((1+D19)^D18/(1+D21)^D18))/(D21-D19)+(G19*C14)*(1+D19)^(D18-1)*(1+D23)*D24/((D25-D23)*(1+D21)^D18))",
+          "semantic": "=IF(D19=D21,C13*D18+(G19*C14)*(1+D19)^(D18-1)*(1+D23)*D24/((D25-D23)*(1+D21)^D18),(G19*C14)*D20*(1-((1+D19)^D18/(1+D21)^D18))/(D21-D19)+(G19*C14)*(1+D19)^(D18-1)*(1+D23)*D24/((D25-D23)*(1+D21)^D18))"
+        },
+        {
+          "cell": "D28",
+          "formula": "=D27/C13",
+          "semantic": "=D27/C13"
+        },
+        {
+          "cell": "D29",
+          "formula": "=D27/C14",
+          "semantic": "=D27/C14"
+        },
+        {
+          "cell": "D30",
+          "formula": "=D28*(C13/C15)",
+          "semantic": "=D28*(C13/C15)"
+        },
+        {
+          "cell": "G30",
+          "formula": "=G19*((D20*(1-(1+D19)^D18/(1+D21)^D18))/(D21-D19)+((1+D19)^(D18-1)*(1+D23)*D24)/((D21-D23)*(1+D21)^5))",
+          "semantic": "=G19*((D20*(1-(1+D19)^D18/(1+D21)^D18))/(D21-D19)+((1+D19)^(D18-1)*(1+D23)*D24)/((D21-D23)*(1+D21)^5))"
+        },
+        {
+          "cell": "D31",
+          "formula": "=D30*(1+D19)",
+          "semantic": "=D30*(1+D19)"
+        },
+        {
+          "cell": "G33",
+          "formula": "=C13/C15*((D20*(1-(1+D19)^D18/(1+D21)^D18))/(D21-D19)+((1+D19)^(D18-1)*(1+D23)*D24)/((D25-D23)*(1+D21)^D18))",
+          "semantic": "=C13/C15*((D20*(1-(1+D19)^D18/(1+D21)^D18))/(D21-D19)+((1+D19)^(D18-1)*(1+D23)*D24)/((D25-D23)*(1+D21)^D18))"
+        },
+        {
+          "cell": "G35",
+          "formula": "=G33*(1+D19)",
+          "semantic": "=G33*(1+D19)"
+        }
+      ],
+      "semantic_formulas": [],
+      "formula_count": 23,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "XRET AND PBV",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet2",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {
+          "1": "Expected ROE",
+          "2": "0.05",
+          "3": "0.1",
+          "4": "0.15",
+          "5": "0.2",
+          "6": "0.25",
+          "7": "0.3",
+          "8": "0.35",
+          "9": "0.4"
+        },
+        "col_labels": {
+          "1": "Expected ROE",
+          "2": "ROE minus COE",
+          "3": "Price to Book"
+        },
+        "row_label_count": 9,
+        "col_label_count": 3
+      },
+      "formulas": [
+        {
+          "cell": "B2",
+          "formula": "=A2-Sheet1!$D$21",
+          "semantic": "=[Expected ROE × 0.05]-[Sheet1!D21]"
+        },
+        {
+          "cell": "B3",
+          "formula": "=A3-Sheet1!$D$21",
+          "semantic": "=[Expected ROE × 0.1]-[Sheet1!D21]"
+        },
+        {
+          "cell": "B4",
+          "formula": "=A4-Sheet1!$D$21",
+          "semantic": "=[Expected ROE × 0.15]-[Sheet1!D21]"
+        },
+        {
+          "cell": "B5",
+          "formula": "=A5-Sheet1!$D$21",
+          "semantic": "=[Expected ROE × 0.2]-[Sheet1!D21]"
+        },
+        {
+          "cell": "B6",
+          "formula": "=A6-Sheet1!$D$21",
+          "semantic": "=[Expected ROE × 0.25]-[Sheet1!D21]"
+        },
+        {
+          "cell": "B7",
+          "formula": "=A7-Sheet1!$D$21",
+          "semantic": "=[Expected ROE × 0.3]-[Sheet1!D21]"
+        },
+        {
+          "cell": "B8",
+          "formula": "=A8-Sheet1!$D$21",
+          "semantic": "=[Expected ROE × 0.35]-[Sheet1!D21]"
+        },
+        {
+          "cell": "B9",
+          "formula": "=A9-Sheet1!$D$21",
+          "semantic": "=[Expected ROE × 0.4]-[Sheet1!D21]"
+        }
+      ],
+      "semantic_formulas": [
+        {
+          "cell": "B2",
+          "semantic": "=[Expected ROE × 0.05]-[Sheet1!D21]"
+        },
+        {
+          "cell": "B3",
+          "semantic": "=[Expected ROE × 0.1]-[Sheet1!D21]"
+        },
+        {
+          "cell": "B4",
+          "semantic": "=[Expected ROE × 0.15]-[Sheet1!D21]"
+        },
+        {
+          "cell": "B5",
+          "semantic": "=[Expected ROE × 0.2]-[Sheet1!D21]"
+        },
+        {
+          "cell": "B6",
+          "semantic": "=[Expected ROE × 0.25]-[Sheet1!D21]"
+        },
+        {
+          "cell": "B7",
+          "semantic": "=[Expected ROE × 0.3]-[Sheet1!D21]"
+        },
+        {
+          "cell": "B8",
+          "semantic": "=[Expected ROE × 0.35]-[Sheet1!D21]"
+        },
+        {
+          "cell": "B9",
+          "semantic": "=[Expected ROE × 0.4]-[Sheet1!D21]"
+        }
+      ],
+      "formula_count": 8,
+      "semantic_count": 8
+    },
+    {
+      "sheet": "PS and margins",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet3",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {
+          "1": "Net margin",
+          "2": "0.025",
+          "3": "=A2+0.025",
+          "4": "=A3+0.025",
+          "5": "=A4+0.025",
+          "6": "=A5+0.025",
+          "7": "=A6+0.025",
+          "8": "=A7+0.025",
+          "9": "=A8+0.025"
+        },
+        "col_labels": {
+          "1": "Net margin",
+          "2": "Trailing PS",
+          "3": "Forward PS"
+        },
+        "row_label_count": 9,
+        "col_label_count": 3
+      },
+      "formulas": [
+        {
+          "cell": "A3",
+          "formula": "=A2+0.025",
+          "semantic": "=[Net margin × 0.025]+0.025"
+        },
+        {
+          "cell": "A4",
+          "formula": "=A3+0.025",
+          "semantic": "=[Net margin × =A2+0.025]+0.025"
+        },
+        {
+          "cell": "A5",
+          "formula": "=A4+0.025",
+          "semantic": "=[Net margin × =A3+0.025]+0.025"
+        },
+        {
+          "cell": "A6",
+          "formula": "=A5+0.025",
+          "semantic": "=[Net margin × =A4+0.025]+0.025"
+        },
+        {
+          "cell": "A7",
+          "formula": "=A6+0.025",
+          "semantic": "=[Net margin × =A5+0.025]+0.025"
+        },
+        {
+          "cell": "A8",
+          "formula": "=A7+0.025",
+          "semantic": "=[Net margin × =A6+0.025]+0.025"
+        },
+        {
+          "cell": "A9",
+          "formula": "=A8+0.025",
+          "semantic": "=[Net margin × =A7+0.025]+0.025"
+        }
+      ],
+      "semantic_formulas": [
+        {
+          "cell": "A3",
+          "semantic": "=[Net margin × 0.025]+0.025"
+        },
+        {
+          "cell": "A4",
+          "semantic": "=[Net margin × =A2+0.025]+0.025"
+        },
+        {
+          "cell": "A5",
+          "semantic": "=[Net margin × =A3+0.025]+0.025"
+        },
+        {
+          "cell": "A6",
+          "semantic": "=[Net margin × =A4+0.025]+0.025"
+        },
+        {
+          "cell": "A7",
+          "semantic": "=[Net margin × =A5+0.025]+0.025"
+        },
+        {
+          "cell": "A8",
+          "semantic": "=[Net margin × =A6+0.025]+0.025"
+        },
+        {
+          "cell": "A9",
+          "semantic": "=[Net margin × =A7+0.025]+0.025"
+        }
+      ],
+      "formula_count": 7,
+      "semantic_count": 7
+    },
+    {
+      "sheet": "Sheet4",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet5",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet6",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet7",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet8",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet9",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet10",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet11",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet12",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet13",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet14",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet15",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet16",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    }
+  ],
+  "total_formulas": 38,
+  "total_semantic": 15
+}

@@ -1,0 +1,207 @@
+/**
+ * NtsTreeGridView — layout + scrollbar riêng (tách khỏi tree-shim)
+ */
+@use '../theme/hr-tokens' as hr;
+@use '../theme/hr-mixins' as hr-mixins;
+@use '../shared/grid-tree-table-base' as gtt;
+@use '../shared/gridlist-selection.shim' as grid-sel;
+@use '../shared/vendor-ignite-reset' as vendor;
+@use '../shared/scroll-layout/treegrid-scroll-layout' as treegrid-scroll;
+@use '../shared/iggrid-header-chrome' as header-chrome;
+@use '../shared/grid-cell-padding' as grid-cell;
+@use '../shared/grid-rowselector-column' as grid-rs;
+
+nts-tree-grid-view {
+    @include gtt.gtt-shell-host(nts-tree-grid-view);
+}
+
+@include grid-sel.gridlist-selection-shim('.nts-treegridview.nts-tree-grid-view.ui-igtreegrid');
+
+.nts-treegridview.nts-tree-grid-view.ui-igtreegrid .ui-iggrid-table .ui-iggrid-tablebody .ui-state-active {
+    font-weight: normal;
+    box-shadow: none;
+}
+
+.nts-treegridview.nts-tree-grid-view {
+    @include gtt.gtt-vue-host-flex-column(middle);
+    @include gtt.gtt-frame-box();
+    cursor: default;
+    width: fit-content;
+    max-width: 100%;
+    align-self: flex-start;
+    flex: 0 0 auto;
+
+    &.gtt-treegrid-has-width {
+        width: var(--gtt-treegrid-shell-width, fit-content);
+        min-width: var(--gtt-treegrid-shell-width, fit-content);
+        max-width: 100%;
+    }
+
+    > .ui-iggrid-headertable,
+    > .ui-iggrid-scrolldiv > .ui-iggrid-table {
+        width: max-content;
+        max-width: 100%;
+    }
+
+    &.gtt-treegrid-has-width > .ui-iggrid-headertable,
+    &.gtt-treegrid-has-width > .ui-iggrid-scrolldiv > .ui-iggrid-table {
+        width: var(--gtt-treegrid-columns-width, max-content);
+        min-width: var(--gtt-treegrid-columns-width, max-content);
+    }
+
+    > .ui-iggrid-headertable,
+    > .ui-iggrid-scrolldiv > .ui-iggrid-table {
+        table-layout: fixed;
+        border-collapse: collapse;
+        font-size: 13px;
+        font-family: 'Noto Sans JP', monospace, sans-serif;
+
+        thead tr {
+            height: 30px;
+            background-color: hr.$hr-grid-header-bg;
+            color: hr.$hr-dialog-header-fg;
+            font-weight: 300;
+        }
+
+        thead th {
+            border: 0 !important;
+            border-radius: 0 !important;
+            text-align: left;
+            font-weight: 300;
+            line-height: 30px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            padding-left: 4px;
+        }
+
+        tbody tr {
+            height: 30px;
+            max-height: 30px;
+            cursor: pointer;
+
+            @include gtt.gtt-tree-grid-tbody-zebra();
+
+            &:hover:not([aria-selected='true']) {
+                background: hr.$hr-row-hover-bg;
+
+                td:not(.ui-iggrid-selectedcell) {
+                    background: hr.$hr-row-hover-bg;
+                }
+            }
+
+            &.ui-state-active,
+            &.selected {
+                background: inherit;
+                box-shadow: none;
+                font-weight: normal;
+                color: inherit;
+            }
+
+            &.row-disabled {
+                background-color: inherit;
+                color: inherit;
+            }
+        }
+
+        tbody td {
+            height: 30px;
+            max-height: 30px;
+            line-height: 30px;
+            border: 1px solid hr.$hr-bg-surface;
+            box-sizing: border-box;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        td.tree-cell {
+            min-width: 0;
+            padding-left: 4px;
+
+            .tree-cell-content {
+                display: inline-flex;
+                align-items: center;
+                min-height: 30px;
+                max-width: 100%;
+                min-width: 0;
+                overflow: hidden;
+            }
+
+            .tree-text {
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+                min-width: 0;
+                flex: 1 1 auto;
+            }
+
+            @include gtt.gtt-tree-expander-icon(gtt.$gtt-expander-size, 1px);
+        }
+
+        tbody td span.text-limited {
+            display: block;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            max-width: 100%;
+        }
+
+        tbody tr[aria-selected='true'] td.tree-cell .tree-expander,
+        tbody tr.ui-state-active td.tree-cell .tree-expander {
+            color: var(--hr-selected-color, #{hr.$hr-selected-color});
+        }
+
+        @include vendor.hr-tree-grid-checkbox-host-layout;
+
+        tbody td.tree-checkbox-col label.ntsCheckBox {
+            span.box {
+                position: relative;
+                display: block;
+                flex-shrink: 0;
+                width: 19px;
+                height: 19px;
+                margin: 0;
+                border: 1px solid hr.$hr-border;
+                border-radius: hr.$hr-radius-xs;
+                box-sizing: border-box;
+                background-color: hr.$hr-bg-surface;
+                cursor: pointer;
+
+                &::after {
+                    content: '';
+                    width: 11px;
+                    height: 6px;
+                    position: absolute;
+                    top: 5px;
+                    left: 4px;
+                    opacity: 0;
+                    transform: rotate(-59deg);
+                    border: 2px solid hr.$hr-bg-surface;
+                    border-top: none;
+                    border-right: none;
+                    box-sizing: border-box;
+                }
+            }
+
+            input[type='checkbox']:checked + span.box {
+                background: hr.$hr-checkbox-checked;
+            }
+
+            input[type='checkbox']:checked + span.box::after {
+                opacity: 1;
+            }
+
+            input[type='checkbox']:disabled + span.box {
+                background: hr.$hr-checkbox-disabled;
+                cursor: not-allowed;
+                opacity: 0.8;
+            }
+        }
+    }
+}
+
+@include treegrid-scroll.treegrid-scroll-inset('.nts-treegridview.nts-tree-grid-view');
+@include header-chrome.iggrid-header-chrome('.nts-treegridview.nts-tree-grid-view', 30px, hr.$hr-bg-surface);
+@include grid-cell.grid-cell-padding-x('.nts-treegridview.nts-tree-grid-view', 4px);
+@include grid-rs.grid-rowselector-column('.nts-treegridview.nts-tree-grid-view', true);

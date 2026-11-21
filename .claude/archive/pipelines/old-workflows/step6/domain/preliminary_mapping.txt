@@ -1,0 +1,20 @@
+Directory: Bounded Context (from SPEC) -> Tentative System Assignment
+ACC: Account Management -> Corporate Financial Management
+ANL: Portfolio Analytics (Supporting — Domain Service) -> Investment Portfolio Management
+APA: APAR Settings -> Corporate Financial Management
+CAS: 
+  - CAS-101: Bank Account Configuration -> Corporate Financial Management
+  - CAS-102: Cash Flow Forecast Scenarios -> Investment Portfolio Management (BC-14 Portfolio NAV/Liquidity)
+CFN: CFO Analytics -> Corporate Financial Management
+DAT: Data Governance (Supporting — Monitoring) -> Shared Platform
+FRM: Formula Management -> Shared Platform
+GOV: Governance -> Shared Platform
+HOM: Financial Decision Support (HOM) -> Shared Platform? or Corporate? (likely shared dashboard)
+ORD: Orders (likely Investment) -> Investment Portfolio Management
+PFL: Portfolio Management -> Investment Portfolio Management
+SEC: Securities -> Investment Portfolio Management
+SET: User Management (Supporting — Generic) -> Shared Platform
+SYS: System -> Shared Platform
+TAX: Tax -> Corporate Financial Management
+TSX: Time Series Analytics (Core — Analysis Service) -> Shared Platform (used by both)
+UID: User Interface -> Shared Platform

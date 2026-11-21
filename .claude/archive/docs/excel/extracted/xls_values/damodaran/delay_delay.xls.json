@@ -1,0 +1,218 @@
+{
+  "sheet": "delay.xls",
+  "nrows": 25,
+  "ncols": 7,
+  "cells_count": 42,
+  "sample": [
+    [
+      "A1",
+      {
+        "v": "VALUING AN OPTION TO DELAY A PROJECT",
+        "t": "text"
+      }
+    ],
+    [
+      "A3",
+      {
+        "v": "This program calculates the value of the option to delay making an investment.",
+        "t": "text"
+      }
+    ],
+    [
+      "B4",
+      {
+        "v": "Inputs relating the underlying asset",
+        "t": "text"
+      }
+    ],
+    [
+      "B5",
+      {
+        "v": "Enter the present value of cash flows from investing in project now =",
+        "t": "text"
+      }
+    ],
+    [
+      "F5",
+      {
+        "v": "350.0",
+        "t": "number"
+      }
+    ],
+    [
+      "G5",
+      {
+        "v": "(in currency)",
+        "t": "text"
+      }
+    ],
+    [
+      "B6",
+      {
+        "v": "Entet the annualized standard deviation in ln(present value of CF) ",
+        "t": "text"
+      }
+    ],
+    [
+      "F6",
+      {
+        "v": "0.223606797749979",
+        "t": "number"
+      }
+    ],
+    [
+      "G6",
+      {
+        "v": "(in %)",
+        "t": "text"
+      }
+    ],
+    [
+      "B7",
+      {
+        "v": "Enter the initial investment needed to take project (in PV $) =",
+        "t": "text"
+      }
+    ],
+    [
+      "F7",
+      {
+        "v": "500.0",
+        "t": "number"
+      }
+    ],
+    [
+      "G7",
+      {
+        "v": "(in currency)",
+        "t": "text"
+      }
+    ],
+    [
+      "B8",
+      {
+        "v": "Enter the number of years you have rights to project",
+        "t": "text"
+      }
+    ],
+    [
+      "F8",
+      {
+        "v": "20.0",
+        "t": "number"
+      }
+    ],
+    [
+      "G8",
+      {
+        "v": "(in years)",
+        "t": "text"
+      }
+    ],
+    [
+      "B10",
+      {
+        "v": "General Inputs",
+        "t": "text"
+      }
+    ],
+    [
+      "B11",
+      {
+        "v": "Enter the riskless rate that corresponds to the option lifetime =",
+        "t": "text"
+      }
+    ],
+    [
+      "F11",
+      {
+        "v": "0.07",
+        "t": "number"
+      }
+    ],
+    [
+      "G11",
+      {
+        "v": "(in %)",
+        "t": "text"
+      }
+    ],
+    [
+      "A13",
+      {
+        "v": "Output",
+        "t": "text"
+      }
+    ],
+    [
+      "A14",
+      {
+        "v": "Stock Price=",
+        "t": "text"
+      }
+    ],
+    [
+      "C14",
+      {
+        "v": "350.0",
+        "t": "number"
+      }
+    ],
+    [
+      "E14",
+      {
+        "v": "T.Bond rate=",
+        "t": "text"
+      }
+    ],
+    [
+      "G14",
+      {
+        "v": "0.07",
+        "t": "number"
+      }
+    ],
+    [
+      "A15",
+      {
+        "v": "Strike Price=",
+        "t": "text"
+      }
+    ],
+    [
+      "C15",
+      {
+        "v": "500.0",
+        "t": "number"
+      }
+    ],
+    [
+      "E15",
+      {
+        "v": "Variance=",
+        "t": "text"
+      }
+    ],
+    [
+      "G15",
+      {
+        "v": "0.05000000000000001",
+        "t": "number"
+      }
+    ],
+    [
+      "A16",
+      {
+        "v": "Expiration (in years) =",
+        "t": "text"
+      }
+    ],
+    [
+      "C16",
+      {
+        "v": "20.0",
+        "t": "number"
+      }
+    ]
+  ]
+}

@@ -1,0 +1,6 @@
+/**
+ * nts-sidebar — layout L1 (màu ở L2/L3 hr-sidebar-chrome)
+ */
+@use '../shared/sidebar-layout' as sidebar;
+
+@include sidebar.sidebar-shell-layout;

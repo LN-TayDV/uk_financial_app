@@ -1,0 +1,63 @@
+/**
+ * UK-APP tokens — global fallback definitions for the `--uk-app-*` variable set
+ * that view styles emit as local fallbacks (33 view style files).
+ *
+ * P3 (SCREEN_MASTER roadmap): centralize the `--uk-app-*` token migration.
+ * Values are the MODAL values across the view fallback blocks (e.g.
+ * `--uk-app-radius-sm` appears as 8px and 6px; 8px wins). View files keep their
+ * local `:root { --uk-app-…: … }` blocks untouched — those still apply, since
+ * local declarations cascade over this global block; this file only guarantees
+ * that every `var(--uk-app-…)` consumer has a defined value even if its own
+ * file block is missing a variable.
+ *
+ * No visual change: each value matches the view fallback blocks that already
+ * exist today. Additive-only: nothing here overrides tokens.css legacy values.
+ */
+:root {
+  /* Color — brand */
+  --uk-app-primary: #2563eb;
+  --uk-app-primary-hover: #1d4ed8;
+
+  /* Color — semantic */
+  --uk-app-success: #16a34a;
+  --uk-app-success-bg: #dcfce7;
+  --uk-app-warning: #d97706;
+  --uk-app-warning-bg: #fef3c7;
+  --uk-app-danger: #dc2626;
+  --uk-app-danger-bg: #fee2e2;
+  --uk-app-info: #3b82f6;
+  --uk-app-info-bg: #dbeafe;
+
+  /* Color — surfaces / borders / text */
+  --uk-app-surface: #ffffff;
+  --uk-app-surface-sunken: #f8fafc;
+  --uk-app-canvas: #f8fafc;
+  --uk-app-border: #e2e8f0;
+  --uk-app-border-hover: #cbd5e1;
+  --uk-app-text: #1e293b;
+  --uk-app-text-muted: #64748b;
+  --uk-app-text-lv3: #94a3b8;
+
+  /* Spacing */
+  --uk-app-gap-xs: 8px;
+  --uk-app-gap-sm: 12px;
+  --uk-app-gap: 15px;
+  --uk-app-gap-md: 15px;
+  --uk-app-gap-lg: 24px;
+  --uk-app-card-pad: 16px;
+  --uk-app-action-height: 36px;
+  --uk-app-action-gap: 12px;
+
+  /* Radius */
+  --uk-app-radius-sm: 8px;
+  --uk-app-radius-sm-lg: 8px;
+  --uk-app-radius-lg: 12px;
+
+  /* Shadow */
+  --uk-app-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --uk-app-shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --uk-app-shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+
+  /* Typography */
+  --uk-app-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}

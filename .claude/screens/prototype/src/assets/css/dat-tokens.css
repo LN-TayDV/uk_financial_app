@@ -1,0 +1,133 @@
+﻿/* DAT token bridge — maps DAT view vocabulary to prototype design tokens */
+:root {
+  /* Root aliases so Teleported elements (toasts/modals moved to <body>) resolve DAT tokens */
+  --color-surface: var(--card-bg);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-inverse: var(--text-inverse, #fff);
+  --color-border: var(--border);
+  --color-border-hover: var(--border-hover, var(--neutral-300));
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover, var(--primary-dark));
+  --color-primary-light: var(--primary-light, var(--color-primary-100, #dbeafe));
+  --color-success: var(--success);
+  --color-success-light: var(--success-bg);
+  --color-warning: var(--warning);
+  --color-warning-light: var(--warning-bg);
+  --color-danger: var(--danger);
+  --color-danger-light: var(--danger-bg);
+  --color-danger-hover: #b91c1c;
+  --color-info: var(--info);
+  --color-info-light: var(--info-bg);
+  --color-on-primary: #fff;
+  --color-on-success: #fff;
+  --color-on-danger: #fff;
+  --color-on-info: #fff;
+  --color-gray-50: var(--neutral-50, #f9fafb);
+  --color-gray-100: var(--neutral-100, #f3f4f6);
+  --color-gray-200: var(--neutral-200, #e5e7eb);
+  --color-gray-700: var(--neutral-500, #6b7280);
+  --font-family: var(--font-family-sans, 'Inter', sans-serif);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --text-xs: var(--font-size-xs);
+  --text-sm: var(--font-size-sm);
+  --text-base: var(--font-size-base);
+  --text-lg: var(--font-size-lg);
+  --text-xl: var(--font-size-xl);
+  --text-2xl: var(--font-size-2xl);
+  --font-medium: var(--font-weight-medium, 500);
+  --font-semibold: var(--font-weight-semibold, 600);
+  --font-bold: var(--font-weight-bold, 700);
+  --font-extrabold: 800;
+  --duration-fast: var(--transition-fast, 150ms ease);
+  --duration-normal: var(--transition-normal, 250ms ease);
+  --duration-slow: var(--transition-slow, 350ms ease);
+  --space-16: 64px;
+  --space-20: 80px;
+  --shadow-xl: var(--shadow-xl, 0 20px 25px -5px rgb(0 0 0 / 0.1));
+  --shadow-lg: var(--shadow-lg, 0 10px 15px -3px rgb(0 0 0 / 0.1));
+}
+
+/* Global toast styles for DAT screens (Teleported to body, outside scoped roots) */
+.toast {
+  position: fixed;
+  right: var(--space-4, 16px);
+  bottom: var(--space-4, 16px);
+  z-index: 10000;
+  max-width: 360px;
+  padding: var(--space-3, 12px) var(--space-4, 16px);
+  border-radius: var(--radius-md, 8px);
+  font-family: var(--font-family, var(--font-family-sans, 'Inter', sans-serif));
+  font-size: var(--text-sm, 14px);
+  font-weight: var(--font-medium, 500);
+  line-height: 1.4;
+  color: var(--color-text-inverse, #fff);
+  box-shadow: var(--shadow-xl, 0 20px 25px -5px rgb(0 0 0 / 0.1));
+  animation: dat-toast-in var(--duration-fast, 150ms ease);
+}
+.toast--success { background: var(--color-success, #16a34a); color: var(--color-on-success, #fff); }
+.toast--error { background: var(--color-danger, #dc2626); color: var(--color-on-danger, #fff); }
+.toast--info { background: var(--color-primary, #2563eb); color: var(--color-on-info, #fff); }
+.toast--warning { background: var(--color-warning, #d97706); color: #fff; }
+@keyframes dat-toast-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.dat001,
+.dat002,
+.dat003,
+.dat004,
+.dat005,
+.dat006,
+.dat007,
+.dat101,
+.dat102,
+.dat103,
+.dat104,
+.dat200,
+.dat201,
+.dat202 {
+  --color-surface: var(--card-bg);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-inverse: var(--text-inverse, #fff);
+  --color-border: var(--border);
+  --color-border-hover: var(--border-hover, var(--neutral-300));
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover, var(--primary-dark));
+  --color-primary-light: var(--primary-light, var(--color-primary-100, #dbeafe));
+  --color-success: var(--success);
+  --color-success-light: var(--success-bg);
+  --color-warning: var(--warning);
+  --color-warning-light: var(--warning-bg);
+  --color-danger: var(--danger);
+  --color-danger-light: var(--danger-bg);
+  --color-danger-hover: #b91c1c;
+  --color-info: var(--info);
+  --color-info-light: var(--info-bg);
+  --color-on-primary: #fff;
+  --color-on-success: #fff;
+  --color-on-danger: #fff;
+  --color-on-info: #fff;
+  --font-family: var(--font-family-sans, 'Inter', sans-serif);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --text-xs: var(--font-size-xs);
+  --text-sm: var(--font-size-sm);
+  --text-base: var(--font-size-base);
+  --text-lg: var(--font-size-lg);
+  --text-xl: var(--font-size-xl);
+  --text-2xl: var(--font-size-2xl);
+  --font-medium: var(--font-weight-medium, 500);
+  --font-semibold: var(--font-weight-semibold, 600);
+  --font-bold: var(--font-weight-bold, 700);
+  --font-extrabold: 800;
+  --duration-fast: var(--transition-fast, 150ms ease);
+  --duration-normal: var(--transition-normal, 250ms ease);
+  --duration-slow: var(--transition-slow, 350ms ease);
+  --space-16: 64px;
+  --space-20: 80px;
+  --shadow-xl: var(--shadow-xl, 0 20px 25px -5px rgb(0 0 0 / 0.1));
+}

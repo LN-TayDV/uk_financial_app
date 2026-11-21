@@ -1,0 +1,22 @@
+{
+  "screenId": "DAT003A",
+  "screenName": "DAT-003",
+  "DAT003A_1": "Dữ liệu ngân hàng",
+  "DAT003A_10": "Đã xảy ra lỗi",
+  "DAT003A_11": "Số dư",
+  "DAT003A_12": "Số giao dịch",
+  "DAT003A_13": "Chưa đối Soares",
+  "DAT003A_14": "Danh sách giao dịch",
+  "DAT003A_15": "Ngày",
+  "DAT003A_16": "Mã giao dịch",
+  "DAT003A_17": "Diễn giải",
+  "DAT003A_18": "Số dư tài khoản",
+  "DAT003A_2": "Phát sinh",
+  "DAT003A_3": "Trạng thái",
+  "DAT003A_4": "Nguồn",
+  "DAT003A_5": "Đã đối Soares",
+  "DAT003A_6": "Đồng bộ ngân hàng",
+  "DAT003A_7": "Đối Soares",
+  "DAT003A_8": "Tải bản sao kê",
+  "DAT003A_9": "Không có giao dịch."
+}

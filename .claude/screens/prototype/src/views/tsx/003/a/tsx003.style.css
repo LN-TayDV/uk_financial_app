@@ -1,0 +1,10 @@
+/**
+ * TSX003A Styles — So sánh kỳ (YoY · TTM · CAGR)
+ * R-fin-L-12 Comparison table
+ * Base dùng chung: `../../tsx.shared.css` (class `tsx-shared-*`)
+ * Không hardcode màu — tất cả dùng biến CSS từ shared.
+ */
+
+/* Không cần class bổ sung — tất cả style đã có trong tsx.shared.css:
+   .tsx-shared-metric-code, .tsx-shared-code-link, .tsx-shared-metric-label
+ */

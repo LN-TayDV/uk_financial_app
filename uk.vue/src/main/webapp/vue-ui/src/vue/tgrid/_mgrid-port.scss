@@ -1,0 +1,567 @@
+/**
+ * mgrid / tgrid — base.web _mgrid.scss + _tgrid.scss colorsL2 equivalent
+ * structure in tgrid.scss — colors via _tokens.scss via hr-tokens-shared
+ */
+@use '../static-path.scss' as static;
+@use '../style/shared/embedded-icons' as emb;
+@use './tokens' as tg;
+
+/* ── header ── */
+.mgrid .mgrid-free.mgrid-header .mgrid-free-table {
+    color: tg.$grid-header-fg;
+}
+
+.mgrid .mgrid-fixed-line,
+.mgrid .mgrid-line {
+    position: absolute;
+    cursor: ew-resize;
+    width: 4px;
+    z-index: 2;
+    margin-left: -3px;
+}
+
+.mgrid-facon-button {
+    display: none;
+    position: absolute;
+    top: 2px;
+    cursor: pointer;
+}
+
+/* ── cell states ── */
+.mgrid table tr td.ui-state-hover {
+    background-color: tg.$hover-hl-bg;
+}
+
+.mgrid table tr td.mgrid-hide .ntsCheckBox {
+    display: none;
+}
+
+.mgrid table tr td.mgrid-disable {
+    background: tg.$cell-disable-bg;
+    color: tg.$cell-disable-fg;
+}
+
+.mgrid table tr td.mgrid-lock {
+    background: tg.$cell-disable-bg;
+}
+
+.mgrid table tr td.mgrid-reflect {
+    background: tg.$cell-reflect-bg;
+}
+
+.mgrid table tr td.mgrid-manual-edit-other {
+    background: tg.$cell-manual-edit-other-bg;
+}
+
+.mgrid table tr td.mgrid-manual-edit-target {
+    background: tg.$cell-manual-edit-target-bg;
+}
+
+.mgrid table tr td.mgrid-calc {
+    background: tg.$cell-calc-bg;
+}
+
+.mgrid table tr td.mgrid-alarm {
+    background: tg.$cell-alarm-bg;
+}
+
+.mgrid table tr td.mgrid-error {
+    background: tg.$cell-error-bg;
+}
+
+.mgrid table tr td.cell-selected:not(.nts-control) {
+    font-weight: 700;
+    color: tg.$selected-color;
+    background: tg.$selected-row-bg;
+    box-shadow: tg.$selected-shadow;
+}
+
+.mgrid table tr td.cell-selected:not(.ui-state-hover) {
+    color: tg.$selected-color;
+    background: tg.$selected-row-bg;
+}
+
+.mgrid table tr td.merror {
+    border: 1px double tg.$error-double;
+}
+
+.mgrid table tr td.halign-center {
+    text-align: center;
+}
+
+.mgrid table tr td.halign-right {
+    text-align: right;
+}
+
+/* ── currency / tree icons ── */
+.mgrid td.mcell.currency-symbol::before {
+    content: '\00a5';
+    top: 6px;
+    color: tg.$text-symbol;
+    padding-right: 4px;
+}
+
+.mgrid .medit-container.currency-symbol::before {
+    position: absolute;
+    content: '\00a5';
+    top: 3px;
+    left: 4px;
+    color: tg.$text-symbol;
+    background-color: tg.$surface;
+    padding-right: 4px;
+}
+
+.mgrid table tr td span.hidden-button {
+    background-image: emb.$icon-tree-minus;
+    display: inline-block;
+    width: 19px;
+    height: 17px;
+    vertical-align: middle;
+    background-repeat: no-repeat;
+}
+
+.mgrid table tr td span.plus-button {
+    background-image: emb.$icon-tree-plus;
+    display: inline-block;
+    width: 19px;
+    height: 17px;
+    vertical-align: middle;
+    background-repeat: no-repeat;
+}
+
+.mgrid table tr td span.facon-asc {
+    background-image: emb.$icon-sort-down-green;
+}
+
+.mgrid table tr td span.facon-desc {
+    background-image: emb.$icon-sort-up-green;
+}
+
+/* ── link / refer ── */
+.mgrid .mlink-button {
+    background-color: inherit;
+    color: tg.$link-color;
+    line-height: 26px;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.mgrid-refer-text {
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.mg-right-margin {
+    margin-right: 4px;
+}
+
+/* ── mcombo ── */
+.mgrid .mcombo-wrapper {
+    position: relative;
+    display: inline-block;
+    overflow: visible;
+    height: 26px;
+}
+
+.mgrid .mcombo {
+    height: 95%;
+    border: 1px solid tg.$border-widget;
+    border-radius: 3px;
+    background: tg.$surface;
+}
+
+.mgrid .mcombo-button {
+    float: right;
+    position: relative;
+    height: 100%;
+    min-width: 16px;
+    min-height: 16px;
+    cursor: pointer;
+    padding: 0 5px;
+    box-sizing: content-box;
+    border-width: 0 0 0 1px;
+}
+
+.mgrid .mcombo-button:hover {
+    background-color: tg.$combo-btn-hover;
+}
+
+.mgrid .mcombo-buttonicon {
+    position: absolute;
+    top: 50%;
+    margin-top: -8px;
+    width: 16px;
+    height: 16px;
+}
+
+.mgrid .mcombo-value {
+    height: 90%;
+    padding-left: 2px;
+    padding-top: 2px;
+}
+
+.mgrid .mcombo-dropdown {
+    position: absolute;
+    top: -99999px;
+    left: -99999px;
+    height: 0;
+    overflow: hidden;
+    z-index: 100000;
+    box-sizing: border-box;
+    border: 1px solid tg.$border-widget;
+    border-radius: 2px;
+}
+
+.mgrid .mcombo-list {
+    position: relative;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.mgrid .mcombo-listitemholder {
+    margin: 0;
+    padding: 0;
+    list-style-type: none;
+    overflow-x: hidden;
+}
+
+.mgrid .mcombo-listitemholder .mcombo-listitem {
+    position: relative;
+    padding: 3px;
+    border: 0;
+    cursor: default;
+    white-space: nowrap;
+    background-image: none;
+    color: tg.$menu-fg;
+    font-weight: normal;
+    background-color: tg.$combo-item-bg;
+}
+
+.mgrid .mcombo-listitemholder .mcombo-listitem.selecteditem {
+    background: tg.$combo-active;
+    box-shadow: tg.$selected-shadow;
+}
+
+.mgrid .mcombo-listitemholder .mcombo-listitem:not(.selecteditem):hover {
+    background: tg.$combo-hover;
+}
+
+.mgrid .mcombo-state-active {
+    border-color: tg.$focused-color;
+    box-shadow: 0 0 0 2px tg.$combo-focus-ring;
+}
+
+.mgrid .mcombo-item {
+    width: 100%;
+    height: 20px;
+    font-size: 0;
+    white-space: nowrap;
+}
+
+.mgrid .mcombo-item-column {
+    display: inline-block;
+    line-height: 20px;
+    overflow: hidden;
+    text-align: left;
+
+    input {
+        width: 90%;
+        border: 0;
+        outline: 0;
+    }
+}
+
+.mgrid .medit-container .medit.halign-left {
+    text-align: center;
+}
+
+/* ── sheet tabs ── */
+.mgrid-sheet {
+    padding-top: 5px;
+}
+
+.mgrid-sheet-nav {
+    float: left;
+    position: relative;
+    padding-right: 5px;
+    overflow: hidden;
+    height: 35px;
+    width: 95%;
+    top: -39px;
+    left: 20px;
+}
+
+.mgrid-sheet-buttonlist {
+    text-decoration: none;
+    line-height: 2.3em;
+    display: inline;
+    float: left;
+}
+
+.mgrid-sheet-button {
+    text-decoration: none;
+    line-height: 32px;
+    cursor: pointer;
+    float: left;
+    text-align: center;
+    margin: 0.1em;
+    padding-right: 8px;
+    padding-left: 8px;
+    border-radius: 0 0 5px 5px;
+    width: 80px;
+    background-color: tg.$button-normal;
+    color: tg.$text-widget;
+    box-shadow: none !important;
+    font-weight: normal;
+    border: 1px solid tg.$border-widget;
+}
+
+.mgrid-sheet-button:not(.ui-state-active):hover {
+    border-color: tg.$border-control;
+    background-color: tg.$button-normal-hover;
+}
+
+.mgrid-sheet-button.ui-state-active {
+    border-width: 0;
+    background-color: tg.$button-proceed;
+    color: tg.$text-on-accent;
+}
+
+.mgrid-sheet-scrollbar {
+    width: 20px;
+    height: 40px;
+}
+
+.mgrid-sheet-scrollbar li {
+    line-height: 15px;
+    font-size: 0.5rem;
+    text-align: center;
+    cursor: default;
+    user-select: none;
+}
+
+.mgrid-sheet-scrollbar:not(.ui-state-disabled) li:hover {
+    background-color: tg.$border-control;
+}
+
+.mgrid-sheet-scrollbar:not(.disable) li:active {
+    color: tg.$text-on-accent;
+    background-color: tg.$text-scrollbar-disabled;
+}
+
+.mgrid-sheet-scrollbar.disable li {
+    color: tg.$text-disabled-muted;
+}
+
+/* ── drag / error overlay ── */
+.mgrid-freinholder {
+    position: absolute;
+    opacity: 0.5;
+    text-align: center;
+    cursor: move;
+    box-shadow: 1em 1em 3em -1em inset;
+    font-weight: bold;
+    border: 1px solid tg.$border-control;
+}
+
+.mgrid-placeholder {
+    position: absolute;
+    box-shadow: 4px 5px 4px tg.$placeholder-shadow inset;
+    border: 1px solid tg.$border-control;
+    background: tg.$placeholder-bg;
+}
+
+.mgrid-error-message {
+    position: absolute;
+    border: 1px solid tg.$border-error;
+    background-color: tg.$error-inline-bg;
+    max-width: 300px;
+    padding: 3px;
+}
+
+/* ── paging ── */
+.mgrid .mgrid-paging {
+    .ui-icon-background,
+    .ui-state-active .ui-icon-background {
+        border: tg.$focused-color;
+        background-color: tg.$surface;
+    }
+
+    .ui-state-active a,
+    .ui-state-active a:link,
+    .ui-state-active a:visited {
+        color: tg.$selected-color;
+        text-decoration: none;
+    }
+}
+
+/* ── filter extras ── */
+.filter-sort-container {
+    position: relative;
+    margin-right: 15px;
+}
+
+.filter-sort-container .filter-sort-item {
+    padding: 4px 0;
+    cursor: pointer;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.filter-sort-container .filter-sort-item:hover {
+    background: tg.$filter-hover;
+}
+
+.filter-sort-container .filter-sort-item .sort-icon {
+    font-weight: bold;
+}
+
+.filter-toggle {
+    position: relative;
+}
+
+.filter-toggle::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 2px;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 4px 0 4px 6px;
+    border-color: transparent transparent transparent tg.$text-subtle;
+}
+
+.filter-toggle.open::before {
+    border-width: 6px 4px 0 4px;
+    border-color: tg.$text-subtle transparent transparent transparent;
+}
+
+.filter-advanced-menu {
+    position: absolute;
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    background-color: tg.$surface;
+    border: 1px solid tg.$border-panel;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px tg.$popup-shadow;
+    z-index: 1000;
+    min-width: 280px;
+    max-width: 320px;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+}
+
+.filter-advanced-menu.show {
+    display: flex;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* scrollbar — shared scrollbar-shim / hr-scrollbartgrid 6px #d0d0d0 */
+
+.filter-type-dropdown {
+    padding: 8px 12px;
+    font-size: 13px;
+    border: 1px solid tg.$scrollbar-thumb;
+    border-radius: 6px;
+}
+
+.filter-text-input:focus {
+    border-color: tg.$border-focus;
+    box-shadow: 0 0 0 2px tg.$focus-ring;
+}
+
+.filter-close-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 24px;
+    height: 24px;
+    border: none;
+    background-color: transparent;
+    color: tg.$text-symbol;
+    font-size: 20px;
+    cursor: pointer;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    padding: 0;
+}
+
+.filter-close-btn:hover {
+    background-color: tg.$context-menu-bg;
+    color: tg.$text-primary;
+}
+
+.filter-group-children {
+    padding-left: 20px;
+}
+
+.filter-group-year,
+.filter-group-month {
+    font-weight: 500;
+}
+
+.filter-type-combobox .ui-igcombo {
+    width: auto !important;
+}
+
+.mgrid-cell-tooltip-content {
+    position: absolute;
+    border: 1px solid tg.$tooltip-warn-border;
+    background-color: tg.$tooltip-warn-bg;
+    max-width: 300px;
+    padding: 3px;
+}
+
+/* ── grid checkbox ── */
+.mgrid table td > label.ntsCheckBox span.box::after {
+    width: 9px;
+    height: 5px;
+    top: 5px;
+    left: 4px;
+}
+
+.mgrid table td > label.ntsCheckBox input[type='checkbox']:checked + span.box {
+    background: tg.$checkbox-on;
+}
+
+.mgrid table td > label.ntsCheckBox input[type='checkbox']:disabled + span.box {
+    background: tg.$checkbox-off-disabled;
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+.mgrid table td > label.ntsCheckBox input[type='checkbox']:checked:disabled + span.box {
+    background: tg.$checkbox-on-disabled;
+}
+
+/* ── switch ── */
+.mgrid button.nts-switch-button.selected {
+    color: tg.$text-on-accent;
+    background-color: tg.$selected-color;
+    border-color: tg.$selected-color;
+}
+
+.mgrid button.nts-switch-button.selected:hover {
+    color: tg.$text-on-accent;
+    background-color: tg.$selected-color;
+}
+
+.mgrid button.nts-switch-button[disabled].selected {
+    background-color: tg.$switch-disabled-selected;
+}
+
+/* filter apply disabled — màu/layout: hr-theme proceed / normal */

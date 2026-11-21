@@ -1,0 +1,81 @@
+/*
+ * PFL-003 — Ma trận so sánh danh mục
+ * Pattern C — Financial Period Matrix (KB_UI_UX_REDESIGN §3)
+ *
+ * Base dùng chung: `src/assets/css/pfl-common.css` (marker `.pfl-root`).
+ * File này CHỈ chứa phần đặc thù của màn.
+ */
+
+.pfl-root .pfl003a {
+    gap: 16px;
+}
+
+/* Filter compare — chỉ PFL-003 có cột so sánh 2 kỳ */
+.pfl-root .pfl003a__filter--compare {
+    min-width: 190px;
+}
+
+/* Loading state container — PFL-003a */
+.pfl-root .pfl003a__loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 300px;
+    padding: var(--pfl-gap-lg);
+    text-align: center;
+    color: var(--pfl-text-muted);
+    background: var(--pfl-surface);
+    border: 1px dashed var(--pfl-border);
+    border-radius: var(--pfl-radius-lg);
+}
+
+/* Error state container — PFL-003a */
+.pfl-root .pfl003a__error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 200px;
+    padding: var(--pfl-gap-lg);
+    text-align: center;
+    color: #991b1b;
+    background: #fff7f7;
+    border: 1px solid #fecaca;
+    border-radius: var(--pfl-radius-lg);
+}
+
+/* Empty state container — PFL-003a */
+.pfl-root .pfl003a__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 200px;
+    padding: var(--pfl-gap-lg);
+    text-align: center;
+    color: var(--pfl-text-muted);
+    background: var(--pfl-surface);
+    border: 1px dashed var(--pfl-border);
+    border-radius: var(--pfl-radius-lg);
+}
+
+/* Matrix row: mỗi dòng là 1 tài sản, cột là kỳ */
+.pfl-root .matrix-row td { vertical-align: middle; }
+
+.pfl-root .matrix-total td {
+    background: var(--pfl-surface-sunken);
+    font-weight: 700;
+    border-top: 2px solid var(--pfl-border);
+}
+
+/* Variance badge — mức độ lệch so với kỳ trước */
+.pfl-root .variance-badge {
+    font-family: var(--pfl-font-mono);
+    font-variant-numeric: tabular-nums;
+}
+
+.pfl-root .pfl003a__matrix-wrap { max-height: 70vh; }

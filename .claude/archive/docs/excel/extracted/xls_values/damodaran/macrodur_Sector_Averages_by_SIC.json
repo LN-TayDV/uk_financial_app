@@ -1,0 +1,218 @@
+{
+  "sheet": "Sector Averages by SIC",
+  "nrows": 404,
+  "ncols": 10,
+  "cells_count": 3949,
+  "sample": [
+    [
+      "A1",
+      {
+        "v": "Sector Averages for Duration, Cyclicality, Inflation and Currency",
+        "t": "text"
+      }
+    ],
+    [
+      "A2",
+      {
+        "v": "These measures are computed using the quarterly operating income and firm value changes for firms aggregated by SIC.",
+        "t": "text"
+      }
+    ],
+    [
+      "A3",
+      {
+        "v": "Quarterly data from 1987-1997 was used for the estimation, and was extracted from Compustat.",
+        "t": "text"
+      }
+    ],
+    [
+      "A4",
+      {
+        "v": "To see the values of the macroeconomic variables used, see the quarterly data worksheet.",
+        "t": "text"
+      }
+    ],
+    [
+      "A5",
+      {
+        "v": "You have to first look up your firm's SIC, before you can use this table.",
+        "t": "text"
+      }
+    ],
+    [
+      "A6",
+      {
+        "v": "While the results are reported with both firm value and operating income, I would use",
+        "t": "text"
+      }
+    ],
+    [
+      "A7",
+      {
+        "v": "Firm value numbers: for duration and cyclicality",
+        "t": "text"
+      }
+    ],
+    [
+      "A8",
+      {
+        "v": "Operating income numbers: for inflation and currency",
+        "t": "text"
+      }
+    ],
+    [
+      "C10",
+      {
+        "v": "Using firm value",
+        "t": "text"
+      }
+    ],
+    [
+      "G10",
+      {
+        "v": "Using operating income",
+        "t": "text"
+      }
+    ],
+    [
+      "A11",
+      {
+        "v": "SIC",
+        "t": "text"
+      }
+    ],
+    [
+      "B11",
+      {
+        "v": "Industry",
+        "t": "text"
+      }
+    ],
+    [
+      "C11",
+      {
+        "v": "Duration",
+        "t": "text"
+      }
+    ],
+    [
+      "D11",
+      {
+        "v": "Cyclicality",
+        "t": "text"
+      }
+    ],
+    [
+      "E11",
+      {
+        "v": "Inflation",
+        "t": "text"
+      }
+    ],
+    [
+      "F11",
+      {
+        "v": "Currency",
+        "t": "text"
+      }
+    ],
+    [
+      "G11",
+      {
+        "v": "Duration",
+        "t": "text"
+      }
+    ],
+    [
+      "H11",
+      {
+        "v": "Cyclicality",
+        "t": "text"
+      }
+    ],
+    [
+      "I11",
+      {
+        "v": "Inflation",
+        "t": "text"
+      }
+    ],
+    [
+      "J11",
+      {
+        "v": "Currency",
+        "t": "text"
+      }
+    ],
+    [
+      "A12",
+      {
+        "v": "100.0",
+        "t": "number"
+      }
+    ],
+    [
+      "B12",
+      {
+        "v": "Agricultural Production-Crops",
+        "t": "text"
+      }
+    ],
+    [
+      "C12",
+      {
+        "v": "-5.08460507438791",
+        "t": "number"
+      }
+    ],
+    [
+      "D12",
+      {
+        "v": "0.224634657025635",
+        "t": "number"
+      }
+    ],
+    [
+      "E12",
+      {
+        "v": "-3.64843782519713",
+        "t": "number"
+      }
+    ],
+    [
+      "F12",
+      {
+        "v": "-2.68774584271918",
+        "t": "number"
+      }
+    ],
+    [
+      "G12",
+      {
+        "v": "-8.28735376032778",
+        "t": "number"
+      }
+    ],
+    [
+      "H12",
+      {
+        "v": "-0.303525387000436",
+        "t": "number"
+      }
+    ],
+    [
+      "I12",
+      {
+        "v": "-0.453323960574558",
+        "t": "number"
+      }
+    ],
+    [
+      "J12",
+      {
+        "v": "-6.35810414844394",
+        "t": "number"
+      }
+    ]
+  ]
+}

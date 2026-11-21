@@ -1,0 +1,693 @@
+{
+  "file": "implprem.xls",
+  "type": "xls",
+  "sheets": [
+    {
+      "name": "Sheet1",
+      "max_row": 26,
+      "max_col": 7,
+      "cells": [
+        {
+          "addr": "A1",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Implied Risk Premium Calculator"
+        },
+        {
+          "addr": "A2",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Enter level of the index ="
+        },
+        {
+          "addr": "B2",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C2",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 1418.3
+        },
+        {
+          "addr": "A3",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Enter current dividend yield ="
+        },
+        {
+          "addr": "B3",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C3",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.0375
+        },
+        {
+          "addr": "D3",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F3",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A4",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Enter expected growth rate in earnings for next 5 years for market ="
+        },
+        {
+          "addr": "B4",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C4",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.06
+        },
+        {
+          "addr": "A5",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Enter current long term bond rate ="
+        },
+        {
+          "addr": "B5",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C5",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.047
+        },
+        {
+          "addr": "A6",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Enter risk premium ="
+        },
+        {
+          "addr": "B6",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C6",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.0491
+        },
+        {
+          "addr": "A7",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Enter expected growth rate in the long term ="
+        },
+        {
+          "addr": "C7",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.047
+        },
+        {
+          "addr": "A9",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Intrinsic Value Estimate"
+        },
+        {
+          "addr": "B9",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C9",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D9",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E9",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F9",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A10",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B10",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 1.0
+        },
+        {
+          "addr": "C10",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 2.0
+        },
+        {
+          "addr": "D10",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 3.0
+        },
+        {
+          "addr": "E10",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 4.0
+        },
+        {
+          "addr": "F10",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 5.0
+        },
+        {
+          "addr": "A11",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Expected Dividends ="
+        },
+        {
+          "addr": "B11",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 56.377424999999995
+        },
+        {
+          "addr": "C11",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 59.760070500000005
+        },
+        {
+          "addr": "D11",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 63.345674730000006
+        },
+        {
+          "addr": "E11",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 67.14641521380001
+        },
+        {
+          "addr": "F11",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 71.17520012662801
+        },
+        {
+          "addr": "A12",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Expected Terminal Value ="
+        },
+        {
+          "addr": "B12",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C12",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D12",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E12",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F12",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 1517.7277908875672
+        },
+        {
+          "addr": "A13",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Present Value ="
+        },
+        {
+          "addr": "B13",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 51.434563452239765
+        },
+        {
+          "addr": "C13",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 49.74056861543122
+        },
+        {
+          "addr": "D13",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 48.10236541589007
+        },
+        {
+          "addr": "E13",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 46.51811635876607
+        },
+        {
+          "addr": "F13",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 1004.2607604947464
+        },
+        {
+          "addr": "A14",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Intrinsic Value of Index ="
+        },
+        {
+          "addr": "B14",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 1200.0563743370735
+        },
+        {
+          "addr": "C14",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D14",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E14",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F14",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A15",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Implied Risk Premium"
+        },
+        {
+          "addr": "B15",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C15",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D15",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E15",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F15",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A16",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Implied Risk Premium in current level of Index ="
+        },
+        {
+          "addr": "C16",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.04157534555252903
+        },
+        {
+          "addr": "D16",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "(Go under Tools and choose Solver: See below)"
+        },
+        {
+          "addr": "A18",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B18",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 1.0
+        },
+        {
+          "addr": "C18",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 2.0
+        },
+        {
+          "addr": "D18",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 3.0
+        },
+        {
+          "addr": "E18",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 4.0
+        },
+        {
+          "addr": "F18",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 5.0
+        },
+        {
+          "addr": "A19",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Expected Dividends ="
+        },
+        {
+          "addr": "B19",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 56.377424999999995
+        },
+        {
+          "addr": "C19",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 59.760070500000005
+        },
+        {
+          "addr": "D19",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 63.345674730000006
+        },
+        {
+          "addr": "E19",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 67.14641521380001
+        },
+        {
+          "addr": "F19",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 71.17520012662801
+        },
+        {
+          "addr": "G19",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 75.80158813485883
+        },
+        {
+          "addr": "A20",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Expected Terminal Value ="
+        },
+        {
+          "addr": "B20",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C20",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D20",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E20",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F20",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 1792.4188853325468
+        },
+        {
+          "addr": "A21",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Present Value ="
+        },
+        {
+          "addr": "B21",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 51.79009907796917
+        },
+        {
+          "addr": "C21",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 50.430597428956986
+        },
+        {
+          "addr": "D21",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 49.106783001374595
+        },
+        {
+          "addr": "E21",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 47.8177189977019
+        },
+        {
+          "addr": "F21",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 1219.1548010953513
+        },
+        {
+          "addr": "A22",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Intrinsic Value of Index ="
+        },
+        {
+          "addr": "B22",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 1418.299999601354
+        },
+        {
+          "addr": "C22",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D22",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E22",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F22",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B25",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "This is a picture of the solver option, with the inputs that I used (Do not try to enter numbers in it). "
+        },
+        {
+          "addr": "B26",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Enter current level of index where you see 759.64."
+        }
+      ]
+    },
+    {
+      "name": "Sheet2",
+      "max_row": 0,
+      "max_col": 0,
+      "cells": []
+    },
+    {
+      "name": "Sheet3",
+      "max_row": 0,
+      "max_col": 0,
+      "cells": []
+    },
+    {
+      "name": "Sheet4",
+      "max_row": 0,
+      "max_col": 0,
+      "cells": []
+    },
+    {
+      "name": "Sheet5",
+      "max_row": 0,
+      "max_col": 0,
+      "cells": []
+    },
+    {
+      "name": "Sheet6",
+      "max_row": 0,
+      "max_col": 0,
+      "cells": []
+    },
+    {
+      "name": "Sheet7",
+      "max_row": 0,
+      "max_col": 0,
+      "cells": []
+    },
+    {
+      "name": "Sheet8",
+      "max_row": 0,
+      "max_col": 0,
+      "cells": []
+    },
+    {
+      "name": "Sheet9",
+      "max_row": 0,
+      "max_col": 0,
+      "cells": []
+    },
+    {
+      "name": "Sheet10",
+      "max_row": 0,
+      "max_col": 0,
+      "cells": []
+    },
+    {
+      "name": "Sheet11",
+      "max_row": 0,
+      "max_col": 0,
+      "cells": []
+    },
+    {
+      "name": "Sheet12",
+      "max_row": 0,
+      "max_col": 0,
+      "cells": []
+    },
+    {
+      "name": "Sheet13",
+      "max_row": 0,
+      "max_col": 0,
+      "cells": []
+    },
+    {
+      "name": "Sheet14",
+      "max_row": 0,
+      "max_col": 0,
+      "cells": []
+    },
+    {
+      "name": "Sheet15",
+      "max_row": 0,
+      "max_col": 0,
+      "cells": []
+    },
+    {
+      "name": "Sheet16",
+      "max_row": 0,
+      "max_col": 0,
+      "cells": []
+    }
+  ],
+  "note": "xlrd does not preserve formulas in .xls files. Only values extracted. For formulas, convert .xls to .xlsx.",
+  "formula_note": "To get formulas, open .xls in Excel and Save As .xlsx, or use xlcalc/xlwindll."
+}

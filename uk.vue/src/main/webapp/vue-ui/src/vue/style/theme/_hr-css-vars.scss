@@ -1,0 +1,91 @@
+/**
+ * CSS variable — màu brand theo variant (chuyển runtime)
+ *
+ * html.uk-fn-hr-theme.uk-fn-theme-standard  — UK chuẩn (_base_color.scss)
+ * html.uk-fn-hr-theme.uk-fn-theme-joobee    — Joobee（_base_color_jb.scss）
+ */
+@use 'sass:map';
+@use 'hr-tokens-shared' as shared;
+@use 'hr-theme-palettes' as palettes;
+
+@mixin _emit-brand-vars($palette) {
+    --hr-primary: #{map.get($palette, primary)};
+    --hr-primary-hover: #{map.get($palette, primary-hover)};
+    --hr-primary-active: #{map.get($palette, primary-active)};
+    --hr-primary-outline: #{map.get($palette, primary-outline)};
+    --hr-primary-light: #{map.get($palette, primary-light)};
+    --hr-primary-tint: #{map.get($palette, primary-tint)};
+    --hr-primary-tint-strong: #{map.get($palette, primary-tint-strong)};
+    --hr-primary-tint-hover: #{map.get($palette, primary-tint-hover)};
+    --hr-primary-pill-hover: #{map.get($palette, primary-pill-hover)};
+    --hr-accent: #{map.get($palette, accent)};
+    --hr-proceed-bg: #{map.get($palette, proceed-bg)};
+    --hr-proceed-hover: #{map.get($palette, proceed-hover)};
+    --hr-proceed-active: #{map.get($palette, proceed-active)};
+    --hr-button-proceed-focus-outline: #{map.get($palette, proceed-focus-outline)};
+    --hr-selected-color: #{map.get($palette, selected-color)};
+    --hr-selected-row-bg: #{map.get($palette, selected-row-bg)};
+    --hr-selected-shadow: #{map.get($palette, selected-shadow)};
+    --hr-checkbox-checked: #{map.get($palette, checkbox-checked)};
+    --hr-combo-item-active-bg: #{map.get($palette, combo-active-bg)};
+    --hr-combo-item-hover-bg: #{map.get($palette, combo-hover-bg)};
+    --hr-combo-item-active-color: #{map.get($palette, combo-active-color)};
+    --hr-schedule-hover-bg: #{map.get($palette, schedule-hover-bg)};
+    --hr-tab-active-bg: #{map.get($palette, tab-active-bg)};
+    --hr-background-pale: #{map.get($palette, background-pale)};
+    --hr-header-bg: #{map.get($palette, header-bg)};
+    --hr-dialog-header-bg: #{map.get($palette, dialog-header-bg)};
+    --hr-status-badge-bg: #{map.get($palette, status-badge-bg)};
+    --hr-focus-brand-ring: #{map.get($palette, focus-brand-ring)};
+    --hr-scrollbar-thumb: #{map.get($palette, scrollbar-thumb)};
+    --hr-scrollbar-thumb-hover: #{map.get($palette, scrollbar-thumb-hover)};
+    --hr-scrollbar-size: #{shared.$hr-scrollbar-size};
+    --hr-scrollbar-track: #{shared.$hr-scrollbar-track};
+    --hr-scrollbar-neutral: #{shared.$hr-scrollbar-neutral};
+    --hr-scrollbar-neutral-hover: #{shared.$hr-scrollbar-neutral-hover};
+    --hr-scrollbar-neutral-active: #{shared.$hr-scrollbar-neutral-active};
+    --hr-cell-reflect-bg: #{map.get($palette, cell-reflect-bg)};
+}
+
+html.uk-fn-hr-theme {
+    /* Dùng chung — cả hai variant */
+    --hr-focus-input: #{shared.$hr-focus-input};
+    --hr-focus-input-ring: #{shared.$hr-focus-input-ring};
+    --hr-button-default-focus-outline: #{shared.$hr-button-default-focus-outline};
+    --hr-button-focus-width: #{shared.$hr-button-focus-width};
+    --hr-button-danger-focus-outline: #{shared.$hr-button-danger-focus-outline};
+    --hr-text-primary: #{shared.$hr-text-primary};
+    --hr-text-secondary: #{shared.$hr-text-secondary};
+    --hr-text-muted: #{shared.$hr-text-muted};
+    --hr-text-disabled: #{shared.$hr-text-disabled};
+    --hr-border: #{shared.$hr-border};
+    --hr-border-pale: #{shared.$hr-border-pale};
+    --hr-border-light: #{shared.$hr-border-light};
+    --hr-border-editor: #{shared.$hr-border-editor};
+    --hr-border-frame: #{shared.$hr-border-frame};
+    --hr-bg-surface: #{shared.$hr-bg-surface};
+    --hr-bg-muted: #{shared.$hr-bg-muted};
+    --hr-tab-inactive-bg: #{shared.$hr-tab-inactive-bg};
+    --hr-warning-bg: #{shared.$hr-warning-bg};
+    --hr-warning-border: #{shared.$hr-warning-border};
+    --hr-warning-icon: #{shared.$hr-warning-icon};
+    --hr-danger-bg: #{shared.$hr-danger-bg};
+    --hr-danger-hover: #{shared.$hr-danger-hover};
+    --hr-danger-icon: #{shared.$hr-danger-icon};
+    --hr-required-bg: #{shared.$hr-required-bg};
+    --hr-dialog-error-header-bg: #{shared.$hr-dialog-error-header-bg};
+    --hr-radius-sm: #{shared.$hr-radius-sm};
+    --hr-radius-md: #{shared.$hr-radius-md};
+    --hr-radius-lg: #{shared.$hr-radius-lg};
+    --hr-radius-xl: #{shared.$hr-radius-xl};
+    --hr-radius-pill: #{shared.$hr-radius-pill};
+    --hr-combo-item-default-bg: #fbfcff;
+}
+
+html.uk-fn-hr-theme.uk-fn-theme-standard {
+    @include _emit-brand-vars(palettes.$palette-standard);
+}
+
+html.uk-fn-hr-theme.uk-fn-theme-joobee {
+    @include _emit-brand-vars(palettes.$palette-joobee);
+}

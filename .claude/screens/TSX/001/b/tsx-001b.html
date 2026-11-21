@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="TSX001B_TITLE">TSX-001b — Quy đổi đa tiền tệ</title>
+    <!-- @screen TSX-001b | @pattern R-fin-L-12 Dashboard/Matrix | @density D2 | @anchor converter | @domain CF — Cash & Treasury | @api GET /api/v1/cf/fx-policy -->
+    <style>
+        /*
+         * TSX-001b — Quy đổi đa tiền tệ
+         * Screen Type: S1 Analysis | Pattern: R-fin-L-12 Dashboard/Matrix | Density: D2 | Anchor: converter
+         *
+         * Domain trace (xem ../domain/design.md §6.1 — 24 screen items):
+         *   ALGO-TSX001B-001: loadFxPolicy → referenceTable · resultRate · resultAsOf
+         *   ALGO-TSX001B-002: convert      → fieldAmount · fieldPair · fieldApplyDate · resultSection
+         *
+         * ⚠ DOMAIN_GAP-TSX-03 — backend chỉ có 1 cặp USD/VND và 1 tỷ giá mid tại 1 ngày.
+         *   KHÔNG có bid/ask/spread, KHÔNG có bảng tỷ giá theo ngày, KHÔNG có endpoint ghi tỷ giá.
+         */
+        :root {
+            --uk-app-primary: #2563eb;
+            --uk-app-primary-hover: #1d4ed8;
+            --uk-app-success: #16a34a;
+            --uk-app-warning: #d97706;
+            --uk-app-warning-bg: #fef3c7;
+            --uk-app-danger: #dc2626;
+            --uk-app-danger-bg: #fee2e2;
+            --uk-app-canvas: #f8fafc;
+            --uk-app-surface: #ffffff;
+            --uk-app-border: #e2e8f0;
+            --uk-app-text: #1e293b;
+            --uk-app-text-muted: #64748b;
+            --uk-app-radius: 8px;
+            --uk-app-radius-lg: 12px;
+            --uk-app-shadow: 0 1px 3px rgba(0, 0, 0, .1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--uk-app-canvas);
+            color: var(--uk-app-text);
+            font-size: 14px;
+            min-height: 100vh;
+        }
+
+        /* ===== Z-CMD ===== */
+        .z-cmd {
+            display: flex; justify-content: space-between; align-items: center;
+            gap: 16px; flex-wrap: wrap;
+            padding: 16px 24px; background: var(--uk-app-surface);
+            border-bottom: 1px solid var(--uk-app-border);
+        }
+        .z-cmd__title { font-size: 22px; font-weight: 700; }
+        .z-cmd__subtitle { font-size: 13px; color: var(--uk-app-text-muted); margin-top: 2px; }
+
+        /* ===== Buttons ===== */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+            height: 34px; padding: 0 14px; border: none; border-radius: var(--uk-app-radius);
+            font-size: 13px; font-weight: 500; font-family: inherit; cursor: pointer;
+        }
+        .btn--primary { background: var(--uk-app-primary); color: #fff; }
+        .btn--primary:hover:not(:disabled) { background: var(--uk-app-primary-hover); }
+        .btn--outline { background: transparent; border: 1px solid var(--uk-app-border); color: var(--uk-app-text); }
+        .btn:disabled { opacity: .5; cursor: not-allowed; }
+        .btn:focus-visible { outline: 2px solid var(--uk-app-primary); outline-offset: 2px; }
+
+        /* ===== Z-WORK ===== */
+        .z-work { padding: 24px; max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .card {
+            background: var(--uk-app-surface); border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-lg); padding: 18px; box-shadow: var(--uk-app-shadow);
+        }
+        .section__title { font-size: 15px; font-weight: 600; margin-bottom: 14px; }
+
+        /* ===== Form ===== */
+        .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 14px; }
+        .field__label { font-size: 12px; font-weight: 600; color: var(--uk-app-text-muted); }
+        .input, .select {
+            height: 36px; padding: 0 10px; border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius); font-size: 13px; font-family: inherit;
+            background: var(--uk-app-surface); color: var(--uk-app-text);
+        }
+        .input:focus, .select:focus { outline: 2px solid var(--uk-app-primary); outline-offset: 1px; border-color: var(--uk-app-primary); }
+        .form-error { font-size: 12px; color: var(--uk-app-danger); }
+        .form-error::before { content: "⚠ "; }
+
+        /* ===== Deflist ===== */
+        .deflist { display: flex; flex-direction: column; }
+        .deflist__row {
+            display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+            padding: 9px 0; border-bottom: 1px dashed var(--uk-app-border);
+        }
+        .deflist__row:last-child { border-bottom: none; }
+        .deflist__row dt { font-size: 13px; color: var(--uk-app-text-muted); }
+        .deflist__row dd { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+        /* ===== Warning ===== */
+        .warn {
+            margin-top: 12px; padding: 9px 12px; border-radius: var(--uk-app-radius);
+            background: var(--uk-app-warning-bg); color: #92400e; font-size: 12px;
+        }
+
+        /* ===== Table ===== */
+        .table-scroll { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td {
+            padding: 10px 12px; font-size: 13px; border-bottom: 1px solid var(--uk-app-border);
+            text-align: left; font-variant-numeric: tabular-nums; white-space: nowrap;
+        }
+        thead th {
+            font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .4px;
+            color: var(--uk-app-text-muted); background: var(--uk-app-canvas);
+        }
+        tbody th { font-weight: 500; }
+        .source-cell { white-space: normal; color: var(--uk-app-text-muted); }
+
+        /* ===== Z-ACTION ===== */
+        .z-action {
+            display: flex; justify-content: space-between; align-items: center; gap: 16px;
+            padding: 14px 24px; background: var(--uk-app-surface); border-top: 1px solid var(--uk-app-border);
+        }
+        .hint { font-size: 12px; color: var(--uk-app-text-muted); }
+        .mock-notice { color: var(--uk-app-warning); font-style: italic; }
+
+        /* ===== A11y ===== */
+        .sr-only {
+            position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+            overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+        }
+
+        @media (max-width: 900px) {
+            .grid-2 { grid-template-columns: 1fr; }
+            .z-work { padding: 16px; }
+            .z-cmd { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+<div class="container" id="app" role="main">
+
+    <!-- ===== Z-CMD ===== -->
+    <header class="z-cmd">
+        <div>
+            <h1 class="z-cmd__title" data-i18n="TSX001B_TITLE">Quy đổi đa tiền tệ</h1>
+            <p class="z-cmd__subtitle" data-i18n="TSX001B_SUBTITLE">Quy đổi VND sang USD theo tỷ giá trung tâm do NHNN công bố</p>
+        </div>
+
+        <button class="btn btn--outline" type="button" data-i18n="TSX001B_BACK">Quay lại Workspace đa kỳ</button>
+    </header>
+
+    <!-- ===== Z-WORK ===== -->
+    <main class="z-work">
+        <div class="grid-2">
+
+            <!-- Form -->
+            <section class="card" aria-labelledby="tsx001b-form-heading">
+                <h2 class="section__title" id="tsx001b-form-heading" data-i18n="TSX001B_SECTION_FORM">Thông tin quy đổi</h2>
+
+                <label class="field">
+                    <span class="field__label" data-i18n="TSX001B_FIELD_AMOUNT">Số tiền VND</span>
+                    <input class="input" id="tsx001b-amount" type="number" min="0" step="1000" value="1000000000">
+                </label>
+
+                <label class="field">
+                    <span class="field__label" data-i18n="TSX001B_FIELD_PAIR">Cặp tiền tệ</span>
+                    <select class="select" id="tsx001b-pair">
+                        <!-- ⚠ Chỉ 1 cặp — backend chỉ công bố USD/VND (DOMAIN_GAP-TSX-03) -->
+                        <option selected>VND/USD</option>
+                    </select>
+                </label>
+
+                <label class="field">
+                    <span class="field__label" data-i18n="TSX001B_FIELD_APPLY_DATE">Ngày áp dụng</span>
+                    <input class="input" id="tsx001b-apply-date" type="date" value="2026-07-15">
+                </label>
+            </section>
+
+            <!-- Result -->
+            <section class="card" aria-labelledby="tsx001b-result-heading">
+                <h2 class="section__title" id="tsx001b-result-heading" data-i18n="TSX001B_SECTION_RESULT">Kết quả quy đổi</h2>
+
+                <dl class="deflist">
+                    <div class="deflist__row">
+                        <dt data-i18n="TSX001B_RESULT_AMOUNT_VND">Số tiền VND</dt>
+                        <dd>1.000.000.000</dd>
+                    </div>
+                    <div class="deflist__row">
+                        <dt data-i18n="TSX001B_RESULT_AMOUNT_USD">Quy đổi được (USD)</dt>
+                        <dd>39,338.44</dd>
+                    </div>
+                    <div class="deflist__row">
+                        <dt data-i18n="TSX001B_RESULT_RATE">Tỷ giá áp dụng</dt>
+                        <dd>25.420</dd>
+                    </div>
+                    <div class="deflist__row">
+                        <dt data-i18n="TSX001B_RESULT_ASOF">Ngày của tỷ giá</dt>
+                        <dd>2026-07-15</dd>
+                    </div>
+                </dl>
+
+                <!-- Hiện khi applyDate > fxMidRate.asOf (BR-TSX-014) -->
+                <p class="warn" role="status" data-i18n="TSX001B_WARN_STALE">Tỷ giá có thể chưa cập nhật cho ngày đã chọn.</p>
+            </section>
+        </div>
+
+        <!-- Reference rate -->
+        <section class="card" aria-labelledby="tsx001b-ref-heading">
+            <h2 class="section__title" id="tsx001b-ref-heading" data-i18n="TSX001B_SECTION_REFERENCE">Tỷ giá tham chiếu</h2>
+
+            <div class="table-scroll">
+                <table>
+                    <caption class="sr-only">Tỷ giá tham chiếu</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col" data-i18n="TSX001B_TABLE_PAIR">Cặp tiền tệ</th>
+                            <th scope="col" data-i18n="TSX001B_TABLE_MID">Tỷ giá trung tâm</th>
+                            <th scope="col" data-i18n="TSX001B_TABLE_ASOF">Hiệu lực từ</th>
+                            <th scope="col" data-i18n="TSX001B_TABLE_QUALITY">Chất lượng nguồn</th>
+                            <th scope="col" data-i18n="TSX001B_TABLE_SOURCE">Nguồn</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- ⚠ ĐÚNG 1 dòng — không có bid/ask/spread, không có cặp khác -->
+                        <tr>
+                            <th scope="row">USD/VND</th>
+                            <td>25.420</td>
+                            <td>2026-07-15</td>
+                            <td>official-ref</td>
+                            <td class="source-cell">NHNN công bố tỷ giá trung tâm hàng ngày</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="warn" role="status" data-i18n="TSX001B_WARN_NO_SERIES">Chưa có bảng tỷ giá theo ngày trên backend, nên màn này chỉ dùng 1 tỷ giá tại thời điểm gần nhất.</p>
+        </section>
+    </main>
+
+    <!-- ===== Z-ACTION ===== -->
+    <footer class="z-action">
+        <p class="hint">
+            <span data-i18n="TSX001B_ACTION_DISABLED">Chưa hỗ trợ đặt tỷ giá — backend chưa có endpoint ghi tỷ giá theo ngày.</span>
+            <span class="mock-notice" data-i18n="TSX001B_MOCK_NOTICE">Dữ liệu mô phỏng theo contract backend (fixture).</span>
+        </p>
+        <!-- ⚠ Luôn disabled — không có endpoint ghi tỷ giá theo ngày (BR-TSX-022) -->
+        <button class="btn btn--primary" type="button" disabled data-i18n="TSX001B_ACTION_APPLY">Đặt tỷ giá vào workspace</button>
+    </footer>
+</div>
+</body>
+</html>

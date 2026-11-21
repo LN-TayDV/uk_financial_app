@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYS-106 — Chính sách hiển thị</title>
+    <!-- @screen SYS-106 | @pattern R-fin-L-10 Param/Settings + live preview | @density D2 | @anchor form | @domain SYS — System Configuration | @api GET/PUT /api/v1/sys/locale -->
+    <style>
+        :root {
+            --uk-app-primary: #2563eb;
+            --uk-app-primary-hover: #1d4ed8;
+            --uk-app-success: #16a34a;
+            --uk-app-error: #dc2626;
+            --uk-app-bg: #f8fafc;
+            --uk-app-card-bg: #ffffff;
+            --uk-app-border: #e2e8f0;
+            --uk-app-text: #1e293b;
+            --uk-app-text-light: #64748b;
+            --uk-app-radius: 8px;
+            --uk-app-radius-lg: 12px;
+            --uk-app-shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --uk-app-transition: 150ms ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--uk-app-bg);
+            color: var(--uk-app-text);
+            font-size: 14px;
+            min-height: 100vh;
+        }
+
+        /* ===== Z-CMD ===== */
+        .z-cmd {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            background: var(--uk-app-card-bg);
+            border-bottom: 1px solid var(--uk-app-border);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .z-cmd__title { font-size: 22px; font-weight: 700; }
+        .z-cmd__subtitle { font-size: 13px; color: var(--uk-app-text-light); margin-top: 2px; }
+
+        /* ===== Z-WORK ===== */
+        .z-work {
+            padding: 24px;
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .section {
+            background: var(--uk-app-card-bg);
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-lg);
+            padding: 24px;
+        }
+
+        .section__title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--uk-app-border);
+        }
+
+        .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+        .field { display: flex; flex-direction: column; gap: 6px; }
+        .label { font-size: 13px; font-weight: 500; color: var(--uk-app-text-light); }
+
+        .input {
+            width: 100%;
+            padding: 9px 12px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius);
+            font-size: 14px;
+            font-family: inherit;
+            color: var(--uk-app-text);
+            background: var(--uk-app-card-bg);
+        }
+
+        .input:focus { outline: none; border-color: var(--uk-app-primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
+        .input:disabled { background: var(--uk-app-bg); cursor: not-allowed; }
+        .input--code { max-width: 160px; text-transform: uppercase; }
+
+        .check { display: flex; align-items: center; gap: 8px; margin-top: 16px; font-size: 13px; }
+        .check input { width: 16px; height: 16px; accent-color: var(--uk-app-primary); }
+
+        /* ===== Definition list (read-only ở MVP) ===== */
+        .deflist { display: flex; flex-direction: column; gap: 10px; }
+        .deflist__row { display: grid; grid-template-columns: 220px 1fr; gap: 12px; align-items: baseline; }
+        .deflist__row dt { font-size: 13px; color: var(--uk-app-text-light); font-weight: 500; }
+
+        .lock-tag {
+            display: inline-block;
+            margin-left: 8px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: 600;
+            background: rgba(100, 116, 139, 0.14);
+            color: var(--uk-app-text-light);
+        }
+
+        .deflist__row dd { margin: 0; font-size: 14px; font-weight: 600; }
+
+        /* ===== Z-AUX: live preview ===== */
+        .preview {
+            background: linear-gradient(135deg, #eff6ff, #f8fafc);
+            border: 1px solid #bfdbfe;
+        }
+
+        .preview__row {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 12px;
+            align-items: baseline;
+            padding: 8px 0;
+            border-bottom: 1px dashed #bfdbfe;
+        }
+
+        .preview__row:last-child { border-bottom: none; }
+        .preview__row dt { font-size: 13px; color: var(--uk-app-text-light); }
+        .preview__row dd { margin: 0; font-size: 20px; font-weight: 700; color: var(--uk-app-primary-hover); }
+
+        /* ===== Z-ACTION ===== */
+        .z-action {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 24px;
+            background: var(--uk-app-card-bg);
+            border-top: 1px solid var(--uk-app-border);
+            position: sticky;
+            bottom: 0;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .action-hint { font-size: 13px; color: var(--uk-app-text-light); }
+
+        /* ===== Buttons ===== */
+        .actions { display: flex; align-items: center; gap: 12px; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: var(--uk-app-radius);
+            font-weight: 500;
+            font-size: 14px;
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            transition: all var(--uk-app-transition);
+            white-space: nowrap;
+        }
+
+        .btn--outline { background: transparent; border: 1px solid var(--uk-app-border); color: var(--uk-app-text); }
+        .btn--outline:hover { background: var(--uk-app-bg); border-color: var(--uk-app-text-light); }
+        .btn--primary { background: var(--uk-app-primary); color: #fff; }
+        .btn--primary:hover { background: var(--uk-app-primary-hover); }
+        .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        /* ===== Feedback ===== */
+        .toast {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            z-index: 100;
+            padding: 12px 20px;
+            border-radius: var(--uk-app-radius);
+            font-weight: 500;
+            background: var(--uk-app-success);
+            color: #fff;
+            box-shadow: var(--uk-app-shadow-lg);
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .toast__sub { font-size: 12px; font-weight: 400; opacity: 0.9; }
+        .form-error { display: block; margin: 12px 0 0; font-size: 13px; color: var(--uk-app-error); }
+
+        @media (max-width: 768px) {
+            .z-cmd { flex-direction: column; align-items: flex-start; }
+            .actions { width: 100%; justify-content: flex-end; }
+            .z-work { padding: 16px; }
+            .section { padding: 16px; }
+            .grid { grid-template-columns: 1fr; }
+            .deflist__row, .preview__row { grid-template-columns: 1fr; }
+            .z-action { flex-direction: column; align-items: stretch; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== Z-CMD ===== -->
+    <header class="z-cmd">
+        <div>
+            <h1 class="z-cmd__title">Chính sách hiển thị</h1>
+            <p class="z-cmd__subtitle">Định dạng ngày, số và tiền tệ dùng trên toàn hệ thống</p>
+        </div>
+        <div class="actions">
+            <button class="btn btn--outline" type="button">Hủy</button>
+            <button class="btn btn--primary" type="button">Lưu</button>
+        </div>
+    </header>
+
+    <!-- ===== Z-WORK ===== -->
+    <main class="z-work">
+        <!-- Section 1: locale identity (read-only ở MVP) -->
+        <section class="section">
+            <h2 class="section__title">Định danh địa phương</h2>
+            <dl class="deflist">
+                <div class="deflist__row">
+                    <dt>Mã địa phương <span class="lock-tag">Khoá ở MVP</span></dt>
+                    <dd>vi-VN</dd>
+                </div>
+                <div class="deflist__row">
+                    <dt>Ngôn ngữ <span class="lock-tag">Khoá ở MVP</span></dt>
+                    <dd>Tiếng Việt</dd>
+                </div>
+                <div class="deflist__row">
+                    <dt>Định dạng ngày <span class="lock-tag">Khoá ở MVP</span></dt>
+                    <dd>dd/MM/yyyy</dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- Section 2: number format -->
+        <section class="section">
+            <h2 class="section__title">Định dạng số</h2>
+
+            <div class="field">
+                <label class="label" for="number-format">Mẫu định dạng số</label>
+                <input class="input" id="number-format" type="text" value="#.###">
+            </div>
+
+            <div class="grid" style="margin-top: 16px;">
+                <div class="field">
+                    <label class="label" for="thousands">Dấu phân nghìn</label>
+                    <select class="input" id="thousands">
+                        <option value="." selected>.</option>
+                        <option value=",">,</option>
+                        <option value=" ">space</option>
+                        <option value="'">'</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label class="label" for="decimal">Dấu thập phân</label>
+                    <select class="input" id="decimal">
+                        <option value="," selected>,</option>
+                        <option value=".">.</option>
+                    </select>
+                </div>
+            </div>
+
+            <label class="check">
+                <input type="checkbox">
+                <span>Hiển thị phần thập phân</span>
+            </label>
+
+            <!-- Biến thể lỗi (BR-SYS106-04 — 2 dấu phân cách bằng nhau): -->
+            <!-- <p class="form-error">Dấu thập phân và dấu phân nghìn phải khác nhau.</p> -->
+        </section>
+
+        <!-- Section 3: currency -->
+        <section class="section">
+            <h2 class="section__title">Định dạng tiền tệ</h2>
+            <div class="grid">
+                <div class="field">
+                    <label class="label" for="symbol">Ký hiệu tiền tệ</label>
+                    <input class="input" id="symbol" type="text" value="₫">
+                </div>
+                <div class="field">
+                    <label class="label" for="code">Mã tiền tệ (ISO 4217)</label>
+                    <input class="input input--code" id="code" type="text" maxlength="3" value="VND">
+                </div>
+            </div>
+        </section>
+
+        <!-- Z-AUX: live preview -->
+        <section class="section preview" aria-labelledby="preview-heading">
+            <h2 id="preview-heading" class="section__title">Xem trước</h2>
+            <dl>
+                <div class="preview__row">
+                    <dt>Ví dụ số</dt>
+                    <dd>1.234.568</dd>
+                </div>
+                <div class="preview__row">
+                    <dt>Ví dụ ngày</dt>
+                    <dd>20/10/2026</dd>
+                </div>
+                <div class="preview__row">
+                    <dt>Ví dụ tiền tệ</dt>
+                    <dd>₫ 1.234.568</dd>
+                </div>
+            </dl>
+        </section>
+    </main>
+
+    <!-- ===== Z-ACTION ===== -->
+    <footer class="z-action">
+        <p class="action-hint">Định dạng áp dụng cho mọi báo cáo, bảng và file xuất.</p>
+        <div class="actions">
+            <button class="btn btn--outline" type="button">Hủy</button>
+            <button class="btn btn--primary" type="button">Lưu</button>
+        </div>
+    </footer>
+
+    <!-- ===== Z-AUX: toast SAVED (hiển thị khi state = SAVED) ===== -->
+    <!--
+    <div class="toast">
+        ✓ Đã lưu chính sách hiển thị
+        <span class="toast__sub">Các màn hình khác sẽ áp dụng định dạng mới.</span>
+    </div>
+    -->
+</body>
+</html>

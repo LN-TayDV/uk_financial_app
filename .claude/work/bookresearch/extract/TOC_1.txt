@@ -1,0 +1,641 @@
+Notes: Active Portfolio Management
+
+By Zhipeng Yan
+
+Active Portfolio Management
+By Richard C. Grinold and Ronald N. Kahn
+
+Part I
+Foundations......................................................................................................... 2
+Chapter 1 Introduction..................................................................................................... 2
+Chapter 2 Consensus Expected Returns: The CAPM ..................................................... 3
+Chapter 3 Risk ................................................................................................................. 3
+Chapter 4 Exceptional Return, Benchmarks, and Value Added...................................... 5
+Chapter 5 Residual Risk and Return: The Information Ratio ......................................... 6
+Chapter 6 The Fundamental Law of Active Management .............................................. 9
+Part II Expected Returns and Valuation....................................................................... 11
+Chapter 7 Expected Returns and the Arbitrage Pricing Theory .................................... 11
+Chapter 8 Valuation in Theory ...................................................................................... 13
+Chapter 9 Valuation in Practice..................................................................................... 13
+Part III Implementation ................................................................................................ 14
+Chapter 10
+Forecasting................................................................................................ 14
+Chapter 11
+Information Analysis ............................................................................... 16
+Chapter 12
+Portfolio Construction.............................................................................. 18
+Chapter 13
+Transactions Costs, Turnover, and Trading............................................. 22
+Chapter 14
+Performance Analysis .............................................................................. 24
+Chapter 15
+Benchmark Timing .................................................................................. 29
+Chapter 16
+Summary .................................................................................................. 30
+
+1
+
+Notes: Active Portfolio Management
+
+By Zhipeng Yan
+
+Active Portfolio Management
+By Richard C. Grinold and Ronald N. Kahn
+
+Part I
+
+Foundations
+
+Chapter 1
+
+Introduction
+
+I.
+A process for active investment management
+The process includes researching ideas, forecasting exceptional returns, constructing
+and implementing portfolios, and observing and refining their performance.
+II.
+Strategic overview
+1. Separating the risk forecasting problem from the return forecasting problem.
+2. Investors care about active risk and active return (relative to a benchmark).
+3. The relative perspective will focus us on the residual component of return: the
+return uncorrelated with the benchmark return.
+4. The information ratio is the ratio of the expected annual residual return to
+the annual volatility of the residual return. The information ratio defines the
+opportunities available to the active manager. The larger the information ratio, the
+larger the possibility for active management.
+5. Choosing investment opportunities depends on preferences. The preference
+point toward high residual return and low residual risk. We capture this in a
+mean/variance style through residual return minus a (quadratic) penalty on
+residual risk (a linear penalty on residual variance). We interpret this as “riskadjusted expected return” or “value added.”
+6. The highest value added achievable is proportional to the squared
+information ratio. The information ratio measures the active management
+opportunities, and the squared information ratio indicates our ability to add
+value.
+7. According to the fundamental law of active management, there are two sources of
+information ratio:
+IR = IC * BR
+- Information coefficient: a measure of our level of skill, our ability to forecast
+each asset’s residual return. It is the correlation between the forecasts and the
+eventual returns.
+- Breadth: the number of times per year that we can use our skill.
+8. Return, risk, benchmarks, preferences, and information ratios constitute the
+foundations of active portfolio management. But the practice of active
+management requires something more: expected return forecasts different from
+the consensus.
+9. Active management is forecasting. Forecasting takes raw signals of asset returns
+and turns them into refined forecasts. This is a first step in active management
+implementation. The basic insight is the rule of thumb
+ALPHA = VOLATILITY*IC*SCORE
+that allows us to relate a standardized (zero mean and unit standard deviation)
+
+2
+
+Notes: Active Portfolio Management
+
+By Zhipeng Yan
+
+score to a forecast of residual return (an alpha). The volatility is the residual
+volatility. IC is the correlation between the scores and the returns.
+
+Chapter 2
+
+Consensus Expected Returns: The CAPM
+
+1. The CAPM is about expected returns, not risk.
+2. There is a tendency for betas towards the mean.
+3. Forecasts of betas based on the fundamental attributes of the company, rather
+their returns over the past 60 or so months, turn out to be much better forecasts of
+future beta.
+4. Beta allows us to separate the excess returns of any portfolio into two
+uncorrelated components, a market return and a residual return. (no theory or
+assumption are needed to get this point)
+5. CAPM states that the expected residual return on all stocks and any portfolio is
+equal to zero. Expected excess returns will be proportional to the portfolio’s beta.
+6. Under CAPM, an individual whose portfolio differs from the market is playing a
+zero-sum game. The player has additional risk and no additional expected return.
+This logic leads to passive investing;, i.e., buy and hold the market portfolio.
+7. The ideas behind the CAPM help the active manager avoid the risk of market
+timing, and focus research on residual returns that have a consensus expectation
+of zero.
+8. The CAPM forecasts of expected return will be as good as the forecasts of beta.
+
+Chapter 3
+
+Risk
+
+I.
+Introduction
+1. Risk is standard deviation of return. The cost of risk is proportional to
+variance.
+2. Investors care more about active and residual risk than total risk.
+3. Active risk depends primarily on the size of the active position and not the size of
+the benchmark position.
+II.
+Defining risk
+1. Variance will add across time if the returns in one interval are uncorrelated with
+the returns in other intervals of time. The autocorrelation is close to zero for most
+asset classes. Thus, variances will grow with the length of the forecast horizon
+and the risk will grow with the square root of the forecast horizon.
+2. Active risk = Std (active return) = Std(rP – rB)
+3. Residual risk of portfolio P relative to portfolio B is defined by
+
+ω P = σ P2 − β P2σ B2
+Cov(rP , rB )
+Where, β P =
+Var (rB )
+
+3
+
+Notes: Active Portfolio Management
+
+By Zhipeng Yan
+
+4. The cost of risk equates risk to an equivalent loss in expected return. This cost
+will be associated with either active or residual risk.
+III.
+Structural Risk Models
+rn (t , t + 1) = ∑ β n ,k (t ) • f k (t , t + 1) + u n (t )
+k
+
+Where, r is excess return. Beta is the exposure of asset n to factor k. it is known at
+time t.
+IV.
+Choosing the factors
+1. All factors must be a priori factors. That is, even though the factor returns are
+uncertain, the factor exposures must be known a priori, i.e., at the beginning of
+the period. Three types of actors:
+2. Reponses to external influence: macro-factors.
+They suffer from two defects:
+- The response coefficient has to be estimated through a regression analysis or
+some similar technique. Æ Error in variables problem.
+- The estimate is based on behavior over a past period of approximately five years.
+It may not be an accurate description of the current situation. Æ These response
+coefficients can be nonstationary.
+3. Cross-sectional comparisons
+These factors compare attributes of the stocks with no link to the remainder of the
+economy. These cross-sectional attributes can themselves be classified in two groups:
+fundamental and market.
+- Fundamental attributes include ratios such as dividend yield and earnings yield,
+plus analysts’ forecasts of future earnings per share.
+- Market attributes include volatility over a past period, momentum, option
+implied volatility, share turnover, etc.
+4. Statistical factors
+- principal component analysis, maximum likelihood analysis, expectations
+maximization analysis, using returns data only;
+- We usually avoid statistical factors, because they are very difficult to interpret,
+and because the statistical estimation procedure is prone to discovering spurious
+correlation. These models also cannot capture factors whose exposures change
+over time.
+5. Three criteria: incisive, intuitive and interesting.
+- Incisive factors distinguish returns.
+- Intuitive factors relate to interpretable and recognizable dimensions of the market.
+- Interesting factors explain some part of performance.
+6. Typical factors:
+- Industries
+- Risk indices: measure the differing behavior of stocks across other, nonindustry dimensions, such as, volatility, momentum, size, liquidity, growth,
+value, earnings volatility and financial leverage.
+- Each broad index can have several descriptors. E.g. volatility measures might
+include recent daily return volatility, option implied volatility, recent price range,
+and beta. Though typically correlated, each descriptor captures one aspect of the
+4
+
+Notes: Active Portfolio Management
+
+By Zhipeng Yan
+
+risk index. We construct risk index exposures by weighting exposures of the
+descriptors within the risk index.
+7. Quantify exposures to descriptors and risk indices – standardize exposures!
+
+Chapter 4
+Exceptional Return, Benchmarks, and
+Value Added
+I.
+Introduction
+1. Exceptional expected return is the difference between our forecasts and the
+consensus.
+2. Benchmark portfolios are a standard for the active manager.
+3. Active management value added is expected exceptional return less a penalty
+for active variance.
+4. Management of total risk and return is distinct from management of active
+risk and return.
+5. Benchmark timing decisions are distinct from stock selection decisions.
+II.
+Terminology
+1. Beta is the beta between portfolio and benchmark.
+2. Active position is the difference between the portfolio holdings and the
+benchmark holdings.
+hPA = hP - hB
+3. Active variance:
+T
+AVarP2 = hPA
+• V • hPA = σ P2 + σ B2 − 2 • σ P , B = β P2σ B2 + Var (residualrisk )
+III.
+Components of Expected return (Rn is the total return on asset n)
+E(R n ) = 1 + i F + β n • μ B + β n • Δf B + α n --------------------------------------- (4.1)
+- Time premium, iF Æ the compensation for time.
+- Risk premium: beta*μ, where μ is expected excess return on the benchmark,
+usually a very long-run average (50 years).
+- Exceptional benchmark return: beta*∆fB, ∆fB is your measure of that difference
+between the expected excess return on the benchmark in the near future and the
+long-run expected excess return.
+- Alpha: expected residual return.
+- Exceptional expected return: beta*∆fB + alpha: the first term measures
+benchmark timing; the second component measures stock selection.
+IV.
+Management of total risk and return
+1. Active management starts when the manager’s forecasts differ from the
+consensus.
+2. The forecast of expected excess return for portfolio p can be expressed as:
+f P = β P • f B + α P ---------------------------------------- Same as (4.1)
+
+5
+
+Notes: Active Portfolio Management
+
+By Zhipeng Yan
+
+Where, fB is the forecast of expected excess return for the benchmark. These
+forecasts will differ from consensus forecasts to the extent that fB differs from the
+consensus estimate μ B , and alpha differs from zero.
+3. The total return – total risk tradeoff (too aggressive)
+U ( P ) = f P − λT • σ P2 , where f is the expected excess return and the second term is
+a penalty for risk. λ measures aversion to total risk.
+
+λT =
+
+μB
+2 • σ B2
+
+fB
+Δf
+= 1 + B = 1+ active beta( β PA ), which is the ratio of our
+2
+μB
+2 • λT • σ B
+forecast for benchmark exceptional return to the consensus expected excess return
+on the benchmark Æ we will argue that this expected utility criterion will lead
+to portfolios that are typically too aggressive for institutional investment
+managers.
+
+βP =
+
+V.
+Focus on value added
+1. Expected utility objective Æ high residual risks. The root cause is our
+evenhanded treatment of benchmark and active risk. However, managers are
+much more adverse to the risk of deviation from the benchmark than they are
+adverse to the risk of the benchmark.
+2. A new objective that splits risk and return into three parts:
+- Intrinsic, f B − λT • σ B2 . This component arises from the risk and return of the
+benchmark. It is not under the manager’s control. λ is aversion to total risk.
+2
+- Timing, β PA • Δf B − λ BT • β PA • σ B2 . This is the contribution from timing the
+benchmark. It is governed by the manager’s active beta. Risk aversion λBT to the
+risk caused by benchmark timing.
+- Residual, α P − λ R • ω P2 . This is due to the manager’s residual position. Here we
+have an aversion to the residual risk.
+- The last two parts of the objective measure the manager’s ability to add value:
+2
+VA = ( β PA • Δf B − λ BT • β PA • σ B2 ) + ( α P − λ R • ω P2 ) ------------- (4.15)
+- The value added is a risk-adjusted expected return that ignores any
+contribution of the benchmark to risk and expected return.
+- The new objective function splits the value added into value added by benchmark
+timing and value added by stock selection.
+
+Chapter 5
+Residual Risk and Return: The
+Information Ratio
+I. Introduction: The information ratio measures achievement ex-post and connotes
+opportunity ex-ante. Here, we are concerned about the trade off between residual
+risk and alpha. When portfolio beta is equal to one, residual risk and active risk
+coincide.
+6
+
+Notes: Active Portfolio Management
+
+By Zhipeng Yan
+
+II.
+The definition of Alpha
+1. Look-forward (ex-ante), alpha is a forecast of residual return. Looking
+backward (ex-post), alpha is the average of the realized residual returns.
+
+2. rP (t ) = α P + β P • rB (t ) + ε P (t ) ------------------------------ (5.1)
+Where, r’s are excess returns. The estimates of alpha and beta obtained from the
+regression are the realized or historical alpha and beta. The residual returns for
+portfolio P are:
+θ P (t ) = α P + ε P (t ) , where alpha is the average residual return and ε(t) is the mean zero
+random component of residual return.
+3. Looking forward, alpha is a forecast of residual return. Æ α n = E (θ n )
+4. Alpha has the portfolio property since both residual returns and expectations
+have the portfolio property.
+α P = hP (1) • α 1 + hP (2) • α 2
+5. By definition the benchmark portfolio will always have a residual return
+equal to zero; i.e. θB = 0 with certainty. The alpha of the benchmark portfolio
+must be zero. Risk-free portfolio also has a zero residual return; so the alpha for
+cash is always equal to zero. Thus, any portfolio made up of mixture of the
+benchmark and cash will have a zero alpha.
+III.
+Ex-post information ratio: A measure of achievement
+1. An information ratio is a ratio of (annualized) residual return to (annualized)
+residual risk.
+2. A realized information ratio can (and frequently will) be negative.
+3. The ex-post information ratio is related to the t-statistic one obtains for the
+alpha in the regression (equation 5.1). If the data in the regression cover Y years,
+then the information ratio is approximately the alpha’s t-statistic divided by the
+square root of Y.
+IV.
+Ex-ante information ratio: A measure of opportunity
+1. The information ratio is the expected level of annual residual return per unit of
+annual residual risk. The more precise definition of the information ratio is the
+highest ratio of residual risk to residual standard deviation that the manager
+can obtain.
+2. Reasonable levels of ex-ante information ratios run from 0.5 to 1.0
+3. Given alpha and portfolio residual risk, ω, the information ratio for portfolio P is:
+α
+IRP = P , ---------------------- (5.5)
+ωP
+4. Our personal “information ratio’ is maximum information ratio that we can
+attain over all portfolios:
+IR = Max { IRP | P}
+
+7
+
+Notes: Active Portfolio Management
+
+By Zhipeng Yan
+
+5. The information ratio is independent of the manager’s level of
+aggressiveness. But it does depend on the time horizon. Æ Information ratio
+increase with the square root of time.
+The Residual Frontier: The Manager’s Opportunity Set Æ the alpha versus
+residual risk (omega) tradeoffs. The residual frontier will describe the
+opportunities available to the active manager. The ex-ante information ratio
+determines the manager’s residual frontier.
+
+V.
+
+VI.
+The active management objective
+1. To Maximize the value added from residual return where value added is measured
+as:
+VA[ P] = α P − λR • ωP2 ------------------------(5.7) (ignoring benchmark timing here)
+Æ awards a credit for the expected residual return and a debit for residual risk.
+2. Value added is sometimes referred to as a certainty equivalent return.
+VII.
+
+Preferences meet opportunities: The information ratio describes the
+opportunities. The active manager should explore those opportunities and
+choose the portfolio that maximizes value added
+
+VIII. Aggressiveness, Opportunity, and residual risk aversion.
+1. Max 5.7, subject to 5.5 Æ the optimal level of residual risk must satisfy.
+IR
+-------------------------------- (5.9) Æ our desired level of residual risk will
+ω* =
+2λ
+increase with our opportunities and decrease with our residual risk aversion.
+2. It is possible to use 5.9 to determine a reasonable level of residual risk aversion.
+IR
+λ = * --------------------------------- (5.10)
+2ω
+IX.
+
+Value added: risk-adjusted residual return
+IR 2 ω * • IR
+=
+Æ ability of the
+1. Combine 5.5, 5.7 and 5.9 Æ VA* = VA[ω * ] =
+4λ R
+2
+manager to add value increases as the square of the information ratio and
+decreases as the manager becomes more risk averse.
+X.
+The beta = 1 frontier
+How do our residual risk/return choices look in the total risk/total return picture? The
+portfolios we will select (in the absence of any benchmark timing) will lie along the
+beta = 1 frontier
+XI.
+Forecast alphas directly
+1. One way to get alpha is to start with expected returns and then go through the
+procedure described in chapter 4.
+2. Forecast alpha directly.
+
+8
+
+Notes: Active Portfolio Management
+
+By Zhipeng Yan
+
+Step 1: sort the assets into five bins: strong buy, buy, hold, sell and strong sell. Assign
+them respective alphas of 2%, 1%, 0%, -1% and -2%
+Step 2: find the benchmark average alpha. If it is zero, quit.
+Step 3: Modify the alphas by subtracting the benchmark average times the stock’s
+beta from the original alpha.
+These alphas will be benchmark-neutral. In the absence of constraints they should
+lead the manager to hold a portfolio with a beta of 1. More and more elaborate
+variations on this theme. For example, we could classify stocks into economic sectors
+and then sort them into strong buy, buy, hold, sell and strong sell bins.
+3. This example Æ first, we need not forecast alphas with laser-lie precision. The
+accuracy of a successful forecaster of alphas is apt to be fairly low. Any
+procedure that keeps the process simple and moving in the correct direction will
+probably compensate for losses in accuracy in the second and third decimal
+points. Second, although it may be difficult to forecast alphas correctly, it is
+not difficult to forecast alphas directly.
+
+Chapter 6
+The Fundamental Law of Active
+Management
+I. The Fundament Law
+1. BR: the strategy’s breadth is defined as the number of independent forecasts of
+exceptional return we make per year and;
+2. IC: the manager’s information coefficient is measure of skill Æ the correlation
+of each forecast with the actual outcomes. We assume that IC is the same for all
+forecasts.
+3. The fundamental law – connects breadth and skill to the information ratio
+through the (approximately true) formula:
+IR = IC • BR -------------------------------------------------- (6.1)
+- The approximation ignores the benefits of reducing risk that our forecasts provide.
+For relatively low values of IC (below 0.1) this reduction in risk is extremely small.
+IR IC • BR
+4. By 5.9 and 6.1 Æ ω * =
+=
+2λ
+2λ
+- the desired level of aggressiveness will increase directly with the skill level and
+as the square root of the breadth. The breadth allows for diversification among the
+active bets so that overall level of aggressiveness, ω* can increase. The skill increases
+the possibility of success; thus, we are willing to incur more risk since the gains
+appear to be larger.
+IR 2 IC 2 • BR
+5. By 5.11 and 6.1 Æ VA* = VA[ω * ] =
+=
+Æ value added by a strategy
+4λ R
+4λR
+(the risk-adjusted return) will increase with the breadth and with the square
+of the skill level.
+
+9
+
+Notes: Active Portfolio Management
+
+By Zhipeng Yan
+
+6. The fundamental law is designed to give us insight into active management; it
+isn’t an operational tool.
+7. A manager needs to know the tradeoffs between increasing the breadth of the
+strategy, - by either covering more stocks or shortening the time horizons of the
+forecasts – and improving skill, IC.
+II. Additivity - The fundamental law is additive in the square information ratio.
+
+IR 2 = BR1 • IC12 + BR2 • IC22
+-
+
+Can be applied to two different asset categories.
+Can be applied to one asset category + market timing
+We can carry this notion to an international portfolio. The active return of an
+international portfolio comes from three main sources: active currency positions,
+active allocations across countries, and active allocations within country markets.
+The additivity holds across managers. In this case we have to assume that the
+allocation across the managers is the optimal.
+The law’s use in scaling alphas; i.e., making sure that forecasts of exceptional
+stock return are consistent with the manger’s information ratio.
+
+III. Assumptions.
+1. The forecasts should be independent. Æ Forecast #2 should not be based on a
+source of information that is correlated with the sources for forecast #1.
+- In a situation where analysts provide recommendations on a firm-by-firm basis it
+is possible to check the level of dependence among these forecasts by first
+quantifying the recommendations and then regressing them against attributes of
+the firms.
+- Analysts may like all the firms in a particular industry: their stock picks are
+actually a single industry be.
+- All recommended stocks may have a high earnings yield: the analysts have made
+a single bet on earnings to price ratios.
+- The same masking of dependence can occur over time. If you reassess your
+industry bets on the basis of new information each year, while rebalancing your
+portfolios monthly, you shouldn’t think that you make 12 industry bets per year:
+you just make the same bet 12 times.
+- Suppose two sources of in have the same level of skill IC. If γ is the correlation
+between the two information sources, then the skill level of the combined sources,
+IC (com), will be:
+2
+IC (com) = IC •
+(1 + γ )
+2. The law is based on the assumption that each of the BR active bets has the
+same level of skill - In fact, the manager will have greater skills in one area than
+another.
+3. The strongest assumption behind the law is that the manager will accurately
+gauge the value of his information and build portfolios that use that
+information in an optimal way.
+
+10
+
+Notes: Active Portfolio Management
+
+By Zhipeng Yan
+
+IV. Tests:
+1. It is desirable to have some faith in the law’s ability to make reasonable
+predictions. When we impose institutional constraints limiting short sales, the
+realized information ratios drop slightly.
+V. You must play often and play well to win at the investment management game.
+
+Part II
+
+Expected Returns and Valuation
+
+Chapter 7
+Expected Returns and the Arbitrage
+Pricing Theory
+I.
+Introduction
+1. The APT is a model of expected returns.
+- The flexibility of the APT makes it inappropriate as a model for consensus
+expected returns, but an appropriate model for a manager’s expected returns.
+- The APT is a source of information to the active manager. It should be flexible. If
+all active managers share the same information it would be worthless.
+2. We need to define a qualified model and find the correct set of factor forecasts.
+II.
+The easy part: finding a qualified model
+1. Among any group of N stocks there will be an efficient frontier for portfolios made
+up out of the N risky stocks. Portfolio Q (tangent portfolio) has the highest reward
+to risk ratio (Sharpe ratio).
+2. A factor model s qualified, if and only if portfolio Q is diversified with respect to
+that factor model. Diversified with respect to the factor model means that portfolio
+Q has minimum risk among all portfolios with the same factor exposures as portfolio
+Q.
+3. A frontier portfolio like Q should be highly diversified in the conventional sense of
+the world. Portfolio Q will contain all of the stocks, with no exceptionally large
+holdings. We want portfolio Q to be diversified with respect to the multiple-factor
+model.
+4. The BARRA model was constructed to help portfolio managers control risk, not
+to explain expected returns.
+- However, it does attempt to capture those aspects of the market that cause some
+groups of stocks to behave differently than others.
+- Well over 99% of the variance of highly diversified portfolios is captured by
+the factor component.
+5. Any factor model that is good at explaining the returns of a diversified portfolio
+should be (nearly) qualified as an APT model.
+- The exact specification of the factor model may not be important in qualifying a
+model. What is important is that the model contains sufficient factors to capture
+movement in the important dimensions.
+III.
+
+The Hard Part: Factor Forecasts
+11
+
+Notes: Active Portfolio Management
+
+By Zhipeng Yan
+
+1. The simplest approach to forecasting factor returns is to calculate a history of factor
+returns and take their average. Æ We are implicitly assuming an element of
+stationarity in the market. The APT does not provide any guarantees here. However,
+there is hope. One of the non-APT reasons to focus on factors is the knowledge that
+the factor relationship is stable than the stock relationship.
+2. Most structure can be helpful in developing good forecasts. APT models can either
+be purely statistical or structural. The factors have some meaning in the structural
+model; they don’t in a purely statistical model.
+3. Factor forecasts are easier if there is some explicit link between the factors and our
+intuition. Æ suggests an opportunistic approach to building an APT model.
+4. We should take advantage of our conclusion that we can easily build qualified APT
+models. We should use factors that we have some ability to forecast.
+5. Factor forecasts are difficult. Structure should help.
+IV.
+Applications: structural vs. statistical.
+1. Structural model 1: given exposures, estimate factor returns: The BARRA model
+takes the factor exposures as given based on current characteristics of the stocks, such
+as their earnings yield and relative size. The factor returns are estimates.
+2. Structural model 2: given factor returns, estimate exposure: e.g. take the factor
+returns as the return on the value-weighted NYSE, gold, a government bond index,
+and a basket of foreign currencies. Set the exposure of each stock to the NYSE equal
+to 1. For the other factors, determine the past exposure of the stock to the factor
+returns by regressing the difference between the stock return and the NYSE return on
+the returns of the other factors.
+3. Structural model 3: combine structural models 1 and 2: start with some primitive
+factor definitions, estimate the stock’s factor exposure as in structural model 2, then
+attribute returns to the factors as in structural model 1.
+4. Statistical model 1: principal components analysis:
+- Look at 50 stocks over 200 months. Calculate the 50 by 50 matrix of realized
+covariance between these stocks over the 200 months.
+- Do a principal component analysis of the covariance matrix.
+- Typically, one will find that the first 20 components will explain 90% or more of
+the risk. Call these 20 principal component returns the factors.
+- The analysis will tell us the exposures of the 50 stocks to the factors and give us
+the returns on those factors over the 200 months.
+- The factor returns will be uncorrelated.
+- We can determine the exposures to the factors of stocks not included in the
+original group by regressing the returns of the new stocks on the returns to the
+factors.
+5. Statistical model 2: maximum likelihood factor analysis:
+- Look at 500 stocks over 60 months and 10 factors. Æ have 500*60 = 30000
+returns. There would be 500*10 = 5000 exposures to estimate and 60*10 = 600
+factor returns to estimate.
+
+12
+
+

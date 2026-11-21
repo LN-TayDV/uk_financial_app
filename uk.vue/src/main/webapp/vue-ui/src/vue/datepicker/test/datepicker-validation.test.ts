@@ -1,0 +1,85 @@
+import assert from 'node:assert/strict';
+import {describe, it} from 'node:test';
+
+import type {DatePickerFormatConfig} from '../datepicker-config';
+import type {DatepickerValidationContext} from '../datepicker-validation';
+import {validateMinMax} from '../datepicker-validation';
+import {installNtsUkResourceMock} from '../../../test/test-harness';
+
+const baseFormats: DatePickerFormatConfig = {
+    dateFormat: 'DD/MM/YYYY',
+    valueFormat: 'YYYY/MM/DD',
+    isoFormat: 'DD/MM/YYYY',
+    hasDayOfWeek: false,
+    dayOfWeekFormat: '',
+    dayOfWeekInputClass: '',
+    fiscalYear: false,
+    yearMonthPicker: false,
+    yearOnlyPicker: false,
+};
+
+const baseCtx: DatepickerValidationContext = {
+    name: 'Ngày',
+    required: false,
+    valueType: 'date',
+    acceptJapaneseCalendar: false,
+    formats: baseFormats,
+};
+
+function mockInput(startDate?: string, endDate?: string): any {
+    const data: Record<string, string> = {};
+    if (startDate) {
+        data.startDate = startDate;
+    }
+    if (endDate) {
+        data.endDate = endDate;
+    }
+    return {
+        data: (key: string) => data[key],
+    };
+}
+
+describe('validateMinMax', () => {
+    it('trọng khoảng — true, không setError', () => {
+        installNtsUkResourceMock();
+        const errors: any[] = [];
+        const ok = validateMinMax(
+            mockInput('2024/01/01', '2024/12/31'),
+            '2024/06/15',
+            baseCtx,
+            'Ngày',
+            () => errors.push('err'),
+        );
+        assert.equal(ok, true);
+        assert.equal(errors.length, 0);
+    });
+
+    it('ngoài max — false + setError (thông báo dd/MM/yyyy)', () => {
+        installNtsUkResourceMock();
+        const errors: any[] = [];
+        const ok = validateMinMax(
+            mockInput('2024/01/01', '2024/06/30'),
+            '2024/12/01',
+            baseCtx,
+            'Ngày',
+            (msg: any) => errors.push(msg),
+        );
+        assert.equal(ok, false);
+        assert.equal(errors.length, 1);
+        assert.equal(errors[0]?.messageId, 'MsgB_18');
+        assert.deepEqual(errors[0]?.messageParams, ['Ngày', '01/01/2024', '30/06/2024']);
+    });
+
+    it('rỗng — bỏ qua min/max', () => {
+        const errors: any[] = [];
+        const ok = validateMinMax(
+            mockInput('2024/01/01', '2024/12/31'),
+            '',
+            baseCtx,
+            'Ngày',
+            () => errors.push('err'),
+        );
+        assert.equal(ok, true);
+        assert.equal(errors.length, 0);
+    });
+});

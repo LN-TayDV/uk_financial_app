@@ -1,0 +1,201 @@
+{
+  "metadata": {
+    "title": "STEP 1 — All Numeric Computation Parameters",
+    "created": "2026-10-06",
+    "consolidated_from": "step1_registry_data.json, reference_data_damodaran.json, ITERATION_6/7/8_REVIEW.md",
+    "purpose": "Single source of truth for all numeric constants used in financial calculations"
+  },
+
+  "rate_parameters": {
+    "WACC_domain": {
+      "risk_free_rate": {
+        "value": 0.039,
+        "unit": "decimal",
+        "label": "Rf",
+        "source": "capstru.xlsx!Inputs!B37 (Damodaran US T-bond 10Y)"
+      },
+      "equity_risk_premium": {
+        "value": 0.0661,
+        "unit": "decimal",
+        "label": "ERP",
+        "source": "capstru.xlsx!Inputs!B38 (Damodaran implied ERP)"
+      },
+      "country_risk_premium": {
+        "value": 0.0181,
+        "unit": "decimal",
+        "label": "CRP",
+        "source": "capstru.xlsx!Inputs!B39 (country default spread, US baseline)"
+      },
+      "cost_of_debt_spreads": {
+        "synthetic_rating_table": {
+          "type_1_large_mfg": {
+            "description": "Large manufacturing/industrial firms",
+            "bands": [
+              {"rating": "AAA", "icr_min": 892.6, "icr_max": 999999, "spread_bps": 40},
+              {"rating": "AA",  "icr_min":  4.8,  "icr_max": 892.6,  "spread_bps": 60},
+              {"rating": "A",   "icr_min":  3.4,  "icr_max": 4.8,     "spread_bps": 100},
+              {"rating": "BBB", "icr_min":  2.9,  "icr_max": 3.4,     "spread_bps": 140},
+              {"rating": "BB",  "icr_min":  2.1,  "icr_max": 2.9,     "spread_bps": 270},
+              {"rating": "B+",  "icr_min":  1.7,  "icr_max": 2.1,     "spread_bps": 390},
+              {"rating": "B",   "icr_min":  1.3,  "icr_max": 1.7,     "spread_bps": 540},
+              {"rating": "B-",  "icr_min":  1.1,  "icr_max": 1.3,     "spread_bps": 670},
+              {"rating": "CCC", "icr_min":  0.9,  "icr_max": 1.1,     "spread_bps": 850},
+              {"rating": "CC",  "icr_min":  0.7,  "icr_max": 0.9,     "spread_bps": 1000},
+              {"rating": "C",   "icr_min":  0.5,  "icr_max": 0.7,     "spread_bps": 1150},
+              {"rating": "D",   "icr_min": -99999, "icr_max": 0.5,    "spread_bps": 1200}
+            ]
+          },
+          "type_2_small_mfg": {
+            "description": "Small/risky manufacturing",
+            "bands": [
+              {"rating": "BBB", "icr_min": 7.4,  "icr_max": 999999, "spread_bps": 200},
+              {"rating": "BB",  "icr_min": 5.2,  "icr_max": 7.4,    "spread_bps": 350},
+              {"rating": "B+",  "icr_min": 3.6,  "icr_max": 5.2,    "spread_bps": 520},
+              {"rating": "B",   "icr_min": 2.8,  "icr_max": 3.6,    "spread_bps": 700},
+              {"rating": "B-",  "icr_min": 2.0,  "icr_max": 2.8,    "spread_bps": 900},
+              {"rating": "CCC", "icr_min": 1.5,  "icr_max": 2.0,    "spread_bps": 1150},
+              {"rating": "CC",  "icr_min": 1.2,  "icr_max": 1.5,    "spread_bps": 1350},
+              {"rating": "C",   "icr_min": 0.9,  "icr_max": 1.2,    "spread_bps": 1550},
+              {"rating": "D",   "icr_min": -99999, "icr_max": 0.9,   "spread_bps": 2000}
+            ]
+          },
+          "type_3_large_fin": {
+            "description": "Large financial institutions",
+            "bands": [
+              {"rating": "AA",  "icr_min": 22.0, "icr_max": 999999, "spread_bps": 50},
+              {"rating": "A",   "icr_min":  12.0, "icr_max": 22.0,  "spread_bps": 80},
+              {"rating": "BBB", "icr_min":   8.0, "icr_max": 12.0,  "spread_bps": 130},
+              {"rating": "BB",  "icr_min":   5.0, "icr_max":  8.0,  "spread_bps": 250},
+              {"rating": "B+",  "icr_min":   3.5, "icr_max":  5.0,  "spread_bps": 400},
+              {"rating": "B",   "icr_min":   2.5, "icr_max":  3.5,  "spread_bps": 600},
+              {"rating": "B-",  "icr_min":   1.8, "icr_max":  2.5,  "spread_bps": 800},
+              {"rating": "CCC", "icr_min":   1.2, "icr_max":  1.8,  "spread_bps": 1100},
+              {"rating": "CC",  "icr_min":   0.8, "icr_max":  1.2,  "spread_bps": 1400},
+              {"rating": "D",   "icr_min": -99999, "icr_max":  0.8, "spread_bps": 2000}
+            ]
+          },
+          "type_4_small_fin": {
+            "description": "Small financial institutions",
+            "bands": [
+              {"rating": "A",   "icr_min": 10.0, "icr_max": 999999, "spread_bps": 150},
+              {"rating": "BBB", "icr_min":  6.0, "icr_max": 10.0,  "spread_bps": 230},
+              {"rating": "BB",  "icr_min":  3.5, "icr_max":  6.0,  "spread_bps": 400},
+              {"rating": "B+",  "icr_min":  2.5, "icr_max":  3.5,  "spread_bps": 600},
+              {"rating": "B",   "icr_min":  1.8, "icr_max":  2.5,  "spread_bps": 800},
+              {"rating": "B-",  "icr_min":  1.3, "icr_max":  1.8,  "spread_bps": 1000},
+              {"rating": "CCC", "icr_min":  0.9, "icr_max":  1.3,  "spread_bps": 1350},
+              {"rating": "CC",  "icr_min":  0.5, "icr_max":  0.9,  "spread_bps": 1700},
+              {"rating": "D",   "icr_min": -99999, "icr_max":  0.5, "spread_bps": 2200}
+            ]
+          }
+        },
+        "source": "native/leverage.py (embedded constants from Damodaran)",
+        "lookup_method": "VLOOKUP(ICR, table, 3) → spread_bps / 10000 → decimal"
+      },
+      "industry_betas": {
+        "source": "reference_data_damodaran.json → inddata.xlsx",
+        "count": 96,
+        "note": "β_U (unlevered beta) by industry — used as starting point for Hamada re-levering"
+      }
+    },
+
+    "TAX_domain": {
+      "cit_standard": {
+        "value": 0.20,
+        "unit": "decimal",
+        "label": "CIT_RATE_STD",
+        "source": "VBHN_2015.pdf Điều 10 §1",
+        "note": "Effective 2016-01-01 (was 22% 2009-2015)"
+      },
+      "cit_sme": {
+        "value": 0.20,
+        "unit": "decimal",
+        "label": "CIT_RATE_SME",
+        "threshold": 20000000000,
+        "unit_vnd": "20 tỷ VND/year",
+        "source": "VBHN_2015.pdf Điều 10 §2"
+      },
+      "cit_incentive_10": {
+        "value": 0.10,
+        "unit": "decimal",
+        "label": "CIT_RATE_10",
+        "sectors": ["KKT", "KCNC", "công nghệ cao", "phần mềm", "năng lượng tái tạo"],
+        "duration_years": 15,
+        "source": "VBHN_2015.pdf Điều 13 §1"
+      },
+      "cit_incentive_15": {
+        "value": 0.15,
+        "unit": "decimal",
+        "label": "CIT_RATE_15",
+        "sectors": ["nông nghiệp tại địa bàn khó khăn"],
+        "source": "VBHN_2015.pdf Điều 13 §3a"
+      },
+      "cit_incentive_17": {
+        "value": 0.17,
+        "unit": "decimal",
+        "label": "CIT_RATE_17",
+        "sectors": ["địa bàn có ĐKT-XH khó khăn"],
+        "note": "Post-2016 rate (was 20% pre-2016)",
+        "source": "VBHN_2015.pdf Điều 13 §3"
+      },
+      "cit_resource": {
+        "value_range": [0.32, 0.50],
+        "unit": "decimal",
+        "label": "CIT_RATE_RESOURCE",
+        "sectors": ["tài nguyên", "dầu khí"],
+        "source": "VBHN_2015.pdf Điều 10 §3"
+      },
+      "tncn_securities_rate": {
+        "value": 0.001,
+        "unit": "decimal",
+        "label": "TNCN_RATE_SECURITIES",
+        "source": "TT 111/2013/TT-BTC Điều 11.b.2",
+        "note": "0.1% on gross sale proceeds, per transaction lot"
+      },
+      "vat_standard": {
+        "value": 0.10,
+        "unit": "decimal",
+        "label": "VAT_RATE",
+        "source": "Luật 26/2013/QH13"
+      },
+      "vat_threshold_cash": {
+        "value": 20000000,
+        "unit": "VND",
+        "label": "VAT_THRESHOLD_CASH",
+        "condition": "≥ 20 triệu VND/lần → phải thanh toán không dùng tiền mặt",
+        "source": "NĐ 91/2014/NĐ-CP Điều 2 §2"
+      },
+      "car_cost_cap": {
+        "value": 1600000000,
+        "unit": "VND",
+        "label": "CAR_COST_CAP",
+        "condition": "Ô tô con ≤9 chỗ: phần nguyên giá > 1.6 tỷ VND → không được khấu trừ VAT đầu vào, không được trừ khi tính TNDN",
+        "source": "NĐ 91/2014/NĐ-CP Điều 1 §5, Điều 2 §3"
+      },
+      "welfare_cap": {
+        "value": 1,
+        "unit": "month_of_avg_salary",
+        "label": "WELFARE_CAP",
+        "condition": "Chi phúc lợi NLĐ ≤ 1 tháng lương BQ thực tế/năm → được trừ TNDN",
+        "source": "NĐ 91/2014/NĐ-CP Điều 1 §4, Điều 3 §1"
+      },
+      "cit_advance_day": {
+        "value": 30,
+        "unit": "day_of_next_quarter",
+        "label": "CIT_ADVANCE_DAY",
+        "note": "Tạm nộp TNDN quý: chậm nhất ngày 30 quý tiếp theo",
+        "source": "NĐ 91/2014/NĐ-CP Điều 26 §6"
+      }
+    }
+  },
+
+  "damodaran_metadata": {
+    "workbook_count": 37,
+    "sheet_count": 223,
+    "total_formulas": 8235,
+    "semantic_formulas": 7185,
+    "resolution_rate": 0.873,
+    "extraction_date": "2026-10-05",
+    "conversion_method": "LibreOffice .xls → .xlsx → openpyxl"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "verificationId": "VP-WACC-001",
+  "formulaId": "FM-wacccalc-WACC-001",
+  "metricId": "MTX-RISK-006",
+  "description": "Pilot verification of WACC formula using inputs from Damodaran wacccalc.xls example (Facebook)",
+  "inputs": {
+    "weight_equity": 0.976,
+    "cost_equity": 0.1043,
+    "weight_debt": 0.024,
+    "cost_debt_after_tax": 0.021,
+    "weight_preferred": 0,
+    "cost_preferred": 0
+  },
+  "expectedOutput": 0.1023,
+  "actualOutput": 0.1023008,
+  "tolerance": 0.0001,
+  "verificationStatus": "PASS",
+  "notes": "Computed WACC matches expected value within tolerance. Uses the example from metric registry evidence for MTX-RISK-006 (WACC).",
+  "verificationDate": "2026-10-14T08:20:00Z",
+  "verifier": "Step-6 Pilot"
+}

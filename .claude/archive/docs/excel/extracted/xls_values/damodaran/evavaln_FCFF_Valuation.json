@@ -1,0 +1,218 @@
+{
+  "sheet": "FCFF Valuation",
+  "nrows": 66,
+  "ncols": 12,
+  "cells_count": 328,
+  "sample": [
+    [
+      "A1",
+      {
+        "v": "INPUTS FOR VALUATION",
+        "t": "text"
+      }
+    ],
+    [
+      "A2",
+      {
+        "v": "Current Inputs",
+        "t": "text"
+      }
+    ],
+    [
+      "A3",
+      {
+        "v": "Enter the current revenues of the firm =",
+        "t": "text"
+      }
+    ],
+    [
+      "D3",
+      {
+        "v": "12406.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A4",
+      {
+        "v": "Enter current capital invested in the firm =",
+        "t": "text"
+      }
+    ],
+    [
+      "D4",
+      {
+        "v": "20000.0",
+        "t": "number"
+      }
+    ],
+    [
+      "E4",
+      {
+        "v": " { As a naïve estimate, you can use BV of debt + BV of Equity)",
+        "t": "text"
+      }
+    ],
+    [
+      "A5",
+      {
+        "v": "Enter the current depreciation =",
+        "t": "text"
+      }
+    ],
+    [
+      "D5",
+      {
+        "v": "233.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A6",
+      {
+        "v": "Enter the current capital expenditures for the firm =",
+        "t": "text"
+      }
+    ],
+    [
+      "D6",
+      {
+        "v": "298.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A7",
+      {
+        "v": "Enter the change in Working Capital in last year =",
+        "t": "text"
+      }
+    ],
+    [
+      "D7",
+      {
+        "v": "115.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A8",
+      {
+        "v": "Enter the value of current debt outstanding =",
+        "t": "text"
+      }
+    ],
+    [
+      "A9",
+      {
+        "v": "Enter the number of shares outstanding =",
+        "t": "text"
+      }
+    ],
+    [
+      "D9",
+      {
+        "v": "1500.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A11",
+      {
+        "v": "High Growth Period",
+        "t": "text"
+      }
+    ],
+    [
+      "E11",
+      {
+        "v": "Your Inputs",
+        "t": "text"
+      }
+    ],
+    [
+      "A12",
+      {
+        "v": "Enter the growth rate in revenues for the next 5 years =",
+        "t": "text"
+      }
+    ],
+    [
+      "E12",
+      {
+        "v": "0.25",
+        "t": "number"
+      }
+    ],
+    [
+      "A13",
+      {
+        "v": "What will all operating expenses be as a % of revenues in the fifth year?",
+        "t": "text"
+      }
+    ],
+    [
+      "E13",
+      {
+        "v": "0.7",
+        "t": "number"
+      }
+    ],
+    [
+      "F13",
+      {
+        "v": "(Operating expenses include depreciation: This is equal to (1-Pre-tax Operating Margin))",
+        "t": "text"
+      }
+    ],
+    [
+      "A14",
+      {
+        "v": "How much debt do you plan to use in financing investments?",
+        "t": "text"
+      }
+    ],
+    [
+      "A15",
+      {
+        "v": "Enter the growth rate in capital expenditures & depreciation",
+        "t": "text"
+      }
+    ],
+    [
+      "E15",
+      {
+        "v": "0.25",
+        "t": "number"
+      }
+    ],
+    [
+      "A16",
+      {
+        "v": "Enter working capital as a percent of revenues",
+        "t": "text"
+      }
+    ],
+    [
+      "E16",
+      {
+        "v": "0.075",
+        "t": "number"
+      }
+    ],
+    [
+      "A17",
+      {
+        "v": "Enter the tax rate that you have on corporate income",
+        "t": "text"
+      }
+    ],
+    [
+      "E17",
+      {
+        "v": "0.36",
+        "t": "number"
+      }
+    ]
+  ]
+}

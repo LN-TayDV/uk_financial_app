@@ -1,0 +1,4197 @@
+{
+  "file": "ddm2st.xls",
+  "type": "xls",
+  "sheets": [
+    {
+      "name": "ddm2st.xls",
+      "max_row": 132,
+      "max_col": 12,
+      "cells": [
+        {
+          "addr": "B1",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Two-Stage Dividend Discount Model"
+        },
+        {
+          "addr": "C1",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D1",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E1",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F1",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G1",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "H1",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "I1",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B2",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C2",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D2",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E2",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F2",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G2",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "H2",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "I2",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B3",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "This model is designed to value the equity in a firm, with two stages of growth, an initial"
+        },
+        {
+          "addr": "C3",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D3",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E3",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F3",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G3",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "H3",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "I3",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B4",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "period of higher growth and a subsequent period of stable growth."
+        },
+        {
+          "addr": "C4",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D4",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E4",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F4",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G4",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "H4",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "I4",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B6",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Assumptions"
+        },
+        {
+          "addr": "B7",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "1. The firm is expected to grow at a higher growth rate in the first period."
+        },
+        {
+          "addr": "B8",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "2. The growth rate will drop at the end of the first period to the stable growth rate."
+        },
+        {
+          "addr": "B9",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "3. The dividend payout ratio is consistent with the expected growth rate."
+        },
+        {
+          "addr": "B11",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "The user has to define the following inputs:"
+        },
+        {
+          "addr": "B12",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "1. Length of high growth period"
+        },
+        {
+          "addr": "B13",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "2. Expected growth rate in earnings during the high growth period."
+        },
+        {
+          "addr": "B14",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "3. Dividend payout ratio during the high growth period."
+        },
+        {
+          "addr": "B15",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "4. Expected growth rate in earnings during the stable growth period."
+        },
+        {
+          "addr": "B16",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "5. Expected payout ratio during the stable growth period."
+        },
+        {
+          "addr": "B17",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "6. Current Earnings per share"
+        },
+        {
+          "addr": "B18",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "7. Inputs for the Cost of Equity"
+        },
+        {
+          "addr": "A20",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B20",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Inputs to the model"
+        },
+        {
+          "addr": "C20",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D20",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E20",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F20",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G20",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "H20",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "I20",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B21",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Current Earnings per share ="
+        },
+        {
+          "addr": "D21",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 5.49
+        },
+        {
+          "addr": "E21",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "(in currency)"
+        },
+        {
+          "addr": "B22",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Current Dividends per share ="
+        },
+        {
+          "addr": "C22",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D22",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 2.3058
+        },
+        {
+          "addr": "E22",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "(in currency)"
+        },
+        {
+          "addr": "F22",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G22",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B23",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C23",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D23",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E23",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F23",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G23",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B24",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Enter length of extraordinary growth period ="
+        },
+        {
+          "addr": "C24",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D24",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E24",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 5.0
+        },
+        {
+          "addr": "F24",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "(in years)"
+        },
+        {
+          "addr": "G24",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B25",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C25",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D25",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E25",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F25",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G25",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B26",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Do you want to enter cost of equity directly?"
+        },
+        {
+          "addr": "C26",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D26",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E26",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "No"
+        },
+        {
+          "addr": "F26",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "(Yes or No)"
+        },
+        {
+          "addr": "G26",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B27",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "If yes, enter the cost of equity ="
+        },
+        {
+          "addr": "C27",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D27",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E27",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F27",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "(in percent)"
+        },
+        {
+          "addr": "G27",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B28",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "If no, enter the inputs to the cost of equity"
+        },
+        {
+          "addr": "C28",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D28",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E28",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F28",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G28",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B29",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Beta of the stock ="
+        },
+        {
+          "addr": "C29",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D29",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.95
+        },
+        {
+          "addr": "E29",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F29",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G29",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B30",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Riskfree rate="
+        },
+        {
+          "addr": "C30",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D30",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.07
+        },
+        {
+          "addr": "E30",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "(in percent)"
+        },
+        {
+          "addr": "F30",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G30",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B31",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Risk Premium="
+        },
+        {
+          "addr": "C31",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D31",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.055
+        },
+        {
+          "addr": "E31",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "(in percent)"
+        },
+        {
+          "addr": "F31",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G31",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B32",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C32",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D32",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E32",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F32",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G32",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B33",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Do you want to use the historical growth rate?"
+        },
+        {
+          "addr": "C33",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D33",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E33",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Yes"
+        },
+        {
+          "addr": "F33",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "(Yes or No)"
+        },
+        {
+          "addr": "G33",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B34",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "If yes, enter EPS from five years ago ="
+        },
+        {
+          "addr": "C34",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D34",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E34",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 1.62
+        },
+        {
+          "addr": "F34",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "(in currency)"
+        },
+        {
+          "addr": "G34",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B35",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C35",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D35",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E35",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F35",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G35",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B36",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Do you have an outside estimate of growth ?"
+        },
+        {
+          "addr": "C36",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D36",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E36",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Yes"
+        },
+        {
+          "addr": "F36",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "(Yes or No)"
+        },
+        {
+          "addr": "G36",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B37",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "If yes, enter the estimated growth:"
+        },
+        {
+          "addr": "C37",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D37",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E37",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.17
+        },
+        {
+          "addr": "F37",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "(in percent)"
+        },
+        {
+          "addr": "G37",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B38",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C38",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D38",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E38",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F38",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G38",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B39",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Do you want to calculate the growth rate from fundamentals?"
+        },
+        {
+          "addr": "C39",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D39",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E39",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F39",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Yes"
+        },
+        {
+          "addr": "G39",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "(Yes or No)"
+        },
+        {
+          "addr": "B40",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "If yes, enter the following inputs:"
+        },
+        {
+          "addr": "C40",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D40",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E40",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F40",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G40",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B41",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Net Income Currently ="
+        },
+        {
+          "addr": "C41",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D41",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 2122.0
+        },
+        {
+          "addr": "E41",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Last year"
+        },
+        {
+          "addr": "F41",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "(in currency)"
+        },
+        {
+          "addr": "G41",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B42",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Book Value of Equity ="
+        },
+        {
+          "addr": "C42",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D42",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 6237.0
+        },
+        {
+          "addr": "E42",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 6155.0
+        },
+        {
+          "addr": "F42",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "(in currency)"
+        },
+        {
+          "addr": "G42",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B43",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Tax Rate on Income="
+        },
+        {
+          "addr": "C43",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D43",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.4
+        },
+        {
+          "addr": "E43",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F43",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "(in percent)"
+        },
+        {
+          "addr": "G43",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B44",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "The following will be the inputs to the fundamental growth formulation:"
+        },
+        {
+          "addr": "C44",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D44",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E44",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F44",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G44",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B45",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "ROE ="
+        },
+        {
+          "addr": "C45",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.34476035743298133
+        },
+        {
+          "addr": "D45",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "(in percent)"
+        },
+        {
+          "addr": "G45",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B46",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Retention ="
+        },
+        {
+          "addr": "C46",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.5800000000000001
+        },
+        {
+          "addr": "D46",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "(in percent)"
+        },
+        {
+          "addr": "G46",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B47",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Do you want to change any of these inputs for the high growth period?"
+        },
+        {
+          "addr": "C47",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D47",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E47",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F47",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G47",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Yes"
+        },
+        {
+          "addr": "H47",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "(Yes or No)"
+        },
+        {
+          "addr": "B48",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "If yes, specify the values for these inputs (Please enter all variables)"
+        },
+        {
+          "addr": "C48",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D48",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E48",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F48",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G48",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B49",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "ROE ="
+        },
+        {
+          "addr": "C49",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.34476035743298133
+        },
+        {
+          "addr": "D49",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "(in percent)"
+        },
+        {
+          "addr": "E49",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B50",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Retention ="
+        },
+        {
+          "addr": "C50",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.5800000000000001
+        },
+        {
+          "addr": "D50",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "(in percent)"
+        },
+        {
+          "addr": "E50",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B51",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Do you want to change any of these inputs for the stable growth period?"
+        },
+        {
+          "addr": "C51",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D51",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E51",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F51",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G51",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Yes"
+        },
+        {
+          "addr": "H51",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "(Yes or No)"
+        },
+        {
+          "addr": "B52",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "If yes, specify the values for these inputs "
+        },
+        {
+          "addr": "C52",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D52",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E52",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F52",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G52",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B53",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "ROE ="
+        },
+        {
+          "addr": "C53",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.34476035743298133
+        },
+        {
+          "addr": "D53",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "(in percent)"
+        },
+        {
+          "addr": "E53",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B54",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C54",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D54",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E54",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B55",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C55",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D55",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E55",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F55",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G55",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B56",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Specify weights to be assigned to each of these growth rates:"
+        },
+        {
+          "addr": "C56",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D56",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E56",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F56",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G56",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B57",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Historical Growth Rate  ="
+        },
+        {
+          "addr": "C57",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D57",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E57",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.4
+        },
+        {
+          "addr": "F57",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "(in percent)"
+        },
+        {
+          "addr": "G57",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B58",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Outside Prediction of Growth ="
+        },
+        {
+          "addr": "C58",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D58",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E58",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.4
+        },
+        {
+          "addr": "F58",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "(in percent)"
+        },
+        {
+          "addr": "G58",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B59",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Fundamental Estimate of Growth ="
+        },
+        {
+          "addr": "C59",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D59",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E59",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.19999999999999996
+        },
+        {
+          "addr": "F59",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "(in percent)"
+        },
+        {
+          "addr": "G59",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B60",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C60",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D60",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E60",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F60",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G60",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B61",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Enter growth rate in stable growth period?"
+        },
+        {
+          "addr": "C61",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D61",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E61",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.08
+        },
+        {
+          "addr": "F61",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "(in percent)"
+        },
+        {
+          "addr": "G61",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B62",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C62",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D62",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E62",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F62",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G62",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B63",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Stable payout ratio from fundamentals is ="
+        },
+        {
+          "addr": "C63",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D63",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E63",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.7679547596606975
+        },
+        {
+          "addr": "F63",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "(in percent)"
+        },
+        {
+          "addr": "G63",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B64",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Do you want to change this payout ratio?"
+        },
+        {
+          "addr": "C64",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D64",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E64",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "No"
+        },
+        {
+          "addr": "F64",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "(Yes or No)"
+        },
+        {
+          "addr": "G64",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B65",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "If yes, enter the stable payout ratio="
+        },
+        {
+          "addr": "C65",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D65",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E65",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F65",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "(in percent)"
+        },
+        {
+          "addr": "G65",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B66",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C66",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D66",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E66",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F66",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G66",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B67",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Will the beta to change in the stable period?"
+        },
+        {
+          "addr": "C67",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D67",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E67",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "No"
+        },
+        {
+          "addr": "F67",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "(Yes or No)"
+        },
+        {
+          "addr": "G67",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B68",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "If yes, enter the beta for stable period ="
+        },
+        {
+          "addr": "C68",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D68",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E68",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F68",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G68",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B69",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C69",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D69",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E69",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F69",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G69",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B70",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Before reviewing the output, check to see if any warnings appear on the next page."
+        },
+        {
+          "addr": "C70",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D70",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E70",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F70",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G70",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A71",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B71",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Warnings"
+        },
+        {
+          "addr": "C71",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D71",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E71",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F71",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G71",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "H71",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "I71",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B72",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": " "
+        },
+        {
+          "addr": "C72",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D72",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E72",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F72",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G72",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B73",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": " "
+        },
+        {
+          "addr": "C73",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D73",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E73",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F73",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G73",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B74",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": " "
+        },
+        {
+          "addr": "C74",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D74",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E74",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F74",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G74",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B75",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": " "
+        },
+        {
+          "addr": "C75",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D75",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E75",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F75",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G75",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B76",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": " "
+        },
+        {
+          "addr": "C76",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D76",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E76",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F76",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G76",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B77",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": " "
+        },
+        {
+          "addr": "C77",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D77",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E77",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F77",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G77",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B78",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C78",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D78",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E78",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F78",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G78",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A79",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B79",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Output from the program"
+        },
+        {
+          "addr": "C79",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D79",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E79",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F79",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G79",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "H79",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "I79",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B80",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Cost of Equity ="
+        },
+        {
+          "addr": "C80",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D80",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.12225
+        },
+        {
+          "addr": "E80",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F80",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G80",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B81",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C81",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D81",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E81",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F81",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G81",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B82",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Current Earnings per share="
+        },
+        {
+          "addr": "C82",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D82",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 5.49
+        },
+        {
+          "addr": "E82",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F82",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G82",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B83",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C83",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D83",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E83",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F83",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G83",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B84",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Growth Rate in Earnings per share"
+        },
+        {
+          "addr": "C84",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D84",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E84",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F84",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G84",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B85",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C85",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D85",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Growth Rate"
+        },
+        {
+          "addr": "E85",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Weight"
+        },
+        {
+          "addr": "F85",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G85",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B86",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Historical Growth ="
+        },
+        {
+          "addr": "C86",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D86",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.2764725090252995
+        },
+        {
+          "addr": "E86",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.4
+        },
+        {
+          "addr": "F86",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G86",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B87",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Outside Estimates ="
+        },
+        {
+          "addr": "C87",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D87",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.17
+        },
+        {
+          "addr": "E87",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.4
+        },
+        {
+          "addr": "F87",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G87",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B88",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Fundamental Growth ="
+        },
+        {
+          "addr": "C88",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D88",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.1999610073111292
+        },
+        {
+          "addr": "E88",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.19999999999999996
+        },
+        {
+          "addr": "F88",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G88",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B89",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Weighted Average"
+        },
+        {
+          "addr": "C89",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D89",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.21858120507234563
+        },
+        {
+          "addr": "E89",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F89",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G89",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B90",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C90",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D90",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E90",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F90",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G90",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B91",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Payout Ratio for high growth phase="
+        },
+        {
+          "addr": "C91",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D91",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E91",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.41999999999999993
+        },
+        {
+          "addr": "F91",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G91",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B92",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C92",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D92",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E92",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F92",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G92",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B93",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "The dividends for the high growth phase are shown below (upto 10 years)"
+        },
+        {
+          "addr": "C93",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D93",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E93",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F93",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G93",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B94",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C94",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 1.0
+        },
+        {
+          "addr": "D94",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 2.0
+        },
+        {
+          "addr": "E94",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 3.0
+        },
+        {
+          "addr": "F94",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 4.0
+        },
+        {
+          "addr": "G94",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 5.0
+        },
+        {
+          "addr": "H94",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": " "
+        },
+        {
+          "addr": "I94",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": " "
+        },
+        {
+          "addr": "J94",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": " "
+        },
+        {
+          "addr": "K94",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": " "
+        },
+        {
+          "addr": "L94",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": " "
+        },
+        {
+          "addr": "B95",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Dividends"
+        },
+        {
+          "addr": "C95",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 2.8098045426558143
+        },
+        {
+          "addr": "D95",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 3.4239750056072733
+        },
+        {
+          "addr": "E95",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 4.172391588470503
+        },
+        {
+          "addr": "F95",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 5.084397969912104
+        },
+        {
+          "addr": "G95",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 6.195751805242879
+        },
+        {
+          "addr": "H95",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": " "
+        },
+        {
+          "addr": "I95",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": " "
+        },
+        {
+          "addr": "J95",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": " "
+        },
+        {
+          "addr": "K95",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": " "
+        },
+        {
+          "addr": "L95",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": " "
+        },
+        {
+          "addr": "B96",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C96",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D96",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E96",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F96",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G96",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B97",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Growth Rate in Stable Phase ="
+        },
+        {
+          "addr": "C97",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D97",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E97",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.08
+        },
+        {
+          "addr": "F97",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G97",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B98",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Payout Ratio in Stable Phase ="
+        },
+        {
+          "addr": "C98",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D98",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E98",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.7679547596606975
+        },
+        {
+          "addr": "F98",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G98",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B99",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Cost of Equity in Stable Phase ="
+        },
+        {
+          "addr": "C99",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D99",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E99",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.12225
+        },
+        {
+          "addr": "F99",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G99",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B100",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Price at the end of growth phase ="
+        },
+        {
+          "addr": "C100",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D100",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E100",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 289.5858921157306
+        },
+        {
+          "addr": "F100",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G100",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B101",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C101",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D101",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E101",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F101",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G101",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B102",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Present Value of dividends in high growth phase ="
+        },
+        {
+          "addr": "C102",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D102",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E102",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F102",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 14.860287167483582
+        },
+        {
+          "addr": "G102",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B103",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Present Value of Terminal Price ="
+        },
+        {
+          "addr": "C103",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D103",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E103",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F103",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 162.6781893518095
+        },
+        {
+          "addr": "G103",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B104",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Value of the stock ="
+        },
+        {
+          "addr": "C104",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D104",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E104",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F104",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 177.53847651929308
+        },
+        {
+          "addr": "G104",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B105",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C105",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D105",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E105",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F105",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G105",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B106",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C106",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D106",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E106",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F106",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G106",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B107",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Estimating the value of growth"
+        },
+        {
+          "addr": "C107",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D107",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E107",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F107",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G107",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B108",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Value of assets in place ="
+        },
+        {
+          "addr": "C108",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D108",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E108",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 18.861349693251533
+        },
+        {
+          "addr": "F108",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G108",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B109",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Value of stable growth ="
+        },
+        {
+          "addr": "C109",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D109",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E109",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 40.07981007006209
+        },
+        {
+          "addr": "F109",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G109",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B110",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Value of extraordinary growth ="
+        },
+        {
+          "addr": "C110",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D110",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E110",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 118.59731675597948
+        },
+        {
+          "addr": "F110",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G110",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B111",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Value of the stock ="
+        },
+        {
+          "addr": "C111",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D111",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E111",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 177.5384765192931
+        },
+        {
+          "addr": "F111",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G111",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C114",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Growth Rate"
+        },
+        {
+          "addr": "D114",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Extraordinary"
+        },
+        {
+          "addr": "E114",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F114",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Growth period"
+        },
+        {
+          "addr": "G114",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Value"
+        },
+        {
+          "addr": "C115",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": ": First phase"
+        },
+        {
+          "addr": "D115",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Growth"
+        },
+        {
+          "addr": "E115",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F115",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.0
+        },
+        {
+          "addr": "G115",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 48.83061209420611
+        },
+        {
+          "addr": "C116",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.11858120507234562
+        },
+        {
+          "addr": "D116",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 58.496907927679665
+        },
+        {
+          "addr": "E116",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F116",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 1.0
+        },
+        {
+          "addr": "G116",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 60.58520260298098
+        },
+        {
+          "addr": "C117",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.12858120507234563
+        },
+        {
+          "addr": "D117",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 63.63069146008231
+        },
+        {
+          "addr": "E117",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F117",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 2.0
+        },
+        {
+          "addr": "G117",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 73.3487785150459
+        },
+        {
+          "addr": "C118",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.13858120507234564
+        },
+        {
+          "addr": "D118",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 68.94595315602106
+        },
+        {
+          "addr": "E118",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F118",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 3.0
+        },
+        {
+          "addr": "G118",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 87.20794867851785
+        },
+        {
+          "addr": "C119",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.14858120507234565
+        },
+        {
+          "addr": "D119",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 74.44751012686015
+        },
+        {
+          "addr": "E119",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F119",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 4.0
+        },
+        {
+          "addr": "G119",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 102.25675623397018
+        },
+        {
+          "addr": "C120",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.15858120507234566
+        },
+        {
+          "addr": "D120",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 80.14026432103739
+        },
+        {
+          "addr": "E120",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F120",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 5.0
+        },
+        {
+          "addr": "G120",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 118.59731675597948
+        },
+        {
+          "addr": "C121",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.16858120507234567
+        },
+        {
+          "addr": "D121",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 86.02920326611115
+        },
+        {
+          "addr": "E121",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F121",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 6.0
+        },
+        {
+          "addr": "G121",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 136.34051117118787
+        },
+        {
+          "addr": "C122",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.17858120507234568
+        },
+        {
+          "addr": "D122",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 92.11940081080866
+        },
+        {
+          "addr": "E122",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F122",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 7.0
+        },
+        {
+          "addr": "G122",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 155.6067381547634
+        },
+        {
+          "addr": "C123",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.1885812050723457
+        },
+        {
+          "addr": "D123",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 98.41601786707403
+        },
+        {
+          "addr": "E123",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F123",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 8.0
+        },
+        {
+          "addr": "G123",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 176.52673111073827
+        },
+        {
+          "addr": "C124",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.1985812050723457
+        },
+        {
+          "addr": "D124",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 104.92430315211621
+        },
+        {
+          "addr": "E124",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F124",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 9.0
+        },
+        {
+          "addr": "G124",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 199.24244527994907
+        },
+        {
+          "addr": "C125",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.2085812050723457
+        },
+        {
+          "addr": "D125",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 111.64959393045709
+        },
+        {
+          "addr": "E125",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F125",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 10.0
+        },
+        {
+          "addr": "G125",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 223.90802099516034
+        },
+        {
+          "addr": "C126",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.2185812050723457
+        },
+        {
+          "addr": "D126",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 118.59731675597945
+        },
+        {
+          "addr": "E126",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F126",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G126",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C127",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.22858120507234572
+        },
+        {
+          "addr": "D127",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 125.7729882139752
+        },
+        {
+          "addr": "E127",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F127",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G127",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C128",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.23858120507234573
+        },
+        {
+          "addr": "D128",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 133.18221566319312
+        },
+        {
+          "addr": "E128",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F128",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G128",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C129",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.24858120507234574
+        },
+        {
+          "addr": "D129",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 140.83069797788698
+        },
+        {
+          "addr": "E129",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F129",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G129",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C130",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.2585812050723457
+        },
+        {
+          "addr": "D130",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 148.72422628986388
+        },
+        {
+          "addr": "E130",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F130",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G130",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C131",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.26858120507234573
+        },
+        {
+          "addr": "D131",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 156.8686847305316
+        },
+        {
+          "addr": "E131",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F131",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G131",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C132",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.27858120507234574
+        },
+        {
+          "addr": "D132",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 165.27005117294746
+        },
+        {
+          "addr": "E132",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F132",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G132",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "note": "xlrd does not preserve formulas in .xls files. Only values extracted. For formulas, convert .xls to .xlsx.",
+  "formula_note": "To get formulas, open .xls in Excel and Save As .xlsx, or use xlcalc/xlwindll."
+}

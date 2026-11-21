@@ -1,0 +1,93 @@
+/* SET001-D — layout các khối bảo mật; mỗi dòng dùng .uk-app-form-row chuẩn. */
+.set001d-a-page {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.set001d-a-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.set001d-state {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+}
+
+.set001d-state__text {
+    margin: 0;
+    font-size: 13px;
+    opacity: 0.75;
+}
+
+.set001d-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.set001d-section__title {
+    margin: 0;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--uk-app-border, #c8ced6);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.set001d-section--danger .set001d-section__title {
+    border-bottom-color: #b00020;
+    color: #b00020;
+}
+
+.set001d-inline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.set001d-readonly {
+    font-size: 13px;
+    opacity: 0.85;
+}
+
+.set001d-hint {
+    margin: 4px 0 0;
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+.set001d-field-error {
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: #b00020;
+}
+
+.set001d-sessions {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.set001d-sessions th,
+.set001d-sessions td {
+    padding: 6px 8px;
+    text-align: left;
+    border-bottom: 1px solid var(--uk-app-border, #c8ced6);
+}
+
+.set001d-badge {
+    margin-left: 6px;
+    padding: 1px 6px;
+    border-radius: 10px;
+    font-size: 11px;
+    color: #fff;
+    background: var(--uk-app-primary, #1f5fbf);
+}

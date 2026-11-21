@@ -1,0 +1,336 @@
+/*
+ * DAT-007 — Country ERP
+ * Styles using DAT design tokens
+ * Layout: Z-CMD (cmd-bar) → Z-SUB (kpi-strip) → Z-WORK (grid)
+ */
+.dat007 {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 0;
+    background: var(--color-surface);
+    min-height: 100%;
+}
+
+/* Z-CMD */
+.dat007 .z-cmd {
+    padding: 12px 16px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+}
+.dat007 .cmd-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    width: 100%;
+}
+.dat007 .cmd-bar__left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: var(--color-text-muted);
+}
+.dat007 .cmd-bar__right {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.dat007 .field {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--color-text-secondary);
+}
+.dat007 .field label {
+    font-weight: 600;
+    color: var(--color-text);
+    white-space: nowrap;
+}
+.dat007 .cert-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    border: 1px solid var(--color-border);
+}
+.dat007 .cert-badge.cert--draft { background: #f3f4f6; color: #374151; }
+.dat007 .cert-badge.cert--certified { background: #dbeafe; color: #1d4ed8; }
+
+/* Z-SUB */
+.dat007 .z-sub {
+    width: 100%;
+    margin-bottom: 16px;
+}
+.dat007 .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+}
+.dat007 .kpi {
+    background: linear-gradient(180deg, var(--color-surface, #fff), var(--surface-filter, #fcfdff));
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    box-shadow: var(--dat-card-shadow);
+}
+.dat007 .kpi--alert {
+    border-color: color-mix(in srgb, var(--color-danger, #dc2626) 25%, var(--color-border, #e5e7eb));
+    background: linear-gradient(180deg, #fff, var(--danger-bg, #fee2e2));
+}
+.dat007 .kpi__label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: var(--color-text-muted);
+    margin-bottom: 6px;
+}
+.dat007 .kpi__value {
+    font-size: clamp(18px, 2vw, 24px);
+    font-weight: 700;
+    color: var(--color-text);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
+}
+.dat007 .kpi__sub {
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--color-text-muted);
+}
+
+/* Z-WORK */
+.dat007 .z-work {
+    width: 100%;
+}
+.dat007 .work-card {
+    background: var(--color-surface, #fff);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    box-shadow: var(--dat-card-shadow);
+    display: flex;
+    flex-direction: column;
+}
+.dat007 .card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--color-border);
+}
+.dat007 .card__title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--color-text);
+}
+.dat007 .card__body {
+    padding: 14px 16px;
+    flex: 1;
+}
+
+/* Table */
+.dat007 .table-wrap {
+    overflow: auto;
+    border-radius: 10px;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface, #fff);
+}
+.dat007 .data-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 13px;
+}
+.dat007 .data-table th,
+.dat007 .data-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--color-border);
+    vertical-align: middle;
+}
+.dat007 .data-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--bg, #f9fafb);
+    color: var(--color-text-muted);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    text-align: left;
+}
+.dat007 .item-row:hover {
+    background: var(--surface-row-hover, #f8f9fb);
+}
+.dat007 .row--error td {
+    background: #fff7f7;
+}
+
+/* Badges */
+.dat007 .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    border: 1px solid transparent;
+    white-space: nowrap;
+}
+.dat007 .badge--ok { background: var(--success-bg, #dcfce7); color: #166534; }
+.dat007 .badge--error { background: #fee2e2; color: #991b1b; }
+.dat007 .badge--warn { background: var(--warning-bg, #fef3c7); color: #92400e; }
+.dat007 .badge--muted { background: #f3f4f6; color: #374151; }
+/* Data-classification labels — QUAN_SAT / TINH_TOAN / MOCK / NHAP */
+.dat007 .badge--calc { background: #ede9fe; color: #5b21b6; }
+.dat007 .badge--mock { background: #f3f4f6; color: #4b5563; border-color: #9ca3af; }
+.dat007 .badge--input { background: #cffafe; color: #155e75; }
+
+/* Layer badges — RAW / REFERENCE / CALCULATED */
+.dat007 .layer-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    border: 1px solid var(--color-border);
+}
+.dat007 .layer--raw { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+.dat007 .layer--ref { background: #eff6ff; color: #1e40af; border-color: #bfdbfe; }
+.dat007 .layer--calc { background: #f5f3ff; color: #5b21b6; border-color: #ddd6fe; }
+
+/* Provenance cell */
+.dat007 .prov {
+    display: block;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 11px;
+    color: var(--color-text-secondary);
+}
+.dat007 .cell-sub {
+    color: var(--color-text-muted);
+    font-size: 11px;
+}
+.dat007 .card-note {
+    font-size: 12px;
+    color: var(--color-text-muted);
+}
+.dat007 .row--dataset td {
+    background: var(--surface-filter, #fcfdff);
+}
+
+/* Two-pane layout for ingest + quality */
+.dat007 .work-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+@media (max-width: 900px) {
+    .dat007 .work-split { grid-template-columns: 1fr; }
+}
+
+/* Numeric */
+.dat007 .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+}
+.dat007 .cell-mono {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 12px;
+}
+
+/* States */
+.dat007 .state-loading,
+.dat007 .state-error,
+.dat007 .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 160px;
+    padding: 24px;
+    text-align: center;
+    color: var(--color-text-muted);
+    background: var(--color-surface, #fff);
+    border: 1px dashed var(--color-border);
+    border-radius: 12px;
+}
+.dat007 .state-error {
+    border-style: solid;
+    border-color: #fecaca;
+    background: #fff7f7;
+    color: #991b1b;
+}
+
+/* Banners */
+.dat007 .publish-disabled-notice {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    margin: 0 0 12px;
+    font-size: 13px;
+    font-weight: 600;
+    background: var(--danger-bg, #fee2e2);
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+/* Skeleton */
+.dat007 .skeleton-line {
+    height: 12px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #eef2f7, #f8fafc, #eef2f7);
+    background-size: 200% 100%;
+    animation: dat-skeleton 1.2s ease-in-out infinite;
+    margin-bottom: 10px;
+}
+.dat007 .skeleton-line.skeleton-title { width: 42%; }
+.dat007 .skeleton-line.skeleton-short { width: 58%; }
+@keyframes dat-skeleton {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* Toast */
+.dat007 .toasts {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.dat007 .toast {
+    min-width: 240px;
+    max-width: 360px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    box-shadow: var(--shadow-xl);
+    font-size: 14px;
+    color: #fff;
+    background: var(--color-success);
+    animation: dat-toast-in 150ms ease;
+}
+.dat007 .toast--error { background: var(--color-danger); }
+
+@media (max-width: 720px) {
+    .dat007 .cmd-bar { align-items: stretch; flex-direction: column; }
+    .dat007 .cmd-bar__right { width: 100%; justify-content: space-between; }
+    .dat007 .kpi-strip { grid-template-columns: 1fr 1fr; }
+}

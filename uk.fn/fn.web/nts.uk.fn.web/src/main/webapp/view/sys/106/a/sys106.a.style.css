@@ -1,0 +1,58 @@
+/* SYS106-A — chỉ giữ layout riêng; form row dùng .uk-app-form-row chuẩn. */
+.sys106-a-page {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.sys106-a-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    max-width: 620px;
+    box-sizing: border-box;
+}
+
+.sys106-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.sys106-section__title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.sys106-preview {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 6px 12px;
+    margin: 0;
+}
+
+.sys106-preview__label {
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+.sys106-preview__value {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.sys106-field-error {
+    margin: 0;
+    font-size: 12px;
+    color: #b00020;
+}
+
+.sys106-hint {
+    margin: 0;
+    font-size: 12px;
+    opacity: 0.75;
+}

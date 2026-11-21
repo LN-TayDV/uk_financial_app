@@ -1,0 +1,3536 @@
+{
+  "sheet": "Country equity risk premiums",
+  "nrows": 158,
+  "ncols": 6,
+  "cells_count": 882,
+  "cells": {
+    "A1": {
+      "v": "Country",
+      "t": "text"
+    },
+    "B1": {
+      "v": "GDP (in billions)",
+      "t": "text"
+    },
+    "C1": {
+      "v": "Adj. Default Spread",
+      "t": "text"
+    },
+    "D1": {
+      "v": "Total Risk Premium",
+      "t": "text"
+    },
+    "E1": {
+      "v": "Country Risk Premium",
+      "t": "text"
+    },
+    "F1": {
+      "v": "Region",
+      "t": "text"
+    },
+    "A2": {
+      "v": "Abu Dhabi",
+      "t": "text"
+    },
+    "B2": {
+      "v": "390.0",
+      "t": "number"
+    },
+    "C2": {
+      "v": "0.005",
+      "t": "number"
+    },
+    "D2": {
+      "v": "0.065",
+      "t": "number"
+    },
+    "E2": {
+      "v": "0.0075",
+      "t": "number"
+    },
+    "F2": {
+      "v": "Middle East",
+      "t": "text"
+    },
+    "A3": {
+      "v": "Albania",
+      "t": "text"
+    },
+    "B3": {
+      "v": "12.9",
+      "t": "number"
+    },
+    "C3": {
+      "v": "0.045",
+      "t": "number"
+    },
+    "D3": {
+      "v": "0.125",
+      "t": "number"
+    },
+    "E3": {
+      "v": "0.0675",
+      "t": "number"
+    },
+    "F3": {
+      "v": "Eastern Europe & Russia",
+      "t": "text"
+    },
+    "A4": {
+      "v": "Andorra (Principality of)",
+      "t": "text"
+    },
+    "B4": {
+      "v": "4.5",
+      "t": "number"
+    },
+    "C4": {
+      "v": "0.016",
+      "t": "number"
+    },
+    "D4": {
+      "v": "0.0815",
+      "t": "number"
+    },
+    "E4": {
+      "v": "0.024",
+      "t": "number"
+    },
+    "F4": {
+      "v": "Western Europe",
+      "t": "text"
+    },
+    "A5": {
+      "v": "Angola",
+      "t": "text"
+    },
+    "B5": {
+      "v": "124.2",
+      "t": "number"
+    },
+    "C5": {
+      "v": "0.03",
+      "t": "number"
+    },
+    "D5": {
+      "v": "0.1025",
+      "t": "number"
+    },
+    "E5": {
+      "v": "0.045",
+      "t": "number"
+    },
+    "F5": {
+      "v": "Africa",
+      "t": "text"
+    },
+    "A6": {
+      "v": "Argentina",
+      "t": "text"
+    },
+    "B6": {
+      "v": "609.9",
+      "t": "number"
+    },
+    "C6": {
+      "v": "0.075",
+      "t": "number"
+    },
+    "D6": {
+      "v": "0.17",
+      "t": "number"
+    },
+    "E6": {
+      "v": "0.1125",
+      "t": "number"
+    },
+    "F6": {
+      "v": "Central and South America",
+      "t": "text"
+    },
+    "A7": {
+      "v": "Armenia",
+      "t": "text"
+    },
+    "B7": {
+      "v": "10.4",
+      "t": "number"
+    },
+    "C7": {
+      "v": "0.03",
+      "t": "number"
+    },
+    "D7": {
+      "v": "0.1025",
+      "t": "number"
+    },
+    "E7": {
+      "v": "0.045",
+      "t": "number"
+    },
+    "F7": {
+      "v": "Eastern Europe & Russia",
+      "t": "text"
+    },
+    "A8": {
+      "v": "Aruba",
+      "t": "text"
+    },
+    "B8": {
+      "v": "2.6",
+      "t": "number"
+    },
+    "C8": {
+      "v": "0.065",
+      "t": "number"
+    },
+    "D8": {
+      "v": "0.155",
+      "t": "number"
+    },
+    "E8": {
+      "v": "0.0975",
+      "t": "number"
+    },
+    "F8": {
+      "v": "Caribbean",
+      "t": "text"
+    },
+    "A9": {
+      "v": "Australia",
+      "t": "text"
+    },
+    "B9": {
+      "v": "1560.4",
+      "t": "number"
+    },
+    "D9": {
+      "v": "0.0575",
+      "t": "number"
+    },
+    "F9": {
+      "v": "Australia & New Zealand",
+      "t": "text"
+    },
+    "A10": {
+      "v": "Austria",
+      "t": "text"
+    },
+    "B10": {
+      "v": "428.3",
+      "t": "number"
+    },
+    "D10": {
+      "v": "0.0575",
+      "t": "number"
+    },
+    "F10": {
+      "v": "Western Europe",
+      "t": "text"
+    },
+    "A11": {
+      "v": "Azerbaijan",
+      "t": "text"
+    },
+    "B11": {
+      "v": "73.4",
+      "t": "number"
+    },
+    "C11": {
+      "v": "0.022",
+      "t": "number"
+    },
+    "D11": {
+      "v": "0.0905",
+      "t": "number"
+    },
+    "E11": {
+      "v": "0.033",
+      "t": "number"
+    },
+    "F11": {
+      "v": "Eastern Europe & Russia",
+      "t": "text"
+    },
+    "A12": {
+      "v": "Bahamas",
+      "t": "text"
+    },
+    "B12": {
+      "v": "8.4",
+      "t": "number"
+    },
+    "C12": {
+      "v": "0.019",
+      "t": "number"
+    },
+    "D12": {
+      "v": "0.086",
+      "t": "number"
+    },
+    "E12": {
+      "v": "0.0285",
+      "t": "number"
+    },
+    "F12": {
+      "v": "Caribbean",
+      "t": "text"
+    },
+    "A13": {
+      "v": "Bahrain",
+      "t": "text"
+    },
+    "B13": {
+      "v": "32.9",
+      "t": "number"
+    },
+    "C13": {
+      "v": "0.019",
+      "t": "number"
+    },
+    "D13": {
+      "v": "0.086",
+      "t": "number"
+    },
+    "E13": {
+      "v": "0.0285",
+      "t": "number"
+    },
+    "F13": {
+      "v": "Middle East",
+      "t": "text"
+    },
+    "A14": {
+      "v": "Bangladesh",
+      "t": "text"
+    },
+    "B14": {
+      "v": "150.0",
+      "t": "number"
+    },
+    "C14": {
+      "v": "0.036",
+      "t": "number"
+    },
+    "D14": {
+      "v": "0.1115",
+      "t": "number"
+    },
+    "E14": {
+      "v": "0.054",
+      "t": "number"
+    },
+    "F14": {
+      "v": "Asia",
+      "t": "text"
+    },
+    "A15": {
+      "v": "Barbados",
+      "t": "text"
+    },
+    "B15": {
+      "v": "3.7",
+      "t": "number"
+    },
+    "C15": {
+      "v": "0.065",
+      "t": "number"
+    },
+    "D15": {
+      "v": "0.155",
+      "t": "number"
+    },
+    "E15": {
+      "v": "0.0975",
+      "t": "number"
+    },
+    "F15": {
+      "v": "Caribbean",
+      "t": "text"
+    },
+    "A16": {
+      "v": "Belarus",
+      "t": "text"
+    },
+    "B16": {
+      "v": "71.7",
+      "t": "number"
+    },
+    "C16": {
+      "v": "0.065",
+      "t": "number"
+    },
+    "D16": {
+      "v": "0.155",
+      "t": "number"
+    },
+    "E16": {
+      "v": "0.0975",
+      "t": "number"
+    },
+    "F16": {
+      "v": "Eastern Europe & Russia",
+      "t": "text"
+    },
+    "A17": {
+      "v": "Belgium",
+      "t": "text"
+    },
+    "B17": {
+      "v": "524.8",
+      "t": "number"
+    },
+    "C17": {
+      "v": "0.006",
+      "t": "number"
+    },
+    "D17": {
+      "v": "0.0665",
+      "t": "number"
+    },
+    "E17": {
+      "v": "0.009",
+      "t": "number"
+    },
+    "F17": {
+      "v": "Western Europe",
+      "t": "text"
+    },
+    "A18": {
+      "v": "Belize",
+      "t": "text"
+    },
+    "B18": {
+      "v": "1.6",
+      "t": "number"
+    },
+    "C18": {
+      "v": "0.09",
+      "t": "number"
+    },
+    "D18": {
+      "v": "0.1925",
+      "t": "number"
+    },
+    "E18": {
+      "v": "0.135",
+      "t": "number"
+    },
+    "F18": {
+      "v": "Central and South America",
+      "t": "text"
+    },
+    "A19": {
+      "v": "Bermuda",
+      "t": "text"
+    },
+    "B19": {
+      "v": "5.557",
+      "t": "number"
+    },
+    "C19": {
+      "v": "0.007",
+      "t": "number"
+    },
+    "D19": {
+      "v": "0.068",
+      "t": "number"
+    },
+    "E19": {
+      "v": "0.0105",
+      "t": "number"
+    },
+    "F19": {
+      "v": "Caribbean",
+      "t": "text"
+    },
+    "A20": {
+      "v": "Bolivia",
+      "t": "text"
+    },
+    "B20": {
+      "v": "30.6",
+      "t": "number"
+    },
+    "C20": {
+      "v": "0.036",
+      "t": "number"
+    },
+    "D20": {
+      "v": "0.1115",
+      "t": "number"
+    },
+    "E20": {
+      "v": "0.054",
+      "t": "number"
+    },
+    "F20": {
+      "v": "Central and South America",
+      "t": "text"
+    },
+    "A21": {
+      "v": "Bosnia and Herzegovina",
+      "t": "text"
+    },
+    "B21": {
+      "v": "17.9",
+      "t": "number"
+    },
+    "C21": {
+      "v": "0.065",
+      "t": "number"
+    },
+    "D21": {
+      "v": "0.155",
+      "t": "number"
+    },
+    "E21": {
+      "v": "0.0975",
+      "t": "number"
+    },
+    "F21": {
+      "v": "Eastern Europe & Russia",
+      "t": "text"
+    },
+    "A22": {
+      "v": "Botswana",
+      "t": "text"
+    },
+    "B22": {
+      "v": "14.8",
+      "t": "number"
+    },
+    "C22": {
+      "v": "0.0085",
+      "t": "number"
+    },
+    "D22": {
+      "v": "0.0703",
+      "t": "number"
+    },
+    "E22": {
+      "v": "0.0128",
+      "t": "number"
+    },
+    "F22": {
+      "v": "Africa",
+      "t": "text"
+    },
+    "A23": {
+      "v": "Brazil",
+      "t": "text"
+    },
+    "B23": {
+      "v": "2245.7",
+      "t": "number"
+    },
+    "C23": {
+      "v": "0.019",
+      "t": "number"
+    },
+    "D23": {
+      "v": "0.086",
+      "t": "number"
+    },
+    "E23": {
+      "v": "0.0285",
+      "t": "number"
+    },
+    "F23": {
+      "v": "Central and South America",
+      "t": "text"
+    },
+    "A24": {
+      "v": "Bulgaria",
+      "t": "text"
+    },
+    "B24": {
+      "v": "54.5",
+      "t": "number"
+    },
+    "C24": {
+      "v": "0.019",
+      "t": "number"
+    },
+    "D24": {
+      "v": "0.086",
+      "t": "number"
+    },
+    "E24": {
+      "v": "0.0285",
+      "t": "number"
+    },
+    "F24": {
+      "v": "Eastern Europe & Russia",
+      "t": "text"
+    },
+    "A25": {
+      "v": "Burkina Faso",
+      "t": "text"
+    },
+    "B25": {
+      "v": "11.6",
+      "t": "number"
+    },
+    "C25": {
+      "v": "0.065",
+      "t": "number"
+    },
+    "D25": {
+      "v": "0.155",
+      "t": "number"
+    },
+    "E25": {
+      "v": "0.0975",
+      "t": "number"
+    },
+    "F25": {
+      "v": "Africa",
+      "t": "text"
+    },
+    "A26": {
+      "v": "Cambodia",
+      "t": "text"
+    },
+    "B26": {
+      "v": "15.2",
+      "t": "number"
+    },
+    "C26": {
+      "v": "0.055",
+      "t": "number"
+    },
+    "D26": {
+      "v": "0.14",
+      "t": "number"
+    },
+    "E26": {
+      "v": "0.0825",
+      "t": "number"
+    },
+    "F26": {
+      "v": "Asia",
+      "t": "text"
+    },
+    "A27": {
+      "v": "Cameroon",
+      "t": "text"
+    },
+    "B27": {
+      "v": "29.6",
+      "t": "number"
+    },
+    "C27": {
+      "v": "0.055",
+      "t": "number"
+    },
+    "D27": {
+      "v": "0.14",
+      "t": "number"
+    },
+    "E27": {
+      "v": "0.0825",
+      "t": "number"
+    },
+    "F27": {
+      "v": "Africa",
+      "t": "text"
+    },
+    "A28": {
+      "v": "Canada",
+      "t": "text"
+    },
+    "B28": {
+      "v": "1826.8",
+      "t": "number"
+    },
+    "D28": {
+      "v": "0.0575",
+      "t": "number"
+    },
+    "F28": {
+      "v": "North America",
+      "t": "text"
+    },
+    "A29": {
+      "v": "Cayman Islands",
+      "t": "text"
+    },
+    "B29": {
+      "v": "1.897",
+      "t": "number"
+    },
+    "C29": {
+      "v": "0.006",
+      "t": "number"
+    },
+    "D29": {
+      "v": "0.0665",
+      "t": "number"
+    },
+    "E29": {
+      "v": "0.009",
+      "t": "number"
+    },
+    "F29": {
+      "v": "Caribbean",
+      "t": "text"
+    },
+    "A30": {
+      "v": "Cape Verde",
+      "t": "text"
+    },
+    "B30": {
+      "v": "4.0",
+      "t": "number"
+    },
+    "C30": {
+      "v": "0.055",
+      "t": "number"
+    },
+    "D30": {
+      "v": "0.14",
+      "t": "number"
+    },
+    "E30": {
+      "v": "0.0825",
+      "t": "number"
+    },
+    "F30": {
+      "v": "Africa",
+      "t": "text"
+    },
+    "A31": {
+      "v": "Chile",
+      "t": "text"
+    },
+    "B31": {
+      "v": "277.2",
+      "t": "number"
+    },
+    "C31": {
+      "v": "0.006",
+      "t": "number"
+    },
+    "D31": {
+      "v": "0.0665",
+      "t": "number"
+    },
+    "E31": {
+      "v": "0.009",
+      "t": "number"
+    },
+    "F31": {
+      "v": "Central and South America",
+      "t": "text"
+    },
+    "A32": {
+      "v": "China",
+      "t": "text"
+    },
+    "B32": {
+      "v": "9240.3",
+      "t": "number"
+    },
+    "C32": {
+      "v": "0.006",
+      "t": "number"
+    },
+    "D32": {
+      "v": "0.0665",
+      "t": "number"
+    },
+    "E32": {
+      "v": "0.009",
+      "t": "number"
+    },
+    "F32": {
+      "v": "Asia",
+      "t": "text"
+    },
+    "A33": {
+      "v": "Colombia",
+      "t": "text"
+    },
+    "B33": {
+      "v": "378.4",
+      "t": "number"
+    },
+    "C33": {
+      "v": "0.019",
+      "t": "number"
+    },
+    "D33": {
+      "v": "0.086",
+      "t": "number"
+    },
+    "E33": {
+      "v": "0.0285",
+      "t": "number"
+    },
+    "F33": {
+      "v": "Central and South America",
+      "t": "text"
+    },
+    "A34": {
+      "v": "Congo (Democratic Republic of)",
+      "t": "text"
+    },
+    "B34": {
+      "v": "32.7",
+      "t": "number"
+    },
+    "C34": {
+      "v": "0.065",
+      "t": "number"
+    },
+    "D34": {
+      "v": "0.155",
+      "t": "number"
+    },
+    "E34": {
+      "v": "0.0975",
+      "t": "number"
+    },
+    "F34": {
+      "v": "Africa",
+      "t": "text"
+    },
+    "A35": {
+      "v": "Congo (Republic of)",
+      "t": "text"
+    },
+    "B35": {
+      "v": "14.1",
+      "t": "number"
+    },
+    "C35": {
+      "v": "0.036",
+      "t": "number"
+    },
+    "D35": {
+      "v": "0.1115",
+      "t": "number"
+    },
+    "E35": {
+      "v": "0.054",
+      "t": "number"
+    },
+    "F35": {
+      "v": "Africa",
+      "t": "text"
+    },
+    "A36": {
+      "v": "Cook Islands",
+      "t": "text"
+    },
+    "B36": {
+      "v": "1.2",
+      "t": "number"
+    },
+    "C36": {
+      "v": "0.045",
+      "t": "number"
+    },
+    "D36": {
+      "v": "0.125",
+      "t": "number"
+    },
+    "E36": {
+      "v": "0.0675",
+      "t": "number"
+    },
+    "F36": {
+      "v": "Australia & New Zealand",
+      "t": "text"
+    },
+    "A37": {
+      "v": "Costa Rica",
+      "t": "text"
+    },
+    "B37": {
+      "v": "49.6",
+      "t": "number"
+    },
+    "C37": {
+      "v": "0.025",
+      "t": "number"
+    },
+    "D37": {
+      "v": "0.095",
+      "t": "number"
+    },
+    "E37": {
+      "v": "0.0375",
+      "t": "number"
+    },
+    "F37": {
+      "v": "Central and South America",
+      "t": "text"
+    },
+    "A38": {
+      "v": "Côte d'Ivoire",
+      "t": "text"
+    },
+    "B38": {
+      "v": "31.1",
+      "t": "number"
+    },
+    "C38": {
+      "v": "0.045",
+      "t": "number"
+    },
+    "D38": {
+      "v": "0.125",
+      "t": "number"
+    },
+    "E38": {
+      "v": "0.0675",
+      "t": "number"
+    },
+    "F38": {
+      "v": "Africa",
+      "t": "text"
+    },
+    "A39": {
+      "v": "Croatia",
+      "t": "text"
+    },
+    "B39": {
+      "v": "57.9",
+      "t": "number"
+    },
+    "C39": {
+      "v": "0.025",
+      "t": "number"
+    },
+    "D39": {
+      "v": "0.095",
+      "t": "number"
+    },
+    "E39": {
+      "v": "0.0375",
+      "t": "number"
+    },
+    "F39": {
+      "v": "Eastern Europe & Russia",
+      "t": "text"
+    },
+    "A40": {
+      "v": "Cuba",
+      "t": "text"
+    },
+    "B40": {
+      "v": "60.8",
+      "t": "number"
+    },
+    "C40": {
+      "v": "0.09",
+      "t": "number"
+    },
+    "D40": {
+      "v": "0.1925",
+      "t": "number"
+    },
+    "E40": {
+      "v": "0.135",
+      "t": "number"
+    },
+    "F40": {
+      "v": "Caribbean",
+      "t": "text"
+    },
+    "A41": {
+      "v": "Curacao",
+      "t": "text"
+    },
+    "B41": {
+      "v": "1.0",
+      "t": "number"
+    },
+    "C41": {
+      "v": "0.012",
+      "t": "number"
+    },
+    "D41": {
+      "v": "0.0755",
+      "t": "number"
+    },
+    "E41": {
+      "v": "0.018",
+      "t": "number"
+    },
+    "F41": {
+      "v": "Caribbean",
+      "t": "text"
+    },
+    "A42": {
+      "v": "Cyprus",
+      "t": "text"
+    },
+    "B42": {
+      "v": "21.9",
+      "t": "number"
+    },
+    "C42": {
+      "v": "0.065",
+      "t": "number"
+    },
+    "D42": {
+      "v": "0.155",
+      "t": "number"
+    },
+    "E42": {
+      "v": "0.0975",
+      "t": "number"
+    },
+    "F42": {
+      "v": "Western Europe",
+      "t": "text"
+    },
+    "A43": {
+      "v": "Czech Republic",
+      "t": "text"
+    },
+    "B43": {
+      "v": "208.9",
+      "t": "number"
+    },
+    "C43": {
+      "v": "0.007",
+      "t": "number"
+    },
+    "D43": {
+      "v": "0.068",
+      "t": "number"
+    },
+    "E43": {
+      "v": "0.0105",
+      "t": "number"
+    },
+    "F43": {
+      "v": "Eastern Europe & Russia",
+      "t": "text"
+    },
+    "A44": {
+      "v": "Denmark",
+      "t": "text"
+    },
+    "B44": {
+      "v": "335.9",
+      "t": "number"
+    },
+    "D44": {
+      "v": "0.0575",
+      "t": "number"
+    },
+    "F44": {
+      "v": "Western Europe",
+      "t": "text"
+    },
+    "A45": {
+      "v": "Dominican Republic",
+      "t": "text"
+    },
+    "B45": {
+      "v": "61.2",
+      "t": "number"
+    },
+    "C45": {
+      "v": "0.045",
+      "t": "number"
+    },
+    "D45": {
+      "v": "0.125",
+      "t": "number"
+    },
+    "E45": {
+      "v": "0.0675",
+      "t": "number"
+    },
+    "F45": {
+      "v": "Caribbean",
+      "t": "text"
+    },
+    "A46": {
+      "v": "Ecuador",
+      "t": "text"
+    },
+    "B46": {
+      "v": "94.5",
+      "t": "number"
+    },
+    "C46": {
+      "v": "0.065",
+      "t": "number"
+    },
+    "D46": {
+      "v": "0.155",
+      "t": "number"
+    },
+    "E46": {
+      "v": "0.0975",
+      "t": "number"
+    },
+    "F46": {
+      "v": "Central and South America",
+      "t": "text"
+    },
+    "A47": {
+      "v": "Egypt",
+      "t": "text"
+    },
+    "B47": {
+      "v": "272.0",
+      "t": "number"
+    },
+    "C47": {
+      "v": "0.075",
+      "t": "number"
+    },
+    "D47": {
+      "v": "0.17",
+      "t": "number"
+    },
+    "E47": {
+      "v": "0.1125",
+      "t": "number"
+    },
+    "F47": {
+      "v": "Africa",
+      "t": "text"
+    },
+    "A48": {
+      "v": "El Salvador",
+      "t": "text"
+    },
+    "B48": {
+      "v": "24.3",
+      "t": "number"
+    },
+    "C48": {
+      "v": "0.036",
+      "t": "number"
+    },
+    "D48": {
+      "v": "0.1115",
+      "t": "number"
+    },
+    "E48": {
+      "v": "0.054",
+      "t": "number"
+    },
+    "F48": {
+      "v": "Central and South America",
+      "t": "text"
+    },
+    "A49": {
+      "v": "Estonia",
+      "t": "text"
+    },
+    "B49": {
+      "v": "24.9",
+      "t": "number"
+    },
+    "C49": {
+      "v": "0.007",
+      "t": "number"
+    },
+    "D49": {
+      "v": "0.068",
+      "t": "number"
+    },
+    "E49": {
+      "v": "0.0105",
+      "t": "number"
+    },
+    "F49": {
+      "v": "Eastern Europe & Russia",
+      "t": "text"
+    },
+    "A50": {
+      "v": "Ethiopia",
+      "t": "text"
+    },
+    "B50": {
+      "v": "47.5",
+      "t": "number"
+    },
+    "C50": {
+      "v": "0.045",
+      "t": "number"
+    },
+    "D50": {
+      "v": "0.125",
+      "t": "number"
+    },
+    "E50": {
+      "v": "0.0675",
+      "t": "number"
+    },
+    "F50": {
+      "v": "Africa",
+      "t": "text"
+    },
+    "A51": {
+      "v": "Fiji",
+      "t": "text"
+    },
+    "B51": {
+      "v": "3.9",
+      "t": "number"
+    },
+    "C51": {
+      "v": "0.045",
+      "t": "number"
+    },
+    "D51": {
+      "v": "0.125",
+      "t": "number"
+    },
+    "E51": {
+      "v": "0.0675",
+      "t": "number"
+    },
+    "F51": {
+      "v": "Asia",
+      "t": "text"
+    },
+    "A52": {
+      "v": "Finland",
+      "t": "text"
+    },
+    "B52": {
+      "v": "267.3",
+      "t": "number"
+    },
+    "D52": {
+      "v": "0.0575",
+      "t": "number"
+    },
+    "F52": {
+      "v": "Western Europe",
+      "t": "text"
+    },
+    "A53": {
+      "v": "France",
+      "t": "text"
+    },
+    "B53": {
+      "v": "2806.4",
+      "t": "number"
+    },
+    "C53": {
+      "v": "0.004",
+      "t": "number"
+    },
+    "D53": {
+      "v": "0.0635",
+      "t": "number"
+    },
+    "E53": {
+      "v": "0.006",
+      "t": "number"
+    },
+    "F53": {
+      "v": "Western Europe",
+      "t": "text"
+    },
+    "A54": {
+      "v": "Gabon",
+      "t": "text"
+    },
+    "B54": {
+      "v": "19.3",
+      "t": "number"
+    },
+    "C54": {
+      "v": "0.036",
+      "t": "number"
+    },
+    "D54": {
+      "v": "0.1115",
+      "t": "number"
+    },
+    "E54": {
+      "v": "0.054",
+      "t": "number"
+    },
+    "F54": {
+      "v": "Africa",
+      "t": "text"
+    },
+    "A55": {
+      "v": "Georgia",
+      "t": "text"
+    },
+    "B55": {
+      "v": "16.1",
+      "t": "number"
+    },
+    "C55": {
+      "v": "0.036",
+      "t": "number"
+    },
+    "D55": {
+      "v": "0.1115",
+      "t": "number"
+    },
+    "E55": {
+      "v": "0.054",
+      "t": "number"
+    },
+    "F55": {
+      "v": "Eastern Europe & Russia",
+      "t": "text"
+    },
+    "A56": {
+      "v": "Germany",
+      "t": "text"
+    },
+    "B56": {
+      "v": "3730.3",
+      "t": "number"
+    },
+    "D56": {
+      "v": "0.0575",
+      "t": "number"
+    },
+    "F56": {
+      "v": "Western Europe",
+      "t": "text"
+    },
+    "A57": {
+      "v": "Ghana",
+      "t": "text"
+    },
+    "B57": {
+      "v": "48.1",
+      "t": "number"
+    },
+    "C57": {
+      "v": "0.055",
+      "t": "number"
+    },
+    "D57": {
+      "v": "0.14",
+      "t": "number"
+    },
+    "E57": {
+      "v": "0.0825",
+      "t": "number"
+    },
+    "F57": {
+      "v": "Africa",
+      "t": "text"
+    },
+    "A58": {
+      "v": "Greece",
+      "t": "text"
+    },
+    "B58": {
+      "v": "242.2",
+      "t": "number"
+    },
+    "C58": {
+      "v": "0.075",
+      "t": "number"
+    },
+    "D58": {
+      "v": "0.17",
+      "t": "number"
+    },
+    "E58": {
+      "v": "0.1125",
+      "t": "number"
+    },
+    "F58": {
+      "v": "Western Europe",
+      "t": "text"
+    },
+    "A59": {
+      "v": "Guatemala",
+      "t": "text"
+    },
+    "B59": {
+      "v": "53.8",
+      "t": "number"
+    },
+    "C59": {
+      "v": "0.025",
+      "t": "number"
+    },
+    "D59": {
+      "v": "0.095",
+      "t": "number"
+    },
+    "E59": {
+      "v": "0.0375",
+      "t": "number"
+    },
+    "F59": {
+      "v": "Central and South America",
+      "t": "text"
+    },
+    "A60": {
+      "v": "Guernsey (States of)",
+      "t": "text"
+    },
+    "B60": {
+      "v": "0.5",
+      "t": "number"
+    },
+    "C60": {
+      "v": "0.004",
+      "t": "number"
+    },
+    "D60": {
+      "v": "0.0635",
+      "t": "number"
+    },
+    "E60": {
+      "v": "0.006",
+      "t": "number"
+    },
+    "F60": {
+      "v": "Western Europe",
+      "t": "text"
+    },
+    "A61": {
+      "v": "Honduras",
+      "t": "text"
+    },
+    "B61": {
+      "v": "18.6",
+      "t": "number"
+    },
+    "C61": {
+      "v": "0.065",
+      "t": "number"
+    },
+    "D61": {
+      "v": "0.155",
+      "t": "number"
+    },
+    "E61": {
+      "v": "0.0975",
+      "t": "number"
+    },
+    "F61": {
+      "v": "Central and South America",
+      "t": "text"
+    },
+    "A62": {
+      "v": "Hong Kong",
+      "t": "text"
+    },
+    "B62": {
+      "v": "274.0",
+      "t": "number"
+    },
+    "C62": {
+      "v": "0.004",
+      "t": "number"
+    },
+    "D62": {
+      "v": "0.0635",
+      "t": "number"
+    },
+    "E62": {
+      "v": "0.006",
+      "t": "number"
+    },
+    "F62": {
+      "v": "Asia",
+      "t": "text"
+    },
+    "A63": {
+      "v": "Hungary",
+      "t": "text"
+    },
+    "B63": {
+      "v": "133.4",
+      "t": "number"
+    },
+    "C63": {
+      "v": "0.025",
+      "t": "number"
+    },
+    "D63": {
+      "v": "0.095",
+      "t": "number"
+    },
+    "E63": {
+      "v": "0.0375",
+      "t": "number"
+    },
+    "F63": {
+      "v": "Eastern Europe & Russia",
+      "t": "text"
+    },
+    "A64": {
+      "v": "Iceland",
+      "t": "text"
+    },
+    "B64": {
+      "v": "15.3",
+      "t": "number"
+    },
+    "C64": {
+      "v": "0.022",
+      "t": "number"
+    },
+    "D64": {
+      "v": "0.0905",
+      "t": "number"
+    },
+    "E64": {
+      "v": "0.033",
+      "t": "number"
+    },
+    "F64": {
+      "v": "Western Europe",
+      "t": "text"
+    },
+    "A65": {
+      "v": "India",
+      "t": "text"
+    },
+    "B65": {
+      "v": "1876.8",
+      "t": "number"
+    },
+    "C65": {
+      "v": "0.022",
+      "t": "number"
+    },
+    "D65": {
+      "v": "0.0905",
+      "t": "number"
+    },
+    "E65": {
+      "v": "0.033",
+      "t": "number"
+    },
+    "F65": {
+      "v": "Asia",
+      "t": "text"
+    },
+    "A66": {
+      "v": "Indonesia",
+      "t": "text"
+    },
+    "B66": {
+      "v": "868.4",
+      "t": "number"
+    },
+    "C66": {
+      "v": "0.022",
+      "t": "number"
+    },
+    "D66": {
+      "v": "0.0905",
+      "t": "number"
+    },
+    "E66": {
+      "v": "0.033",
+      "t": "number"
+    },
+    "F66": {
+      "v": "Asia",
+      "t": "text"
+    },
+    "A67": {
+      "v": "Ireland",
+      "t": "text"
+    },
+    "B67": {
+      "v": "232.1",
+      "t": "number"
+    },
+    "C67": {
+      "v": "0.016",
+      "t": "number"
+    },
+    "D67": {
+      "v": "0.0815",
+      "t": "number"
+    },
+    "E67": {
+      "v": "0.024",
+      "t": "number"
+    },
+    "F67": {
+      "v": "Western Europe",
+      "t": "text"
+    },
+    "A68": {
+      "v": "Isle of Man",
+      "t": "text"
+    },
+    "B68": {
+      "v": "1.4",
+      "t": "number"
+    },
+    "C68": {
+      "v": "0.004",
+      "t": "number"
+    },
+    "D68": {
+      "v": "0.0635",
+      "t": "number"
+    },
+    "E68": {
+      "v": "0.006",
+      "t": "number"
+    },
+    "F68": {
+      "v": "Western Europe",
+      "t": "text"
+    },
+    "A69": {
+      "v": "Israel",
+      "t": "text"
+    },
+    "B69": {
+      "v": "290.6",
+      "t": "number"
+    },
+    "C69": {
+      "v": "0.007",
+      "t": "number"
+    },
+    "D69": {
+      "v": "0.068",
+      "t": "number"
+    },
+    "E69": {
+      "v": "0.0105",
+      "t": "number"
+    },
+    "F69": {
+      "v": "Middle East",
+      "t": "text"
+    },
+    "A70": {
+      "v": "Italy",
+      "t": "text"
+    },
+    "B70": {
+      "v": "2149.5",
+      "t": "number"
+    },
+    "C70": {
+      "v": "0.019",
+      "t": "number"
+    },
+    "D70": {
+      "v": "0.086",
+      "t": "number"
+    },
+    "E70": {
+      "v": "0.0285",
+      "t": "number"
+    },
+    "F70": {
+      "v": "Western Europe",
+      "t": "text"
+    },
+    "A71": {
+      "v": "Jamaica",
+      "t": "text"
+    },
+    "B71": {
+      "v": "14.4",
+      "t": "number"
+    },
+    "C71": {
+      "v": "0.1",
+      "t": "number"
+    },
+    "D71": {
+      "v": "0.2075",
+      "t": "number"
+    },
+    "E71": {
+      "v": "0.15",
+      "t": "number"
+    },
+    "F71": {
+      "v": "Caribbean",
+      "t": "text"
+    },
+    "A72": {
+      "v": "Japan",
+      "t": "text"
+    },
+    "B72": {
+      "v": "4919.6",
+      "t": "number"
+    },
+    "C72": {
+      "v": "0.007",
+      "t": "number"
+    },
+    "D72": {
+      "v": "0.068",
+      "t": "number"
+    },
+    "E72": {
+      "v": "0.0105",
+      "t": "number"
+    },
+    "F72": {
+      "v": "Asia",
+      "t": "text"
+    },
+    "A73": {
+      "v": "Jersey (States of)",
+      "t": "text"
+    },
+    "B73": {
+      "v": "1.0",
+      "t": "number"
+    },
+    "C73": {
+      "v": "0.004",
+      "t": "number"
+    },
+    "D73": {
+      "v": "0.0635",
+      "t": "number"
+    },
+    "E73": {
+      "v": "0.006",
+      "t": "number"
+    },
+    "F73": {
+      "v": "Western Europe",
+      "t": "text"
+    },
+    "A74": {
+      "v": "Jordan",
+      "t": "text"
+    },
+    "B74": {
+      "v": "33.7",
+      "t": "number"
+    },
+    "C74": {
+      "v": "0.045",
+      "t": "number"
+    },
+    "D74": {
+      "v": "0.125",
+      "t": "number"
+    },
+    "E74": {
+      "v": "0.0675",
+      "t": "number"
+    },
+    "F74": {
+      "v": "Middle East",
+      "t": "text"
+    },
+    "A75": {
+      "v": "Kazakhstan",
+      "t": "text"
+    },
+    "B75": {
+      "v": "321.9",
+      "t": "number"
+    },
+    "C75": {
+      "v": "0.019",
+      "t": "number"
+    },
+    "D75": {
+      "v": "0.086",
+      "t": "number"
+    },
+    "E75": {
+      "v": "0.0285",
+      "t": "number"
+    },
+    "F75": {
+      "v": "Eastern Europe & Russia",
+      "t": "text"
+    },
+    "A76": {
+      "v": "Kenya",
+      "t": "text"
+    },
+    "B76": {
+      "v": "55.2",
+      "t": "number"
+    },
+    "C76": {
+      "v": "0.045",
+      "t": "number"
+    },
+    "D76": {
+      "v": "0.125",
+      "t": "number"
+    },
+    "E76": {
+      "v": "0.0675",
+      "t": "number"
+    },
+    "F76": {
+      "v": "Africa",
+      "t": "text"
+    },
+    "A77": {
+      "v": "Korea",
+      "t": "text"
+    },
+    "B77": {
+      "v": "1304.6",
+      "t": "number"
+    },
+    "C77": {
+      "v": "0.006",
+      "t": "number"
+    },
+    "D77": {
+      "v": "0.0665",
+      "t": "number"
+    },
+    "E77": {
+      "v": "0.009",
+      "t": "number"
+    },
+    "F77": {
+      "v": "Asia",
+      "t": "text"
+    },
+    "A78": {
+      "v": "Kuwait",
+      "t": "text"
+    },
+    "B78": {
+      "v": "175.8",
+      "t": "number"
+    },
+    "C78": {
+      "v": "0.005",
+      "t": "number"
+    },
+    "D78": {
+      "v": "0.065",
+      "t": "number"
+    },
+    "E78": {
+      "v": "0.0075",
+      "t": "number"
+    },
+    "F78": {
+      "v": "Middle East",
+      "t": "text"
+    },
+    "A79": {
+      "v": "Latvia",
+      "t": "text"
+    },
+    "B79": {
+      "v": "31.0",
+      "t": "number"
+    },
+    "C79": {
+      "v": "0.016",
+      "t": "number"
+    },
+    "D79": {
+      "v": "0.0815",
+      "t": "number"
+    },
+    "E79": {
+      "v": "0.024",
+      "t": "number"
+    },
+    "F79": {
+      "v": "Eastern Europe & Russia",
+      "t": "text"
+    },
+    "A80": {
+      "v": "Lebanon",
+      "t": "text"
+    },
+    "B80": {
+      "v": "44.4",
+      "t": "number"
+    },
+    "C80": {
+      "v": "0.055",
+      "t": "number"
+    },
+    "D80": {
+      "v": "0.14",
+      "t": "number"
+    },
+    "E80": {
+      "v": "0.0825",
+      "t": "number"
+    },
+    "F80": {
+      "v": "Middle East",
+      "t": "text"
+    },
+    "A81": {
+      "v": "Liechtenstein",
+      "t": "text"
+    },
+    "B81": {
+      "v": "10.5",
+      "t": "number"
+    },
+    "D81": {
+      "v": "0.0575",
+      "t": "number"
+    },
+    "F81": {
+      "v": "Western Europe",
+      "t": "text"
+    },
+    "A82": {
+      "v": "Lithuania",
+      "t": "text"
+    },
+    "B82": {
+      "v": "45.9",
+      "t": "number"
+    },
+    "C82": {
+      "v": "0.016",
+      "t": "number"
+    },
+    "D82": {
+      "v": "0.0815",
+      "t": "number"
+    },
+    "E82": {
+      "v": "0.024",
+      "t": "number"
+    },
+    "F82": {
+      "v": "Eastern Europe & Russia",
+      "t": "text"
+    },
+    "A83": {
+      "v": "Luxembourg",
+      "t": "text"
+    },
+    "B83": {
+      "v": "60.1",
+      "t": "number"
+    },
+    "D83": {
+      "v": "0.0575",
+      "t": "number"
+    },
+    "F83": {
+      "v": "Western Europe",
+      "t": "text"
+    },
+    "A84": {
+      "v": "Macao",
+      "t": "text"
+    },
+    "B84": {
+      "v": "51.8",
+      "t": "number"
+    },
+    "C84": {
+      "v": "0.005",
+      "t": "number"
+    },
+    "D84": {
+      "v": "0.065",
+      "t": "number"
+    },
+    "E84": {
+      "v": "0.0075",
+      "t": "number"
+    },
+    "F84": {
+      "v": "Asia",
+      "t": "text"
+    },
+    "A85": {
+      "v": "Macedonia",
+      "t": "text"
+    },
+    "B85": {
+      "v": "10.2",
+      "t": "number"
+    },
+    "C85": {
+      "v": "0.036",
+      "t": "number"
+    },
+    "D85": {
+      "v": "0.1115",
+      "t": "number"
+    },
+    "E85": {
+      "v": "0.054",
+      "t": "number"
+    },
+    "F85": {
+      "v": "Eastern Europe & Russia",
+      "t": "text"
+    },
+    "A86": {
+      "v": "Malaysia",
+      "t": "text"
+    },
+    "B86": {
+      "v": "313.2",
+      "t": "number"
+    },
+    "C86": {
+      "v": "0.012",
+      "t": "number"
+    },
+    "D86": {
+      "v": "0.0755",
+      "t": "number"
+    },
+    "E86": {
+      "v": "0.018",
+      "t": "number"
+    },
+    "F86": {
+      "v": "Asia",
+      "t": "text"
+    },
+    "A87": {
+      "v": "Malta",
+      "t": "text"
+    },
+    "B87": {
+      "v": "9.6",
+      "t": "number"
+    },
+    "C87": {
+      "v": "0.012",
+      "t": "number"
+    },
+    "D87": {
+      "v": "0.0755",
+      "t": "number"
+    },
+    "E87": {
+      "v": "0.018",
+      "t": "number"
+    },
+    "F87": {
+      "v": "Western Europe",
+      "t": "text"
+    },
+    "A88": {
+      "v": "Mauritius",
+      "t": "text"
+    },
+    "B88": {
+      "v": "11.9",
+      "t": "number"
+    },
+    "C88": {
+      "v": "0.016",
+      "t": "number"
+    },
+    "D88": {
+      "v": "0.0815",
+      "t": "number"
+    },
+    "E88": {
+      "v": "0.024",
+      "t": "number"
+    },
+    "F88": {
+      "v": "Asia",
+      "t": "text"
+    },
+    "A89": {
+      "v": "Mexico",
+      "t": "text"
+    },
+    "B89": {
+      "v": "1260.9",
+      "t": "number"
+    },
+    "C89": {
+      "v": "0.012",
+      "t": "number"
+    },
+    "D89": {
+      "v": "0.0755",
+      "t": "number"
+    },
+    "E89": {
+      "v": "0.018",
+      "t": "number"
+    },
+    "F89": {
+      "v": "Central and South America",
+      "t": "text"
+    },
+    "A90": {
+      "v": "Moldova",
+      "t": "text"
+    },
+    "B90": {
+      "v": "8.0",
+      "t": "number"
+    },
+    "C90": {
+      "v": "0.065",
+      "t": "number"
+    },
+    "D90": {
+      "v": "0.155",
+      "t": "number"
+    },
+    "E90": {
+      "v": "0.0975",
+      "t": "number"
+    },
+    "F90": {
+      "v": "Eastern Europe & Russia",
+      "t": "text"
+    },
+    "A91": {
+      "v": "Mongolia",
+      "t": "text"
+    },
+    "B91": {
+      "v": "11.5",
+      "t": "number"
+    },
+    "C91": {
+      "v": "0.055",
+      "t": "number"
+    },
+    "D91": {
+      "v": "0.14",
+      "t": "number"
+    },
+    "E91": {
+      "v": "0.0825",
+      "t": "number"
+    },
+    "F91": {
+      "v": "Asia",
+      "t": "text"
+    },
+    "A92": {
+      "v": "Montenegro",
+      "t": "text"
+    },
+    "B92": {
+      "v": "4.4",
+      "t": "number"
+    },
+    "C92": {
+      "v": "0.036",
+      "t": "number"
+    },
+    "D92": {
+      "v": "0.1115",
+      "t": "number"
+    },
+    "E92": {
+      "v": "0.054",
+      "t": "number"
+    },
+    "F92": {
+      "v": "Eastern Europe & Russia",
+      "t": "text"
+    },
+    "A93": {
+      "v": "Montserrat",
+      "t": "text"
+    },
+    "B93": {
+      "v": "1.5",
+      "t": "number"
+    },
+    "C93": {
+      "v": "0.022",
+      "t": "number"
+    },
+    "D93": {
+      "v": "0.0905",
+      "t": "number"
+    },
+    "E93": {
+      "v": "0.033",
+      "t": "number"
+    },
+    "F93": {
+      "v": "Caribbean",
+      "t": "text"
+    },
+    "A94": {
+      "v": "Morocco",
+      "t": "text"
+    },
+    "B94": {
+      "v": "103.8",
+      "t": "number"
+    },
+    "C94": {
+      "v": "0.025",
+      "t": "number"
+    },
+    "D94": {
+      "v": "0.095",
+      "t": "number"
+    },
+    "E94": {
+      "v": "0.0375",
+      "t": "number"
+    },
+    "F94": {
+      "v": "Africa",
+      "t": "text"
+    },
+    "A95": {
+      "v": "Mozambique",
+      "t": "text"
+    },
+    "B95": {
+      "v": "15.6",
+      "t": "number"
+    },
+    "C95": {
+      "v": "0.045",
+      "t": "number"
+    },
+    "D95": {
+      "v": "0.125",
+      "t": "number"
+    },
+    "E95": {
+      "v": "0.0675",
+      "t": "number"
+    },
+    "F95": {
+      "v": "Africa",
+      "t": "text"
+    },
+    "A96": {
+      "v": "Namibia",
+      "t": "text"
+    },
+    "B96": {
+      "v": "13.1",
+      "t": "number"
+    },
+    "C96": {
+      "v": "0.022",
+      "t": "number"
+    },
+    "D96": {
+      "v": "0.0905",
+      "t": "number"
+    },
+    "E96": {
+      "v": "0.033",
+      "t": "number"
+    },
+    "F96": {
+      "v": "Africa",
+      "t": "text"
+    },
+    "A97": {
+      "v": "Netherlands",
+      "t": "text"
+    },
+    "B97": {
+      "v": "853.54",
+      "t": "number"
+    },
+    "D97": {
+      "v": "0.0575",
+      "t": "number"
+    },
+    "F97": {
+      "v": "Western Europe",
+      "t": "text"
+    },
+    "A98": {
+      "v": "New Zealand",
+      "t": "text"
+    },
+    "B98": {
+      "v": "185.8",
+      "t": "number"
+    },
+    "D98": {
+      "v": "0.0575",
+      "t": "number"
+    },
+    "F98": {
+      "v": "Australia & New Zealand",
+      "t": "text"
+    },
+    "A99": {
+      "v": "Nicaragua",
+      "t": "text"
+    },
+    "B99": {
+      "v": "11.3",
+      "t": "number"
+    },
+    "C99": {
+      "v": "0.065",
+      "t": "number"
+    },
+    "D99": {
+      "v": "0.155",
+      "t": "number"
+    },
+    "E99": {
+      "v": "0.0975",
+      "t": "number"
+    },
+    "F99": {
+      "v": "Central and South America",
+      "t": "text"
+    },
+    "A100": {
+      "v": "Nigeria",
+      "t": "text"
+    },
+    "B100": {
+      "v": "521.8",
+      "t": "number"
+    },
+    "C100": {
+      "v": "0.036",
+      "t": "number"
+    },
+    "D100": {
+      "v": "0.1115",
+      "t": "number"
+    },
+    "E100": {
+      "v": "0.054",
+      "t": "number"
+    },
+    "F100": {
+      "v": "Africa",
+      "t": "text"
+    },
+    "A101": {
+      "v": "Norway",
+      "t": "text"
+    },
+    "B101": {
+      "v": "512.6",
+      "t": "number"
+    },
+    "D101": {
+      "v": "0.0575",
+      "t": "number"
+    },
+    "F101": {
+      "v": "Western Europe",
+      "t": "text"
+    },
+    "A102": {
+      "v": "Oman",
+      "t": "text"
+    },
+    "B102": {
+      "v": "80.0",
+      "t": "number"
+    },
+    "C102": {
+      "v": "0.007",
+      "t": "number"
+    },
+    "D102": {
+      "v": "0.068",
+      "t": "number"
+    },
+    "E102": {
+      "v": "0.0105",
+      "t": "number"
+    },
+    "F102": {
+      "v": "Middle East",
+      "t": "text"
+    },
+    "A103": {
+      "v": "Pakistan",
+      "t": "text"
+    },
+    "B103": {
+      "v": "232.3",
+      "t": "number"
+    },
+    "C103": {
+      "v": "0.075",
+      "t": "number"
+    },
+    "D103": {
+      "v": "0.17",
+      "t": "number"
+    },
+    "E103": {
+      "v": "0.1125",
+      "t": "number"
+    },
+    "F103": {
+      "v": "Asia",
+      "t": "text"
+    },
+    "A104": {
+      "v": "Panama",
+      "t": "text"
+    },
+    "B104": {
+      "v": "42.7",
+      "t": "number"
+    },
+    "C104": {
+      "v": "0.019",
+      "t": "number"
+    },
+    "D104": {
+      "v": "0.086",
+      "t": "number"
+    },
+    "E104": {
+      "v": "0.0285",
+      "t": "number"
+    },
+    "F104": {
+      "v": "Central and South America",
+      "t": "text"
+    },
+    "A105": {
+      "v": "Papua New Guinea",
+      "t": "text"
+    },
+    "B105": {
+      "v": "15.3",
+      "t": "number"
+    },
+    "C105": {
+      "v": "0.045",
+      "t": "number"
+    },
+    "D105": {
+      "v": "0.125",
+      "t": "number"
+    },
+    "E105": {
+      "v": "0.0675",
+      "t": "number"
+    },
+    "F105": {
+      "v": "Asia",
+      "t": "text"
+    },
+    "A106": {
+      "v": "Paraguay",
+      "t": "text"
+    },
+    "B106": {
+      "v": "29.0",
+      "t": "number"
+    },
+    "C106": {
+      "v": "0.03",
+      "t": "number"
+    },
+    "D106": {
+      "v": "0.1025",
+      "t": "number"
+    },
+    "E106": {
+      "v": "0.045",
+      "t": "number"
+    },
+    "F106": {
+      "v": "Central and South America",
+      "t": "text"
+    },
+    "A107": {
+      "v": "Peru",
+      "t": "text"
+    },
+    "B107": {
+      "v": "202.4",
+      "t": "number"
+    },
+    "C107": {
+      "v": "0.012",
+      "t": "number"
+    },
+    "D107": {
+      "v": "0.0755",
+      "t": "number"
+    },
+    "E107": {
+      "v": "0.018",
+      "t": "number"
+    },
+    "F107": {
+      "v": "Central and South America",
+      "t": "text"
+    },
+    "A108": {
+      "v": "Philippines",
+      "t": "text"
+    },
+    "B108": {
+      "v": "272.1",
+      "t": "number"
+    },
+    "C108": {
+      "v": "0.019",
+      "t": "number"
+    },
+    "D108": {
+      "v": "0.086",
+      "t": "number"
+    },
+    "E108": {
+      "v": "0.0285",
+      "t": "number"
+    },
+    "F108": {
+      "v": "Asia",
+      "t": "text"
+    },
+    "A109": {
+      "v": "Poland",
+      "t": "text"
+    },
+    "B109": {
+      "v": "525.9",
+      "t": "number"
+    },
+    "C109": {
+      "v": "0.0085",
+      "t": "number"
+    },
+    "D109": {
+      "v": "0.0703",
+      "t": "number"
+    },
+    "E109": {
+      "v": "0.0128",
+      "t": "number"
+    },
+    "F109": {
+      "v": "Eastern Europe & Russia",
+      "t": "text"
+    },
+    "A110": {
+      "v": "Portugal",
+      "t": "text"
+    },
+    "B110": {
+      "v": "227.3",
+      "t": "number"
+    },
+    "C110": {
+      "v": "0.025",
+      "t": "number"
+    },
+    "D110": {
+      "v": "0.095",
+      "t": "number"
+    },
+    "E110": {
+      "v": "0.0375",
+      "t": "number"
+    },
+    "F110": {
+      "v": "Western Europe",
+      "t": "text"
+    },
+    "A111": {
+      "v": "Qatar",
+      "t": "text"
+    },
+    "B111": {
+      "v": "203.2",
+      "t": "number"
+    },
+    "C111": {
+      "v": "0.005",
+      "t": "number"
+    },
+    "D111": {
+      "v": "0.065",
+      "t": "number"
+    },
+    "E111": {
+      "v": "0.0075",
+      "t": "number"
+    },
+    "F111": {
+      "v": "Middle East",
+      "t": "text"
+    },
+    "A112": {
+      "v": "Ras Al Khaimah (Emirate of)",
+      "t": "text"
+    },
+    "B112": {
+      "v": "5.2",
+      "t": "number"
+    },
+    "C112": {
+      "v": "0.0085",
+      "t": "number"
+    },
+    "D112": {
+      "v": "0.0703",
+      "t": "number"
+    },
+    "E112": {
+      "v": "0.0128",
+      "t": "number"
+    },
+    "F112": {
+      "v": "Middle East",
+      "t": "text"
+    },
+    "A113": {
+      "v": "Romania",
+      "t": "text"
+    },
+    "B113": {
+      "v": "189.6",
+      "t": "number"
+    },
+    "C113": {
+      "v": "0.022",
+      "t": "number"
+    },
+    "D113": {
+      "v": "0.0905",
+      "t": "number"
+    },
+    "E113": {
+      "v": "0.033",
+      "t": "number"
+    },
+    "F113": {
+      "v": "Eastern Europe & Russia",
+      "t": "text"
+    },
+    "A114": {
+      "v": "Russia",
+      "t": "text"
+    },
+    "B114": {
+      "v": "2096.8",
+      "t": "number"
+    },
+    "C114": {
+      "v": "0.019",
+      "t": "number"
+    },
+    "D114": {
+      "v": "0.086",
+      "t": "number"
+    },
+    "E114": {
+      "v": "0.0285",
+      "t": "number"
+    },
+    "F114": {
+      "v": "Eastern Europe & Russia",
+      "t": "text"
+    },
+    "A115": {
+      "v": "Rwanda",
+      "t": "text"
+    },
+    "B115": {
+      "v": "7.5",
+      "t": "number"
+    },
+    "C115": {
+      "v": "0.055",
+      "t": "number"
+    },
+    "D115": {
+      "v": "0.14",
+      "t": "number"
+    },
+    "E115": {
+      "v": "0.0825",
+      "t": "number"
+    },
+    "F115": {
+      "v": "Africa",
+      "t": "text"
+    },
+    "A116": {
+      "v": "Saudi Arabia",
+      "t": "text"
+    },
+    "B116": {
+      "v": "748.5",
+      "t": "number"
+    },
+    "C116": {
+      "v": "0.006",
+      "t": "number"
+    },
+    "D116": {
+      "v": "0.0665",
+      "t": "number"
+    },
+    "E116": {
+      "v": "0.009",
+      "t": "number"
+    },
+    "F116": {
+      "v": "Middle East",
+      "t": "text"
+    },
+    "A117": {
+      "v": "Senegal",
+      "t": "text"
+    },
+    "B117": {
+      "v": "14.8",
+      "t": "number"
+    },
+    "C117": {
+      "v": "0.045",
+      "t": "number"
+    },
+    "D117": {
+      "v": "0.125",
+      "t": "number"
+    },
+    "E117": {
+      "v": "0.0675",
+      "t": "number"
+    },
+    "F117": {
+      "v": "Africa",
+      "t": "text"
+    },
+    "A118": {
+      "v": "Serbia",
+      "t": "text"
+    },
+    "B118": {
+      "v": "45.5",
+      "t": "number"
+    },
+    "C118": {
+      "v": "0.045",
+      "t": "number"
+    },
+    "D118": {
+      "v": "0.125",
+      "t": "number"
+    },
+    "E118": {
+      "v": "0.0675",
+      "t": "number"
+    },
+    "F118": {
+      "v": "Eastern Europe & Russia",
+      "t": "text"
+    },
+    "A119": {
+      "v": "Sharjah",
+      "t": "text"
+    },
+    "B119": {
+      "v": "1.0",
+      "t": "number"
+    },
+    "C119": {
+      "v": "0.012",
+      "t": "number"
+    },
+    "D119": {
+      "v": "0.0755",
+      "t": "number"
+    },
+    "E119": {
+      "v": "0.018",
+      "t": "number"
+    },
+    "F119": {
+      "v": "Middle East",
+      "t": "text"
+    },
+    "A120": {
+      "v": "Singapore",
+      "t": "text"
+    },
+    "B120": {
+      "v": "297.9",
+      "t": "number"
+    },
+    "D120": {
+      "v": "0.0575",
+      "t": "number"
+    },
+    "F120": {
+      "v": "Asia",
+      "t": "text"
+    },
+    "A121": {
+      "v": "Slovakia",
+      "t": "text"
+    },
+    "B121": {
+      "v": "97.7",
+      "t": "number"
+    },
+    "C121": {
+      "v": "0.0085",
+      "t": "number"
+    },
+    "D121": {
+      "v": "0.0703",
+      "t": "number"
+    },
+    "E121": {
+      "v": "0.0128",
+      "t": "number"
+    },
+    "F121": {
+      "v": "Eastern Europe & Russia",
+      "t": "text"
+    },
+    "A122": {
+      "v": "Slovenia",
+      "t": "text"
+    },
+    "B122": {
+      "v": "48.0",
+      "t": "number"
+    },
+    "C122": {
+      "v": "0.025",
+      "t": "number"
+    },
+    "D122": {
+      "v": "0.095",
+      "t": "number"
+    },
+    "E122": {
+      "v": "0.0375",
+      "t": "number"
+    },
+    "F122": {
+      "v": "Eastern Europe & Russia",
+      "t": "text"
+    },
+    "A123": {
+      "v": "South Africa",
+      "t": "text"
+    },
+    "B123": {
+      "v": "350.6",
+      "t": "number"
+    },
+    "C123": {
+      "v": "0.019",
+      "t": "number"
+    },
+    "D123": {
+      "v": "0.086",
+      "t": "number"
+    },
+    "E123": {
+      "v": "0.0285",
+      "t": "number"
+    },
+    "F123": {
+      "v": "Africa",
+      "t": "text"
+    },
+    "A124": {
+      "v": "Spain",
+      "t": "text"
+    },
+    "B124": {
+      "v": "1393.0",
+      "t": "number"
+    },
+    "C124": {
+      "v": "0.019",
+      "t": "number"
+    },
+    "D124": {
+      "v": "0.086",
+      "t": "number"
+    },
+    "E124": {
+      "v": "0.0285",
+      "t": "number"
+    },
+    "F124": {
+      "v": "Western Europe",
+      "t": "text"
+    },
+    "A125": {
+      "v": "Sri Lanka",
+      "t": "text"
+    },
+    "B125": {
+      "v": "67.2",
+      "t": "number"
+    },
+    "C125": {
+      "v": "0.045",
+      "t": "number"
+    },
+    "D125": {
+      "v": "0.125",
+      "t": "number"
+    },
+    "E125": {
+      "v": "0.0675",
+      "t": "number"
+    },
+    "F125": {
+      "v": "Asia",
+      "t": "text"
+    },
+    "A126": {
+      "v": "St. Maarten",
+      "t": "text"
+    },
+    "B126": {
+      "v": "1.5",
+      "t": "number"
+    },
+    "C126": {
+      "v": "0.016",
+      "t": "number"
+    },
+    "D126": {
+      "v": "0.0815",
+      "t": "number"
+    },
+    "E126": {
+      "v": "0.024",
+      "t": "number"
+    },
+    "F126": {
+      "v": "Caribbean",
+      "t": "text"
+    },
+    "A127": {
+      "v": "St. Vincent & the Grenadines",
+      "t": "text"
+    },
+    "B127": {
+      "v": "0.713",
+      "t": "number"
+    },
+    "C127": {
+      "v": "0.065",
+      "t": "number"
+    },
+    "D127": {
+      "v": "0.155",
+      "t": "number"
+    },
+    "E127": {
+      "v": "0.0975",
+      "t": "number"
+    },
+    "F127": {
+      "v": "Caribbean",
+      "t": "text"
+    },
+    "A128": {
+      "v": "Suriname",
+      "t": "text"
+    },
+    "B128": {
+      "v": "5.3",
+      "t": "number"
+    },
+    "C128": {
+      "v": "0.036",
+      "t": "number"
+    },
+    "D128": {
+      "v": "0.1115",
+      "t": "number"
+    },
+    "E128": {
+      "v": "0.054",
+      "t": "number"
+    },
+    "F128": {
+      "v": "Central and South America",
+      "t": "text"
+    },
+    "A129": {
+      "v": "Sweden",
+      "t": "text"
+    },
+    "B129": {
+      "v": "579.7",
+      "t": "number"
+    },
+    "D129": {
+      "v": "0.0575",
+      "t": "number"
+    },
+    "F129": {
+      "v": "Western Europe",
+      "t": "text"
+    },
+    "A130": {
+      "v": "Switzerland",
+      "t": "text"
+    },
+    "B130": {
+      "v": "685.4",
+      "t": "number"
+    },
+    "D130": {
+      "v": "0.0575",
+      "t": "number"
+    },
+    "F130": {
+      "v": "Western Europe",
+      "t": "text"
+    },
+    "A131": {
+      "v": "Taiwan",
+      "t": "text"
+    },
+    "B131": {
+      "v": "970.9",
+      "t": "number"
+    },
+    "C131": {
+      "v": "0.006",
+      "t": "number"
+    },
+    "D131": {
+      "v": "0.0665",
+      "t": "number"
+    },
+    "E131": {
+      "v": "0.009",
+      "t": "number"
+    },
+    "F131": {
+      "v": "Asia",
+      "t": "text"
+    },
+    "A132": {
+      "v": "Thailand",
+      "t": "text"
+    },
+    "B132": {
+      "v": "387.3",
+      "t": "number"
+    },
+    "C132": {
+      "v": "0.016",
+      "t": "number"
+    },
+    "D132": {
+      "v": "0.0815",
+      "t": "number"
+    },
+    "E132": {
+      "v": "0.024",
+      "t": "number"
+    },
+    "F132": {
+      "v": "Asia",
+      "t": "text"
+    },
+    "A133": {
+      "v": "Trinidad and Tobago",
+      "t": "text"
+    },
+    "B133": {
+      "v": "24.6",
+      "t": "number"
+    },
+    "C133": {
+      "v": "0.016",
+      "t": "number"
+    },
+    "D133": {
+      "v": "0.0815",
+      "t": "number"
+    },
+    "E133": {
+      "v": "0.024",
+      "t": "number"
+    },
+    "F133": {
+      "v": "Caribbean",
+      "t": "text"
+    },
+    "A134": {
+      "v": "Tunisia",
+      "t": "text"
+    },
+    "B134": {
+      "v": "47.0",
+      "t": "number"
+    },
+    "C134": {
+      "v": "0.036",
+      "t": "number"
+    },
+    "D134": {
+      "v": "0.1115",
+      "t": "number"
+    },
+    "E134": {
+      "v": "0.054",
+      "t": "number"
+    },
+    "F134": {
+      "v": "Africa",
+      "t": "text"
+    },
+    "A135": {
+      "v": "Turkey",
+      "t": "text"
+    },
+    "B135": {
+      "v": "822.1",
+      "t": "number"
+    },
+    "C135": {
+      "v": "0.022",
+      "t": "number"
+    },
+    "D135": {
+      "v": "0.0905",
+      "t": "number"
+    },
+    "E135": {
+      "v": "0.033",
+      "t": "number"
+    },
+    "F135": {
+      "v": "Western Europe",
+      "t": "text"
+    },
+    "A136": {
+      "v": "Turks and Caicos Islands",
+      "t": "text"
+    },
+    "B136": {
+      "v": "1.5",
+      "t": "number"
+    },
+    "C136": {
+      "v": "0.016",
+      "t": "number"
+    },
+    "D136": {
+      "v": "0.0815",
+      "t": "number"
+    },
+    "E136": {
+      "v": "0.024",
+      "t": "number"
+    },
+    "F136": {
+      "v": "Caribbean",
+      "t": "text"
+    },
+    "A137": {
+      "v": "Uganda",
+      "t": "text"
+    },
+    "B137": {
+      "v": "21.5",
+      "t": "number"
+    },
+    "C137": {
+      "v": "0.045",
+      "t": "number"
+    },
+    "D137": {
+      "v": "0.125",
+      "t": "number"
+    },
+    "E137": {
+      "v": "0.0675",
+      "t": "number"
+    },
+    "F137": {
+      "v": "Africa",
+      "t": "text"
+    },
+    "A138": {
+      "v": "Ukraine",
+      "t": "text"
+    },
+    "B138": {
+      "v": "177.4",
+      "t": "number"
+    },
+    "C138": {
+      "v": "0.1",
+      "t": "number"
+    },
+    "D138": {
+      "v": "0.2075",
+      "t": "number"
+    },
+    "E138": {
+      "v": "0.15",
+      "t": "number"
+    },
+    "F138": {
+      "v": "Eastern Europe & Russia",
+      "t": "text"
+    },
+    "A139": {
+      "v": "United Arab Emirates",
+      "t": "text"
+    },
+    "B139": {
+      "v": "402.3",
+      "t": "number"
+    },
+    "C139": {
+      "v": "0.005",
+      "t": "number"
+    },
+    "D139": {
+      "v": "0.065",
+      "t": "number"
+    },
+    "E139": {
+      "v": "0.0075",
+      "t": "number"
+    },
+    "F139": {
+      "v": "Middle East",
+      "t": "text"
+    },
+    "A140": {
+      "v": "United Kingdom",
+      "t": "text"
+    },
+    "B140": {
+      "v": "2678.5",
+      "t": "number"
+    },
+    "C140": {
+      "v": "0.004",
+      "t": "number"
+    },
+    "D140": {
+      "v": "0.0635",
+      "t": "number"
+    },
+    "E140": {
+      "v": "0.006",
+      "t": "number"
+    },
+    "F140": {
+      "v": "Western Europe",
+      "t": "text"
+    },
+    "A141": {
+      "v": "United States of America",
+      "t": "text"
+    },
+    "B141": {
+      "v": "16768.4",
+      "t": "number"
+    },
+    "D141": {
+      "v": "0.0575",
+      "t": "number"
+    },
+    "F141": {
+      "v": "North America",
+      "t": "text"
+    },
+    "A142": {
+      "v": "Uruguay",
+      "t": "text"
+    },
+    "B142": {
+      "v": "55.7",
+      "t": "number"
+    },
+    "C142": {
+      "v": "0.019",
+      "t": "number"
+    },
+    "D142": {
+      "v": "0.086",
+      "t": "number"
+    },
+    "E142": {
+      "v": "0.0285",
+      "t": "number"
+    },
+    "F142": {
+      "v": "Central and South America",
+      "t": "text"
+    },
+    "A143": {
+      "v": "Venezuela",
+      "t": "text"
+    },
+    "B143": {
+      "v": "438.3",
+      "t": "number"
+    },
+    "C143": {
+      "v": "0.075",
+      "t": "number"
+    },
+    "D143": {
+      "v": "0.17",
+      "t": "number"
+    },
+    "E143": {
+      "v": "0.1125",
+      "t": "number"
+    },
+    "F143": {
+      "v": "Central and South America",
+      "t": "text"
+    },
+    "A144": {
+      "v": "Vietnam",
+      "t": "text"
+    },
+    "B144": {
+      "v": "171.4",
+      "t": "number"
+    },
+    "C144": {
+      "v": "0.045",
+      "t": "number"
+    },
+    "D144": {
+      "v": "0.125",
+      "t": "number"
+    },
+    "E144": {
+      "v": "0.0675",
+      "t": "number"
+    },
+    "F144": {
+      "v": "Asia",
+      "t": "text"
+    },
+    "A145": {
+      "v": "Zambia",
+      "t": "text"
+    },
+    "B145": {
+      "v": "26.8",
+      "t": "number"
+    },
+    "C145": {
+      "v": "0.045",
+      "t": "number"
+    },
+    "D145": {
+      "v": "0.125",
+      "t": "number"
+    },
+    "E145": {
+      "v": "0.0675",
+      "t": "number"
+    },
+    "F145": {
+      "v": "Africa",
+      "t": "text"
+    },
+    "A148": {
+      "v": "Region",
+      "t": "text"
+    },
+    "B148": {
+      "v": "ERP",
+      "t": "text"
+    },
+    "C148": {
+      "v": "CRP",
+      "t": "text"
+    },
+    "D148": {
+      "v": "Default Spread",
+      "t": "text"
+    },
+    "A149": {
+      "v": "Africa",
+      "t": "text"
+    },
+    "B149": {
+      "v": "0.11729931023156509",
+      "t": "number"
+    },
+    "C149": {
+      "v": "0.059799310231565116",
+      "t": "number"
+    },
+    "D149": {
+      "v": "0.03986620682104341",
+      "t": "number"
+    },
+    "A150": {
+      "v": "Asia",
+      "t": "text"
+    },
+    "B150": {
+      "v": "0.07263513255280672",
+      "t": "number"
+    },
+    "C150": {
+      "v": "0.015135132552806728",
+      "t": "number"
+    },
+    "D150": {
+      "v": "0.010090088368537817",
+      "t": "number"
+    },
+    "A151": {
+      "v": "Australia & New Zealand",
+      "t": "text"
+    },
+    "B151": {
+      "v": "0.0575463545839533",
+      "t": "number"
+    },
+    "C151": {
+      "v": "4.6354583953302045e-05",
+      "t": "number"
+    },
+    "D151": {
+      "v": "3.090305596886803e-05",
+      "t": "number"
+    },
+    "A152": {
+      "v": "Caribbean",
+      "t": "text"
+    },
+    "B152": {
+      "v": "0.14368591343876252",
+      "t": "number"
+    },
+    "C152": {
+      "v": "0.08618591343876254",
+      "t": "number"
+    },
+    "D152": {
+      "v": "0.05745727562584169",
+      "t": "number"
+    },
+    "A153": {
+      "v": "Central and South America",
+      "t": "text"
+    },
+    "B153": {
+      "v": "0.09954711139318673",
+      "t": "number"
+    },
+    "C153": {
+      "v": "0.04204711139318672",
+      "t": "number"
+    },
+    "D153": {
+      "v": "0.028031407595457827",
+      "t": "number"
+    },
+    "A154": {
+      "v": "Eastern Europe & Russia",
+      "t": "text"
+    },
+    "B154": {
+      "v": "0.09078061760380927",
+      "t": "number"
+    },
+    "C154": {
+      "v": "0.033280617603809265",
+      "t": "number"
+    },
+    "D154": {
+      "v": "0.02218707840253951",
+      "t": "number"
+    },
+    "A155": {
+      "v": "Middle East",
+      "t": "text"
+    },
+    "B155": {
+      "v": "0.06845375062302708",
+      "t": "number"
+    },
+    "C155": {
+      "v": "0.010953750623027081",
+      "t": "number"
+    },
+    "D155": {
+      "v": "0.007302500415351387",
+      "t": "number"
+    },
+    "A156": {
+      "v": "North America",
+      "t": "text"
+    },
+    "B156": {
+      "v": "0.05750000000000001",
+      "t": "number"
+    },
+    "A157": {
+      "v": "Western Europe",
+      "t": "text"
+    },
+    "B157": {
+      "v": "0.0687942931330652",
+      "t": "number"
+    },
+    "C157": {
+      "v": "0.011294293133065215",
+      "t": "number"
+    },
+    "D157": {
+      "v": "0.0075295287553768095",
+      "t": "number"
+    },
+    "A158": {
+      "v": "Global",
+      "t": "text"
+    },
+    "B158": {
+      "v": "0.07183808550897261",
+      "t": "number"
+    },
+    "C158": {
+      "v": "0.014338085508972608",
+      "t": "number"
+    },
+    "D158": {
+      "v": "0.009558723672648407",
+      "t": "number"
+    }
+  }
+}

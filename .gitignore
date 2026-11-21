@@ -1,0 +1,94 @@
+# FE sync cũ / WAR tạm
+/common/
+/_tmp_war/
+
+# Agent / extract temp (Java→Python hygiene)
+_tmp*/
+**/_tmp*/
+_tmp_*
+
+# Python
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+*.pyo
+.Python
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+**/.pytest_cache/
+*.egg-info/
+.venv/
+**/.venv/
+venv/
+**/venv/
+uk.core/db.sqlite3
+uk.core/*.sqlite3
+uk.core/.media/
+uk.core/staticfiles/
+uk.core/.insight-store.json
+uk.core/.econometrics-run-store.json
+uk.core/.sbiz-store.json
+
+# Node / FE generated (KEEP source: uk.vue/src/main/webapp/build/cli)
+node_modules/
+**/node_modules/
+uk.vue/src/main/webapp/runtime/dist/
+uk.vue/src/main/webapp/runtime/dist-runtime/
+uk.vue/src/main/webapp/vue-ui/dist/
+uk.vue/src/main/webapp/build/view-vm-test-dist/
+uk.vue/build/
+uk.fn/**/build/
+dist-runtime/
+*.log
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/*.log
+.DS_Store
+Thumbs.db
+*.class
+
+# Root binaries (local-only; copies may live under docs/excel/)
+/*.xlsx
+/*.xls
+/*.xlsm
+
+# Retired — never recreate
+/backend/
+/uk.be/
+/gradlew
+/gradlew.bat
+/gradle.properties
+/gradle/
+/uk.build/
+*.gradle
+*.gradle.kts
+settings.gradle*
+build.gradle*
+*.java
+*.kt
+*.jar
+.gradle/
+
+# FN command local queue/report (keep example + VALIDATE)
+.claude/archive/fn-run/queue.yaml
+.claude/archive/fn-run/report.md
+
+
+# Local Node download cache
+uk.vue/src/main/webapp/.tools/tmp/
+
+/.claude/screens/prototype/dist/
+/.claude/screens/prototype/.claude/
+
+# Accidental junk from shell redirection (PowerShell `>` on a missing path)
+# — e.g. `> src/null`, `> layouts/null`. Never commit these.
+/.claude/screens/prototype/src/null
+/.claude/screens/prototype/src/layouts/null
+/d1.txt
+/d3.txt
+/divs.txt

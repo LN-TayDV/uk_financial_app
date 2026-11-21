@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>UID-001 — Panel Giải thích Chỉ số</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --success: #16a34a;
+            --success-bg: #dcfce7;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+            --text: #1e293b;
+            --text-light: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        .drawer {
+            width: 480px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        .drawer__header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .drawer__title {
+            font-size: 18px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .drawer__value {
+            color: var(--primary);
+        }
+
+        .drawer__close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        .badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            background: var(--success-bg);
+            color: var(--success);
+        }
+
+        .section {
+            background: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .section__title {
+            font-size: 12px;
+            color: var(--text-light);
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .formula {
+            background: #f0f9ff;
+            padding: 12px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .component-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .component-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 12px;
+            background: #f8fafc;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .component-item__name {
+            color: var(--text-light);
+        }
+
+        .component-item__value {
+            font-weight: 600;
+        }
+
+        .source-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+        }
+
+        .source-item:last-child {
+            border-bottom: none;
+        }
+
+        .source-item__icon {
+            color: var(--primary);
+        }
+
+        .source-item__link {
+            color: var(--primary);
+            cursor: pointer;
+            margin-left: auto;
+        }
+
+        .audit-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            font-size: 13px;
+            color: var(--text-light);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .audit-item:last-child {
+            border-bottom: none;
+        }
+    </style>
+</head>
+<body>
+<div class="drawer">
+    <div class="drawer__header">
+        <div class="drawer__title">
+            Giải thích: <span class="drawer__value">ROE 12.5%</span>
+        </div>
+        <button class="drawer__close">×</button>
+    </div>
+
+    <div class="section">
+        <div class="section__title">Công thức</div>
+        <div class="formula">ROE = LNST / VCSH × 100</div>
+        <div style="font-size: 14px; color: var(--text-light);">
+            #30 DuPont — Tỷ suất lợi nhuận trên vốn chủ sở hữu
+        </div>
+        <div style="margin-top: 12px;">
+            <span class="badge">CERT-2026-Q2-01</span>
+            <span style="font-size: 13px; color: var(--text-light); margin-left: 8px;">Kỳ: 2026-Q2</span>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section__title">Thành phần</div>
+        <div class="component-list">
+            <div class="component-item">
+                <span class="component-item__name">LNST (Lợi nhuận sau thuế)</span>
+                <span class="component-item__value">25 tỷ đ</span>
+            </div>
+            <div class="component-item">
+                <span class="component-item__name">VCSH (Vốn chủ sở hữu)</span>
+                <span class="component-item__value">200 tỷ đ</span>
+            </div>
+            <div class="component-item" style="background: #f0f9ff;">
+                <span class="component-item__name">ROE</span>
+                <span class="component-item__value" style="color: var(--primary);">12.5%</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section__title">Nguồn dữ liệu</div>
+        <div class="source-item">
+            <span class="source-item__icon">📊</span>
+            <span>BCTC — B02 Kết quả HĐKD</span>
+            <span class="source-item__link">Mở →</span>
+        </div>
+        <div class="source-item">
+            <span class="source-item__icon">📊</span>
+            <span>BCTC — B01 Cân đối kế toán</span>
+            <span class="source-item__link">Mở →</span>
+        </div>
+        <div class="source-item">
+            <span class="source-item__icon">✅</span>
+            <span>Đã chốt số — CERT-2026-Q2-01</span>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section__title">Audit Trail</div>
+        <div class="audit-item">
+            <span>KTT Nguyễn Văn A</span>
+            <span>15/06/2026 10:30</span>
+        </div>
+        <div class="audit-item">
+            <span>Tạo công thức</span>
+            <span>10/01/2026 09:00</span>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,78 @@
+L2612: 
+L2613: Khi quyét todn thué, c4 nhan 4p dung thué suat 20% dugc trir sé thué da
+L2614: tam nép theo thué sudt 0,1% trong nam tinh thué.
+L2615: 
+L2616: b.2) Déi véi trudng hop ap dung thué suat 0,1%
+===
+L2614: tam nép theo thué sudt 0,1% trong nam tinh thué.
+L2615: 
+L2616: b.2) Déi véi trudng hop ap dung thué suat 0,1%
+L2617: 
+L2618: Ca nhan chuyén nhugng chimg khoan phai tam nép thué theo thué suat
+===
+L2617: 
+L2618: Ca nhan chuyén nhugng chimg khoan phai tam nép thué theo thué suat
+L2619: 0,1% trén gia chuyén nhugng chimg khodn timg lan ké ca truéng hgp ap dung
+L2620: thué sudt 20%.
+L2621: 
+===
+L2622: CAch tinh thué:
+L2623: Thué thu nhapcd _ = Gidchuyénnhugng =, Thué suat
+L2624: nhan phai nop ching khoan timg lan 0,1%
+L2625: 
+L2626: c) Thdi diém xéc dinh thu nhap tinh thué
+===
+L2688: chimg khoan:
+L2689: 
+L2690: (2.000 CP x 30.000 déng) x 0,1% = 60.000 déng
+L2691: * Déi voi lan chuyén nhugng thang 8/2014
+L2692: - Thué thu nhp cé nhan d6i voi thu nbap tir dau wr von:
+===
+L2700: 
+L2701: chimg khoan: _
+L2702: (7.000 CP x 20.000 déng) x.0,1% = 140.000 déng
+L2703: 
+L2704: Didu 12. Can er tinh thué déi véi thu nhap tir chuyén nhugng bat
+===
+L3344: nhan duge tir viéc chuyén nhuong phan vén tai cdc t6 chtrc, cA nhan Viét Nam
+L3345: 
+L3346: nhan (x) véi thué sudt 0,1%, khéng phan biét viéc chuyén nhugng duge thyc
+L3347: hién tai Viét Nam hay tai nuéc ngoai.
+L3348: 
+===
+L3638: === PAGE 64 ===
+L3639: Moi trudng hop chuyén nhugng chimg khoan déu phai khau trir thué theo
+L3640: thué suat 0,1% trén gia, chuyén nhuong truéc khi thanh toan cho ngudi chuyén
+L3641: nhugng. Cu thé viéc khdu trir thué duge | thuc hién nhu sau:
+L3642: 
+===
+L3645: d.1.1) Céng ty chimg khoan, ngan hang thuong mai noi c4 nhan m6 tai
+L3646: khoan luu ky chimg khodn cé trach nhiém khau trix thué thu nhap ca nhan theo
+L3647: thué suat 0,1% trén gia chuyén nhugng trudc khi thanh toan tién cho ca nhan.
+L3648: 
+L3649: Sé thué khau trir duge xc dinh nhu hudéng dan tai diém b.2, khoan 2, Diéu 11
+===
+L3651: 
+L3652: “al. 2) Céng ty quan ly quy noi cé nhan uy thac quan ly danh myc. dau tu
+L3653: chimg khoan cé trach nhiém khau trir thué thu nhap c4 nhan theo thué suat 0,1%
+L3654: trén gid chuyén nhugng chimg khoan cia c4 nhan uy thac danh muc dau tu
+L3655: chimg khodn theo bang phan bo cua cng ty giri ngan hang luu ky ma cong ty
+===
+L3663: 
+L3664: Céng ty chimg khodn, ngan hang thuong mai noi ca nhan mé tai khoan
+L3665: luu ky chimg khoan khdu trir thué thu nh4p cé nhan theo thué sudt 0,1% trén gid
+L3666: chuyén nhugng trudc khi lam thi tuc chuyén quyén sé hitu chimg khodn tai
+L3667: Trung tam Luu ky chimg khoan.
+===
+L3672: 
+L3673: Céng ty chimg khodn duge uy | quyén quan ly danh sach cé déng khdu trir
+L3674: thué thu nhap cé nhan theo thué suat 0,1% trén gia chuyén nhugng trudc khi
+L3675: lam thu tuc chuyén quyén sé hitu chimg khoan.
+L3676: 
+===
+L3682: 
+L3683: Té chic, cd nhan nhan chuyén nhuong vén gop ctia cA nhan khong cu tra
+L3684: co trach nhiém khau trir thué thu nhap cé aban theo thué sudt 0,1% trén gid
+L3685: chuyén nhugng von gop.
+L3686: 
+===

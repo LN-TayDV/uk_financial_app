@@ -1,0 +1,1778 @@
+/**
+ * HR Design System — 再利用 mixin（jpm/com パターンの実装単位）
+ */
+@use 'sass:color';
+@use 'hr-tokens' as t;
+@use 'hr-button-states' as btn;
+@use '../shared/embedded-icons' as emb;
+
+/* 入力フォーカス — base _editor.scss（ブルーリング） */
+@mixin hr-input-focus {
+    border-color: t.$hr-focus-input;
+    box-shadow: 0 0 0 2px t.$hr-focus-input-ring;
+    outline: none;
+}
+
+/* ブランドフォーカス — pill switch 等 */
+@mixin hr-brand-focus {
+    border-color: var(--hr-primary, #{t.$hr-primary});
+    box-shadow: var(--hr-focus-brand-ring, #{t.$hr-focus-brand-ring});
+}
+
+/* proceed ボタン */
+@mixin hr-button-proceed {
+    @include btn.hr-btn-variant-proceed;
+}
+
+/* グリッド内アウトラインボタン — hr-grid.css */
+@mixin hr-button-outline {
+    @include btn.hr-btn-variant-outline;
+}
+
+/* ntsButtonTable 選択セル */
+@mixin hr-button-table-selected {
+    @include btn.hr-btn-variant-table-selected;
+}
+
+/* ntsButtonTable 空セル */
+@mixin hr-button-table-empty {
+    @include btn.hr-btn-variant-table-empty;
+}
+
+/* 凡例・デフォルト neutral */
+@mixin hr-button-neutral {
+    @include btn.hr-btn-variant-neutral;
+}
+
+/* 透明（上下・機能） */
+@mixin hr-button-ghost {
+    @include btn.hr-btn-variant-ghost;
+}
+
+/* iggrid 行セレクタ checkbox — $checkbox_back_color_on */
+@mixin hr-grid-checkbox-on {
+    background-color: var(--hr-checkbox-checked, #{t.$hr-checkbox-checked}) !important;
+}
+
+/* 破線追加ボタン — options.css / add-section */
+@mixin hr-button-dashed-add {
+    border: 1px dashed var(--hr-primary-hover, #{t.$hr-primary-hover});
+    border-radius: t.$hr-radius-lg;
+    color: var(--hr-primary-hover, #{t.$hr-primary-hover});
+    background: t.$hr-bg-surface;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+
+    &:hover {
+        background-color: var(--hr-primary-light, #{t.$hr-primary-light});
+        color: var(--hr-primary, #{t.$hr-primary});
+    }
+}
+
+/* アイコンボタン — layout section-actions */
+@mixin hr-icon-btn-base {
+    width: t.$hr-icon-btn-size;
+    height: t.$hr-icon-btn-size;
+    border: 1px solid t.$hr-border-pale;
+    border-radius: t.$hr-radius-md;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: t.$hr-bg-surface;
+    transition: background-color 0.2s ease;
+}
+
+@mixin hr-icon-mask($svg-url) {
+    /* $svg-url is already url("data:...") from embedded-icons */
+    -webkit-mask: $svg-url center center no-repeat;
+    mask: $svg-url center center no-repeat;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+}
+
+/* ピル型スイッチ — event-selector.css */
+@mixin hr-pill-switch-item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: t.$hr-radius-pill;
+    padding: 0 22px;
+    min-width: 120px;
+    height: t.$hr-btn-height-pill;
+    box-sizing: border-box;
+    font-size: t.$hr-font-size-lg;
+    cursor: pointer;
+    user-select: none;
+    @include btn.hr-btn-variant-pill-off;
+}
+
+@mixin hr-pill-switch-active {
+    padding: 0 12px;
+    @include btn.hr-btn-variant-pill-on;
+}
+
+/* チェックボックス / ラジオ — _radiobox.scss 1:1（HR トークン） */
+@mixin hr-choice-control-wrapper {
+    outline: none;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px 5px 30px;
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    font-family: t.$hr-font-family !important;
+    vertical-align: middle;
+
+    &.without-text,
+    &.no-text {
+        padding: 0;
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+    }
+
+    input[type='checkbox'],
+    input[type='radio'] {
+        margin: 0;
+        padding: 0;
+        width: 0;
+        height: 0;
+        transform: scale(0);
+        border: none;
+        position: absolute;
+
+        + span {
+            cursor: pointer;
+            line-height: 20px;
+
+            &::before {
+                content: '';
+                top: 5px;
+                left: 3px;
+                width: 20px;
+                height: 20px;
+                box-sizing: border-box;
+                display: block;
+                position: absolute;
+                border: 1px solid t.$hr-checkbox-border;
+                background-color: t.$hr-checkbox-off;
+            }
+
+            &::after {
+                content: '';
+                position: absolute;
+                box-sizing: border-box;
+                top: 9px;
+                left: 7px;
+                width: 12px;
+                height: 12px;
+            }
+        }
+
+        &:focus + span::before {
+            box-shadow: 0 0 0 2px t.$hr-checkbox-focus-ring;
+        }
+
+        &:checked + span::before {
+            background-color: var(--hr-checkbox-checked, #{t.$hr-checkbox-checked});
+            border-color: var(--hr-checkbox-checked, #{t.$hr-checkbox-checked});
+        }
+
+        &:disabled + span {
+            color: t.$hr-text-disabled;
+            cursor: not-allowed;
+
+            &::before {
+                border-color: t.$hr-checkbox-border;
+                background-color: t.$hr-checkbox-disabled;
+            }
+        }
+    }
+
+    input[type='radio'] {
+        + span {
+            background-color: transparent;
+
+            &::before,
+            &::after {
+                border-radius: 50%;
+            }
+        }
+
+        /* ラジオ — 円形を brand で tô kín（::after 白丸は使わない） */
+        &:checked + span::after {
+            content: none;
+            display: none;
+            width: 0;
+            height: 0;
+            border: none;
+            background: none;
+        }
+    }
+
+    input[type='checkbox'] {
+        &:checked + span::after {
+            box-sizing: border-box;
+            width: 11px;
+            height: 6px;
+            top: 11px;
+            left: 7px;
+            transform: rotate(-59deg);
+            border: 2px solid t.$hr-bg-surface;
+            border-top: none;
+            border-right: none;
+            background: transparent;
+        }
+    }
+}
+
+/* base.css .nts-input:not([type=radio]) が label/div に誤適用 — 解除 */
+@mixin hr-choice-nts-input-reset {
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+    font-family: t.$hr-font-family !important;
+    overflow: visible !important;
+    cursor: default !important;
+
+    &:focus,
+    &:active {
+        border: none !important;
+        box-shadow: none !important;
+        outline: none !important;
+    }
+
+    &.without-text,
+    &.no-text {
+        padding: 0 !important;
+        width: 20px;
+        height: 20px;
+    }
+}
+
+@mixin hr-choice-wrappers-group {
+    outline: none;
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: t.$hr-space-3;
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+    vertical-align: middle;
+
+    &.direction-column {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* チェック済み（後方互換） */
+@mixin hr-checkbox-checked {
+    input[type='checkbox']:checked + span::before,
+    input[type='radio']:checked + span::before {
+        background-color: t.$hr-checkbox-checked;
+        border-color: t.$hr-checkbox-checked;
+    }
+}
+
+/* グリッド選択セル */
+@mixin hr-grid-selected-cell {
+    color: var(--hr-selected-color, #{t.$hr-selected-color});
+    background: var(--hr-selected-row-bg, #{t.$hr-selected-row-bg});
+    box-shadow: var(--hr-selected-shadow, #{t.$hr-selected-shadow});
+}
+
+/* ダイアログ — 通常: ブランドヘッダー / error: #ff9999（UK _dialog.scss） */
+@mixin hr-dialog-chrome {
+    border-radius: t.$hr-radius-xl !important;
+    overflow: hidden;
+    border: 1px solid t.$hr-border-pale !important;
+    background-color: t.$hr-bg-surface;
+    padding: 0 !important;
+    box-sizing: border-box;
+
+    /* Có header — bỏ viền shell (góc trên lộ trắng); titlebar phủ trọn + box-shadow ở shim */
+    &:has(> .ui-dialog-titlebar) {
+        border: none !important;
+    }
+
+    > .ui-dialog-content {
+        background-color: t.$hr-bg-surface;
+    }
+
+    > .ui-dialog-titlebar {
+        background-color: var(--hr-dialog-header-bg, #{t.$hr-dialog-header-bg}) !important;
+        background-image: none !important;
+        border: none !important;
+        border-bottom: 1px solid t.$hr-border-frame !important;
+        border-top-left-radius: t.$hr-radius-xl !important;
+        border-top-right-radius: t.$hr-radius-xl !important;
+        border-bottom-left-radius: 0 !important;
+        border-bottom-right-radius: 0 !important;
+        color: t.$hr-dialog-header-fg !important;
+        text-align: center;
+        justify-content: center;
+        min-height: t.$hr-dialog-titlebar-min;
+        width: 100%;
+        box-sizing: border-box;
+        margin: 0;
+
+        .ui-dialog-title {
+            color: t.$hr-dialog-header-fg !important;
+            float: none;
+            font-weight: 400;
+            line-height: 30px;
+        }
+    }
+
+    > .ui-dialog-buttonpane {
+        border-top: 1px solid t.$hr-border-pale;
+        text-align: end;
+        justify-content: flex-end;
+        padding-right: t.$hr-space-6;
+    }
+}
+
+@mixin hr-dialog-error-chrome {
+    > .ui-dialog-titlebar {
+        background-color: var(--hr-dialog-error-header-bg, #{t.$hr-dialog-error-header-bg}) !important;
+        background-image: none !important;
+        border: none !important;
+        border-bottom: 1px solid t.$hr-border-frame !important;
+        border-top-left-radius: t.$hr-radius-xl !important;
+        border-top-right-radius: t.$hr-radius-xl !important;
+        border-bottom-left-radius: 0 !important;
+        border-bottom-right-radius: 0 !important;
+        color: t.$hr-dialog-header-fg !important;
+        text-align: center;
+
+        .ui-dialog-title {
+            color: t.$hr-dialog-header-fg !important;
+        }
+    }
+
+    > .ui-dialog-content {
+        background-color: t.$hr-bg-surface;
+    }
+
+    /* 通常ダイアログ同様 — フッター上の区切り線（legacy は border:none だったが UK 仕様で統一） */
+    > .ui-dialog-buttonpane {
+        border-top: 1px solid t.$hr-border-pale !important;
+        border-left: none !important;
+        border-right: none !important;
+        border-bottom: none !important;
+    }
+}
+
+/* セッションカード — layout.css session_card */
+@mixin hr-card-surface {
+    background: t.$hr-bg-surface;
+    border-radius: t.$hr-radius-lg;
+    border: 1px solid t.$hr-border-grid;
+    box-shadow: t.$hr-shadow-card;
+}
+
+/* nts-editor 入力 */
+@mixin hr-editor-field {
+    border: 1px solid t.$hr-border-editor;
+    border-radius: t.$hr-radius-sm;
+    font-size: t.$hr-font-size-base;
+    font-family: t.$hr-font-mono;
+    outline: none;
+
+    &:focus {
+        @include hr-input-focus;
+    }
+}
+
+/* フォームバリデーション赤枠 — common 一元（legacy _editor / _combobox .error） */
+@mixin hr-editor-error-chrome($important: false) {
+    $err-ring: 0 0 0 2px color.adjust(t.$hr-focus-error, $lightness: 15%);
+
+    /* text / number / multiline / datepicker input */
+    .ntsControl.error,
+    .nts-editor-wrapped.ntsControl.error {
+        input.nts-input:not([type='checkbox']):not([type='radio']),
+        input.nts-editor,
+        textarea.nts-input,
+        input.ntsDatepicker.nts-input,
+        input.ntsDatepicker {
+            @if $important {
+                border-color: t.$hr-focus-error !important;
+            } @else {
+                border-color: t.$hr-focus-error;
+            }
+
+            &:focus,
+            &:active {
+                @if $important {
+                    border-color: t.$hr-focus-error !important;
+                    box-shadow: $err-ring !important;
+                    outline: none !important;
+                } @else {
+                    border-color: t.$hr-focus-error;
+                    box-shadow: $err-ring;
+                    outline: none;
+                }
+            }
+        }
+    }
+
+    /* date range — 期間バリデーション */
+    .ntsDateRangeComponent.ntsControl.ntsDateRange.error,
+    .ntsDateRange.ntsControl.error {
+        .nts-datepicker-wrapper .ntsDatepicker.nts-input,
+        .ntsDatepicker.nts-input,
+        .nts-datepicker-wrapper.ntsControl .ntsDatepicker.nts-input {
+            @if $important {
+                border-color: t.$hr-focus-error !important;
+            } @else {
+                border-color: t.$hr-focus-error;
+            }
+
+            &:focus,
+            &:active {
+                @if $important {
+                    border-color: t.$hr-focus-error !important;
+                    box-shadow: $err-ring !important;
+                    outline: none !important;
+                } @else {
+                    border-color: t.$hr-focus-error;
+                    box-shadow: $err-ring;
+                    outline: none;
+                }
+            }
+        }
+    }
+
+    /* combobox — legacy .ui-igcombo-wrapper.error */
+    .ui-igcombo-wrapper.ntsControl.error,
+    .ui-igcombo-wrapper.nts-vue-combo.error {
+        > .ui-igcombo {
+            @if $important {
+                border-color: t.$hr-focus-error !important;
+            } @else {
+                border-color: t.$hr-focus-error;
+            }
+        }
+
+        &:focus > .ui-igcombo,
+        &:focus-within > .ui-igcombo,
+        > .ui-igcombo.ui-state-active {
+            @if $important {
+                border-color: t.$hr-focus-error !important;
+                box-shadow: $err-ring !important;
+                outline: none !important;
+            } @else {
+                border-color: t.$hr-focus-error;
+                box-shadow: $err-ring;
+                outline: none;
+            }
+        }
+    }
+}
+
+/* schedule ボタン hover — proceed.schedule */
+@mixin hr-schedule-hover {
+    background-color: t.$hr-schedule-hover-bg;
+    color: t.$hr-text-body;
+}
+
+/* 通知ストリップ — operation-general-info */
+@mixin hr-notification-strip {
+    background-color: t.$hr-warning-bg;
+    border-left: 7px solid t.$hr-warning-border;
+}
+
+/* L2/L3 共用 — $important で L3 用に切替 */
+@mixin hr-header-shell($important: false) {
+    div#master-wrapper > div#header,
+    div#header.header,
+    div#header.header > .header-navbar,
+    div#header.header .user-info {
+        @if $important {
+            background-color: t.$hr-header-bg !important;
+        } @else {
+            background-color: t.$hr-header-bg;
+        }
+    }
+}
+
+@mixin hr-tab-panel-active-underline($important: false) {
+    .tabs-panel.horizontal > .tabs-list label > input:checked + span::after,
+    .tabs-panel.vertical > .tabs-list label > input:checked + span::after {
+        @if $important {
+            background-color: var(--hr-proceed-bg, #{t.$hr-proceed-bg}) !important;
+        } @else {
+            background-color: var(--hr-proceed-bg, #{t.$hr-proceed-bg});
+        }
+    }
+}
+
+@mixin hr-wizard-chrome($important: false) {
+    .nts-wizard .steps > .header {
+        @if $important {
+            background-color: var(--hr-background-pale, #{t.$hr-background-pale}) !important;
+        } @else {
+            background-color: var(--hr-background-pale, #{t.$hr-background-pale});
+        }
+    }
+
+    .nts-wizard .steps > .header > .content {
+        @if $important {
+            color: var(--hr-selected-color, #{t.$hr-selected-color}) !important;
+        } @else {
+            color: var(--hr-selected-color, #{t.$hr-selected-color});
+        }
+    }
+
+    .nts-wizard .steps > div.step-list > .step > .step-icon::before {
+        @if $important {
+            background-color: var(--hr-selected-color, #{t.$hr-selected-color}) !important;
+        } @else {
+            background-color: var(--hr-selected-color, #{t.$hr-selected-color});
+        }
+    }
+
+    .nts-wizard .steps > div.step-list > .step.current {
+        @if $important {
+            color: var(--hr-selected-color, #{t.$hr-selected-color}) !important;
+        } @else {
+            color: var(--hr-selected-color, #{t.$hr-selected-color});
+        }
+
+        > .step-icon::before {
+            @if $important {
+                background-color: var(--hr-selected-color, #{t.$hr-selected-color}) !important;
+            } @else {
+                background-color: var(--hr-selected-color, #{t.$hr-selected-color});
+            }
+        }
+    }
+}
+
+@mixin hr-functions-bottom-bar($important: false) {
+    div[id^='functions-area-bottom'],
+    .functions-area-bottom {
+        @if $important {
+            text-align: end !important;
+            padding-right: t.$hr-space-6 !important;
+            background-color: t.$hr-bg-surface !important;
+            border-top: 1px solid t.$hr-border-pale !important;
+        } @else {
+            text-align: end;
+            padding-right: t.$hr-space-6;
+            background-color: t.$hr-bg-surface;
+            border-top: 1px solid t.$hr-border-pale;
+        }
+    }
+}
+
+/* CPS サイドバー — frame/_sidebar.scss 色 */
+@mixin hr-sidebar-chrome($important: false) {
+    .sidebar-html #header,
+    #sidebar-header,
+    #sidebar-area {
+        @if $important {
+            background: t.$hr-sidebar-bg !important;
+            border-color: t.$hr-sidebar-border !important;
+            color: t.$hr-sidebar-theme !important;
+        } @else {
+            background: t.$hr-sidebar-bg;
+            color: t.$hr-sidebar-theme;
+        }
+    }
+
+    .sidebar-html #header {
+        @if $important {
+            border-bottom: 1px solid t.$hr-sidebar-border !important;
+        } @else {
+            border-bottom: 1px solid t.$hr-sidebar-border;
+        }
+    }
+
+    #sidebar-header {
+        @if $important {
+            border-bottom: 1px solid t.$hr-sidebar-border !important;
+        } @else {
+            border-bottom: 1px solid t.$hr-sidebar-border;
+        }
+    }
+
+    #sidebar-area {
+        @if $important {
+            border-right: 1px solid t.$hr-sidebar-border !important;
+        } @else {
+            border-right: 1px solid t.$hr-sidebar-border;
+        }
+
+        .navigator a {
+            @if $important {
+                color: t.$hr-sidebar-theme !important;
+            } @else {
+                color: t.$hr-sidebar-theme;
+            }
+
+            &.active {
+                @if $important {
+                    background-color: t.$hr-sidebar-theme !important;
+                    color: t.$hr-sidebar-border !important;
+                } @else {
+                    background-color: t.$hr-sidebar-theme;
+                    color: t.$hr-sidebar-border;
+                }
+            }
+
+            &[disabled='disabled'] {
+                @if $important {
+                    color: t.$hr-sidebar-nav-disabled !important;
+                } @else {
+                    color: t.$hr-sidebar-nav-disabled;
+                }
+            }
+        }
+
+        .divider {
+            @if $important {
+                border-top-color: t.$hr-sidebar-theme !important;
+            } @else {
+                border-top-color: t.$hr-sidebar-theme;
+            }
+        }
+    }
+}
+
+/* swaplist 検索アイコン */
+@mixin hr-swaplist-search-icon($important: false) {
+    .ntsSwapList .swap-search-icon,
+    .ntsSwapList .ntsSearchTextContainer > .img-icon:not([class*='icon-']) {
+        @if $important {
+            background-color: var(--hr-selected-color, #{t.$hr-selected-color}) !important;
+        } @else {
+            background-color: var(--hr-selected-color, #{t.$hr-selected-color});
+        }
+    }
+}
+
+/* swaplist move arrows — scoped L2/L3 (icons-shim global + L1 geometry) */
+@mixin hr-swaplist-move-icons($important: false) {
+    .ntsSwapList .move-button .img-icon {
+        display: inline-block;
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: contain;
+        vertical-align: middle;
+        flex-shrink: 0;
+
+        &.icon-next {
+            @if $important {
+                background-image: emb.$icon-arrow-next-on-proceed !important;
+                width: 26px !important;
+                height: 22px !important;
+            } @else {
+                background-image: emb.$icon-arrow-next-on-proceed;
+                width: 26px;
+                height: 22px;
+            }
+        }
+
+        &.icon-prev {
+            @if $important {
+                background-image: emb.$icon-arrow-prev-on-proceed !important;
+                width: 26px !important;
+                height: 22px !important;
+            } @else {
+                background-image: emb.$icon-arrow-prev-on-proceed;
+                width: 26px;
+                height: 22px;
+            }
+        }
+    }
+}
+
+/* igTree 行選択 — TreeGrid と同じ（normal weight · shadow なし） */
+@mixin hr-tree-node-selection($important: false) {
+    .ig-tree-background.nts-tree-view .ui-igtree-node .tree-node-row.ui-state-active,
+    .ig-tree-background.nts-tree-dnd .ui-igtree-node .tree-node-row.ui-state-active,
+    .ig-tree-background.nts-tree-view .ui-igtree-node .ui-state-active,
+    .ig-tree-background.nts-tree-dnd .ui-igtree-node .ui-state-active {
+        @if $important {
+            color: t.$hr-selected-color !important;
+            background: t.$hr-selected-row-bg !important;
+            box-shadow: none !important;
+            font-weight: normal !important;
+        } @else {
+            @include hr-grid-selected-cell;
+            box-shadow: none !important;
+            font-weight: normal !important;
+        }
+    }
+
+    .ig-tree-background.nts-tree-view .ui-igtree-node .tree-node-row:not(.ui-state-active):hover,
+    .ig-tree-background.nts-tree-dnd .ui-igtree-node .tree-node-row:not(.ui-state-active):hover,
+    .ig-tree-background.nts-tree-view .ui-igtree-node a:hover,
+    .ig-tree-background.nts-tree-dnd .ui-igtree-node a:hover,
+    .ig-tree-background.nts-tree-view .ui-igtree-node a.ui-state-hover,
+    .ig-tree-background.nts-tree-dnd .ui-igtree-node a.ui-state-hover {
+        @if $important {
+            background: t.$hr-row-hover-bg !important;
+        } @else {
+            background: t.$hr-row-hover-bg;
+        }
+    }
+}
+
+/* Vue combobox — focus ring */
+@mixin hr-combo-wrapper-focus($important: false) {
+    .ui-igcombo-wrapper.nts-vue-combo:focus-within > .ui-igcombo > .ui-igcombo-button {
+        @if $important {
+            border-color: t.$hr-focus-input !important;
+            box-shadow: 0 0 0 2px t.$hr-focus-input-ring !important;
+        } @else {
+            border-color: t.$hr-focus-input;
+            box-shadow: 0 0 0 2px t.$hr-focus-input-ring;
+        }
+    }
+}
+
+/* Scrollbar — pill/viên đạn (Firefox) */
+@mixin hr-scrollbar-moz($important: false) {
+    scrollbar-width: thin;
+    @if $important {
+        scrollbar-color: var(--hr-scrollbar-thumb, var(--hr-scrollbar-neutral, #{t.$hr-scrollbar-neutral})) var(--hr-scrollbar-track, #{t.$hr-scrollbar-track}) !important;
+    } @else {
+        scrollbar-color: var(--hr-scrollbar-thumb, var(--hr-scrollbar-neutral, #{t.$hr-scrollbar-neutral})) var(--hr-scrollbar-track, #{t.$hr-scrollbar-track});
+    }
+}
+
+/* スクロールバー — WebKit ホストスコープ（& 1 回のみ） */
+@mixin _hr-scrollbar-webkit-scoped($important: false) {
+    &::-webkit-scrollbar {
+        @if $important {
+            width: t.$hr-scrollbar-size !important;
+            height: t.$hr-scrollbar-size !important;
+            -webkit-appearance: none !important;
+            appearance: none !important;
+        } @else {
+            width: t.$hr-scrollbar-size;
+            height: t.$hr-scrollbar-size;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+    }
+
+    &::-webkit-scrollbar-button,
+    &::-webkit-scrollbar-button:single-button,
+    &::-webkit-scrollbar-button:vertical:start:decrement,
+    &::-webkit-scrollbar-button:vertical:end:increment,
+    &::-webkit-scrollbar-button:horizontal:start:decrement,
+    &::-webkit-scrollbar-button:horizontal:end:increment,
+    &::-webkit-scrollbar-button:single-button:vertical:decrement,
+    &::-webkit-scrollbar-button:single-button:vertical:increment,
+    &::-webkit-scrollbar-button:single-button:horizontal:decrement,
+    &::-webkit-scrollbar-button:single-button:horizontal:increment,
+    &::-webkit-scrollbar-button:decrement,
+    &::-webkit-scrollbar-button:increment {
+        @if $important {
+            -webkit-appearance: none !important;
+            appearance: none !important;
+            display: none !important;
+            width: 0 !important;
+            height: 0 !important;
+            max-width: 0 !important;
+            max-height: 0 !important;
+            min-width: 0 !important;
+            min-height: 0 !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            border: 0 !important;
+            background: transparent !important;
+            background-image: none !important;
+            opacity: 0 !important;
+            visibility: hidden !important;
+            pointer-events: none !important;
+        } @else {
+            -webkit-appearance: none;
+            appearance: none;
+            display: none;
+            width: 0;
+            height: 0;
+            max-width: 0;
+            max-height: 0;
+            min-width: 0;
+            min-height: 0;
+            padding: 0;
+            margin: 0;
+            border: 0;
+            background: transparent;
+            background-image: none;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+    }
+
+    &::-webkit-scrollbar-button:vertical {
+        @if $important {
+            height: 0 !important;
+            max-height: 0 !important;
+        } @else {
+            height: 0;
+            max-height: 0;
+        }
+    }
+
+    &::-webkit-scrollbar-button:horizontal {
+        @if $important {
+            width: 0 !important;
+            max-width: 0 !important;
+        } @else {
+            width: 0;
+            max-width: 0;
+        }
+    }
+
+    &::-webkit-scrollbar-track-piece:start,
+    &::-webkit-scrollbar-track-piece:end {
+        @if $important {
+            margin: 0 !important;
+            background: transparent !important;
+        } @else {
+            margin: 0;
+            background: transparent;
+        }
+    }
+
+    &::-webkit-scrollbar-track {
+        @if $important {
+            background: var(--hr-scrollbar-track, #{t.$hr-scrollbar-track}) !important;
+            border-radius: 999px !important;
+            margin: 4px 2px !important;
+        } @else {
+            background: var(--hr-scrollbar-track, #{t.$hr-scrollbar-track});
+            border-radius: 999px;
+            margin: 4px 2px;
+        }
+    }
+
+    &::-webkit-scrollbar-thumb {
+        @if $important {
+            background-color: var(--hr-scrollbar-thumb, var(--hr-scrollbar-neutral, #{t.$hr-scrollbar-neutral})) !important;
+            border-radius: 999px !important;
+            border: none !important;
+            min-height: 32px !important;
+            min-width: 32px !important;
+            box-shadow: none !important;
+            transition: background-color 0.12s ease !important;
+        } @else {
+            background-color: var(--hr-scrollbar-thumb, var(--hr-scrollbar-neutral, #{t.$hr-scrollbar-neutral}));
+            border-radius: 999px;
+            border: none;
+            min-height: 32px;
+            min-width: 32px;
+            box-shadow: none;
+            transition: background-color 0.12s ease;
+        }
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+        @if $important {
+            background-color: var(--hr-scrollbar-thumb-hover, var(--hr-scrollbar-neutral-hover, #{t.$hr-scrollbar-neutral-hover})) !important;
+        } @else {
+            background-color: var(--hr-scrollbar-thumb-hover, var(--hr-scrollbar-neutral-hover, #{t.$hr-scrollbar-neutral-hover}));
+        }
+    }
+
+    &::-webkit-scrollbar-thumb:active {
+        @if $important {
+            background-color: var(--hr-scrollbar-neutral-active, #{t.$hr-scrollbar-neutral-active}) !important;
+        } @else {
+            background-color: var(--hr-scrollbar-neutral-active, #{t.$hr-scrollbar-neutral-active});
+        }
+    }
+
+    &::-webkit-scrollbar-corner {
+        @if $important {
+            background-color: var(--hr-scrollbar-track, #{t.$hr-scrollbar-track}) !important;
+        } @else {
+            background-color: var(--hr-scrollbar-track, #{t.$hr-scrollbar-track});
+        }
+    }
+}
+
+/* スクロールバー — WebKit グローバル（::-webkit-* と *::-webkit-* を 1 ルールに統合） */
+@mixin _hr-scrollbar-webkit-global($important: false) {
+    ::-webkit-scrollbar,
+    *::-webkit-scrollbar {
+        @if $important {
+            width: t.$hr-scrollbar-size !important;
+            height: t.$hr-scrollbar-size !important;
+            -webkit-appearance: none !important;
+            appearance: none !important;
+        } @else {
+            width: t.$hr-scrollbar-size;
+            height: t.$hr-scrollbar-size;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+    }
+
+    ::-webkit-scrollbar-button,
+    *::-webkit-scrollbar-button,
+    ::-webkit-scrollbar-button:single-button,
+    *::-webkit-scrollbar-button:single-button,
+    ::-webkit-scrollbar-button:vertical:start:decrement,
+    *::-webkit-scrollbar-button:vertical:start:decrement,
+    ::-webkit-scrollbar-button:vertical:end:increment,
+    *::-webkit-scrollbar-button:vertical:end:increment,
+    ::-webkit-scrollbar-button:horizontal:start:decrement,
+    *::-webkit-scrollbar-button:horizontal:start:decrement,
+    ::-webkit-scrollbar-button:horizontal:end:increment,
+    *::-webkit-scrollbar-button:horizontal:end:increment,
+    ::-webkit-scrollbar-button:single-button:vertical:decrement,
+    *::-webkit-scrollbar-button:single-button:vertical:decrement,
+    ::-webkit-scrollbar-button:single-button:vertical:increment,
+    *::-webkit-scrollbar-button:single-button:vertical:increment,
+    ::-webkit-scrollbar-button:single-button:horizontal:decrement,
+    *::-webkit-scrollbar-button:single-button:horizontal:decrement,
+    ::-webkit-scrollbar-button:single-button:horizontal:increment,
+    *::-webkit-scrollbar-button:single-button:horizontal:increment,
+    ::-webkit-scrollbar-button:decrement,
+    *::-webkit-scrollbar-button:decrement,
+    ::-webkit-scrollbar-button:increment,
+    *::-webkit-scrollbar-button:increment {
+        @if $important {
+            -webkit-appearance: none !important;
+            appearance: none !important;
+            display: none !important;
+            width: 0 !important;
+            height: 0 !important;
+            max-width: 0 !important;
+            max-height: 0 !important;
+            min-width: 0 !important;
+            min-height: 0 !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            border: 0 !important;
+            background: transparent !important;
+            background-image: none !important;
+            opacity: 0 !important;
+            visibility: hidden !important;
+            pointer-events: none !important;
+        } @else {
+            -webkit-appearance: none;
+            appearance: none;
+            display: none;
+            width: 0;
+            height: 0;
+            max-width: 0;
+            max-height: 0;
+            min-width: 0;
+            min-height: 0;
+            padding: 0;
+            margin: 0;
+            border: 0;
+            background: transparent;
+            background-image: none;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+    }
+
+    ::-webkit-scrollbar-button:vertical,
+    *::-webkit-scrollbar-button:vertical {
+        @if $important {
+            height: 0 !important;
+            max-height: 0 !important;
+        } @else {
+            height: 0;
+            max-height: 0;
+        }
+    }
+
+    ::-webkit-scrollbar-button:horizontal,
+    *::-webkit-scrollbar-button:horizontal {
+        @if $important {
+            width: 0 !important;
+            max-width: 0 !important;
+        } @else {
+            width: 0;
+            max-width: 0;
+        }
+    }
+
+    ::-webkit-scrollbar-track-piece:start,
+    *::-webkit-scrollbar-track-piece:start,
+    ::-webkit-scrollbar-track-piece:end,
+    *::-webkit-scrollbar-track-piece:end {
+        @if $important {
+            margin: 0 !important;
+            background: transparent !important;
+        } @else {
+            margin: 0;
+            background: transparent;
+        }
+    }
+
+    ::-webkit-scrollbar-track,
+    *::-webkit-scrollbar-track {
+        @if $important {
+            background: var(--hr-scrollbar-track, #{t.$hr-scrollbar-track}) !important;
+            border-radius: 999px !important;
+            margin: 4px 2px !important;
+        } @else {
+            background: var(--hr-scrollbar-track, #{t.$hr-scrollbar-track});
+            border-radius: 999px;
+            margin: 4px 2px;
+        }
+    }
+
+    ::-webkit-scrollbar-thumb,
+    *::-webkit-scrollbar-thumb {
+        @if $important {
+            background-color: var(--hr-scrollbar-thumb, var(--hr-scrollbar-neutral, #{t.$hr-scrollbar-neutral})) !important;
+            border-radius: 999px !important;
+            border: none !important;
+            min-height: 32px !important;
+            min-width: 32px !important;
+            box-shadow: none !important;
+            transition: background-color 0.12s ease !important;
+        } @else {
+            background-color: var(--hr-scrollbar-thumb, var(--hr-scrollbar-neutral, #{t.$hr-scrollbar-neutral}));
+            border-radius: 999px;
+            border: none;
+            min-height: 32px;
+            min-width: 32px;
+            box-shadow: none;
+            transition: background-color 0.12s ease;
+        }
+    }
+
+    ::-webkit-scrollbar-thumb:hover,
+    *::-webkit-scrollbar-thumb:hover {
+        @if $important {
+            background-color: var(--hr-scrollbar-thumb-hover, var(--hr-scrollbar-neutral-hover, #{t.$hr-scrollbar-neutral-hover})) !important;
+        } @else {
+            background-color: var(--hr-scrollbar-thumb-hover, var(--hr-scrollbar-neutral-hover, #{t.$hr-scrollbar-neutral-hover}));
+        }
+    }
+
+    ::-webkit-scrollbar-thumb:active,
+    *::-webkit-scrollbar-thumb:active {
+        @if $important {
+            background-color: var(--hr-scrollbar-neutral-active, #{t.$hr-scrollbar-neutral-active}) !important;
+        } @else {
+            background-color: var(--hr-scrollbar-neutral-active, #{t.$hr-scrollbar-neutral-active});
+        }
+    }
+
+    ::-webkit-scrollbar-corner,
+    *::-webkit-scrollbar-corner {
+        @if $important {
+            background-color: var(--hr-scrollbar-track, #{t.$hr-scrollbar-track}) !important;
+        } @else {
+            background-color: var(--hr-scrollbar-track, #{t.$hr-scrollbar-track});
+        }
+    }
+}
+
+/* スクロールバー — WebKit（$global: true → ドキュメント、false → 親スコープ） */
+@mixin hr-scrollbar-webkit($global: false, $important: false) {
+    @if $global {
+        @include _hr-scrollbar-webkit-global($important);
+    } @else {
+        @include _hr-scrollbar-webkit-scoped($important);
+    }
+}
+
+/* ドキュメント全体 — html / * + ルート ::-webkit-*（legacy base.scss 相当・6px 版） */
+@mixin hr-scrollbar-document($important: false) {
+    html,
+    * {
+        @include hr-scrollbar-moz($important);
+    }
+}
+
+/* 単一ホスト向け（例外上書き用） */
+@mixin hr-scrollbar($important: false) {
+    @include hr-scrollbar-moz($important);
+    @include hr-scrollbar-webkit($global: false, $important: $important);
+}
+
+/* overflow-scroll 禁止 — inline / vendor を auto に統一（!important で上書き） */
+@mixin hr-overflow-y-auto-hosts($important: false) {
+    .ui-iggrid-scrolldiv,
+    .ui-igtree-scrollbody,
+    [id$='_grid_scrollContainer'],
+    .widget-container.has-scroll > .widget-content > div:not(.ui-resizable-s),
+    #contents-area,
+    .contents-area,
+    .demo-main,
+    .nts-fixed-body-container,
+    .uk-scrollable {
+        @if $important {
+            overflow-y: auto !important;
+        } @else {
+            overflow-y: auto;
+        }
+    }
+}
+
+/* コンポーネント内スクロール — 右端に密着・細めの thumb（L4 で global pill を上書き） */
+@mixin hr-scrollbar-inset-edge($important: false) {
+    scrollbar-gutter: auto;
+
+    scrollbar-width: thin;
+    @if $important {
+        scrollbar-color: var(--hr-scrollbar-thumb, var(--hr-scrollbar-neutral, #{t.$hr-scrollbar-neutral})) transparent !important;
+    } @else {
+        scrollbar-color: var(--hr-scrollbar-thumb, var(--hr-scrollbar-neutral, #{t.$hr-scrollbar-neutral})) transparent;
+    }
+
+    &::-webkit-scrollbar {
+        @if $important {
+            width: t.$hr-scrollbar-size !important;
+            height: t.$hr-scrollbar-size !important;
+            -webkit-appearance: none !important;
+            appearance: none !important;
+        } @else {
+            width: t.$hr-scrollbar-size;
+            height: t.$hr-scrollbar-size;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+    }
+
+    &::-webkit-scrollbar-button,
+    &::-webkit-scrollbar-button:single-button {
+        @if $important {
+            display: none !important;
+            width: 0 !important;
+            height: 0 !important;
+        } @else {
+            display: none;
+            width: 0;
+            height: 0;
+        }
+    }
+
+    &::-webkit-scrollbar-track {
+        @if $important {
+            background: transparent !important;
+            border-radius: 0 !important;
+            margin: 0 !important;
+        } @else {
+            background: transparent;
+            border-radius: 0;
+            margin: 0;
+        }
+    }
+
+    &::-webkit-scrollbar-track-piece:start,
+    &::-webkit-scrollbar-track-piece:end {
+        @if $important {
+            margin: 0 !important;
+            background: transparent !important;
+        } @else {
+            margin: 0;
+            background: transparent;
+        }
+    }
+
+    &::-webkit-scrollbar-thumb {
+        @if $important {
+            background-color: var(--hr-scrollbar-thumb, var(--hr-scrollbar-neutral, #{t.$hr-scrollbar-neutral})) !important;
+            border-radius: 4px 0 0 4px !important;
+            border: none !important;
+            min-height: 24px !important;
+            min-width: 24px !important;
+            box-shadow: none !important;
+        } @else {
+            background-color: var(--hr-scrollbar-thumb, var(--hr-scrollbar-neutral, #{t.$hr-scrollbar-neutral}));
+            border-radius: 4px 0 0 4px;
+            border: none;
+            min-height: 24px;
+            min-width: 24px;
+            box-shadow: none;
+        }
+    }
+
+    &::-webkit-scrollbar-thumb:horizontal {
+        @if $important {
+            border-radius: 4px 4px 0 0 !important;
+        } @else {
+            border-radius: 4px 4px 0 0;
+        }
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+        @if $important {
+            background-color: var(--hr-scrollbar-thumb-hover, var(--hr-scrollbar-neutral-hover, #{t.$hr-scrollbar-neutral-hover})) !important;
+        } @else {
+            background-color: var(--hr-scrollbar-thumb-hover, var(--hr-scrollbar-neutral-hover, #{t.$hr-scrollbar-neutral-hover}));
+        }
+    }
+
+    &::-webkit-scrollbar-thumb:active {
+        @if $important {
+            background-color: var(--hr-scrollbar-neutral-active, #{t.$hr-scrollbar-neutral-active}) !important;
+        } @else {
+            background-color: var(--hr-scrollbar-neutral-active, #{t.$hr-scrollbar-neutral-active});
+        }
+    }
+
+    &::-webkit-scrollbar-corner {
+        @if $important {
+            background: transparent !important;
+        } @else {
+            background: transparent;
+        }
+    }
+}
+
+/* Vùng cuộn có viền — thumb lọt vào trong (margin track + border thumb), không dính sát mép */
+@mixin hr-scrollbar-inset-contained(
+    $important: true,
+    $thumb: null,
+    $thumb-hover: null,
+    $size: t.$hr-scrollbar-size,
+    $track-margin-y: 8px,
+    $track-margin-x: 3px,
+) {
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    @if $important {
+        @if $thumb {
+            scrollbar-color: #{$thumb} transparent !important;
+        } @else {
+            scrollbar-color: var(--hr-scrollbar-thumb, var(--hr-scrollbar-neutral, #{t.$hr-scrollbar-neutral})) transparent !important;
+        }
+    } @else {
+        @if $thumb {
+            scrollbar-color: #{$thumb} transparent;
+        } @else {
+            scrollbar-color: var(--hr-scrollbar-thumb, var(--hr-scrollbar-neutral, #{t.$hr-scrollbar-neutral})) transparent;
+        }
+    }
+
+    &::-webkit-scrollbar {
+        @if $important {
+            width: $size !important;
+            height: $size !important;
+            -webkit-appearance: none !important;
+            appearance: none !important;
+        } @else {
+            width: $size;
+            height: $size;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+    }
+
+    &::-webkit-scrollbar-button,
+    &::-webkit-scrollbar-button:single-button {
+        @if $important {
+            display: none !important;
+            width: 0 !important;
+            height: 0 !important;
+        } @else {
+            display: none;
+            width: 0;
+            height: 0;
+        }
+    }
+
+    &::-webkit-scrollbar-track {
+        @if $important {
+            background: transparent !important;
+            border-radius: 999px !important;
+            margin: $track-margin-y $track-margin-x !important;
+        } @else {
+            background: transparent;
+            border-radius: 999px;
+            margin: $track-margin-y $track-margin-x;
+        }
+    }
+
+    &::-webkit-scrollbar-thumb {
+        @if $important {
+            @if $thumb {
+                background-color: #{$thumb} !important;
+            } @else {
+                background-color: var(--hr-scrollbar-thumb, var(--hr-scrollbar-neutral, #{t.$hr-scrollbar-neutral})) !important;
+            }
+            border: none !important;
+            border-radius: 999px !important;
+            min-height: 28px !important;
+            min-width: 28px !important;
+            box-shadow: none !important;
+        } @else {
+            @if $thumb {
+                background-color: #{$thumb};
+            } @else {
+                background-color: var(--hr-scrollbar-thumb, var(--hr-scrollbar-neutral, #{t.$hr-scrollbar-neutral}));
+            }
+            border: none;
+            border-radius: 999px;
+            min-height: 28px;
+            min-width: 28px;
+            box-shadow: none;
+        }
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+        @if $important {
+            @if $thumb-hover {
+                background-color: #{$thumb-hover} !important;
+            } @else {
+                background-color: var(--hr-scrollbar-thumb-hover, var(--hr-scrollbar-neutral-hover, #{t.$hr-scrollbar-neutral-hover})) !important;
+            }
+        } @else {
+            @if $thumb-hover {
+                background-color: #{$thumb-hover};
+            } @else {
+                background-color: var(--hr-scrollbar-thumb-hover, var(--hr-scrollbar-neutral-hover, #{t.$hr-scrollbar-neutral-hover}));
+            }
+        }
+    }
+
+    &::-webkit-scrollbar-thumb:active {
+        @if $important {
+            background-color: var(--hr-scrollbar-neutral-active, #{t.$hr-scrollbar-neutral-active}) !important;
+        } @else {
+            background-color: var(--hr-scrollbar-neutral-active, #{t.$hr-scrollbar-neutral-active});
+        }
+    }
+
+    &::-webkit-scrollbar-corner {
+        @if $important {
+            background: transparent !important;
+        } @else {
+            background: transparent;
+        }
+    }
+}
+
+/* @deprecated — base.scss 10px 用。新規は hr-scrollbar-document + hr-scrollbar-webkit($global: true) */
+@mixin hr-scrollbar-global {
+    scrollbar-width: thin;
+    scrollbar-color: var(--hr-scrollbar-global-thumb, #{t.$hr-scrollbar-global-thumb}) var(--hr-scrollbar-global-track, #{t.$hr-scrollbar-global-track});
+
+    &::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+    }
+
+    &::-webkit-scrollbar-thumb,
+    &::-webkit-scrollbar-track {
+        border-radius: 10px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background-color: var(--hr-scrollbar-global-thumb, #{t.$hr-scrollbar-global-thumb});
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+        background-color: var(--hr-scrollbar-global-thumb-hover, #{t.$hr-scrollbar-global-thumb-hover});
+    }
+
+    &::-webkit-scrollbar-track {
+        background-color: var(--hr-scrollbar-global-track, #{t.$hr-scrollbar-global-track});
+    }
+}
+
+/* disabled ボタン — jpm008 準拠 */
+@mixin hr-button-disabled {
+    color: t.$hr-text-disabled;
+    background-color: t.$hr-bg-surface;
+    cursor: not-allowed;
+}
+
+/* @deprecated — outline 廃止。hr-btn-appearance の hover/focus を使用 */
+@mixin hr-button-focus-ring($color) {
+    @include btn.hr-btn-interaction-reset;
+}
+
+@mixin hr-button-focus-default {
+    @include btn.hr-btn-interaction-reset;
+}
+
+@mixin hr-button-focus-proceed {
+    @include btn.hr-btn-interaction-reset;
+}
+
+/* combobox リスト — hover: tint / active: pill-hover + 本文色（UK onclick 相当） */
+@mixin hr-combo-listitem-active {
+    background-color: var(--hr-combo-item-active-bg, #{t.$hr-combo-item-active-bg});
+    background-image: none;
+    color: var(--hr-combo-item-active-color, #{t.$hr-text-primary});
+    font-weight: normal;
+}
+
+@mixin hr-combo-listitem-hover {
+    background-color: var(--hr-combo-item-hover-bg, #{t.$hr-combo-item-hover-bg});
+    background-image: none;
+    color: var(--hr-text-primary, #{t.$hr-text-primary});
+}
+
+/* ヘッダー pg-area — 色のみ */
+@mixin hr-header-pg-chrome($important: false) {
+    div#header > .pg-area {
+        @if $important {
+            background: t.$hr-bg-surface !important;
+        } @else {
+            background: t.$hr-bg-surface;
+        }
+
+        > .pg-name {
+            @if $important {
+                color: t.$hr-text-shell-title !important;
+            } @else {
+                color: t.$hr-text-shell-title;
+            }
+        }
+    }
+}
+
+/* ヘッダー menu dropdown — 色のみ（layout は ui-header.layout.scss） */
+@mixin hr-header-menu-chrome($important: false) {
+    div#header .header-navbar {
+        .bar-item-title {
+            @if $important {
+                color: t.$hr-header-fg !important;
+            } @else {
+                color: t.$hr-header-fg;
+            }
+        }
+
+        .menu-dropdown {
+            @if $important {
+                background-color: t.$hr-bg-surface !important;
+                border-color: t.$hr-border-control !important;
+            } @else {
+                background-color: t.$hr-bg-surface;
+                border-color: t.$hr-border-control;
+            }
+        }
+
+        .menu-column > .menu-header {
+            @if $important {
+                color: t.$hr-menu-fg !important;
+            } @else {
+                color: t.$hr-menu-fg;
+            }
+        }
+
+        .menu-item > .item,
+        .menu-items > .item {
+            @if $important {
+                color: t.$hr-menu-fg !important;
+            } @else {
+                color: t.$hr-menu-fg;
+            }
+
+            &:hover {
+                @if $important {
+                    color: t.$hr-menu-fg !important;
+                    background-color: t.$hr-bg-surface !important;
+                } @else {
+                    color: t.$hr-menu-fg;
+                    background-color: t.$hr-bg-surface;
+                }
+            }
+
+            &.selected {
+                @if $important {
+                    color: t.$hr-header-fg !important;
+                    background-color: t.$hr-header-bg !important;
+                } @else {
+                    color: t.$hr-header-fg;
+                    background-color: t.$hr-header-bg;
+                }
+
+                &:hover {
+                    @if $important {
+                        color: t.$hr-menu-fg !important;
+                        background-color: t.$hr-bg-surface !important;
+                    } @else {
+                        color: t.$hr-menu-fg;
+                        background-color: t.$hr-bg-surface;
+                    }
+                }
+            }
+        }
+
+        div.menu-set-groups {
+            label {
+                @if $important {
+                    background-color: t.$hr-header-bg !important;
+                } @else {
+                    background-color: t.$hr-header-bg;
+                }
+
+                span {
+                    @if $important {
+                        color: t.$hr-header-fg !important;
+                        border-color: t.$hr-header-fg !important;
+                        background-color: t.$hr-header-bg !important;
+                    } @else {
+                        color: t.$hr-header-fg;
+                        border-color: t.$hr-header-fg;
+                        background-color: t.$hr-header-bg;
+                    }
+                }
+
+                input:checked + span {
+                    @if $important {
+                        border-bottom-color: t.$hr-header-fg !important;
+                        background-color: color-mix(in srgb, t.$hr-header-bg 90%, t.$hr-header-fg) !important;
+                    } @else {
+                        border-bottom-color: t.$hr-header-fg;
+                        background-color: color-mix(in srgb, t.$hr-header-bg 90%, t.$hr-header-fg);
+                    }
+                }
+
+                input:not(:checked):not(:disabled) + span {
+                    @if $important {
+                        color: t.$hr-header-fg !important;
+                    } @else {
+                        color: t.$hr-header-fg;
+                    }
+                }
+            }
+
+            .tabs-list {
+                @if $important {
+                    border-bottom-color: t.$hr-header-fg !important;
+                } @else {
+                    border-bottom-color: t.$hr-header-fg;
+                }
+            }
+        }
+    }
+
+    div#header .user-info .menu-items > .item.selected {
+        @if $important {
+            color: t.$hr-header-fg !important;
+            background-color: var(--hr-selected-color, #{t.$hr-selected-color}) !important;
+        } @else {
+            color: t.$hr-header-fg;
+            background-color: var(--hr-selected-color, #{t.$hr-selected-color});
+        }
+    }
+}
+
+/* nts-tab-panel — _tabpanel.scss 色 */
+@mixin hr-tab-panel-chrome($important: false) {
+    .tabs-panel.nts-tab-panel {
+        > .tabs-list label {
+            @if $important {
+                background-color: t.$hr-bg-surface !important;
+            } @else {
+                background-color: t.$hr-bg-surface;
+            }
+
+            > input:checked + span {
+                @if $important {
+                    background-color: t.$hr-tab-panel-active-bg !important;
+                    color: t.$hr-menu-fg !important;
+                } @else {
+                    background-color: t.$hr-tab-panel-active-bg;
+                    color: t.$hr-menu-fg;
+                }
+            }
+
+            > input:not(:checked):not(:disabled) + span {
+                @if $important {
+                    color: t.$hr-tab-inactive-fg !important;
+                } @else {
+                    color: t.$hr-tab-inactive-fg;
+                }
+            }
+
+            > input:disabled + span {
+                &:hover,
+                &:focus,
+                &:active {
+                    @if $important {
+                        color: t.$hr-tab-disabled-fg !important;
+                        border-color: t.$hr-border-subtle !important;
+                        background-color: t.$hr-bg-surface !important;
+                    } @else {
+                        color: t.$hr-tab-disabled-fg;
+                        border-color: t.$hr-border-subtle;
+                        background-color: t.$hr-bg-surface;
+                    }
+                }
+            }
+        }
+
+        > .tabs-content {
+            @if $important {
+                border: 1px dashed t.$hr-border-subtle !important;
+            } @else {
+                border: 1px dashed t.$hr-border-subtle;
+            }
+        }
+    }
+}
+
+/* nts-list-box — 枠・背景（外枠のみ border、内 table は border なし） */
+@mixin hr-listbox-chrome($important: false) {
+    .listbox-wrapper.nts-list-box .nts-gridlist.ui-iggrid {
+        @if $important {
+            border: 1px solid t.$hr-border-control !important;
+            background-color: t.$hr-listbox-bg !important;
+        } @else {
+            border: 1px solid t.$hr-border-control;
+            background-color: t.$hr-listbox-bg;
+        }
+    }
+
+    .listbox-wrapper.nts-list-box .ntsListBox.ui-iggrid-table {
+        @if $important {
+            border: none !important;
+            background-color: t.$hr-listbox-bg !important;
+        } @else {
+            border: none;
+            background-color: t.$hr-listbox-bg;
+        }
+    }
+
+    .listbox-wrapper.nts-list-box.disabled {
+        @if $important {
+            color: t.$hr-text-disabled !important;
+        } @else {
+            color: t.$hr-text-disabled;
+        }
+    }
+}
+
+/* nts-listbox-hiring — 枠・選択・hover（nts-list-box と同型の外枠） */
+@mixin hr-listbox-hiring-chrome($important: false) {
+    .listbox-hiring-wrapper .nts-gridlist.ui-iggrid {
+        @if $important {
+            border: 1px solid t.$hr-border-control !important;
+            background-color: t.$hr-bg-surface !important;
+        } @else {
+            border: 1px solid t.$hr-border-control;
+            background-color: t.$hr-bg-surface;
+        }
+    }
+
+    .listbox-hiring-wrapper.error .nts-gridlist.ui-iggrid {
+        @if $important {
+            border-color: t.$hr-focus-error !important;
+        } @else {
+            border-color: t.$hr-focus-error;
+        }
+    }
+
+    .listbox-hiring-wrapper .nts-gridlist.ui-iggrid:focus,
+    .listbox-hiring-wrapper .nts-gridlist.ui-iggrid:focus-within {
+        @if $important {
+            border-color: t.$hr-focus-input !important;
+            box-shadow: inset 0 0 0 2px t.$hr-focus-input-ring !important;
+            outline: none !important;
+        } @else {
+            border-color: t.$hr-focus-input;
+            box-shadow: inset 0 0 0 2px t.$hr-focus-input-ring;
+            outline: none;
+        }
+    }
+
+    .listbox-hiring-wrapper .ntsListboxHiring.ui-iggrid-table {
+        @if $important {
+            border: none !important;
+            background-color: t.$hr-bg-surface !important;
+        } @else {
+            border: none;
+            background-color: t.$hr-bg-surface;
+        }
+    }
+
+    .ntsListboxHiring.ui-iggrid-table tbody tr td {
+        @if $important {
+            background-color: t.$hr-bg-surface !important;
+            color: t.$hr-text-primary !important;
+        } @else {
+            background-color: t.$hr-bg-surface;
+            color: t.$hr-text-primary;
+        }
+    }
+
+    .ntsListboxHiring.ui-iggrid-table tbody tr:hover td,
+    .ntsListboxHiring.ui-iggrid-table tbody tr[aria-selected='true']:hover td,
+    .ntsListboxHiring.ui-iggrid-table tbody tr:hover td.ui-iggrid-selectedcell {
+        @if $important {
+            background-color: t.$hr-listbox-hiring-hover-bg !important;
+            color: t.$hr-listbox-hiring-accent !important;
+        } @else {
+            background-color: t.$hr-listbox-hiring-hover-bg;
+            color: t.$hr-listbox-hiring-accent;
+        }
+    }
+
+    .listbox-hiring-wrapper .ntsListboxHiring.ui-iggrid-table tbody tr[aria-selected='true'] td.ui-iggrid-selectedcell {
+        @if $important {
+            background-color: t.$hr-listbox-hiring-hover-bg !important;
+            color: t.$hr-listbox-hiring-accent !important;
+            font-weight: normal !important;
+            box-shadow: none !important;
+        } @else {
+            background-color: t.$hr-listbox-hiring-hover-bg;
+            color: t.$hr-listbox-hiring-accent;
+            font-weight: normal;
+            box-shadow: none;
+        }
+    }
+
+    .listbox-hiring-wrapper .ntsListboxHiring.ui-iggrid-table tbody tr.ui-state-focus td.ui-state-active:not(.ui-state-hover),
+    .listbox-hiring-wrapper .ntsListboxHiring.ui-iggrid-table tbody tr.ui-state-focus td.ui-iggrid-selectedcell:not(.ui-state-hover) {
+        @if $important {
+            background-color: t.$hr-bg-surface !important;
+            color: t.$hr-listbox-hiring-accent !important;
+        } @else {
+            background-color: t.$hr-bg-surface;
+            color: t.$hr-listbox-hiring-accent;
+        }
+    }
+
+    .listbox-hiring-wrapper .ui-iggrid-tooltip,
+    .nts-listbox-hiring-floating-tooltip {
+        @if $important {
+            background: t.$hr-bg-tooltip-warn !important;
+            border: solid 1px t.$hr-border-tooltip-warn !important;
+        } @else {
+            background: t.$hr-bg-tooltip-warn;
+            border: solid 1px t.$hr-border-tooltip-warn;
+        }
+    }
+
+    .ntsListboxHiring.disabled {
+        @if $important {
+            color: t.$hr-text-disabled !important;
+        } @else {
+            color: t.$hr-text-disabled;
+        }
+    }
+}
+
+/* treegrid 無効行 */
+@mixin hr-tree-row-disabled($important: false) {
+    .nts-treegridview.nts-tree-grid-view .ui-iggrid-table tbody tr.row-disabled td {
+        @if $important {
+            background-color: t.$hr-cell-disable-bg !important;
+            color: t.$hr-cell-disable-fg !important;
+        } @else {
+            background-color: t.$hr-cell-disable-bg;
+            color: t.$hr-cell-disable-fg;
+        }
+    }
+}

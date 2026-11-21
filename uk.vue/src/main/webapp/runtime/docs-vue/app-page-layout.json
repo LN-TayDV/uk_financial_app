@@ -1,0 +1,41 @@
+{
+  "pageId": "app-page-layout",
+  "tag": "app-page-layout",
+  "steps": [
+    {
+      "title": "Page skeleton",
+      "desc": "Title + galleryarea"
+    },
+    {
+      "title": "tokens",
+      "desc": "uk-app themeAutoapply"
+    }
+  ],
+  "script": "import { ref } from 'vue';\nconst name = ref('');",
+  "template": "<app-page-layout title=\"Screen title\" subtitle=\"Description\" :max-width=\"960\">\n <nts-text-editor v-model=\"name\" />\n</app-page-layout>",
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "desc": "Heading"
+    },
+    {
+      "name": "subtitle",
+      "type": "string",
+      "desc": "副題"
+    },
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "desc": "topLabel"
+    },
+    {
+      "name": "maxWidth",
+      "type": "number",
+      "default": "960",
+      "desc": "withoutLargewidth (px)"
+    }
+  ],
+  "events": [],
+  "expose": []
+}

@@ -1,0 +1,807 @@
+{
+  "file": "ddmst.xls",
+  "type": "xls",
+  "sheets": [
+    {
+      "name": "ddmst.xls",
+      "max_row": 56,
+      "max_col": 8,
+      "cells": [
+        {
+          "addr": "B1",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "GORDON GROWTH MODEL"
+        },
+        {
+          "addr": "C1",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D1",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E1",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F1",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G1",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "H1",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B2",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B3",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "This model is designed to value the equity in a stable firm paying"
+        },
+        {
+          "addr": "C3",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D3",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E3",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F3",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G3",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "H3",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B4",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "dividends, which are roughly equal to Free Cashflows to"
+        },
+        {
+          "addr": "C4",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D4",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E4",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F4",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G4",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "H4",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B5",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Equity."
+        },
+        {
+          "addr": "C5",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D5",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E5",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F5",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G5",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "H5",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D6",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B7",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Assumptions in the model:"
+        },
+        {
+          "addr": "D7",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B8",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "1. The firm is in steady state and will grow at a stable rate forever."
+        },
+        {
+          "addr": "D8",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B9",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "2. The firm pays out what it can afford to in dividends, i.e., Dividends = FCFE."
+        },
+        {
+          "addr": "D9",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D10",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B11",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "User defined inputs"
+        },
+        {
+          "addr": "D11",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B12",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "The user has to define the following inputs to the model:"
+        },
+        {
+          "addr": "B13",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "1. Current Earnings per share and Payout ratio (Dividends/Earnings)"
+        },
+        {
+          "addr": "B14",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "2. Cost of Equity or Inputs to the CAPM (Beta, Riskfree rate, Risk Premium)"
+        },
+        {
+          "addr": "B15",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "3. Expected Growth Rate in Earnings and dividends forever."
+        },
+        {
+          "addr": "B17",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Please enter inputs to the model:"
+        },
+        {
+          "addr": "B18",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Current Earnings per share ="
+        },
+        {
+          "addr": "D18",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 4.33
+        },
+        {
+          "addr": "E18",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "(in currency)"
+        },
+        {
+          "addr": "B19",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Current Payout Ratio ="
+        },
+        {
+          "addr": "D19",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.63
+        },
+        {
+          "addr": "E19",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "(in percent)"
+        },
+        {
+          "addr": "B21",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Are you directly entering the cost of equity? (Yes or No)"
+        },
+        {
+          "addr": "F21",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "No"
+        },
+        {
+          "addr": "B22",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "If yes, enter cost of equity ="
+        },
+        {
+          "addr": "D22",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E22",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "(in percent)"
+        },
+        {
+          "addr": "F22",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B23",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "If no, enter the inputs for the CAPM"
+        },
+        {
+          "addr": "D23",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F23",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B24",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Beta of the stock ="
+        },
+        {
+          "addr": "D24",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.95
+        },
+        {
+          "addr": "B25",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Riskfree rate ="
+        },
+        {
+          "addr": "D25",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.07
+        },
+        {
+          "addr": "E25",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "(in percent)"
+        },
+        {
+          "addr": "B26",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Risk Premium="
+        },
+        {
+          "addr": "D26",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.055
+        },
+        {
+          "addr": "E26",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "(in percent)"
+        },
+        {
+          "addr": "B28",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Expected Growth Rate ="
+        },
+        {
+          "addr": "D28",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.06
+        },
+        {
+          "addr": "E28",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": " (in percent)"
+        },
+        {
+          "addr": "F28",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "The expected growth rate for a stable firm"
+        },
+        {
+          "addr": "F29",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "cannot be significantly higher than the nominal"
+        },
+        {
+          "addr": "F30",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "growth rate in the economy in which the firm"
+        },
+        {
+          "addr": "F31",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "operates. It can be lower."
+        },
+        {
+          "addr": "F32",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B33",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Warnings:"
+        },
+        {
+          "addr": "C33",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": ""
+        },
+        {
+          "addr": "D33",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E33",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F33",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G33",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B34",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C34",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": " "
+        },
+        {
+          "addr": "D34",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E34",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F34",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G34",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B35",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C35",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": " "
+        },
+        {
+          "addr": "D35",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E35",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F35",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G35",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B36",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C36",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D36",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B37",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "This is the output from the Gordon Growth Model"
+        },
+        {
+          "addr": "B38",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Firm Details: from inputs on prior page"
+        },
+        {
+          "addr": "B39",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Current Dividends per share ="
+        },
+        {
+          "addr": "D39",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 2.7279
+        },
+        {
+          "addr": "H39",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D40",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "H40",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B41",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Cost of Equity ="
+        },
+        {
+          "addr": "D41",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.12225
+        },
+        {
+          "addr": "B42",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Expected Growth rate ="
+        },
+        {
+          "addr": "D42",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.06
+        },
+        {
+          "addr": "E42",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": " "
+        },
+        {
+          "addr": "C44",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Gordon Growth Model Value ="
+        },
+        {
+          "addr": "D44",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E44",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F44",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 46.450987951807235
+        },
+        {
+          "addr": "B47",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Growth rate"
+        },
+        {
+          "addr": "C47",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Value"
+        },
+        {
+          "addr": "B48",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.08
+        },
+        {
+          "addr": "C48",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 69.73093491124261
+        },
+        {
+          "addr": "B49",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.06999999999999999
+        },
+        {
+          "addr": "C49",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 55.86321531100479
+        },
+        {
+          "addr": "B50",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.06
+        },
+        {
+          "addr": "C50",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 46.450987951807235
+        },
+        {
+          "addr": "B51",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.049999999999999996
+        },
+        {
+          "addr": "C51",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 39.644221453287194
+        },
+        {
+          "addr": "B52",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.039999999999999994
+        },
+        {
+          "addr": "C52",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 34.492595744680855
+        },
+        {
+          "addr": "B53",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.03
+        },
+        {
+          "addr": "C53",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 30.45785365853659
+        },
+        {
+          "addr": "B54",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.019999999999999997
+        },
+        {
+          "addr": "C54",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 27.212303178484106
+        },
+        {
+          "addr": "B55",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.009999999999999995
+        },
+        {
+          "addr": "C55",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 24.545024498886413
+        },
+        {
+          "addr": "B56",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.0
+        },
+        {
+          "addr": "C56",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 22.314110429447855
+        }
+      ]
+    }
+  ],
+  "note": "xlrd does not preserve formulas in .xls files. Only values extracted. For formulas, convert .xls to .xlsx.",
+  "formula_note": "To get formulas, open .xls in Excel and Save As .xlsx, or use xlcalc/xlwindll."
+}

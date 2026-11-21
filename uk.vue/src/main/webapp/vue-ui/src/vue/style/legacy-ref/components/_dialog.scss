@@ -1,0 +1,244 @@
+.nts-fileupload-container {
+    .filename {
+        cursor: pointer;
+        color: blue;
+        text-decoration: underline;
+    }
+}
+
+.ui-dialog {
+    $_border_color: #767171;
+    padding: 0px;
+    border-color: $_border_color !important;
+    border-radius: 0px;
+    z-index: 10000001;
+
+    .ui-dialog-titlebar {
+
+        background-color: $button-proceed-base-color;
+        color: #fff;
+        border-width: 0 0 1px 0;
+        border-color: $_border_color;
+        border-radius: 0px;
+        text-align: center;
+
+        .ui-dialog-title {
+            float: none;
+            margin: 0;
+            padding: 0;
+        }
+    }
+
+    .ui-dialog-titlebar-icon {
+        max-width: 20px;
+        max-height: 20px;
+        float: left;
+        display: block;
+        margin-right: 5px;
+        margin: 0.1em 0;
+
+        /* ẩn cho đến khi có icon */
+        display: none;
+    }
+
+    .ui-dialog-titlebar-container {
+        width: 100%;
+    }
+
+    .ui-resizable-se {
+        width: 14px;
+        height: 14px;
+        right: 3px;
+        bottom: 3px;
+        background-position: -80px -224px;
+    }
+
+    .ui-dialog-titlebar-close:active {
+        top: calc(50% + 3px);
+    }
+
+    &.no-close-btn {
+        .ui-dialog-titlebar-close {
+            display: none;
+        }
+    }
+
+    .ui-dialog-content {
+        padding: 20px;
+
+        &.notice-dialog {
+            min-width: 250px;
+            padding: 0px 10px;
+            position: relative;
+
+            > .text {
+                display: inline-block;
+                margin: 20px;
+                word-break: break-all;
+                -ms-word-break: break-all;
+                max-height: 220px;
+                overflow-y: auto;
+                line-height: 22px;
+            }
+
+            > .control {
+                right: 10px;
+                bottom: 0px;
+                position: absolute;
+                color: gray;
+            }
+
+            > .confirm-checkbox {
+                display: flex;
+                justify-content: center;
+            }
+        }
+    }
+
+    > .ui-dialog-buttonpane {
+        padding: 15px 15px;
+        margin: 0px;
+        border-top: solid 1px transparent;
+        text-align: center;
+        position: relative;
+
+        .ui-dialog-buttonset {
+            float: none;
+        }
+
+        > .ui-dialog-buttonpane-resize {
+            right: 0px;
+            bottom: 0px;
+            position: absolute;
+            max-width: 20px;
+            max-height: 20px;
+        }
+
+        button {
+            margin: 0 10px;
+            min-width: 80px;
+            font-family: $font_family;
+        }
+    }
+
+    #error-board {
+        overflow: hidden;
+        margin: -20px;
+
+        table {
+            width: 100%;
+
+            tr {
+                height: 31px;
+                position: relative;
+
+                th,
+                td {
+                    box-sizing: border-box;
+                    overflow: hidden;
+                    position: relative;
+                    padding: 3px;
+                    height: 24px;
+                    cursor: pointer;
+
+                    &:not(:last-child) {
+                        &::after {
+                            content: "";
+                            position: absolute;
+                            top: calc(50% - 8px);
+                            right: 0;
+                            width: 1px;
+                            height: 16px;
+                            border-right: 1px solid #ccc;
+                        }
+                    }
+                }
+
+                th,
+                td:first-child {
+                    background-color: gray;
+                    color: white;
+                }
+
+                &:hover {
+                    td {
+                        background: $hover-item-color;
+                    }
+                }
+            }
+
+            tbody {
+                overflow: auto;
+
+                tr {
+                    td:last-child {
+                        color: gray;
+                    }
+                }
+            }
+        }
+    }
+}
+
+.ui-dialog {
+
+    border-color: #eae8f2 !important;
+
+    &.ui-widget {
+        &.ui-widget-content {
+            overflow: hidden;
+            border-radius: 2px;
+            border: 1px solid #eae8f2;
+
+            .ui-dialog-titlebar {
+                overflow: hidden;
+                border-color: #eae8f2;
+                background-color: $button-proceed-base-color;
+                color: #ffffff;
+
+                .ui-dialog-titlebar-close {
+                    right: 1.3rem;
+                }
+            }
+        }
+
+        &.ui-dialog-error {
+            &.ui-widget-content {
+                & > .ui-dialog-titlebar {
+                    border: none !important;
+                    background-color: #ff9999;
+
+                    & > .ui-dialog-title {
+                        color: #fff;
+                    }
+                }
+
+                & > .ui-dialog-content {
+                    background-color: #fff;
+                }
+
+                & > .ui-dialog-buttonpane {
+                    border: none !important;
+
+                    button {
+                        font-size: 12px;
+                        font-weight: 500;
+                    }
+                }
+            }
+        }
+
+        &:not(.ui-dialog-error) {
+            &.ui-widget-content {
+                .ui-dialog-titlebar {
+                    border-color: transparent;
+
+                    & > .ui-dialog-title {
+                        font-weight: 400;
+                        line-height: 30px;
+                    }
+                }
+            }
+        }
+    }
+}

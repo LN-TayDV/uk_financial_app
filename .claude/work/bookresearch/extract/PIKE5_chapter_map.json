@@ -1,0 +1,148 @@
+{
+  "book_id": "PIKE5",
+  "source_file": "CORPORATE-FINANCE-AND-INVESTMENT.pdf",
+  "total_pages": 787,
+  "total_chapters": 23,
+  "chapters": [
+    {
+      "ch": 1,
+      "title": "An overview of financial management",
+      "start_page": 3,
+      "part": "Part I: A Framework for Financial Decisions"
+    },
+    {
+      "ch": 2,
+      "title": "The financial environment",
+      "start_page": 24,
+      "part": "Part I: A Framework for Financial Decisions"
+    },
+    {
+      "ch": 3,
+      "title": "Present values and financial arithmetic",
+      "start_page": 60,
+      "part": "Part I: A Framework for Financial Decisions"
+    },
+    {
+      "ch": 4,
+      "title": "Valuation of assets, shares and companies",
+      "start_page": 88,
+      "part": "Part I: A Framework for Financial Decisions"
+    },
+    {
+      "ch": 5,
+      "title": "Investment appraisal methods",
+      "start_page": 121,
+      "part": "Part II: Investment Decisions and Strategies"
+    },
+    {
+      "ch": 6,
+      "title": "Project appraisal – applications",
+      "start_page": 147,
+      "part": "Part II: Investment Decisions and Strategies"
+    },
+    {
+      "ch": 7,
+      "title": "Investment strategy and process",
+      "start_page": 173,
+      "part": "Part II: Investment Decisions and Strategies"
+    },
+    {
+      "ch": 8,
+      "title": "Analysing investment risk",
+      "start_page": 195,
+      "part": "Part III: Investment Risk and Return"
+    },
+    {
+      "ch": 9,
+      "title": "Relationships between investments: portfolio theory",
+      "start_page": 219,
+      "part": "Part III: Investment Risk and Return"
+    },
+    {
+      "ch": 10,
+      "title": "Setting the risk premium: the Capital Asset Pricing Model",
+      "start_page": 237,
+      "part": "Part III: Investment Risk and Return"
+    },
+    {
+      "ch": 11,
+      "title": "Required rate of return and shareholder value analysis",
+      "start_page": 271,
+      "part": "Part III: Investment Risk and Return"
+    },
+    {
+      "ch": 12,
+      "title": "Identifying and valuing options",
+      "start_page": 296,
+      "part": "Part III: Investment Risk and Return"
+    },
+    {
+      "ch": 13,
+      "title": "Treasury management and working capital",
+      "start_page": 323,
+      "part": "Part IV: Treasury Management and Risk"
+    },
+    {
+      "ch": 14,
+      "title": "Short-term asset management",
+      "start_page": 353,
+      "part": "Part IV: Treasury Management and Risk"
+    },
+    {
+      "ch": 15,
+      "title": "Short- and medium-term finance",
+      "start_page": 379,
+      "part": "Part IV: Treasury Management and Risk"
+    },
+    {
+      "ch": 16,
+      "title": "Long-term finance",
+      "start_page": 411,
+      "part": "Part IV: Treasury Management and Risk"
+    },
+    {
+      "ch": 17,
+      "title": "Dividend decision",
+      "start_page": 447,
+      "part": "Part IV: Treasury Management and Risk"
+    },
+    {
+      "ch": 18,
+      "title": "Capital structure and required return",
+      "start_page": 478,
+      "part": "Part IV: Treasury Management and Risk"
+    },
+    {
+      "ch": 19,
+      "title": "Does capital structure matter?",
+      "start_page": 512,
+      "part": "Part IV: Treasury Management and Risk"
+    },
+    {
+      "ch": 20,
+      "title": "Acquisitions and restructuring",
+      "start_page": 541,
+      "part": "Part IV: Treasury Management and Risk"
+    },
+    {
+      "ch": 21,
+      "title": "Managing currency risk",
+      "start_page": 593,
+      "part": "Part IV: Treasury Management and Risk"
+    },
+    {
+      "ch": 22,
+      "title": "Foreign investment decisions",
+      "start_page": 630,
+      "part": "Part IV: Treasury Management and Risk"
+    },
+    {
+      "ch": 23,
+      "title": "Review and behavioural finance",
+      "start_page": 661,
+      "part": "Part IV: Treasury Management and Risk"
+    }
+  ],
+  "generated": "2026-11-16",
+  "source": "TOC extraction from PDF text"
+}

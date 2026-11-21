@@ -1,0 +1,23 @@
+{
+  "screenId": "DAT101A",
+  "screenName": "DAT-101",
+  "DAT101A_1": "Source Connections",
+  "DAT101A_10": "No connections.",
+  "DAT101A_11": "Error occurred",
+  "DAT101A_12": "API",
+  "DAT101A_13": "SFTP",
+  "DAT101A_14": "Database",
+  "DAT101A_15": "File",
+  "DAT101A_16": "All",
+  "DAT101A_17": "Active",
+  "DAT101A_18": "Inactive",
+  "DAT101A_19": "Error",
+  "DAT101A_2": "Total Connections",
+  "DAT101A_3": "Active Connections",
+  "DAT101A_4": "Error Connections",
+  "DAT101A_5": "Connection List",
+  "DAT101A_6": "Connection Name",
+  "DAT101A_7": "Add Connection",
+  "DAT101A_8": "Test All",
+  "DAT101A_9": "Refresh Connections"
+}

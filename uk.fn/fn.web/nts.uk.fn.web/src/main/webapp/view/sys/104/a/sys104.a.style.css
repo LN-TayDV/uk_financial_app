@@ -1,0 +1,48 @@
+/* SYS104-A — chỉ giữ layout riêng; bảng dùng .app-fin-table + .uk-app-grid-host chuẩn. */
+.sys104-a-page {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.sys104-a-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.sys104-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.sys104-section__title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.sys104-section__hint {
+    margin: 0;
+    font-size: 12px;
+    opacity: 0.75;
+}
+
+.sys104-matrix__screen {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.sys104-matrix__cell {
+    min-width: 120px;
+}
+
+.sys104-session-note {
+    margin: 0;
+    font-size: 12px;
+    opacity: 0.75;
+}

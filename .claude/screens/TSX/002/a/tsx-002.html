@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="TSX002A_TITLE">TSX-002a — Ma trận chỉ tiêu × kỳ</title>
+    <!-- @screen TSX-002a | @pattern R-fin-L-12 Dashboard/Matrix | @density D2 | @anchor matrix | @domain TSX — Time Series Analytics | @api GET /api/v1/sys/period + POST /api/v1/insight/{periods,dupont,roic,zscore} + GET /api/v1/insight/sources + POST /api/v1/insight/metric-detail -->
+    <style>
+        /*
+         * TSX-002a — Ma trận chỉ tiêu × kỳ
+         * Screen Type: S1 Analysis | Pattern: R-fin-L-12 Dashboard / Matrix | Density: D2 | Anchor: matrix
+         *
+         * Domain trace (xem ../domain/design.md §6.1 — 31 screen items):
+         *   ALGO-TSX002A-001: loadMatrixSource → fromFilter · toFilter · matrixSection · matrixRowLabel
+         *   ALGO-TSX002A-002: buildMatrix      → matrixCell · matrixCellHeat · matrixPeriodBadge · legendSection
+         *   ALGO-TSX002A-005: buildProvenanceView → dataStatusSection · matrixDataStatusBadge · matrixModelLabel ·
+         *                                       provenanceSection · periodSourceRow · matrixCellTooltip
+         *   ALGO-TSX002A-006: openMetricDetailFor → matrixCell (click) → metricDetailWorkspace (overlay dùng chung 8 màn)
+         *
+         * ⚠ Mức tô được chuẩn hoá TRONG TỪNG DÒNG — không so sánh chéo giữa các chỉ tiêu khác đơn vị.
+         */
+        :root {
+            --uk-app-primary: #2563eb;
+            --uk-app-primary-hover: #1d4ed8;
+            --uk-app-success: #16a34a;
+            --uk-app-success-bg: #dcfce7;
+            --uk-app-warning: #d97706;
+            --uk-app-warning-bg: #fef3c7;
+            --uk-app-canvas: #f8fafc;
+            --uk-app-surface: #ffffff;
+            --uk-app-border: #e2e8f0;
+            --uk-app-text: #1e293b;
+            --uk-app-text-muted: #64748b;
+            --uk-app-radius: 8px;
+            --uk-app-radius-lg: 12px;
+            --uk-app-shadow: 0 1px 3px rgba(0, 0, 0, .1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--uk-app-canvas);
+            color: var(--uk-app-text);
+            font-size: 14px;
+            min-height: 100vh;
+        }
+
+        /* ===== Z-CMD ===== */
+        .z-cmd {
+            display: flex; justify-content: space-between; align-items: flex-start;
+            gap: 16px; flex-wrap: wrap;
+            padding: 16px 24px; background: var(--uk-app-surface);
+            border-bottom: 1px solid var(--uk-app-border);
+        }
+        .z-cmd__title { font-size: 22px; font-weight: 700; }
+        .z-cmd__subtitle { font-size: 13px; color: var(--uk-app-text-muted); margin-top: 2px; }
+        .z-cmd__right { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+        .z-cmd__filters { display: flex; gap: 14px; flex-wrap: wrap; }
+        .z-cmd__actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+        .field { display: flex; flex-direction: column; gap: 2px; }
+        .field__label {
+            font-size: 11px; font-weight: 600; text-transform: uppercase;
+            letter-spacing: .4px; color: var(--uk-app-text-muted);
+        }
+        .select {
+            padding: 6px 10px; border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius); font-size: 12px; font-family: inherit;
+            background: var(--uk-app-surface); color: var(--uk-app-text); min-width: 110px;
+        }
+
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+            height: 34px; padding: 0 14px; border: none; border-radius: var(--uk-app-radius);
+            font-size: 13px; font-weight: 500; font-family: inherit; cursor: pointer;
+        }
+        .btn--primary { background: var(--uk-app-primary); color: #fff; }
+        .btn--primary:hover { background: var(--uk-app-primary-hover); }
+        .btn--outline { background: transparent; border: 1px solid var(--uk-app-border); color: var(--uk-app-text); }
+        .btn:focus-visible { outline: 2px solid var(--uk-app-primary); outline-offset: 2px; }
+
+        /* ===== Z-WORK ===== */
+        .z-work { padding: 24px; max-width: 1400px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+        .card {
+            background: var(--uk-app-surface); border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-lg); padding: 18px; box-shadow: var(--uk-app-shadow);
+        }
+        .section__title { font-size: 15px; font-weight: 600; margin-bottom: 14px; }
+
+        /* ===== Matrix ===== */
+        .table-scroll { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td {
+            padding: 10px 12px; font-size: 13px; border-bottom: 1px solid var(--uk-app-border);
+            text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap;
+        }
+        thead th {
+            font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .4px;
+            color: var(--uk-app-text-muted); background: var(--uk-app-canvas);
+            vertical-align: bottom;
+        }
+        thead th:first-child, tbody th { text-align: left; }
+        tbody th { font-weight: 500; }
+
+        .cell { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .cell.is-level-0 { background: #f8fafc; }
+        .cell.is-level-1 { background: #dbeafe; }
+        .cell.is-level-2 { background: #93c5fd; }
+        .cell.is-level-3 { background: #3b82f6; color: #ffffff; }
+        .cell.is-missing { background: transparent; color: var(--uk-app-text-muted); }
+
+        /* Ô ma trận bấm được → mở Metric Detail Workspace (dùng chung 8 màn TSX) */
+        .cell__open {
+            font: inherit; color: inherit; background: none; border: 0; padding: 0;
+            cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px;
+        }
+        .cell__open:hover { text-decoration: underline; }
+        .cell__open:focus-visible { outline: 2px solid var(--uk-app-primary); outline-offset: 2px; }
+        .cell.is-level-3 .cell__open { color: #ffffff; }
+
+        /* ===== Metric Detail Workspace (overlay dùng chung 8 màn TSX) ===== */
+        .mdw {
+            position: fixed; inset: 0; z-index: 60; display: none;
+            background: rgba(15, 23, 42, .45); padding: 32px; overflow: auto;
+        }
+        .mdw.is-open { display: block; }
+        .mdw__panel {
+            max-width: 960px; margin: 0 auto; background: var(--uk-app-surface);
+            border: 1px solid var(--uk-app-border); border-radius: var(--uk-app-radius-lg);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .18);
+        }
+        .mdw__head {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--uk-app-border);
+        }
+        .mdw__title { font-size: 15px; font-weight: 600; }
+        .mdw__tabs { display: flex; gap: 4px; padding: 0 20px; border-bottom: 1px solid var(--uk-app-border); }
+        .mdw__tab {
+            font: inherit; font-size: 12px; padding: 10px 12px; border: 0; background: none;
+            color: var(--uk-app-text-muted); cursor: pointer; border-bottom: 2px solid transparent;
+        }
+        .mdw__tab.is-active { color: var(--uk-app-primary); border-bottom-color: var(--uk-app-primary); font-weight: 600; }
+        .mdw__body { padding: 18px 20px 24px; }
+        .mdw__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+        .mdw__card {
+            border: 1px solid var(--uk-app-border); border-radius: var(--uk-app-radius);
+            padding: 12px 14px; background: var(--uk-app-canvas);
+        }
+        .mdw__card h3 { font-size: 12px; font-weight: 600; color: var(--uk-app-text-muted); margin-bottom: 8px; }
+        .mdw__value { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
+        .mdw__meta { font-size: 12px; color: var(--uk-app-text-muted); margin-top: 4px; }
+        .mdw__warn {
+            margin-top: 12px; padding: 10px 12px; font-size: 12px;
+            background: var(--uk-app-warning-bg); color: #92400e; border-radius: var(--uk-app-radius);
+        }
+
+        /* Biểu đồ lịch sử (tab "Biểu đồ") — cùng chuỗi kỳ như tab "Lịch sử" */
+        .mdw__chart { width: 100%; max-width: 360px; height: auto; margin-bottom: 12px; }
+        .mdw__chart__line { fill: none; stroke: var(--uk-app-primary); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+        .mdw__chart__axis { stroke: var(--uk-app-border); stroke-width: 1; }
+        .mdw__chart__dot { fill: var(--uk-app-primary); cursor: pointer; }
+        .mdw__chart__dot.is-current { fill: var(--uk-app-warning); stroke: #fff; stroke-width: 1.5; }
+        .mdw__chart__label { fill: var(--uk-app-text-muted); font-size: 9px; font-family: inherit; }
+
+        .metric-code {
+            font-family: 'Noto Sans Mono', monospace; font-size: 11px;
+            color: var(--uk-app-text-muted); margin-right: 6px;
+        }
+        .metric-label { font-weight: 600; }
+        .period { display: block; margin-bottom: 3px; }
+
+        .badge {
+            display: inline-flex; align-items: center; height: 19px; padding: 0 8px;
+            border-radius: 999px; font-size: 10px; font-weight: 600;
+            background: #e2e8f0; color: var(--uk-app-text-muted);
+        }
+        .badge--ok { background: var(--uk-app-success-bg); color: #15803d; }
+        .badge--warn { background: var(--uk-app-warning-bg); color: #92400e; }
+
+        /* ===== Legend ===== */
+        .legend { list-style: none; display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 10px; }
+        .legend li { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--uk-app-text-muted); }
+        .legend__swatch {
+            width: 18px; height: 12px; border-radius: 3px; display: inline-block;
+            border: 1px solid var(--uk-app-border);
+        }
+        .legend__swatch.is-level-0 { background: #f8fafc; }
+        .legend__swatch.is-level-1 { background: #dbeafe; }
+        .legend__swatch.is-level-2 { background: #93c5fd; }
+        .legend__swatch.is-level-3 { background: #3b82f6; }
+        .hint { font-size: 12px; color: var(--uk-app-text-muted); }
+        .mock-notice { color: var(--uk-app-warning); font-style: italic; }
+
+        /* ===== Data status ===== */
+        .data-status { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+        .data-badge {
+            display: inline-flex; align-items: center; height: 20px; padding: 0 9px; border-radius: 999px;
+            font-size: 10px; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap;
+            background: #e2e8f0; color: var(--uk-app-text-muted);
+        }
+        .data-badge.is-real { background: var(--uk-app-success-bg); color: #15803d; }
+        .data-badge.is-fixture { background: var(--uk-app-warning-bg); color: #92400e; }
+        .data-badge.is-partial { background: #fee2e2; color: #991b1b; }
+        .data-badge.is-empty { background: #e2e8f0; color: #475569; }
+        .data-status__notice { font-size: 12px; color: var(--uk-app-text-muted); }
+
+        /* ===== Model label (per row) ===== */
+        .model-label {
+            display: block; margin-top: 2px; font-size: 10px; font-weight: 500;
+            color: var(--uk-app-text-muted);
+        }
+
+        /* ===== Provenance ===== */
+        .prov-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+        .prov-card { border: 1px solid var(--uk-app-border); border-radius: var(--uk-app-radius-md); padding: 12px 14px; }
+        .prov-card__title { font-size: 13px; font-weight: 600; margin: 0 0 8px; }
+        .prov-card dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 4px 10px; }
+        .prov-card dt { font-size: 11px; color: var(--uk-app-text-muted); }
+        .prov-card dd { margin: 0; font-size: 12px; overflow-wrap: anywhere; }
+
+        /* ===== Period sources ===== */
+        .source-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+        .source-list li { font-size: 12px; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; }
+        .source-list__period { font-weight: 600; min-width: 84px; }
+        .source-list__meta { color: var(--uk-app-text-muted); }
+        .source-list__meta b { color: var(--uk-app-text); font-weight: 500; }
+
+        /* ===== Z-ACTION ===== */
+        .z-action {
+            display: flex; justify-content: space-between; align-items: center; gap: 16px;
+            padding: 14px 24px; background: var(--uk-app-surface); border-top: 1px solid var(--uk-app-border);
+        }
+
+        .sr-only {
+            position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+            overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+        }
+
+        @media (max-width: 900px) {
+            .z-work { padding: 16px; }
+            .z-cmd { flex-direction: column; align-items: flex-start; }
+            .z-cmd__right { align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+<div class="container" id="app" role="main">
+
+    <!-- ===== Z-CMD ===== -->
+    <header class="z-cmd">
+        <div>
+            <h1 class="z-cmd__title" data-i18n="TSX002A_TITLE">Ma trận chỉ tiêu × kỳ</h1>
+            <p class="z-cmd__subtitle" data-i18n="TSX002A_SUBTITLE">Đọc nhanh xu hướng từng chỉ tiêu theo chuỗi kỳ</p>
+        </div>
+
+        <div class="z-cmd__right">
+            <div class="z-cmd__filters">
+                <label class="field">
+                    <span class="field__label" data-i18n="TSX002A_FILTER_FROM">Từ kỳ</span>
+                    <select class="select">
+                        <option>2024-Q4</option>
+                        <option selected>2025-Q1</option>
+                        <option>2025-Q2</option>
+                        <option>2025-Q3</option>
+                        <option>2025-Q4</option>
+                        <option>2026-Q1</option>
+                        <option>2026-Q2</option>
+                    </select>
+                </label>
+
+                <label class="field">
+                    <span class="field__label" data-i18n="TSX002A_FILTER_TO">Đến kỳ</span>
+                    <select class="select">
+                        <option>2024-Q4</option>
+                        <option>2025-Q1</option>
+                        <option>2025-Q2</option>
+                        <option>2025-Q3</option>
+                        <option selected>2025-Q4</option>
+                        <option>2026-Q1</option>
+                        <option>2026-Q2</option>
+                    </select>
+                </label>
+            </div>
+
+            <div class="z-cmd__actions">
+                <button class="btn btn--outline" type="button" data-i18n="TSX002A_BACK">Quay lại Workspace đa kỳ</button>
+                <button class="btn btn--primary" type="button" data-i18n="TSX002A_ACTION_VARIANCE">Xem biến động theo kỳ</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== Z-WORK ===== -->
+    <main class="z-work">
+
+        <!-- Data status -->
+        <section class="card" aria-labelledby="tsx002-data-status-heading">
+            <h2 class="section__title" id="tsx002-data-status-heading" data-i18n="TSX002A_SECTION_DATA_STATUS">Trạng thái dữ liệu</h2>
+
+            <div class="data-status">
+                <span class="data-badge is-fixture" data-i18n="TSX002A_DATA_FIXTURE">Dữ liệu mô phỏng</span>
+                <p class="data-status__notice" data-i18n="TSX002A_DATA_NOTICE_FIXTURE">Số liệu là **dữ liệu mô phỏng nội bộ** — không phải số liệu thật của doanh nghiệp.</p>
+            </div>
+        </section>
+
+        <!-- Matrix -->
+        <section class="card" aria-labelledby="tsx002-matrix-heading">
+            <h2 class="section__title" id="tsx002-matrix-heading" data-i18n="TSX002A_SECTION_MATRIX">Ma trận</h2>
+
+            <div class="table-scroll">
+                <table>
+                    <caption class="sr-only">Ma trận chỉ tiêu theo kỳ</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col" data-i18n="TSX002A_SECTION_MATRIX">Ma trận</th>
+                            <th scope="col">
+                                <span class="period">2025-Q1</span>
+                                <span class="badge badge--ok" data-i18n="TSX002A_CERT_FINAL">Đã chốt</span>
+                                <span class="data-badge is-fixture" data-i18n="TSX002A_DATA_FIXTURE">Dữ liệu mô phỏng</span>
+                            </th>
+                            <th scope="col">
+                                <span class="period">2025-Q2</span>
+                                <span class="badge badge--warn" data-i18n="TSX002A_CERT_DRAFT">Nháp</span>
+                                <span class="data-badge is-fixture" data-i18n="TSX002A_DATA_FIXTURE">Dữ liệu mô phỏng</span>
+                            </th>
+                            <th scope="col">
+                                <span class="period">2025-Q3</span>
+                                <span class="badge badge--warn" data-i18n="TSX002A_CERT_DRAFT">Nháp</span>
+                                <span class="data-badge is-fixture" data-i18n="TSX002A_DATA_FIXTURE">Dữ liệu mô phỏng</span>
+                            </th>
+                            <th scope="col">
+                                <span class="period">2025-Q4</span>
+                                <span class="badge badge--warn" data-i18n="TSX002A_CERT_DRAFT">Nháp</span>
+                                <span class="data-badge is-fixture" data-i18n="TSX002A_DATA_FIXTURE">Dữ liệu mô phỏng</span>
+                            </th>
+                            <th scope="col">
+                                <span class="period">2026-Q1</span>
+                                <span class="badge badge--warn" data-i18n="TSX002A_CERT_DRAFT">Nháp</span>
+                                <span class="data-badge is-partial" data-i18n="TSX002A_DATA_PARTIAL">Thiếu pack dữ liệu</span>
+                            </th>
+                            <th scope="col">
+                                <span class="period">2026-Q2</span>
+                                <span class="badge badge--warn" data-i18n="TSX002A_CERT_DRAFT">Nháp</span>
+                                <span class="data-badge is-fixture" data-i18n="TSX002A_DATA_FIXTURE">Dữ liệu mô phỏng</span>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row"><span class="metric-code">#30.1</span><span class="metric-label">Biên lợi nhuận ròng</span><span class="model-label">DuPont 3 bước</span></th>
+                            <td class="cell is-level-0"><button class="cell__open" type="button" title="Xem chi tiết chỉ tiêu" data-i18n="TSX002A_DETAIL_HINT">10.67%</button></td>
+                            <td class="cell is-level-1"><button class="cell__open" type="button" title="Xem chi tiết chỉ tiêu" data-i18n="TSX002A_DETAIL_HINT">10.89%</button></td>
+                            <td class="cell is-level-1"><button class="cell__open" type="button" title="Xem chi tiết chỉ tiêu" data-i18n="TSX002A_DETAIL_HINT">10.91%</button></td>
+                            <td class="cell is-level-2"><button class="cell__open" type="button" title="Xem chi tiết chỉ tiêu" data-i18n="TSX002A_DETAIL_HINT">11.14%</button></td>
+                            <td class="cell is-missing" title="Kỳ thiếu pack dữ liệu bắt buộc">—</td>
+                            <td class="cell is-level-3"><button class="cell__open" type="button" title="Xem chi tiết chỉ tiêu" data-i18n="TSX002A_DETAIL_HINT">22.61%</button></td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><span class="metric-code">#30.2</span><span class="metric-label">Vòng quay tài sản</span><span class="model-label">DuPont 3 bước</span></th>
+                            <td class="cell is-level-0"><button class="cell__open" type="button" title="Xem chi tiết chỉ tiêu" data-i18n="TSX002A_DETAIL_HINT">0.33×</button></td>
+                            <td class="cell is-level-1"><button class="cell__open" type="button" title="Xem chi tiết chỉ tiêu" data-i18n="TSX002A_DETAIL_HINT">0.34×</button></td>
+                            <td class="cell is-level-2"><button class="cell__open" type="button" title="Xem chi tiết chỉ tiêu" data-i18n="TSX002A_DETAIL_HINT">0.35×</button></td>
+                            <td class="cell is-level-3"><button class="cell__open" type="button" title="Xem chi tiết chỉ tiêu" data-i18n="TSX002A_DETAIL_HINT">0.36×</button></td>
+                            <td class="cell is-missing" title="Kỳ thiếu pack dữ liệu bắt buộc">—</td>
+                            <td class="cell is-level-3"><button class="cell__open" type="button" title="Xem chi tiết chỉ tiêu" data-i18n="TSX002A_DETAIL_HINT">0.36×</button></td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><span class="metric-code">#30.3</span><span class="metric-label">Đòn bẩy tài chính</span><span class="model-label">DuPont 3 bước</span></th>
+                            <td class="cell is-level-3"><button class="cell__open" type="button" title="Xem chi tiết chỉ tiêu" data-i18n="TSX002A_DETAIL_HINT">2.37×</button></td>
+                            <td class="cell is-level-2"><button class="cell__open" type="button" title="Xem chi tiết chỉ tiêu" data-i18n="TSX002A_DETAIL_HINT">2.36×</button></td>
+                            <td class="cell is-level-2"><button class="cell__open" type="button" title="Xem chi tiết chỉ tiêu" data-i18n="TSX002A_DETAIL_HINT">2.35×</button></td>
+                            <td class="cell is-level-1"><button class="cell__open" type="button" title="Xem chi tiết chỉ tiêu" data-i18n="TSX002A_DETAIL_HINT">2.31×</button></td>
+                            <td class="cell is-missing" title="Kỳ thiếu pack dữ liệu bắt buộc">—</td>
+                            <td class="cell is-level-0"><button class="cell__open" type="button" title="Xem chi tiết chỉ tiêu" data-i18n="TSX002A_DETAIL_HINT">2.27×</button></td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><span class="metric-code">#30</span><span class="metric-label">ROE</span><span class="model-label">DuPont 3 bước</span></th>
+                            <td class="cell is-level-0"><button class="cell__open" type="button" title="Xem chi tiết chỉ tiêu" data-i18n="TSX002A_DETAIL_HINT">8.42%</button></td>
+                            <td class="cell is-level-1"><button class="cell__open" type="button" title="Xem chi tiết chỉ tiêu" data-i18n="TSX002A_DETAIL_HINT">8.82%</button></td>
+                            <td class="cell is-level-1"><button class="cell__open" type="button" title="Xem chi tiết chỉ tiêu" data-i18n="TSX002A_DETAIL_HINT">9.00%</button></td>
+                            <td class="cell is-level-2"><button class="cell__open" type="button" title="Xem chi tiết chỉ tiêu" data-i18n="TSX002A_DETAIL_HINT">9.29%</button></td>
+                            <td class="cell is-missing" title="Kỳ thiếu pack dữ liệu bắt buộc">—</td>
+                            <td class="cell is-level-3"><button class="cell__open" type="button" title="Xem chi tiết chỉ tiêu" data-i18n="TSX002A_DETAIL_HINT">18.50%</button></td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><span class="metric-code">#234</span><span class="metric-label">ROIC</span><span class="model-label">ROIC (Damodaran 2007)</span></th>
+                            <td class="cell is-level-0"><button class="cell__open" type="button" title="Xem chi tiết chỉ tiêu" data-i18n="TSX002A_DETAIL_HINT">4.64%</button></td>
+                            <td class="cell is-level-1"><button class="cell__open" type="button" title="Xem chi tiết chỉ tiêu" data-i18n="TSX002A_DETAIL_HINT">4.73%</button></td>
+                            <td class="cell is-level-1"><button class="cell__open" type="button" title="Xem chi tiết chỉ tiêu" data-i18n="TSX002A_DETAIL_HINT">4.81%</button></td>
+                            <td class="cell is-level-2"><button class="cell__open" type="button" title="Xem chi tiết chỉ tiêu" data-i18n="TSX002A_DETAIL_HINT">4.84%</button></td>
+                            <td class="cell is-level-0"><button class="cell__open" type="button" title="Xem chi tiết chỉ tiêu" data-i18n="TSX002A_DETAIL_HINT">4.61%</button></td>
+                            <td class="cell is-level-3"><button class="cell__open" type="button" title="Xem chi tiết chỉ tiêu" data-i18n="TSX002A_DETAIL_HINT">14.27%</button></td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><span class="metric-code">#233</span><span class="metric-label">Spread ROIC−WACC</span><span class="model-label">ROIC (Damodaran 2007)</span></th>
+                            <td class="cell is-level-3"><button class="cell__open" type="button" title="Xem chi tiết chỉ tiêu" data-i18n="TSX002A_DETAIL_HINT">−6.51%</button></td>
+                            <td class="cell is-level-2"><button class="cell__open" type="button" title="Xem chi tiết chỉ tiêu" data-i18n="TSX002A_DETAIL_HINT">−6.42%</button></td>
+                            <td class="cell is-level-2"><button class="cell__open" type="button" title="Xem chi tiết chỉ tiêu" data-i18n="TSX002A_DETAIL_HINT">−6.34%</button></td>
+                            <td class="cell is-level-1"><button class="cell__open" type="button" title="Xem chi tiết chỉ tiêu" data-i18n="TSX002A_DETAIL_HINT">−6.31%</button></td>
+                            <td class="cell is-level-0"><button class="cell__open" type="button" title="Xem chi tiết chỉ tiêu" data-i18n="TSX002A_DETAIL_HINT">−6.54%</button></td>
+                            <td class="cell is-level-3"><button class="cell__open" type="button" title="Xem chi tiết chỉ tiêu" data-i18n="TSX002A_DETAIL_HINT">3.12%</button></td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><span class="metric-code">#141</span><span class="metric-label">EVA</span><span class="model-label">ROIC (Damodaran 2007)</span></th>
+                            <td class="cell is-level-3"><button class="cell__open" type="button" title="Xem chi tiết chỉ tiêu" data-i18n="TSX002A_DETAIL_HINT">−26,96 tr</button></td>
+                            <td class="cell is-level-2"><button class="cell__open" type="button" title="Xem chi tiết chỉ tiêu" data-i18n="TSX002A_DETAIL_HINT">−27,19 tr</button></td>
+                            <td class="cell is-level-1"><button class="cell__open" type="button" title="Xem chi tiết chỉ tiêu" data-i18n="TSX002A_DETAIL_HINT">−27,41 tr</button></td>
+                            <td class="cell is-level-0"><button class="cell__open" type="button" title="Xem chi tiết chỉ tiêu" data-i18n="TSX002A_DETAIL_HINT">−28,15 tr</button></td>
+                            <td class="cell is-level-3"><button class="cell__open" type="button" title="Xem chi tiết chỉ tiêu" data-i18n="TSX002A_DETAIL_HINT">−29,46 tr</button></td>
+                            <td class="cell is-level-3"><button class="cell__open" type="button" title="Xem chi tiết chỉ tiêu" data-i18n="TSX002A_DETAIL_HINT">4,28 tr</button></td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><span class="metric-code">#257</span><span class="metric-label">Altman Z″</span><span class="model-label">Altman Z″ (1995)</span></th>
+                            <td class="cell is-level-3" title="An toàn"><button class="cell__open" type="button" title="Xem chi tiết chỉ tiêu" data-i18n="TSX002A_DETAIL_HINT">5.79</button></td>
+                            <td class="cell is-level-2" title="An toàn"><button class="cell__open" type="button" title="Xem chi tiết chỉ tiêu" data-i18n="TSX002A_DETAIL_HINT">5.74</button></td>
+                            <td class="cell is-level-1" title="An toàn"><button class="cell__open" type="button" title="Xem chi tiết chỉ tiêu" data-i18n="TSX002A_DETAIL_HINT">5.69</button></td>
+                            <td class="cell is-level-0" title="An toàn"><button class="cell__open" type="button" title="Xem chi tiết chỉ tiêu" data-i18n="TSX002A_DETAIL_HINT">5.67</button></td>
+                            <td class="cell is-level-0" title="An toàn"><button class="cell__open" type="button" title="Xem chi tiết chỉ tiêu" data-i18n="TSX002A_DETAIL_HINT">5.66</button></td>
+                            <td class="cell is-level-0" title="An toàn"><button class="cell__open" type="button" title="Xem chi tiết chỉ tiêu" data-i18n="TSX002A_DETAIL_HINT">5.65</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Legend -->
+        <section class="card" aria-labelledby="tsx002-legend-heading">
+            <h2 class="section__title" id="tsx002-legend-heading" data-i18n="TSX002A_SECTION_LEGEND">Chú giải mức tô</h2>
+
+            <ul class="legend">
+                <li><span class="legend__swatch is-level-0"></span><span data-i18n="TSX002A_LEGEND_LOW">Thấp</span></li>
+                <li><span class="legend__swatch is-level-1"></span><span data-i18n="TSX002A_LEGEND_MEDIUM_LOW">Trung bình thấp</span></li>
+                <li><span class="legend__swatch is-level-2"></span><span data-i18n="TSX002A_LEGEND_MEDIUM_HIGH">Trung bình cao</span></li>
+                <li><span class="legend__swatch is-level-3"></span><span data-i18n="TSX002A_LEGEND_HIGH">Cao</span></li>
+            </ul>
+
+            <p class="hint" data-i18n="TSX002A_LEGEND_NOTE">Mức tô được chuẩn hoá trong từng dòng — không so sánh chéo giữa các chỉ tiêu khác đơn vị.</p>
+        </section>
+
+        <!-- Provenance -->
+        <section class="card" aria-labelledby="tsx002-prov-heading">
+            <h2 class="section__title" id="tsx002-prov-heading" data-i18n="TSX002A_SECTION_PROVENANCE">Nguồn &amp; công thức</h2>
+
+            <div class="prov-grid">
+                <article class="prov-card">
+                    <h3 class="prov-card__title" data-i18n="TSX002A_PACK_DUPONT">DuPont</h3>
+                    <dl>
+                        <dt data-i18n="TSX002A_PROV_MODEL">Mô hình</dt>
+                        <dd>DuPont 3 bước (DUPONT_3STEP)</dd>
+                        <dt data-i18n="TSX002A_PROV_FORMULA">Công thức</dt>
+                        <dd>ROE = Biên LN ròng × Vòng quay tài sản × Đòn bẩy tài chính</dd>
+                        <dt data-i18n="TSX002A_PROV_SOURCE">Tài liệu gốc</dt>
+                        <dd>DuPont (1920) — phân tích ba bước</dd>
+                        <dt data-i18n="TSX002A_PROV_SCOPE">Phạm vi áp dụng</dt>
+                        <dd>Doanh nghiệp có vốn chủ dương và doanh thu dương; số dư **cuối kỳ**</dd>
+                        <dt data-i18n="TSX002A_PROV_LIMITATIONS">Giới hạn diễn giải</dt>
+                        <dd>Phân rã **tương đối** — không đánh giá chất lượng lợi nhuận hay rủi ro</dd>
+                    </dl>
+                </article>
+
+                <article class="prov-card">
+                    <h3 class="prov-card__title" data-i18n="TSX002A_PACK_ROIC">ROIC · EVA</h3>
+                    <dl>
+                        <dt data-i18n="TSX002A_PROV_MODEL">Mô hình</dt>
+                        <dd>ROIC (Damodaran 2007) · EVA</dd>
+                        <dt data-i18n="TSX002A_PROV_FORMULA">Công thức</dt>
+                        <dd>ROIC = NOPAT ÷ Vốn đầu tư; NOPAT = EBIT × (1 − t); EVA = NOPAT − WACC × Vốn đầu tư</dd>
+                        <dt data-i18n="TSX002A_PROV_SOURCE">Tài liệu gốc</dt>
+                        <dd>Damodaran (2007) — Return on Invested Capital</dd>
+                        <dt data-i18n="TSX002A_PROV_SCOPE">Phạm vi áp dụng</dt>
+                        <dd>Vốn đầu tư = VCSH + nợ có trả lãi − tiền &amp; tương đương; WACC là tham số cấu hình</dd>
+                        <dt data-i18n="TSX002A_PROV_LIMITATIONS">Giới hạn diễn giải</dt>
+                        <dd>Phụ thuộc **thuế hiệu dụng** và **WACC cấu hình**; khi thiếu nợ trả lãi dùng fallback có gắn cờ</dd>
+                    </dl>
+                </article>
+
+                <article class="prov-card">
+                    <h3 class="prov-card__title" data-i18n="TSX002A_PACK_ZSCORE">Altman Z-score</h3>
+                    <dl>
+                        <dt data-i18n="TSX002A_PROV_MODEL">Mô hình</dt>
+                        <dd>Altman Z″ (1995) (ALTMAN_Z_DOUBLE_PRIME_1995)</dd>
+                        <dt data-i18n="TSX002A_PROV_FORMULA">Công thức</dt>
+                        <dd>Z = 3.25 + 6.56·X1 + 3.26·X2 + 6.72·X3 + 1.05·X4</dd>
+                        <dt data-i18n="TSX002A_PROV_SOURCE">Tài liệu gốc</dt>
+                        <dd>Altman (1995) — Z″ score (Z-score for private firms)</dd>
+                        <dt data-i18n="TSX002A_PROV_SCOPE">Phạm vi áp dụng</dt>
+                        <dd>X4 = **giá trị sổ sách** của vốn chủ; vùng: An toàn &gt; 2.6 · Cảnh báo 1.1–2.6 · Nguy hiểm &lt; 1.1</dd>
+                        <dt data-i18n="TSX002A_PROV_LIMITATIONS">Giới hạn diễn giải</dt>
+                        <dd>Biểu thức **phân loại**, không phải xác suất; hệ số gốc cho doanh nghiệp sản xuất</dd>
+                    </dl>
+                </article>
+            </div>
+        </section>
+
+        <!-- Period sources -->
+        <section class="card" aria-labelledby="tsx002-source-heading">
+            <h2 class="section__title" id="tsx002-source-heading" data-i18n="TSX002A_SOURCE_OF_PERIOD">Nguồn của kỳ</h2>
+
+            <ul class="source-list">
+                <li>
+                    <span class="source-list__period">2025-Q1</span>
+                    <span class="source-list__meta"><b>SEC EDGAR</b> — XBRL company facts</span>
+                    <span class="source-list__meta"><b>Alphabet Inc.</b> (CIK 0001652044)</span>
+                    <span class="source-list__meta" data-i18n="TSX002A_SOURCE_STANDARD">Chuẩn kế toán</span>
+                    <span class="source-list__meta">US GAAP</span>
+                    <span class="source-list__meta" data-i18n="TSX002A_SOURCE_CURRENCY">Đơn vị tiền tệ</span>
+                    <span class="source-list__meta">USD</span>
+                </li>
+                <li>
+                    <span class="source-list__period">2025-Q2</span>
+                    <span class="source-list__meta"><b>SEC EDGAR</b> — XBRL company facts</span>
+                    <span class="source-list__meta"><b>Alphabet Inc.</b> (CIK 0001652044)</span>
+                    <span class="source-list__meta" data-i18n="TSX002A_SOURCE_FILED_AT">Ngày công bố</span>
+                    <span class="source-list__meta">2025-07-30</span>
+                    <span class="source-list__meta" data-i18n="TSX002A_SOURCE_PERIOD_END">Kỳ báo cáo</span>
+                    <span class="source-list__meta">2025-06-30</span>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Source catalog -->
+        <section class="card" aria-labelledby="tsx002-source-catalog-heading">
+            <h2 class="section__title" id="tsx002-source-catalog-heading" data-i18n="TSX002A_SECTION_SOURCE_CATALOG">Danh mục nguồn</h2>
+
+            <ul class="source-list">
+                <li>
+                    <span class="source-list__period">SEC_EDGAR_XBRL</span>
+                    <span class="source-list__meta"><b>SEC EDGAR — XBRL company facts (US GAAP)</b></span>
+                    <span class="source-list__meta" data-i18n="TSX002A_SOURCE_STANDARD">Chuẩn kế toán</span>
+                    <span class="source-list__meta">US GAAP</span>
+                    <span class="source-list__meta" data-i18n="TSX002A_SOURCE_CURRENCY">Đơn vị tiền tệ</span>
+                    <span class="source-list__meta">USD</span>
+                    <span class="source-list__meta" data-i18n="TSX002A_SOURCE_CATALOG_MAPPED">Số mã chỉ tiêu đã ánh xạ</span>
+                    <span class="source-list__meta">17</span>
+                    <span class="source-list__meta" data-i18n="TSX002A_SOURCE_CATALOG_PARAMS">Tham số bắt buộc</span>
+                    <span class="source-list__meta">cik</span>
+                    <span class="source-list__meta" data-i18n="TSX002A_SOURCE_CATALOG_LIMITATIONS">Giới hạn của nguồn</span>
+                    <span class="source-list__meta">Chỉ phủ doanh nghiệp nộp báo cáo 10-K/10-Q/8-K có XBRL đầy đủ; kỳ lấy theo năm tài chính; không có dữ liệu thị trường.</span>
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- ===== Z-ACTION ===== -->
+    <footer class="z-action">
+        <p class="hint">
+                    <span data-i18n="TSX002A_ACTION_HINT">Nguồn: /api/v1/insight/dupont · roic · zscore</span>
+                    <span class="mock-notice" data-i18n="TSX002A_MOCK_NOTICE">Dữ liệu mô phỏng theo contract backend (fixture).</span>
+                </p>
+        <button class="btn btn--outline" type="button" data-i18n="TSX002A_BACK">Quay lại Workspace đa kỳ</button>
+    </footer>
+</div>
+
+<!-- ===== Z-DLG — Metric Detail Workspace (overlay dùng chung 8 màn TSX) =====
+     Mock: hiển thị sẵn trạng thái "Tổng quan" cho ô #234 ROIC kỳ 2025-Q1.
+     Hợp đồng: POST /api/v1/insight/metric-detail · xem TSX_DOMAIN_RESET.md §13 -->
+<div class="mdw is-open" role="dialog" aria-modal="true" aria-labelledby="tsx002-mdw-title">
+    <div class="mdw__panel">
+        <div class="mdw__head">
+            <div>
+                <div class="mdw__title" id="tsx002-mdw-title" data-i18n="TSXMD_TITLE">Chi tiết chỉ tiêu</div>
+                <div class="mdw__meta">#234 · ROIC · 2025-Q1</div>
+            </div>
+            <button class="btn btn--outline" type="button" data-i18n="TSXMD_CLOSE">Đóng</button>
+        </div>
+
+        <div class="mdw__tabs" role="tablist">
+            <button class="mdw__tab is-active" type="button" role="tab" data-i18n="TSXMD_TAB_OVERVIEW">Tổng quan</button>
+            <button class="mdw__tab" type="button" role="tab" data-i18n="TSXMD_TAB_HISTORY">Lịch sử</button>
+            <button class="mdw__tab" type="button" role="tab" data-i18n="TSXMD_TAB_CHART">Biểu đồ</button>
+            <button class="mdw__tab" type="button" role="tab" data-i18n="TSXMD_TAB_INPUTS">Bảng đầu vào</button>
+            <button class="mdw__tab" type="button" role="tab" data-i18n="TSXMD_TAB_MATRIX">Ma trận</button>
+            <button class="mdw__tab" type="button" role="tab" data-i18n="TSXMD_TAB_FORMULA">Công thức</button>
+            <button class="mdw__tab" type="button" role="tab" data-i18n="TSXMD_TAB_SOURCE">Dữ liệu nguồn</button>
+            <button class="mdw__tab" type="button" role="tab" data-i18n="TSXMD_TAB_PROVENANCE">Provenance</button>
+        </div>
+
+        <div class="mdw__body">
+            <div class="mdw__grid">
+                <div class="mdw__card">
+                    <h3 data-i18n="TSXMD_SECTION_VALUE">Giá trị</h3>
+                    <div class="mdw__value">4.64%</div>
+                    <div class="mdw__meta" data-i18n="TSXMD_STATUS_OK">Có giá trị</div>
+                </div>
+                <div class="mdw__card">
+                    <h3 data-i18n="TSXMD_SECTION_COMPARISON">So sánh</h3>
+                    <div class="mdw__meta">PREVIOUS · 2024-Q4 — 4.61%</div>
+                    <div class="mdw__meta">YOY · 2024-Q1 — 6.51%</div>
+                </div>
+                <div class="mdw__card">
+                    <h3 data-i18n="TSXMD_SECTION_DATA_STATUS">Trạng thái dữ liệu</h3>
+                    <div class="mdw__meta" data-i18n="TSXMD_DATA_FIXTURE">Dữ liệu mô phỏng</div>
+                    <div class="mdw__meta" data-i18n="TSXMD_PROV_NONE">Không có dòng số liệu gốc</div>
+                </div>
+                <div class="mdw__card">
+                    <h3 data-i18n="TSXMD_SECTION_PERIOD_SOURCE">Nguồn của kỳ</h3>
+                    <div class="mdw__meta">SEC EDGAR — XBRL company facts</div>
+                    <div class="mdw__meta">Alphabet Inc. (CIK 0001652044)</div>
+                </div>
+            </div>
+
+            <div class="mdw__warn" data-i18n="TSXMD_NO_SOURCE_FACTS">Kỳ này không giữ dòng số liệu gốc — không có bảng dữ liệu nguồn để hiển thị.</div>
+
+            <!-- Mock: nội dung tab "Biểu đồ" — dùng **đúng** chuỗi kỳ của tab "Lịch sử";
+                 bấm 1 điểm để mở kỳ đó. Thiếu dữ liệu ⇒ vẽ khoảng trống, không nội suy 0. -->
+            <div class="mdw__card" style="margin-top: 14px;">
+                <h3 data-i18n="TSXMD_TAB_CHART">Biểu đồ</h3>
+                <p class="mdw__meta" data-i18n="TSXMD_CHART_HINT">Biểu đồ dùng đúng chuỗi kỳ của bảng Lịch sử — bấm 1 điểm để mở kỳ đó.</p>
+                <svg class="mdw__chart" viewBox="0 0 320 90" role="img" aria-label="Biểu đồ">
+                    <title>Biểu đồ</title>
+                    <line class="mdw__chart__axis" x1="0" y1="62" x2="292" y2="62"></line>
+                    <polyline class="mdw__chart__line" points="0,52 97,48 195,44 292,36"></polyline>
+                    <circle class="mdw__chart__dot" cx="0" cy="52" r="3"><title>2024-Q3 — 4.12%</title></circle>
+                    <circle class="mdw__chart__dot" cx="97" cy="48" r="3"><title>2025-Q1 — 4.64%</title></circle>
+                    <circle class="mdw__chart__dot" cx="195" cy="44" r="3"><title>2025-Q3 — 4.88%</title></circle>
+                    <circle class="mdw__chart__dot is-current" cx="292" cy="36" r="3"><title>2025-Q4 — 5.10%</title></circle>
+                    <text class="mdw__chart__label" x="0" y="10">5.10%</text>
+                    <text class="mdw__chart__label" x="0" y="58">4.12%</text>
+                    <text class="mdw__chart__label" x="0" y="84">2024-Q3</text>
+                    <text class="mdw__chart__label" x="292" y="84" text-anchor="end">2025-Q4</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

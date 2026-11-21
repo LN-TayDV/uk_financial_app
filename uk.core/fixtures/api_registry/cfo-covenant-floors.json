@@ -1,0 +1,78 @@
+{
+  "$schema": "fd-api-fixture",
+  "endpoint": "GET /api/v1/cfo/covenant-floors · PUT /api/v1/cfo/covenant-floors/{bankCode}",
+  "note": "UI fixture · contract covenant floors + desk LGD + headroom watch",
+  "asOf": "2026-06-30",
+  "periodId": "2026-Q2",
+  "data": {
+    "policyBaseline": {
+      "headroomWatchPct": 15,
+      "sourceClass": "D",
+      "source": "Credit risk desk early-warning",
+      "quality": "draft-ok"
+    },
+    "banks": [
+      {
+        "bankCode": "VCB",
+        "icrMin": 3.0,
+        "debtEbitdaMax": 3.5,
+        "dscrMin": 1.25,
+        "warnUtilPct": 90,
+        "lgdBaselinePct": 45,
+        "lgdBaselineClass": "D",
+        "lgdSource": "Basel IRB desk · secured corporate VN",
+        "lgdEffectivePct": 45,
+        "lgdOverride": null,
+        "quality": "draft-ok"
+      },
+      {
+        "bankCode": "TCB",
+        "icrMin": 2.8,
+        "debtEbitdaMax": 3.75,
+        "dscrMin": 1.20,
+        "warnUtilPct": 90,
+        "lgdBaselinePct": 45,
+        "lgdBaselineClass": "D",
+        "lgdEffectivePct": 45,
+        "lgdOverride": null,
+        "trajectory": [
+          { "year": 2026, "debtEbitdaMax": 3.75, "status": "active" },
+          { "year": 2027, "debtEbitdaMax": 3.25, "status": "upcoming" },
+          { "year": 2028, "debtEbitdaMax": 2.75, "status": "upcoming" },
+          { "year": 2029, "debtEbitdaMax": 2.50, "status": "upcoming" }
+        ]
+      },
+      {
+        "bankCode": "BIDV",
+        "icrMin": 3.25,
+        "debtEbitdaMax": 3.25,
+        "dscrMin": 1.30,
+        "warnUtilPct": 85,
+        "lgdBaselinePct": 50,
+        "lgdBaselineClass": "D",
+        "lgdEffectivePct": 50,
+        "lgdOverride": null
+      }
+    ],
+    "legalRef": {
+      "deRatioMax": 3.0,
+      "sourceClass": "A",
+      "source": "VB-10 · QĐ 13/2018/QĐ-TTg",
+      "note": "Điều kiện TCTD xét cấp tín dụng vượt hạn mức — không phải covenant hợp đồng"
+    },
+    "live": {
+      "headroomActualPct": 8,
+      "dscrActual": 1.35,
+      "sourceClass": "B",
+      "source": "Covenant monitor · MAIN-CFO-02 intake"
+    },
+    "links": {
+      "feedsDecision": ["MAIN-CFO-02"],
+      "fedByIntake": [],
+      "setting": ["SET-CFO-02"]
+    }
+  },
+  "errors": [
+    { "code": "ERR_LGD_OVERRIDE_WITHOUT_BASELINE", "fields": ["lgdEffectivePct"] }
+  ]
+}

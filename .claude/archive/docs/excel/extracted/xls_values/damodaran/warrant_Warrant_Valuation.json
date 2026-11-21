@@ -1,0 +1,218 @@
+{
+  "sheet": "Warrant Valuation",
+  "nrows": 32,
+  "ncols": 6,
+  "cells_count": 54,
+  "sample": [
+    [
+      "A1",
+      {
+        "v": "Valuing Management Options or Warrants when there is dilution",
+        "t": "text"
+      }
+    ],
+    [
+      "A2",
+      {
+        "v": "This program is designed to value options, the exercise of which can create more shares and thus affect the stock price. This is the case",
+        "t": "text"
+      }
+    ],
+    [
+      "A3",
+      {
+        "v": "with warrants and management options. It is also the case with convertible bonds. As a general rule, using an unadjusted",
+        "t": "text"
+      }
+    ],
+    [
+      "A4",
+      {
+        "v": "option pricing model to value these options will overstate their value.",
+        "t": "text"
+      }
+    ],
+    [
+      "A5",
+      {
+        "v": "Note: Before you run this program, check under preferences (under tools), and calculations, and ensure that  there is a check against the iteration ",
+        "t": "text"
+      }
+    ],
+    [
+      "A6",
+      {
+        "v": "box. You will get a circular reasoning warning, but this program needs circular reasoning to compute the option value.",
+        "t": "text"
+      }
+    ],
+    [
+      "A8",
+      {
+        "v": "Enter the current stock price =",
+        "t": "text"
+      }
+    ],
+    [
+      "D8",
+      {
+        "v": "10.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A9",
+      {
+        "v": "Enter the strike price on the option =",
+        "t": "text"
+      }
+    ],
+    [
+      "D9",
+      {
+        "v": "10.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A10",
+      {
+        "v": "Enter the expiration of the option =",
+        "t": "text"
+      }
+    ],
+    [
+      "D10",
+      {
+        "v": "5.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A11",
+      {
+        "v": "Enter the standard deviation in stock prices =",
+        "t": "text"
+      }
+    ],
+    [
+      "D11",
+      {
+        "v": "0.4",
+        "t": "number"
+      }
+    ],
+    [
+      "E11",
+      {
+        "v": "(volatility)",
+        "t": "text"
+      }
+    ],
+    [
+      "A12",
+      {
+        "v": "Enter the annualized dividend yield on stock =",
+        "t": "text"
+      }
+    ],
+    [
+      "A13",
+      {
+        "v": "Enter the treasury bond rate =",
+        "t": "text"
+      }
+    ],
+    [
+      "D13",
+      {
+        "v": "0.02",
+        "t": "number"
+      }
+    ],
+    [
+      "A14",
+      {
+        "v": "Enter the number of warrants (options) outstanding =",
+        "t": "text"
+      }
+    ],
+    [
+      "D14",
+      {
+        "v": "100.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A15",
+      {
+        "v": "Enter the number of shares outstanding =",
+        "t": "text"
+      }
+    ],
+    [
+      "D15",
+      {
+        "v": "1000.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A18",
+      {
+        "v": "VALUING WARRANTS WHEN THERE IS DILUTION",
+        "t": "text"
+      }
+    ],
+    [
+      "A19",
+      {
+        "v": "Stock Price=",
+        "t": "text"
+      }
+    ],
+    [
+      "C19",
+      {
+        "v": "10.0",
+        "t": "number"
+      }
+    ],
+    [
+      "D19",
+      {
+        "v": "# Warrants issued=",
+        "t": "text"
+      }
+    ],
+    [
+      "F19",
+      {
+        "v": "100.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A20",
+      {
+        "v": "Strike Price=",
+        "t": "text"
+      }
+    ],
+    [
+      "C20",
+      {
+        "v": "10.0",
+        "t": "number"
+      }
+    ],
+    [
+      "D20",
+      {
+        "v": "# Shares outstanding=",
+        "t": "text"
+      }
+    ]
+  ]
+}

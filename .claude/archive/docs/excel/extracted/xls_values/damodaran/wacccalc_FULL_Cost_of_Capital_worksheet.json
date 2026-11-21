@@ -1,0 +1,852 @@
+{
+  "sheet": "Cost of Capital worksheet",
+  "nrows": 68,
+  "ncols": 12,
+  "cells_count": 211,
+  "cells": {
+    "A1": {
+      "v": "Estimation of Current Cost of Capital",
+      "t": "text"
+    },
+    "H1": {
+      "v": "Operating Countries ERP calculator",
+      "t": "text"
+    },
+    "A2": {
+      "v": "Inputs",
+      "t": "text"
+    },
+    "H2": {
+      "v": "Country",
+      "t": "text"
+    },
+    "I2": {
+      "v": "Revenues",
+      "t": "text"
+    },
+    "J2": {
+      "v": "ERP",
+      "t": "text"
+    },
+    "K2": {
+      "v": "Weight",
+      "t": "text"
+    },
+    "L2": {
+      "v": "Weighted ERP",
+      "t": "text"
+    },
+    "A3": {
+      "v": "Company",
+      "t": "text"
+    },
+    "B3": {
+      "v": "Facebook",
+      "t": "text"
+    },
+    "H3": {
+      "v": "Argentina",
+      "t": "text"
+    },
+    "I3": {
+      "v": "19.0",
+      "t": "number"
+    },
+    "J3": {
+      "v": "0.17",
+      "t": "number"
+    },
+    "K3": {
+      "v": "0.19",
+      "t": "number"
+    },
+    "L3": {
+      "v": "0.0323",
+      "t": "number"
+    },
+    "A4": {
+      "v": "Country of incorporation",
+      "t": "text"
+    },
+    "B4": {
+      "v": "United States",
+      "t": "text"
+    },
+    "H4": {
+      "v": "France",
+      "t": "text"
+    },
+    "I4": {
+      "v": "81.0",
+      "t": "number"
+    },
+    "J4": {
+      "v": "0.0635",
+      "t": "number"
+    },
+    "K4": {
+      "v": "0.81",
+      "t": "number"
+    },
+    "L4": {
+      "v": "0.051435",
+      "t": "number"
+    },
+    "A5": {
+      "v": "Industry (US)",
+      "t": "text"
+    },
+    "B5": {
+      "v": "Advertising",
+      "t": "text"
+    },
+    "A6": {
+      "v": "Industry (Global)",
+      "t": "text"
+    },
+    "B6": {
+      "v": "Advertising",
+      "t": "text"
+    },
+    "A7": {
+      "v": "Do you have operating leases?",
+      "t": "text"
+    },
+    "B7": {
+      "v": "Yes",
+      "t": "text"
+    },
+    "A8": {
+      "v": "If yes, please enter your commitments below:",
+      "t": "text"
+    },
+    "A9": {
+      "v": "Current year's lease expense =",
+      "t": "text"
+    },
+    "B9": {
+      "v": "180.0",
+      "t": "number"
+    },
+    "A10": {
+      "v": "Lease commitment in year 1 =",
+      "t": "text"
+    },
+    "B10": {
+      "v": "156.0",
+      "t": "number"
+    },
+    "A11": {
+      "v": "Lease commitment in year 2 =",
+      "t": "text"
+    },
+    "B11": {
+      "v": "150.0",
+      "t": "number"
+    },
+    "A12": {
+      "v": "Lease commitment in year 3 =",
+      "t": "text"
+    },
+    "B12": {
+      "v": "145.0",
+      "t": "number"
+    },
+    "A13": {
+      "v": "Lease commitment in year 4 =",
+      "t": "text"
+    },
+    "B13": {
+      "v": "143.0",
+      "t": "number"
+    },
+    "A14": {
+      "v": "Lease commitment in year 5 =",
+      "t": "text"
+    },
+    "B14": {
+      "v": "140.0",
+      "t": "number"
+    },
+    "A15": {
+      "v": "Lease commitments beyond year 5 =",
+      "t": "text"
+    },
+    "B15": {
+      "v": "600.0",
+      "t": "number"
+    },
+    "A17": {
+      "v": "Number of Shares outstanding =",
+      "t": "text"
+    },
+    "B17": {
+      "v": "2407.0",
+      "t": "number"
+    },
+    "A18": {
+      "v": "Current Market Price per share =",
+      "t": "text"
+    },
+    "B18": {
+      "v": "37.53",
+      "t": "number"
+    },
+    "A20": {
+      "v": "Approach for estimating beta",
+      "t": "text"
+    },
+    "B20": {
+      "v": "Single Business(Global)",
+      "t": "text"
+    },
+    "A21": {
+      "v": "If direct input, enter levered beta (or regression beta)",
+      "t": "text"
+    },
+    "B21": {
+      "v": "1.2",
+      "t": "number"
+    },
+    "A22": {
+      "v": "Unlevered beta =",
+      "t": "text"
+    },
+    "B22": {
+      "v": "1.0965182129122983",
+      "t": "number"
+    },
+    "H22": {
+      "v": "Total",
+      "t": "text"
+    },
+    "I22": {
+      "v": "100.0",
+      "t": "number"
+    },
+    "K22": {
+      "v": "1.0",
+      "t": "number"
+    },
+    "L22": {
+      "v": "0.083735",
+      "t": "number"
+    },
+    "A23": {
+      "v": "Riskfree Rate =",
+      "t": "text"
+    },
+    "B23": {
+      "v": "0.025",
+      "t": "number"
+    },
+    "H23": {
+      "v": "Operating Regions ERP calculator",
+      "t": "text"
+    },
+    "A24": {
+      "v": "What approach do you want to use to input ERP?",
+      "t": "text"
+    },
+    "B24": {
+      "v": "Operating regions",
+      "t": "text"
+    },
+    "H24": {
+      "v": "Region",
+      "t": "text"
+    },
+    "I24": {
+      "v": "Revenues",
+      "t": "text"
+    },
+    "J24": {
+      "v": "ERP",
+      "t": "text"
+    },
+    "K24": {
+      "v": "Weight",
+      "t": "text"
+    },
+    "L24": {
+      "v": "Weighted ERP",
+      "t": "text"
+    },
+    "A25": {
+      "v": "Direct input for ERP (if you choose \"will input\"",
+      "t": "text"
+    },
+    "B25": {
+      "v": "0.0575",
+      "t": "number"
+    },
+    "H25": {
+      "v": "Africa",
+      "t": "text"
+    },
+    "J25": {
+      "v": "0.1173",
+      "t": "number"
+    },
+    "A26": {
+      "v": "Equity Risk Premium used in cost of equity =",
+      "t": "text"
+    },
+    "B26": {
+      "v": "0.07127351392024078",
+      "t": "number"
+    },
+    "H26": {
+      "v": "Asia",
+      "t": "text"
+    },
+    "I26": {
+      "v": "56.0",
+      "t": "number"
+    },
+    "J26": {
+      "v": "0.0726",
+      "t": "number"
+    },
+    "K26": {
+      "v": "0.042136945071482315",
+      "t": "number"
+    },
+    "L26": {
+      "v": "0.003059142212189616",
+      "t": "number"
+    },
+    "H27": {
+      "v": "Australia & New Zealand",
+      "t": "text"
+    },
+    "J27": {
+      "v": "0.0575",
+      "t": "number"
+    },
+    "A28": {
+      "v": "Debt",
+      "t": "text"
+    },
+    "H28": {
+      "v": "Caribbean",
+      "t": "text"
+    },
+    "I28": {
+      "v": "100.0",
+      "t": "number"
+    },
+    "J28": {
+      "v": "0.1437",
+      "t": "number"
+    },
+    "K28": {
+      "v": "0.07524454477050414",
+      "t": "number"
+    },
+    "L28": {
+      "v": "0.010812641083521445",
+      "t": "number"
+    },
+    "A29": {
+      "v": "Book Value of Straight Debt =",
+      "t": "text"
+    },
+    "B29": {
+      "v": "1000.0",
+      "t": "number"
+    },
+    "H29": {
+      "v": "Central and South America",
+      "t": "text"
+    },
+    "J29": {
+      "v": "0.0995",
+      "t": "number"
+    },
+    "A30": {
+      "v": "Interest Expense on Debt =",
+      "t": "text"
+    },
+    "B30": {
+      "v": "56.0",
+      "t": "number"
+    },
+    "H30": {
+      "v": "Eastern Europe & Russia",
+      "t": "text"
+    },
+    "J30": {
+      "v": "0.0908",
+      "t": "number"
+    },
+    "A31": {
+      "v": "Average Maturity =",
+      "t": "text"
+    },
+    "B31": {
+      "v": "3.0",
+      "t": "number"
+    },
+    "H31": {
+      "v": "Middle East",
+      "t": "text"
+    },
+    "I31": {
+      "v": "631.0",
+      "t": "number"
+    },
+    "J31": {
+      "v": "0.0685",
+      "t": "number"
+    },
+    "K31": {
+      "v": "0.4747930775018811",
+      "t": "number"
+    },
+    "L31": {
+      "v": "0.03252332580887886",
+      "t": "number"
+    },
+    "A32": {
+      "v": "Approach for estimating pre-tax cost of debt",
+      "t": "text"
+    },
+    "B32": {
+      "v": "Direct input",
+      "t": "text"
+    },
+    "H32": {
+      "v": "North America",
+      "t": "text"
+    },
+    "I32": {
+      "v": "374.0",
+      "t": "number"
+    },
+    "J32": {
+      "v": "0.0575",
+      "t": "number"
+    },
+    "K32": {
+      "v": "0.28141459744168545",
+      "t": "number"
+    },
+    "L32": {
+      "v": "0.016181339352896916",
+      "t": "number"
+    },
+    "A33": {
+      "v": "If direct input, input the pre-tax cost of debt",
+      "t": "text"
+    },
+    "B33": {
+      "v": "0.035",
+      "t": "number"
+    },
+    "H33": {
+      "v": "Western Europe",
+      "t": "text"
+    },
+    "I33": {
+      "v": "168.0",
+      "t": "number"
+    },
+    "J33": {
+      "v": "0.0688",
+      "t": "number"
+    },
+    "K33": {
+      "v": "0.12641083521444696",
+      "t": "number"
+    },
+    "L33": {
+      "v": "0.00869706546275395",
+      "t": "number"
+    },
+    "A34": {
+      "v": "If actual rating, input the rating",
+      "t": "text"
+    },
+    "B34": {
+      "v": "Baa2/BBB",
+      "t": "text"
+    },
+    "A35": {
+      "v": "If synethetic rating, input the type of company",
+      "t": "text"
+    },
+    "B35": {
+      "v": "1.0",
+      "t": "number"
+    },
+    "H35": {
+      "v": "Total",
+      "t": "text"
+    },
+    "I35": {
+      "v": "1329.0",
+      "t": "number"
+    },
+    "K35": {
+      "v": "1.0",
+      "t": "number"
+    },
+    "L35": {
+      "v": "0.07127351392024078",
+      "t": "number"
+    },
+    "A36": {
+      "v": "The pre-tax operating income for the company =",
+      "t": "text"
+    },
+    "B36": {
+      "v": "1500.0",
+      "t": "number"
+    },
+    "A37": {
+      "v": "Pre-tax Cost of Debt =",
+      "t": "text"
+    },
+    "B37": {
+      "v": "0.035",
+      "t": "number"
+    },
+    "A38": {
+      "v": "Approach for estimating marginal tax rate =",
+      "t": "text"
+    },
+    "B38": {
+      "v": "Will input",
+      "t": "text"
+    },
+    "H38": {
+      "v": "Multi Business (US Industry Averages)",
+      "t": "text"
+    },
+    "A39": {
+      "v": "If direct input, enter the tax rate",
+      "t": "text"
+    },
+    "B39": {
+      "v": "0.35",
+      "t": "number"
+    },
+    "H39": {
+      "v": "Business",
+      "t": "text"
+    },
+    "I39": {
+      "v": "Revenues",
+      "t": "text"
+    },
+    "J39": {
+      "v": "EV/Sales",
+      "t": "text"
+    },
+    "K39": {
+      "v": "Estimated Value",
+      "t": "text"
+    },
+    "L39": {
+      "v": "Unlevered Beta",
+      "t": "text"
+    },
+    "A40": {
+      "v": "Tax Rate =",
+      "t": "text"
+    },
+    "B40": {
+      "v": "0.4",
+      "t": "number"
+    },
+    "H40": {
+      "v": "Advertising",
+      "t": "text"
+    },
+    "I40": {
+      "v": "84.0",
+      "t": "number"
+    },
+    "J40": {
+      "v": "1.94576466086701",
+      "t": "number"
+    },
+    "K40": {
+      "v": "163.44423151282885",
+      "t": "number"
+    },
+    "L40": {
+      "v": "0.82644282726386",
+      "t": "number"
+    },
+    "H41": {
+      "v": "Entertainment",
+      "t": "text"
+    },
+    "I41": {
+      "v": "16.0",
+      "t": "number"
+    },
+    "J41": {
+      "v": "3.11010573116335",
+      "t": "number"
+    },
+    "K41": {
+      "v": "49.7616916986136",
+      "t": "number"
+    },
+    "L41": {
+      "v": "0.986106816856361",
+      "t": "number"
+    },
+    "A42": {
+      "v": "Book Value of Convertible Debt =",
+      "t": "text"
+    },
+    "A43": {
+      "v": "Interest Expense on Convertible =",
+      "t": "text"
+    },
+    "A44": {
+      "v": "Maturity of Convertible Bond =",
+      "t": "text"
+    },
+    "A45": {
+      "v": "Market Value of Convertible =",
+      "t": "text"
+    },
+    "A47": {
+      "v": "Debt value of operating leases =",
+      "t": "text"
+    },
+    "B47": {
+      "v": "1127.920536988687",
+      "t": "number"
+    },
+    "A49": {
+      "v": "Preferred Stock",
+      "t": "text"
+    },
+    "A50": {
+      "v": "Number of Preferred Shares =",
+      "t": "text"
+    },
+    "A51": {
+      "v": "Current Market Price per Share=",
+      "t": "text"
+    },
+    "B51": {
+      "v": "70.0",
+      "t": "number"
+    },
+    "A52": {
+      "v": "Annual Dividend per Share =",
+      "t": "text"
+    },
+    "B52": {
+      "v": "5.0",
+      "t": "number"
+    },
+    "H52": {
+      "v": "Company",
+      "t": "text"
+    },
+    "I52": {
+      "v": "100.0",
+      "t": "number"
+    },
+    "K52": {
+      "v": "213.20592321144244",
+      "t": "number"
+    },
+    "L52": {
+      "v": "0.8637079749942693",
+      "t": "number"
+    },
+    "A54": {
+      "v": "Output",
+      "t": "text"
+    },
+    "H54": {
+      "v": "Multi Business (Global Industry Averages)",
+      "t": "text"
+    },
+    "A55": {
+      "v": "Estimating Market Value of Straight Debt =",
+      "t": "text"
+    },
+    "C55": {
+      "v": "1058.8343765991867",
+      "t": "number"
+    },
+    "H55": {
+      "v": "Business",
+      "t": "text"
+    },
+    "I55": {
+      "v": "Revenues",
+      "t": "text"
+    },
+    "J55": {
+      "v": "EV/Sales",
+      "t": "text"
+    },
+    "K55": {
+      "v": "Estimated Value",
+      "t": "text"
+    },
+    "L55": {
+      "v": "Unlevered Beta",
+      "t": "text"
+    },
+    "A56": {
+      "v": "Estimated Value of Straight Debt in Convertible =",
+      "t": "text"
+    },
+    "H56": {
+      "v": "Advertising",
+      "t": "text"
+    },
+    "I56": {
+      "v": "84.0",
+      "t": "number"
+    },
+    "J56": {
+      "v": "1.5085978508819642",
+      "t": "number"
+    },
+    "K56": {
+      "v": "126.722219474085",
+      "t": "number"
+    },
+    "L56": {
+      "v": "1.0965182129122983",
+      "t": "number"
+    },
+    "A57": {
+      "v": "Value of Debt in Operating leases =",
+      "t": "text"
+    },
+    "C57": {
+      "v": "1127.920536988687",
+      "t": "number"
+    },
+    "H57": {
+      "v": "Internet software and services",
+      "t": "text"
+    },
+    "I57": {
+      "v": "16.0",
+      "t": "number"
+    },
+    "J57": {
+      "v": "1.0160622260537548",
+      "t": "number"
+    },
+    "K57": {
+      "v": "16.256995616860078",
+      "t": "number"
+    },
+    "L57": {
+      "v": "0.5230281464144789",
+      "t": "number"
+    },
+    "A58": {
+      "v": "Estimated Value of Equity in Convertible =",
+      "t": "text"
+    },
+    "A59": {
+      "v": "Levered Beta for equity =",
+      "t": "text"
+    },
+    "C59": {
+      "v": "1.112444427253992",
+      "t": "number"
+    },
+    "B61": {
+      "v": "Equity",
+      "t": "text"
+    },
+    "C61": {
+      "v": "Debt ",
+      "t": "text"
+    },
+    "D61": {
+      "v": "Preferred Stock",
+      "t": "text"
+    },
+    "E61": {
+      "v": "Capital",
+      "t": "text"
+    },
+    "A62": {
+      "v": "Market Value",
+      "t": "text"
+    },
+    "B62": {
+      "v": "90334.71",
+      "t": "number"
+    },
+    "C62": {
+      "v": "2186.7549135878735",
+      "t": "number"
+    },
+    "E62": {
+      "v": "92521.46491358789",
+      "t": "number"
+    },
+    "A63": {
+      "v": "Weight in Cost of Capital",
+      "t": "text"
+    },
+    "B63": {
+      "v": "0.9763648909403863",
+      "t": "number"
+    },
+    "C63": {
+      "v": "0.023635109059613715",
+      "t": "number"
+    },
+    "E63": {
+      "v": "1.0",
+      "t": "number"
+    },
+    "A64": {
+      "v": "Cost of Component",
+      "t": "text"
+    },
+    "B64": {
+      "v": "0.10428782337138168",
+      "t": "number"
+    },
+    "C64": {
+      "v": "0.021",
+      "t": "number"
+    },
+    "D64": {
+      "v": "0.07142857142857142",
+      "t": "number"
+    },
+    "E64": {
+      "v": "0.10231930658266122",
+      "t": "number"
+    },
+    "H68": {
+      "v": "Company",
+      "t": "text"
+    },
+    "I68": {
+      "v": "100.0",
+      "t": "number"
+    },
+    "K68": {
+      "v": "142.97921509094508",
+      "t": "number"
+    },
+    "L68": {
+      "v": "1.0510200962651641",
+      "t": "number"
+    }
+  }
+}

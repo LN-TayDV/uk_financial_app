@@ -1,0 +1,52 @@
+/*
+ * PFL-002a — Chi tiết danh mục đầu tư (Portfolio Master-Detail)
+ * Pattern E — Portfolio / Investment Analysis (KB_UI_UX_REDESIGN §5)
+ *
+ * Base dùng chung: `src/assets/css/pfl-common.css` (marker `.pfl-root`).
+ * File này CHỈ chứa phần đặc thù của màn.
+ */
+
+.pfl-root .pfl002 {
+    gap: 16px;
+}
+
+/* KPI value có dấu +/- (dùng chung với metric-card) */
+.pfl-root .kpi-card__value--positive { color: var(--pfl-positive); }
+.pfl-root .kpi-card__value--negative { color: var(--pfl-negative); }
+
+/* Panel tab: chart + lưới metric */
+.pfl-root .pfl002 .card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Trade table trong rebalance panel */
+.pfl-root .trade-table { margin-top: 4px; }
+
+/* Period chips — PFL-002a performance tab */
+.pfl-root .period-chips {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: var(--pfl-gap-md);
+}
+
+.pfl-root .period-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 12px;
+    border: 1px solid var(--pfl-border);
+    border-radius: var(--pfl-radius-md);
+    background: var(--pfl-surface);
+    color: var(--pfl-text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.pfl-root .period-chip:hover { background: var(--pfl-surface-sunken); border-color: var(--pfl-border-hover); }
+.pfl-root .period-chip.active { background: var(--pfl-primary); border-color: var(--pfl-primary); color: #fff; }

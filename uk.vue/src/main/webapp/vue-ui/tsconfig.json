@@ -1,0 +1,24 @@
+{
+  "extends": "../build/typescript/ts-config.base.json",
+  "compilerOptions": {
+    "baseUrl": ".."
+  },
+  "vueCompilerOptions": {
+    "target": 3,
+    "globalTypesPath": "./src/vue/global-components.d.ts"
+  },
+  "include": [
+    "types/**/*.d.ts",
+    "src/**/*.ts",
+    "src/**/*.vue",
+    "public/lib/generic/jquery/jquery.d.ts",
+    "public/lib/generic/jquery/jquery.steps.d.ts",
+    "src/jquery-shims/jquery-ui.d.ts",
+    "src/vue/global-components.d.ts",
+    "src/vue/grid/vue-component-shims.d.ts"
+  ],
+  "exclude": [
+    "dist",
+    "src/**/legacy-*.ts"
+  ]
+}

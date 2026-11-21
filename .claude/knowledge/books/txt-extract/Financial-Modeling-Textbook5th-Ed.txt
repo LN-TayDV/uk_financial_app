@@ -1,0 +1,434 @@
+Financial Modeling
+Simon Benninga
+and Tal Motkadi
+
+*\\y
+\A2%
+
+™
+a
+
+LEV Pas |
+
+—,
+
+VBR AS]
+,
+
+' \ A*>*
+
+\
+
+FINANCIAL MODELING
+
+FINANCIAL MODELING
+
+Simon Benninga and Tal Mofkadi
+
+FIFTH EDITION
+
+The MIT Press
+Cambridge, Massachusetts
+London, England
+
+© 2021 Massachusetts Institute of Technology
+
+All rights reserved. No part of this book may be reproduced in any form by any electronic or
+mechanical means (including photocopying, recording, or information storage and retrieval)
+without permission in writing from the publisher.
+This book was set in Times Roman by Westchester Publishing Services, Danbury, CT. Printed and
+bound in the United States of America.
+Library of Congress Cataloging-in-Publication Data
+Names: Benninga, Simon, author. |Mofkadi, Tal, author.
+
+Title: Financial modeling / Simon Benninga and Tal Mofkadi.
+Description: Fifth Edition. |Cambridge : The MIT Press, 2021. | Revised edition of Financial
+modeling, [2014]
+
+Identifiers: LCCN 2021001029 | ISBN 9780262046428 (hardcover)
+Subjects: LCSH: Finance—Mathematical models.
+
+Classification: LCC HG173 .B46 2021 | DDC 332.01/5118—dc23
+LC record available at https://Iccn.loc.gov/2021001029
+
+LORS
+
+8
+
+7
+
+6m 5s 43)
+
+2a
+
+This book is dedicated first and foremost to the memory of Simon Benninga,
+who is considered by many to be the father of financial modeling. Simon
+Benninga was professor of finance and director of the Sofaer International MBA
+program at the Faculty of Management at Tel Aviv University. For many years he
+was a visiting professor at the Wharton School of the University of Pennsylvania.
+In addition to his many academic achievements, Simon was a wonderful teacher
+
+and a kind and generous man. His knowledge, warmth, and humor inspired his
+students, colleagues, finance professionals, and countless others throughout the
+years. There is no doubt that his passion for life and finance spread like fire and
+caught many curious minds. May his fire never go out.
+This book is also dedicated to the Benninga family, Terry, Noah, Sara, and
+Zvi, and to the Mofkadi family, Lizzie, Danielle, Daphne, and Emma.
+
+ra
+
+n
+
+cece
+
+g
+=
+a
+
+AA
+
++
+
+#’
+
+SS
+
+S
+
+Contents
+
+Preface and Acknowledgments
+
+X1x
+
+Before All Else
+
+1
+
+0.1
+
+Data Tables
+
+1
+
+0.2.
+
+What Is Getformula?
+
+1
+
+0.3
+
+How to Put Getformula into Your Excel Notebook
+
+1
+
+0.4
+
+Saving the Excel Workbook: Windows
+
+4
+
+0.5
+
+Saving the Excel Workbook: Mac
+
+a)
+
+0.6
+
+Do You Have to Put Getformula into Each Excel Workbook?
+
+2
+
+0.7
+
+Using Formulatext() Instead of Getformula
+
+6
+
+0.8
+
+A Shortcut to Use Getformula and Formulatext
+
+7
+
+0.9
+
+Recording Getformula: The Windows Case
+
+7
+
+0.10
+
+Recording Getformula: The Mac Case
+
+10
+
+0.11
+
+UsingR
+
+ila
+
+I
+
+CORPORATE FINANCE
+
+13
+
+1
+
+Basic Financial Analysis
+
+15
+
+1.1
+
+Overview
+
+15
+
+1.2.
+
+Present Value and Net Present Value
+
+16
+
+1.3.
+
+The Internal Rate of Return (IRR) and Loan Tables
+
+DD
+
+1.4
+
+Multiple Internal Rates of Return
+
+on
+
+1.5
+1.6
+
+Flat Payment Schedules
+Future Values and Applications
+
+29
+30
+
+2
+
+1.7.
+
+A Pension Problem—Complicating the Future Value Problem
+
+33
+
+1.8
+
+Continuous Compounding
+
+38
+
+1.9
+
+Discounting Using Dated Cash Flows
+
+42
+
+Exercises
+
+45
+
+Corporate Valuation Overview
+
+D3
+
+2.1
+
+Overview
+
+53
+
+2.2
+
+Three Methods to Compute Enterprise Value (EV)
+
+Bye
+
+2.3.
+
+Using Accounting Book Values to Value a Company:
+The Firm’s Accounting Enterprise Value
+The Efficient Markets Approach to Corporate Valuation
+
+54
+
+2.4
+
+59
+
+Vill
+
+Contents
+
+2.5
+
+2.6
+
+Enterprise Value as the Present Value of the Free Cash Flows:
+DCF “Top Down” Valuation
+
+63
+
+Free Cash Flows Based on Consolidated Statement
+of Cash Flows
+Free Cash Flows Based on Pro Forma Financial Statements
+
+67
+68
+
+2.7.
+Summary
+2.8
+Exercises
+3
+
+Calculating the Weighted Average Cost of Capital (WACC)
+
+71
+73
+
+3.1
+
+Overview
+
+73
+
+3.2
+
+Computing the Value of the Firm’s Equity, E
+
+ti)
+
+3.3.
+
+Computing the Value of the Firm’s Debt, D
+
+75
+
+3.4
+3.5
+3.6
+
+Computing the Firm’s Tax Rate, T,
+Computing the Firm’s Cost of Debt, 7,
+Two Approaches to Computing the Firm’s Cost of Equity, 7,
+
+77
+78
+81
+
+3.7.
+
+Three Approaches to Computing the Expected Return
+on the Market, E(7,)
+
+3.8
+
+| What’s the Risk-Free Rate rin the CAPM?
+
+98
+102
+
+3.9
+
+Computing the WACC
+
+103
+
+3.10
+
+When Don’t the Models Work?
+
+103
+
+3.11
+Summary
+Exercises
+4
+
+70
+
+106
+
+106
+
+Pro Forma Analysis and Valuation Based on the Discounted
+Cash Flow Approach
+
+111
+
+4.1.
+
+Overview
+
+111
+
+4.2
+
+Setting the Stage—Discounting the Free Cash Flow (FCF)
+
+113
+
+4.3.
+
+Simplified Approach Based on Consolidated Statement
+of Cash Flows
+
+115
+
+4.4
+
+Pro Forma Financial Statement Modeling
+
+120
+
+4.5
+
+Using the FCF to Value the Firm and Its Equity
+
+131
+
+4.6
+
+Setting the Debt to Be the Absorbing Item and
+Incorporating Target Debt/Equity Ratio into the Pro Forma
+
+135
+
+4.7
+
+Calculating the Return on Invested Capital
+
+136
+
+4.8
+
+Project Finance: Debt Repayment Schedules
+
+137
+
+4.9
+
+Calculating the Return on Equity
+
+139
+
+4.10
+
+Tax Loss Carryforwards
+
+140
+
+

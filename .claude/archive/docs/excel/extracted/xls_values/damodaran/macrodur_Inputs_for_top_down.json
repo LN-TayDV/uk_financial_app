@@ -1,0 +1,218 @@
+{
+  "sheet": "Inputs for top down",
+  "nrows": 16,
+  "ncols": 6,
+  "cells_count": 54,
+  "sample": [
+    [
+      "A1",
+      {
+        "v": "Inputs",
+        "t": "text"
+      }
+    ],
+    [
+      "A2",
+      {
+        "v": "Enter the number of periods for which you have data =",
+        "t": "text"
+      }
+    ],
+    [
+      "E2",
+      {
+        "v": "11.0",
+        "t": "number"
+      }
+    ],
+    [
+      "F2",
+      {
+        "v": "! You can use annual data or you can use quarterly data",
+        "t": "text"
+      }
+    ],
+    [
+      "F3",
+      {
+        "v": "You can enter up to 48 periods of data.",
+        "t": "text"
+      }
+    ],
+    [
+      "A4",
+      {
+        "v": "Input the data below, starting with the most recent year",
+        "t": "text"
+      }
+    ],
+    [
+      "A5",
+      {
+        "v": "Period",
+        "t": "text"
+      }
+    ],
+    [
+      "B5",
+      {
+        "v": "Operating Income",
+        "t": "text"
+      }
+    ],
+    [
+      "C5",
+      {
+        "v": "Market Cap",
+        "t": "text"
+      }
+    ],
+    [
+      "D5",
+      {
+        "v": "Total Debt",
+        "t": "text"
+      }
+    ],
+    [
+      "A6",
+      {
+        "v": "1.0",
+        "t": "number"
+      }
+    ],
+    [
+      "B6",
+      {
+        "v": "27801.0",
+        "t": "number"
+      }
+    ],
+    [
+      "C6",
+      {
+        "v": "231814.0",
+        "t": "number"
+      }
+    ],
+    [
+      "D6",
+      {
+        "v": "54136.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A7",
+      {
+        "v": "2.0",
+        "t": "number"
+      }
+    ],
+    [
+      "B7",
+      {
+        "v": "26558.0",
+        "t": "number"
+      }
+    ],
+    [
+      "C7",
+      {
+        "v": "209728.0",
+        "t": "number"
+      }
+    ],
+    [
+      "D7",
+      {
+        "v": "53427.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A8",
+      {
+        "v": "3.0",
+        "t": "number"
+      }
+    ],
+    [
+      "B8",
+      {
+        "v": "25542.0",
+        "t": "number"
+      }
+    ],
+    [
+      "C8",
+      {
+        "v": "197142.0",
+        "t": "number"
+      }
+    ],
+    [
+      "D8",
+      {
+        "v": "49864.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A9",
+      {
+        "v": "4.0",
+        "t": "number"
+      }
+    ],
+    [
+      "B9",
+      {
+        "v": "24002.0",
+        "t": "number"
+      }
+    ],
+    [
+      "C9",
+      {
+        "v": "202286.0",
+        "t": "number"
+      }
+    ],
+    [
+      "D9",
+      {
+        "v": "41320.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A10",
+      {
+        "v": "5.0",
+        "t": "number"
+      }
+    ],
+    [
+      "B10",
+      {
+        "v": "22798.0",
+        "t": "number"
+      }
+    ],
+    [
+      "C10",
+      {
+        "v": "184946.0",
+        "t": "number"
+      }
+    ],
+    [
+      "D10",
+      {
+        "v": "42218.0",
+        "t": "number"
+      }
+    ]
+  ]
+}

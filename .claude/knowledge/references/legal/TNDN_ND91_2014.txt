@@ -1,0 +1,114 @@
+# Nghị định 91/2014/NĐ-CP — Extracted Text
+# Sửa đổi, bổ sung một số điều tại các Nghị định quy định về thuế
+# Công báo: Số 935+936, ngày 14-10-2014
+# Ban hành: 2014-10-01, Hiệu lực: 2014-11-15
+# Nguồn: 2014_935 + 936-91_2014_NĐ-CP.pdf (TEXT, 9 pages, 21,246 chars)
+# Verify: pypdf extract ✓
+
+## CĂN CỨ PHÁP LÝ
+- Luật Tổ chức Chính phủ ngày 25/12/2001
+- Luật Quản lý thuế ngày 29/11/2006; Luật sửa đổi ngày 20/11/2012
+- Luật Thuế TNCN ngày 21/11/2007; Luật sửa đổi ngày 22/11/2012
+- Luật VAT ngày 03/06/2008; Luật sửa đổi ngày 19/06/2013
+- Luật TNDN ngày 03/06/2008; Luật sửa đổi ngày 19/06/2013
+
+## ĐIỀU 1 — Sửa đổi Nghị định 218/2013/NĐ-CP (TNDN)
+
+### Khoản 1: Điều 3 — Thu nhập được miễn thuế
+- Bổ sung điểm m: Chênh lệch do đánh giá lại tài sản (góp vốn, điều chuyển khi chia/tách/sáp nhập/hợp nhất/chuyển đổi loại hình DN), trừ cổ phần hóa do nhà nước nắm giữ 100% vốn
+
+### Khoản 2: Điều 4 — Miễn thuế NCKH&CN
+- Miễn thuế trong thời gian thực hiện HĐ nghiên cứu KH&CN, tối đa 03 năm từ ngày có doanh thu
+- Miễn tối đa 05 năm cho sản phẩm công nghệ mới lần đầu áp dụng tại VN
+
+### Khoản 4: Điều 9 — Chi phí được trừ (PHÚC LỢI)
+"tổng số chi không quá 01 tháng lương bình quân thực tế thực hiện trong năm tính thuế"
+- Chi đám hiếu, hỷ của bản thân và gia đình người lao động
+- Chi nghỉ mát, chi hỗ trợ điều trị
+- Chi hỗ trợ bổ sung kiến thức học tập
+- Chi hỗ trợ gia đình người lao động bị thiên tai, địch họa, tai nạn, ốm đau
+- Chi khen thưởng con cái người lao động có thành tích tốt trong học tập
+- Chi hỗ trợ chi phí đi lại ngày lễ, tết cho người lao động
+- Các khoản chi có tính chất phúc lợi khác theo hướng dẫn của Bộ Tài chính
+
+### Khoản 5: Điều 9 — KHẤU HAO (CRITICAL)
+"Phần trích khấu hao tài sản cố định không đúng quy định của Bộ Tài chính, bao gồm:
+- Khấu hao đối với ô tô chở người từ 9 chỗ ngồi trở xuống tương ứng với phần nguyên giá vượt trên 1,6 tỷ đồng/xe
+- Khấu hao của tàu bay dân dụng, du thuyền không sử dụng kinh doanh vận tải hàng hóa, hành khách, kinh doanh du lịch, khách sạn"
+→ Khấu hao phần vượt 1,6 tỷ của ô tô con KHÔNG được trừ khi tính TNDN
+
+### Khoản 6: Điều 16 — Ưu đãi thuế
+- Miễn thuế 2 năm + giảm 50% số thuế trong 4 năm tiếp theo
+- Áp dụng cho dự án đầu tư mới tại khu công nghiệp (trừ KCN ở địa bàn thuận lợi)
+- Địa bàn ưu đãi: quận nội thành đô thị loại đặc biệt, loại I trực thuộc TW hoặc tỉnh
+
+### Khoản 9: Phụ lục — Danh mục địa bàn ưu đãi TNDN
+Updated provinces: Cao Bằng (2), Hà Giang (3), Lai Châu (4), Sơn La (5), Khánh Hòa (32), Kon Tum (37)
+- Địa bàn đặc biệt khó khăn = "Toàn bộ các huyện và thành phố"
+- Địa bàn khó khăn = "Các huyện cụ thể"
+
+## ĐIỀU 2 — Sửa đổi Nghị định 209/2013/NĐ-CP (VAT)
+
+### Khoản 2: Điều 9 — Khấu trừ VAT đầu vào
+"có chứng từ thanh toán không dùng tiền mặt đối với hàng hóa, dịch vụ mua vào, trừ trường hợp tổng giá trị hàng hóa, dịch vụ mua vào từng lần có giá trị dưới 20 triệu đồng"
+→ Ngưỡng 20 triệu cho thanh toán không dùng tiền mặt được khấu trừ VAT
+
+### Khoản 3: Điều 9 — VAT đầu vào KHÔNG được khấu trừ
+"Tài sản cố định, máy móc, thiết bị của các tổ chức tín dụng, doanh nghiệp kinh doanh tái bảo hiểm, bảo hiểm nhân thọ, kinh doanh chứng khoán, cơ sở khám chữa bệnh, cơ sở đào tạo" → VAT đầu vào không được khấu trừ
+→ "tàu bay dân dụng, du thuyền không sử dụng cho mục đích kinh doanh" → không được khấu trừ
+→ Ô tô chở người ≤9 chỗ: VAT đầu vào phần vượt 1,6 tỷ KHÔNG được khấu trừ
+
+## ĐIỀU 3 — Sửa đổi Nghị định 65/2013/NĐ-CP (TNCN)
+
+### Khoản 1: Điều 3 — Lợi ích bằng tiền/không tiền (phúc lợi cho người lao động)
+"tổng số chi không quá 01 tháng lương bình quân thực tế thực hiện trong năm tính thuế"
+- Tiền nhà ở, điện, nước và các dịch vụ kèm theo (trừ nhà ở tại khu công nghiệp, khu kinh tế địa bàn khó khăn)
+- Phí tích lũy bảo hiểm nhân thọ, bảo hiểm không bắt buộc khác, quỹ hưu trí tự nguyện (phần người SDLĐ đóng góp chịu thuế 10%)
+- Phí hội viên và dịch vụ cá nhân (chăm sóc sức khỏe, vui chơi, thể thao, giải trí, thẩm mỹ)
+
+### Khoản 2: Điều 30 — Cư trú
+- Cá nhân, hộ kinh doanh có thu nhập từ kinh doanh đã nộp thuế theo quy định → không phải nộp thuế lại
+
+### Khoản 3: Điều 30 — Đại lý
+- Bổ sung: Cá nhân là đại lý bảo hiểm, đại lý xổ số, bán hàng đa cấp đã được tổ chức trả thu nhập khấu trừ TNCN
+
+## ĐIỀU 4 — Sửa đổi Nghị định 83/2013/NĐ-CP (QLT)
+
+- Khoản 5 Điều 5: Tạm ngừng kinh doanh → không phải nộp hồ sơ khai thuế
+- Khoản 3a Điều 7: Doanh nghiệp ưu tiên (quy mô lớn, dự án trọng điểm quốc gia)
+- Điều 11: Khai thuế theo quý (doanh thu năm trước ≤ 50 tỷ)
+- Điều 12: Khai quyết toán TNDN — 15 ngày làm việc kiểm tra quyết toán
+- Điều 26: Tạm nộp TNDN hàng quý (chậm nhất ngày thứ 30 quý tiếp theo)
+  - Nếu tổng 4 lần tạm nộp thấp hơn ≥20% so với quyết toán → phải nộp lãi chậm nộp
+- Điều 31: Gia hạn nộp thuế (tối đa 2 năm hoặc 1 năm tùy trường hợp)
+
+## ĐIỀU 5 — Hiệu lực thi hành
+"Hiệu lực từ ngày 15/11/2014. Riêng Điều 1 áp dụng cho kỳ tính thuế TNDN từ năm 2014."
+
+## CRITICAL FINDINGS
+
+### FINDING 1: Nghị định 91/2014 ≠ Thông tư 91/2014
+ĐÂY LÀ HAI VĂN BẢN KHÁC NHAU:
+- Nghị định 91/2014/NĐ-CP: Sửa đổi TNDN/VAT/TNCN hành chính (văn bản này) ✓ TEXT
+- Thông tư 91/2014/TT-BTC: Hướng dẫn chi tiết TNCN bao gồm thuế chứng khoán ❌ BLOCKED (image scan)
+
+### FINDING 2: TNCN Securities Tax NOT in NĐ 91/2014
+Tra từ "chứng khoán" trong toàn văn bản: KHÔNG TÌM THẤY
+→ Thuế TNCN chứng khoán (0.1% on gross proceeds) vẫn nằm trong TT 91/2014/TT-BTC (image scan, chưa extract được)
+
+### FINDING 3: Ô tô con >1.6 tỷ — Khấu hao + VAT đều không được trừ
+Phần nguyên giá ô tô chở người ≤9 chỗ vượt 1,6 tỷ đồng:
+- Khấu hao: KHÔNG được trừ khi tính TNDN (Điều 1, khoản 5)
+- VAT đầu vào: KHÔNG được khấu trừ (Điều 2, khoản 3)
+→ Double penalty: cả chi phí lẫn thuế đầu vào đều không được khấu trừ
+
+### FINDING 4: Phúc lợi người lao động ≤ 1 tháng lương BQ
+Tổng chi phí phúc lợi trực tiếp cho người lao động không được vượt quá 01 tháng lương bình quân thực tế trong năm tính thuế:
+- Áp dụng cả TNDN (Điều 1, khoản 4) và TNCN (Điều 3, khoản 1)
+- Bao gồm: đám hiếu hỷ, nghỉ mát, hỗ trợ điều trị, hỗ trợ gia đình, khen thưởng con, chi phí đi lại ngày lễ/tết
+
+### FINDING 5: VAT — Ngưỡng 20 triệu cho thanh toán không dùng tiền mặt
+Hàng hóa, dịch vụ mua vào có giá trị dưới 20 triệu đồng/lần: KHÔNG bắt buộc thanh toán không dùng tiền mặt để được khấu trừ VAT đầu vào
+
+### FINDING 6: Thưởng cho thu nhập kinh doanh
+Đại lý bảo hiểm, đại lý xổ số, bán hàng đa cấp đã được tổ chức trả thu nhập khấu trừ TNCN tại nguồn

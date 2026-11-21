@@ -1,0 +1,699 @@
+     Brief Contents
+
+     Part I
+     OVERVIEW
+     1   Introduction to Corporate Finance                       1
+     2   Financial Statements and Cash Flow                    20
+     3   Financial Statements Analysis and Financial Models    42
+
+
+     Part II
+     VALUATION AND CAPITAL BUDGETING
+     4   Discounted Cash Flow Valuation                        85
+     5   Net Present Value and Other Investment Rules          133
+     6   Making Capital Investment Decisions                   169
+     7   Risk Analysis, Real Options, and Capital Budgeting    205
+     8   Interest Rates and Bond Valuation                     235
+     9   Stock Valuation                                       270
+
+
+     Part III
+     RISK
+     10 Lessons from Market History                            299
+     11 Return, Risk, and the Capital Asset Pricing Model      328
+     12 An Alternative View of Risk and Return                 371
+     13 Risk, Cost of Capital, and Valuation                   393
+
+
+     Part IV
+     CAPITAL STRUCTURE AND DIVIDEND POLICY
+     14 Efficient Capital Markets and Behavioral Challenges    430
+     15 Long-Term Financing                                    470
+     16 Capital Structure: Basic Concepts		490
+     17 Capital Structure: Limits to the Use of Debt           523
+     18 Valuation and Capital Budgeting for the Levered Firm   555
+     19 Dividends and Other Payouts                            577
+
+
+
+
+xx
+Part V
+LONG-TERM FINANCING
+20 Raising Capital                                                 616
+21 Leasing                                                         653
+
+
+Part VI
+OPTIONS, FUTURES, AND CORPORATE FINANCE
+22 Options and Corporate Finance                                   677
+23 Options and Corporate Finance: Extensions and Applications      722
+24 Warrants and Convertibles                                       745
+25 Derivatives and Hedging Risk                                    766
+
+
+Part VII
+SHORT-TERM FINANCE
+26 Short-Term Finance and Planning                                 799
+27 Cash Management                                                 829
+28 Credit and Inventory Management                                 851
+
+
+Part VIII
+SPECIAL TOPICS
+29 Mergers, Acquisitions, and Divestitures                         880
+30 Financial Distress                                              923
+31 International Corporate Finance                                 939
+
+
+Appendix A: Mathematical Tables                                    967
+Appendix B: Solutions to Selected End-of-Chapter Problems          976
+Appendix C: Using the HP 10B and TI BA II Plus Financial Calculators 979
+Glossary				                                                       983
+Name Index			                                                      991
+Subject Index			                                                   994
+
+
+
+
+                                                                           xxi
+Contents
+
+PART I Overview                                      2.4   Net Working Capital                       27
+                                                     2.5   Cash Flow of the Firm                     28
+Chapter 1                                            2.6   The Accounting Statement
+                                                           of Cash Flows                             31
+Introduction to Corporate Finance               1          Cash Flow from Operating Activities       31
+1.1    What Is Corporate Finance?               1          Cash Flow from Investing Activities       32
+       The Balance Sheet Model of the firm      1          Cash Flow from Financing Activities       32
+       The Financial Manager                    3    2.7   Cash Flow Management                      33
+1.2    The Corporate Firm                       4          Summary and Conclusions                   34
+       The Sole Proprietorship                  4          Concept Questions                         34
+       The Partnership                          4          Questions and Problems                    35
+       The Corporation                          5          Excel Master It! Problem                  39
+       A Corporation by Another Name . . .      7          Mini Case: Cash Flows at Warf
+1.3    The Importance of Cash Flows             8          Computers, Inc.                           40
+       Identification of Cash Flows             8
+       Timing of Cash Flows                     9
+       Risk of Cash Flows                      10    Chapter 3
+1.4    The Goal of Financial Management        10
+                                                     Financial Statements Analysis
+       Possible Goals                          10
+       The Goal of the Financial Manager       11
+                                                     and Financial Models                           42
+       A More General Goal                     12    3.1   Financial Statements Analysis              42
+1.5    The Agency Problem and Control                      Standardizing Statements                   42
+       of the Corporation                      12          Common-Size Balance Sheets                 43
+       Agency Relationships                    13          Common-Size Income Statements              44
+       Management Goals                        14    3.2   Ratio Analysis                             46
+       Do Managers Act in the Stockholders’                Short-Term Solvency or Liquidity Measures 47
+       Interests?                              14          Long-Term Solvency Measures                48
+       Stakeholders                            16          Asset Management or Turnover Measures 50
+1.6    Regulation                              16          Profitability Measures                     52
+       The Securities Act of 1933 and the                  Market Value Measures                      53
+       Securities Exchange Act of 1934         16    3.3   The DuPont Identity                        56
+       Sarbanes-Oxley                          17          A Closer Look at ROE                       57
+       Summary and Conclusions                 18          Problems with Financial Statement Analysis 58
+       Concept Questions                       18    3.4   Financial Models                           59
+                                                           A Simple Financial Planning Model          59
+Chapter 2                                                  The Percentage of Sales Approach           61
+                                                     3.5   External Financing and Growth              65
+Financial Statements and Cash Flow            20
+                                                           The Relationship between EFN and Growth 66
+2.1    The Balance Sheet                        20         Financial Policy and Growth                68
+       Liquidity                                21         A Note about Sustainable Growth Rate
+       Debt versus Equity                       22         Calculations                               72
+       Value versus Cost                        22   3.6   Some Caveats Regarding Financial
+2.2    The Income Statement                     23         Planning Models                            73
+       Generally Accepted Accounting Principles 24         Summary and Conclusions                    74
+       Noncash Items                            25         Concept Questions                          74
+       Time and Costs                           25         Questions and Problems                     76
+2.3    Taxes                                    26         Excel Master It! Problem                   81
+       Corporate and Personal Tax Rates         26         Mini Case: Ratios and Financial
+       Average versus Marginal Tax Rates        26         Planning at East Coast Yachts              82
+
+xxii
+PART II Valuation and                                      The Modified Internal Rate
+                                                           of Return (MIRR)                     146
+Capital Budgeting                                          Problems Specific to Mutually
+                                                           Exclusive Projects                   148
+Chapter 4                                                  Redeeming Qualities of IRR           153
+Discounted Cash Flow Valuation                  85         A Test                               153
+                                                     5.6   The Profitability Index              153
+4.1   Valuation: The One-Period Case            85         Calculation of Profitability Index   154
+4.2   The Multiperiod Case                      89   5.7   The Practice of Capital Budgeting    155
+      Future Value and Compounding              89         Summary and Conclusions              157
+      The Power of Compounding: A Digression 92            Concept Questions                    158
+      Present Value and Discounting             93         Questions and Problems               160
+      Finding the Number of Periods             96         Excel Master It! Problem             167
+      The Algebraic Formula                     99         Mini Case: Bullock Gold Mining       168
+4.3   Compounding Periods                      100
+      Distinction between Annual Percentage
+      Rate and Effective Annual Rate           101
+      Compounding over Many Years              102   Chapter 6
+      Continuous Compounding                   102   Making Capital Investment Decisions 169
+4.4   Simplifications                          104
+      Perpetuity                               104   6.1   Incremental Cash Flows:
+      Growing Perpetuity                       106         The Key to Capital Budgeting          169
+      Annuity                                  107         Cash Flows—Not Accounting Income      169
+      Growing Annuity                          113         Sunk Costs                            170
+4.5   Loan Amortization                        114         Opportunity Costs                     171
+4.6   What Is a Firm Worth?                    118         Side Effects                          171
+      Summary and Conclusions                  120         Allocated Costs                       172
+      Concept Questions                        121   6.2   The Baldwin Company: An Example       172
+      Questions and Problems                   121         An Analysis of the Project            175
+      Excel Master It! Problem                 131         Which Set of Books?                   177
+      Mini Case: The MBA Decision              132         A Note about Net Working Capital      177
+      Appendix 4A: N  et Present Value: First             A Note about Depreciation             178
+                     Principles of Finance132             Financing Costs                       179
+      Appendix 4B: Using Financial Calculators 132   6.3   Alternative Definitions of Operating
+                                                           Cash Flow                             179
+                                                           The Top-Down Approach                 180
+Chapter 5                                                  The Bottom-Up Approach                180
+Net Present Value and                                      The Tax Shield Approach               181
+                                                           Conclusion                            182
+Other Investment Rules                         133
+                                                     6.4   Some Special Cases of Discounted Cash
+5.1   Why Use Net Present Value?               133         Flow Analysis                         182
+5.2   The Payback Period Method                136         Evaluating Cost-Cutting Proposals     182
+      Defining the Rule                        136         Setting the Bid Price                 184
+      Problems with the Payback Method         137         Investments of Unequal Lives:
+      Managerial Perspective                   138         The Equivalent Annual Cost Method     186
+      Summary of Payback                       139   6.5   Inflation and Capital Budgeting       187
+5.3   The Discounted Payback                               Interest Rates and Inflation          187
+      Period Method                            139         Cash Flow and Inflation               189
+5.4   The Internal Rate of Return              140         Discounting: Nominal or Real?         190
+5.5   Problems with the IRR Approach           143         Summary and Conclusions               192
+      Definition of Independent and Mutually               Concept Questions                     193
+      Exclusive Projects                      143         Questions and Problems                194
+      Two General Problems Affecting                       Excel Master It! Problems             203
+      both Independent and Mutually                        Mini Cases: Bethesda Mining Company   203
+      Exclusive Projects                       143         Goodweek Tires, Inc.                  204
+
+                                                                                                xxiii
+Chapter 7                                                       Conclusion                                 262
+                                                                Summary and Conclusions                    262
+Risk Analysis, Real Options,                                    Concept Questions                          262
+and Capital Budgeting                              205          Questions and Problems                     263
+7.1    Sensitivity Analysis, Scenario                           Excel Master It! Problem                   267
+       Analysis, and Break –Even Analysis         205           Mini Case: Financing East Coast Yachts’
+       Sensitivity Analysis and Scenario Analysis 206           Expansion Plans with a Bond Issue          268
+       Break-Even Analysis                        210
+7.2    Monte Carlo Simulation                     214    Chapter 9
+       Step 1: Specify the Basic Model            214    Stock Valuation                                   270
+       Step 2: Specify a Distribution for
+       Each Variable in the Model                 214    9.1    The Present Value of Common Stocks        270
+       Step 3: The Computer Draws                               Dividends versus Capital Gains            270
+       One Outcome                                217           Valuation of Different Types of Stocks    271
+       Step 4: Repeat the Procedure               217    9.2    Estimates of Parameters in the
+       Step 5: Calculate NPV                      217           Dividend Discount Model                   275
+7.3    Real Options                               218           Where Does g Come From?                   275
+       The Option to Expand                       219           Where Does R Come From?                   277
+       The Option to Abandon                      219           A Healthy Sense of Skepticism             278
+       Timing Options                             222           Dividends or Earnings: Which to Discount? 279
+7.4    Decision Trees                             223           The No-Dividend Firm                      279
+       Summary and Conclusions                    225    9.3    Comparables                               280
+       Concept Questions                          226           Price-Earnings Ratio                      280
+       Questions and Problems                     226           Enterprise Value Ratios                   282
+       Excel Master It! Problem                   232    9.4    Valuing Stocks Using Free Cash Flows 284
+       Mini Case: Bunyan Lumber, LLC              233    9.5    The Stock Markets                         285
+                                                                Dealers and Brokers                       285
+                                                                Organization of the NYSE                  286
+                                                                Types of Orders                           289
+Chapter 8                                                       Nasdaq Operations                         289
+Interest Rates and Bond Valuation                  235          Stock Market Reporting                    290
+                                                                Summary and Conclusions                   291
+8.1    Bonds and Bond Valuation                    235
+                                                                Concept Questions                         292
+       Bond Features and Prices                    235
+                                                                Questions and Problems                    293
+       Bond Values and Yields                      236
+                                                                Excel Master It! Problem                  296
+       Interest Rate Risk                          239
+                                                                Mini Case: Stock Valuation
+       Finding the Yield to Maturity:
+                                                                at Ragan Engines                          297
+       More Trial and Error                        241
+       Zero Coupon Bonds                           244
+8.2    Government and Corporate Bonds              245   PART III Risk
+       Government Bonds                            245
+       Corporate Bonds                             246   Chapter 10
+       Bond Ratings                                248
+                                                         Lessons from Market History                       299
+8.3    Bond Markets                                250
+       How Bonds Are Bought and Sold               250   10.1   Returns                                    299
+       Bond Price Reporting                        250          Dollar Returns                             299
+       A Note on Bond Price Quotes                 253          Percentage Returns                         301
+8.4    Inflation and Interest Rates                254   10.2   Holding Period Returns                     303
+       Real versus Nominal Rates                   254   10.3   Return Statistics                          309
+       Inflation Risk and Inflation-Linked Bonds   255   10.4   Average Stock Returns and
+       The Fisher Effect                           256          Risk-Free Returns                          310
+8.5    Determinants of Bond Yields                 258   10.5   Risk Statistics                            312
+       The Term Structure of Interest Rates        258          Variance                                   312
+       Bond Yields and the Yield Curve:                         Normal Distribution and Its Implications
+       Putting It All Together                     260          for Standard Deviation                     314
+
+xxiv
+10.6   More on Average Returns                     315          Excel Master It! Problem                 368
+       Arithmetic versus Geometric Averages        315          Mini Case: A Job at East Coast
+       Calculating Geometric Average Returns       315          Yachts, Part 2                           369
+       Arithmetic Average Return or Geometric                   Appendix 11A: Is Beta Dead?              370
+       Average Return?                             317
+10.7   The U.S. Equity Risk Premium:
+       Historical and International Perspectives   317   Chapter 12
+10.8   2008: A Year of Financial Crisis            320   An Alternative View of Risk and Return 371
+       Summary and Conclusions                     322
+       Concept Questions                           322   12.1   Systematic Risk and Betas                371
+       Questions and Problems                      323   12.2   Portfolios and Factor Models             374
+       Excel Master It! Problem                    325          Portfolios and Diversification           377
+       Mini Case: A Job at East Coast Yachts       326   12.3   Betas, Arbitrage, and Expected Returns   379
+                                                                The Linear Relationship                  379
+                                                                The Market Portfolio and the
+Chapter 11                                                      Single Factor                            380
+Return, Risk, and the Capital                            12.4   The Capital Asset Pricing Model and
+Asset Pricing Model                                328          the Arbitrage Pricing Theory             381
+                                                                Differences in Pedagogy                  381
+11.1   Individual Securities                       328          Differences in Application               381
+11.2   Expected Return, Variance,                        12.5   Empirical Approaches to Asset Pricing    383
+       and Covariance                              329          Empirical Models                         383
+       Expected Return and Variance                329          Style Portfolios                         384
+       Covariance and Correlation                  330          Summary and Conclusions                  385
+11.3   The Return and Risk for Portfolios          334          Concept Questions                        386
+       The Expected Return on a Portfolio          334          Questions and Problems                   387
+       Variance and Standard Deviation                          Excel Master It! Problem                 391
+       of a Portfolio                              335          Mini Case: The Fama-French Multifactor
+11.4   The Efficient Set for Two Assets            338          Model and Mutual Fund Returns            391
+11.5   The Efficient Set for Many Securities       342
+       Variance and Standard Deviation
+       in a Portfolio of Many Assets               344   Chapter 13
+11.6   Diversification                             345
+                                                         Risk, Cost of Capital, and Valuation            393
+       The Anticipated and Unanticipated
+       Components of News                          345   13.1   The Cost of Capital                  393
+       Risk: Systematic and Unsystematic           346   13.2   Estimating the Cost of Equity
+       The Essence of Diversification              347          Capital with the CAPM                394
+       The Effect of Diversification: Another                   The Risk-Free Rate                   397
+       Lesson from Market History                  348          Market Risk Premium                  397
+11.7   Riskless Borrowing and Lending              349   13.3   Estimation of Beta                   399
+       The Optimal Portfolio                       351          Real-World Betas                     399
+11.8   Market Equilibrium                          353          Stability of Beta                    400
+       Definition of the Market                          13.4   Determinants of Beta                 401
+       Equilibrium Portfolio                       353          Cyclicality of Revenues              401
+       Definition of Risk When Investors                        Operating Leverage                   402
+       Hold the Market Portfolio                   354          Financial Leverage and Beta          402
+       The Formula for Beta                        356          Beta in a World with Taxes           404
+       A Test                                      357   13.5   The Dividend Discount Model Approach 404
+11.9   Relationship between Risk and                            Comparison pf DDM and CAPM           405
+       Expected Return (CAPM)                      357   13.6   Cost of Capital for Projects         405
+       Expected Return on the Market               357          The Comparables Method               406
+       Expected Return on an Individual Security   358          Using Industry Comparables           407
+       Summary and Conclusions                     361   13.7   Cost of Fixed Income Securities      408
+       Concept Questions                           361          Cost of Debt                         408
+       Questions and Problems                      362          Cost of Preferred Stock              409
+
+                                                                                                         xxv
+13.8  The Weighted Average Cost of Capital          410          3. Speculation and Efficient Markets        459
+      Cost of Levered Equity                        410          4. Information in Market Prices             460
+      Financing with a Mix of Debt and Equity       410          Summary and Conclusions                     461
+      Applying the WACC                             412          Concept Questions                           462
+13.9 Valuation with WACC                            413          Questions and Problems                      466
+      Valuing a Finite-Horizon Project              413          Mini Case: Your 401(K) Account at
+      Terminal Value and the WACC                   414          East Coast Yachts                           468
+13.10 Estimating Eastman Chemical’s
+      Cost of Capital                               417   Chapter 15
+13.11 Flotation Costs and the Weighted
+      Average Cost of Capital                       418   Long-Term Financing                                470
+      The Basic Approach                            419   15.1   Some Features of Common and
+      Flotation Costs and NPV                       420          Preferred Stocks                            470
+      Internal Equity and Flotation Costs           421          Common Stock Features                       470
+      Summary and Conclusions                       421          Preferred Stock Features                    473
+      Concept Questions                             422   15.2   Corporate Long-Term Debt                    474
+      Questions and Problems                        423          Is it Debt or Equity?                       475
+      Excel Master It! Problem                      428          Long-Term Debt: The Basics                  475
+      Mini Case: Cost of Capital for Master Tools   428          The Indenture                               477
+      Appendix 13A: Economic Value Added                 15.3   Some Different Types of Bonds               480
+                       and the Measurement of                    Floating-Rate Bonds                         480
+                       Financial Performance       429          Other Types of Bonds                        481
+                                                          15.4   Bank Loans                                  483
+                                                          15.5   International Bonds                         483
+PART IV Capital Structure                                 15.6   Patterns of Financing                       484
+and Dividend Policy                                       15.7   Recent Trends in Capital Structure          485
+                                                                 Which Are Best: Book or Market Values?      486
+Chapter 14                                                       Summary and Conclusions                     487
+                                                                 Concept Questions                           487
+Efficient Capital Markets                                        Questions and Problems                      488
+and Behavioral Challenges                           430
+14.1   Can Financing Decisions Create Value? 430          Chpater 16
+14.2   A Description of Efficient Capital Markets 432
+                                                          Capital Structure: Basic Concepts                  490
+       Foundations of Market Efficiency           434
+14.3   The Different Types of Efficiency          435     16.1   The Capital Structure Question
+       The Weak Form                              436            and the Pie Theory                          490
+       The Semistrong and Strong Forms            437     16.2   Maximizing Firm Value versus
+       Some Common Misconceptions about                          Maximizing Stockholder Interests            491
+       the Efficient Market Hypothesis            438     16.3   Financial Leverage and Firm Value:
+14.4   The Evidence                               439            An Example                                  493
+       The Weak Form                              439            Leverage and Returns to Shareholders        493
+       The Semistrong Form                        441            The Choice between Debt and Equity          495
+       The Strong Form                            444            A Key Assumption                            497
+14.5   The Behavioral Challenge to Market                 16.4   Modigliani and Miller:
+       Efficiency                                 445            Proposition II (No Taxes)                   497
+       Rationality                                445            Risk to Equityholders Rises with Leverage   497
+       Independent Deviations from Rationality 447               Proposition II: Required Return to
+       Arbitrage                                  447            Equityholders Rises with Leverage           498
+14.6   Empirical Challenges to                                   MM: An Interpretation                       504
+       Market Efficiency                          448     16.5   Taxes                                       506
+14.7   Reviewing the Differences                  454            The Basic Insight                           506
+14.8   Implications for Corporate Finance         455            Present Value of the Tax Shield             508
+       1. Accounting Choices, Financial Choices,                 Value of the Levered Firm                   509
+       and Market Efficiency                      455            Expected Return and Leverage under
+       2. The Timing Decision                     456            Corporate Taxes                             511
+xxvi
+       The Weighted Average Cost of Capital,             Chapter 18
+       WACC, and Corporate Taxes                   512
+       Stock Price and Leverage under
+                                                         Valuation and Capital Budgeting
+       Corporate Taxes                             513   for the Levered Firm                             555
+       Summary and Conclusions                     515   18.1   Adjusted Present Value Approach            555
+       Concept Questions                           515   18.2   Flow to Equity Approach                    557
+       Questions and Problems                      516          Step 1: Calculating Levered Cash
+       Excel Master It! Problem                    521          Flow (LCF)                                 557
+       Mini Case: Stephenson Real Estate                        Step 2: Calculating RS                     558
+       Recapitalization                            521          Step 3: Valuation                          558
+                                                         18.3   Weighted Average Cost of Capital
+                                                                Method                                     558
+Chapter 17                                               18.4   A Comparison of the APV, FTE, and
+                                                                WACC Approaches                            559
+Capital Structure: Limits to the                                A Suggested Guideline                      560
+Use of Debt                                        523   18.5   Valuation When the Discount Rate
+17.1   Costs of Financial Distress                 523          Must Be Estimated                          562
+       Bankruptcy Risk or Bankruptcy Cost?         523   18.6   APV Example                                564
+17.2   Description of Financial Distress Costs     525   18.7   Beta and Leverage                          567
+       Direct Costs of Financial Distress: Legal                The Project Is Not Scale Enhancing         569
+       and Administrative Costs of Liquidation                  Summary and Conclusions                    570
+       or Reorganization                           525          Concept Questions                          570
+       Indirect Costs of Financial Distress        527          Questions and Problems                     571
+       Agency Costs                                528          Mini Case: The Leveraged Buyout of
+17.3   Can Costs of Debt Be Reduced?               531          Cheek Products, Inc.                       575
+       Protective Covenants                        531          Appendix 18A: The Adjusted Present
+       Consolidation of Debt                       533                           Value Approach to Valuing
+17.4   Integration of Tax Effects and Financial                                  Leveraged Buyouts        576
+       Distress Costs                              533
+       PIE Again                                   534   Chapter 19
+17.5   Signaling                                   536
+                                                         Dividends and Other Payouts                      577
+17.6   Shirking, Perquisites, and Bad
+       Investments: A Note on Agency                     19.1   Different Types of Payouts                577
+       Cost of Equity                              537   19.2   Standard Method of Cash Dividend
+       Effect of Agency Costs of Equity                         Payment                                   578
+       on Debt-Equity Financing                    539   19.3   The Benchmark Case: An Illustration
+       Free Cash Flow                              540          of the Irrelevance of Dividend Policy     580
+17.7   The Pecking-Order Theory                    540          Current Policy: Dividends Set Equal
+       Rules of the Pecking Order                  542          to Cash Flow                              580
+       Implications                                542          Alternative Policy: Initial Dividend Is
+17.8   Personal Taxes                              543          Greater Than Cash Flow                    581
+       The Basics of Personal Taxes                543          The Indifference Proposition              581
+       The Effect of Personal Taxes on                          Homemade Dividends                        582
+       Capital Structure                           543          A Test                                    583
+17.9   How Firms Establish Capital Structure       544          Dividends and Investment Policy           583
+       Summary and Conclusions                     549   19.4   Repurchase of Stock                       584
+       Concept Questions                           550          Dividend versus Repurchase:
+       Questions and Problems                      551          Conceptual Example                        585
+       Mini Case: McKenzie Corporation’s                        Dividends versus Repurchases:
+       Capital Budgeting                           553          Real-World Considerations                 586
+       Appendix 17A: Some Useful Formulas               19.5   Personal Taxes, Dividends, and Stock
+                        of Financial Structure    554          Repurchases                               587
+       Appendix 17B: The Miller Model and the                  Firms without Sufficient Cash
+                        Graduated Income Tax      554          To Pay a Dividend                         588
+
+                                                                                                          xxvii
+      Firms with Sufficient                                   Underpricing: A Possible Explanation          631
+      Cash to Pay a Dividend                      589         Evidence on Underpricing                      633
+      Summary of Personal Taxes                   591         The Partial Adjustment Phenomenon             634
+19.6 Real-World Factors Favoring a                      20.5 The Announcement of New Equity
+      High-Dividend Policy                        591         and the Value of the Firm                     635
+      Desire for Current Income                   591   20.6 The Cost of New Issues                         636
+      Behavioral Finance                          592         The Costs of Going Public: A Case Study       637
+      Agency Costs                                593   20.7 Rights                                         638
+      Information Content of Dividends and                    The Mechanics of a Rights Offering            638
+      Dividend Signaling                          594         Subscription Price                            638
+19.7 The Clientele Effect: A Resolution of                    Number of Rights Needed to
+      Real-World Factors?                         596         Purchase a Share                              638
+19.8 What We Know and Do Not Know                             Effect of Rights Offering on Price of Stock   639
+      about Dividend Policy                       598         Effects on Shareholders                       640
+      Corporate Dividends Are Substantial         598         The Underwriting Arrangements                 641
+      Fewer Companies Pay Dividends               598   20.8 The Rights Puzzle                              641
+      Corporations Smooth Dividends               599   20.9 Dilution                                       642
+      Some Survey Evidence about Dividends        601         Dilution of Percentage Ownership              642
+19.9 Putting It All Together                      602         Dilution of Stock Price                       643
+19.10 Stock Dividends and Stock Splits            604         Dilution of Book Value                        644
+      Some Details about Stock Splits and                     Dilution of Earnings per Share                644
+      Stock Dividends                             604         Conclusion                                    645
+      Value of Stock Splits and Stock Dividends   606   20.10 Shelf Registration                            645
+      Reverse Splits                              607   20.11 Issuing Long-Term Debt                        646
+      Summary and Conclusions                     608         Summary and Conclusions                       647
+      Concept Questions                           609         Concept Questions                             647
+      Questions and Problems                      611         Questions and Problems                        649
+      Mini Case: Electronic Timing, Inc.          615         Mini Case: East Coast Yachts Goes Public      652
+
+
+
+PART V Long‐Term                                        Chapter 21
+Financing                                               Leasing                                             653
+                                                        21.1   Types of Leases                              653
+Chapter 20                                                     The Basics                                   653
+                                                               Operating Leases                             654
+Raising Capital                                   616
+                                                               Financial Leases                             654
+20.1     Entrepreneurship: Early-Stage                  21.2   Accounting and Leasing                       656
+         Financing and Venture Capital            616   21.3   Taxes, the IRS, and Leases                   657
+         Entreprenuership                         617   21.4   The Cash Flows of Leasing                    658
+         Venture Capital                          617          A Note about Taxes                           660
+         Stages of Financing                      619   21.5   A Detour for Discounting and
+         Some Venture Capital Realities           620          Debt Capacity with Corporate Taxes           660
+         Venture Capital Firms                    621          Present Value of Riskless Cash Flows         660
+         Crowdfunding                             622          Optimal Debt Level and Riskless
+         Initial Coin Offerings                   622          Cash Flows                                   661
+20.2     The Public Issue                         623   21.6   NPV Analysis of the
+         Direct Listing                           625          Lease-versus-Buy Decision                    662
+         Special-Purpose Acquisition Companies    625          The Discount Rate                            662
+         Dual-Class Stock IPOs                    625   21.7   Debt Displacement and Lease Valuation        663
+20.3     Alternative Issue Methods                626          The Basic Concept of Debt Displacement       663
+20.4     The Cash Offer                           627          Optimal Debt Level in the
+         Investment Banks                         629          Xomox Example                                664
+         The Offering Price                       631   21.8   Does Leasing Ever Pay? The Base Case         666
+
+xxviii
+21.9  Reasons for Leasing                        667   22.11 Investment in Real Projects and Options 708
+      Good Reasons for Leasing                   667         Summary and Conclusions                 711
+      Bad Reasons for Leasing                    670         Concept Questions                       711
+21.10 Some Unanswered Questions                  671         Questions and Problems                  712
+      Are the Uses of Leases and Debt                        Excel Master It! Problem                719
+      Complementary?                             671         Mini Case: Clissold Industries Options  720
+      Why Are Leases Offered by both
+      Manufacturers and Third-Party Lessors?     671   Chapter 23
+      Why Are Some Assets Leased
+      More Than Others?                          671   Options and Corporate Finance:
+      Summary and Conclusions                    672   Extensions and Applications                    722
+      Concept Questions                          672   23.1   Executive Stock Options                 722
+      Questions and Problems                     673          Why Options?                            722
+      Mini Case: The Decision to Lease                        Valuing Executive Compensation          723
+      or Buy at Warf Computers                   676   23.2   Valuing a Startup                       725
+      Appendix 21A: APV Approach                      23.3   More about the Binomial Model           728
+                      to Leasing                676          Heating Oil                             728
+                                                       23.4   Shutdown and Reopening Decisions        734
+                                                              Valuing a Gold Mine                     734
+                                                              The Abandonment and Opening Decisions   735
+PART VI Options, Futures,                                     Valuing the Simple Gold Mine            736
+and Corporate Finance                                         Summary and Conclusions                 741
+                                                              Concept Questions                       741
+Chapter 22                                                    Questions and Problems                  742
+                                                              Mini Case: Exotic Cuisine’s
+Options and Corporate Finance                    677          Employee Stock Options                  744
+22.1  Options                                    677
+22.2  Call Options                               678   Chapter 24
+      The Value of a Call Option at Expiration   678
+                                                       Warrants and Convertibles                      745
+22.3 Put Options                                 679
+      The Value of a Put Option at Expiration    680   24.1   Warrants                                745
+22.4 Selling Options                             681   24.2   The Difference between Warrants
+22.5 Option Quotes                               682          and Call Options                        746
+22.6 Combinations of Options                     683          How the Firm Can Hurt Warrant Holders   749
+22.7 Valuing Options                             686   24.3   Warrant Pricing and the
+      Bounding the Value of a Call               687          Black-Scholes Model                     749
+      The Factors Determining                          24.4   Convertible Bonds                       750
+      Call Option Values                         688   24.5   The Value of Convertible Bonds          751
+      A Quick Discussion of Factors                           Straight Bond Value                     751
+      Determining Put Option Values              691          Conversion Value                        752
+22.8 An Option Pricing Formula                   691          Option Value                            753
+      A Two-State Option Model                   692   24.6   Issuing Warrants and Convertibles
+      The Black-Scholes Model                    694          in Efficient Markets                    754
+22.9 Stocks and Bonds as Options                 699          Convertible Debt versus Straight Debt   754
+      The Firm Expressed in Terms of                          Convertible Debt versus Common Stock    755
+      Call Options                               700          The “Free Lunch” Story                  756
+      The Firm Expressed in Terms of                          The “Expensive Lunch” Story             757
+      Put Options                                701          A Reconciliation                        757
+      A Resolution of the Two Views              702   24.7   Why Are Warrants and Convertibles
+      A Note about Loan Guarantees               703          Issued?                                 757
+22.10 Options and Corporate Decisions:                        Matching Cash Flows                     757
+      Some Applications                          704          Risk Synergy                            758
+      Mergers and Diversification                704          Agency Costs                            758
+      Options and Capital Budgeting              706          Backdoor Equity                         759
+
+                                                                                                      xxix
+24.8   Conversion Policy                        759   26.3   Some Aspects of Short-Term
+       Summary and Conclusions                  760          Financial Policy                           808
+       Concept Questions                        761          The Size of the Firm’s Investment
+       Questions and Problems                   762          in Current Assets                          808
+       Mini Case: S&S Air’s Convertible Bond    764          Alternative Financing Policies
+                                                             for Current Assets                         811
+chapter 25                                                   Which Is Best?                             813
+                                                      26.4   Cash Budgeting                             814
+Derivatives and Hedging Risk                    766          Cash Outflow                               815
+25.1   Derivatives, Hedging, and Risk           766          The Cash Balance                           815
+       Should Firms Always Hedge Away Risks?    767   26.5   The Short-Term Financial Plan              816
+25.2   Forward Contracts                        768          Unsecured Loans                            816
+25.3   Futures Contracts                        769          Secured Loans                              816
+25.4   Hedging                                  773          Other Sources                              817
+25.5   Interest Rate Futures Contracts          775          Summary and Conclusions                    817
+       Pricing of Treasury Bonds                775          Concept Questions                          818
+       Pricing of Forward Contracts             775          Questions and Problems                     819
+       Futures Contracts                        777          Excel Master It! Problem                   826
+       Hedging in Interest Rate Futures         778          Mini Case: Keafer Manufacturing
+25.6   Duration Hedging                         781          Working Capital Management                 827
+       The Case of Zero Coupon Bonds            782
+       The Case of Two Bonds with the Same
+       Maturity but with Different Coupons      782   Chapter 27
+       Duration                                 784
+       Matching Liabilities with Assets         785   Cash Management                                   829
+25.7   Swap Contracts                           788   27.1   Reasons for Holding Cash                   829
+       Interest Rate Swaps                      788          The Speculative and Precautionary
+       Currency Swaps                           790          Motives                                    829
+       Credit Default Swaps                     790          The Transaction Motive                     830
+       Exotics                                  791          Compensating Balances                      830
+25.8   Actual Use of Derivatives                792          Costs of Holding Cash                      830
+       Summary and Conclusions                  794          Cash Management versus Liquidity
+       Concept Questions                        794          Management                                 830
+       Questions and Problems                   796   27.2   Understanding Float                        831
+       Mini Case: Williamson Mortgage, Inc.     798          Disbursement Float                         831
+                                                             Collection Float and Net Float             832
+                                                             Float Management                           833
+                                                             Electronic Data Interchange and
+PART VII Short‐Term                                          Check 21: The End of Float?                836
+Finance                                               27.3   Cash Collection and Concentration          837
+                                                             Components of Collection Time              837
+Chapter 26                                                   Cash Collection                            838
+                                                             Lockboxes                                  838
+Short-Term Finance and Planning                 799
+                                                             Cash Concentration                         839
+26.1   Tracing Cash and Net Working Capital     800          Accelerating Collections: An Example       840
+26.2   The Operating Cycle and the                    27.4   Managing Cash Disbursements                842
+       Cash Cycle                               801          Increasing Disbursement Float              842
+       Defining the Operating and Cash Cycles   802          Controlling Disbursements                  843
+       The Operating Cycle and the Firm’s             27.5   Investing Idle Cash                        844
+       Organization Chart                       803          Temporary Cash Surpluses                   844
+       Calculating the Operating and                         Characteristics of Short-Term Securities   845
+       Cash Cycles                              803          Some Different Types of Money
+       Interpreting the Cash Cycle              807          Market Securities                          845
+       A Look at Operating and Cash Cycles      807          Summary and Conclusions                    846
+
+xxx
+       Concept Questions                           847   PART VIII Special Topics
+       Questions and Problems                      848
+       Mini Case: Cash Management                        Chapter 29
+       at Richmond Corporation                     850
+       Appendix 27A: Determining the                    Mergers, Acquisitions, and
+                      Target Cash Balance         850   Divestitures                                     880
+       Appendix 27B: Adjustable Rate                    29.1  The Basic Forms of Acquisitions            880
+                      Preferred Stock, Auction                 Merger or Consolidation                    880
+                      Rate Preferred Stock,                    Acquisition of Stock                       881
+                      and Floating-Rate                        Acquisition of Assets                      881
+                      Certificates of Deposit     850         A Classification Scheme                    882
+                                                               A Note about Takeovers                     882
+Chapter 28                                               29.2 Synergy                                     883
+                                                         29.3 Sources of Synergy                          884
+Credit and Inventory Management                    851
+                                                               Revenue Enhancement                        884
+28.1   Credit and Receivables                      851         Cost Reduction                             885
+       Components of Credit Policy                 852         Tax Gains                                  887
+       The Cash Flows from Granting Credit         852         Reduced Capital Requirements               889
+       The Investment in Receivables               852   29.4 Two Financial Side Effects of
+28.2   Terms of the Sale                           853         Acquisitions                               890
+       The Basic Form                              853         Earnings Growth                            890
+       The Credit Period                           853         Diversification                            891
+       Cash Discounts                              855   29.5 A Cost to Stockholders from
+       Credit Instruments                          856         Reduction in Risk                          892
+28.3   Analyzing Credit Policy                     857         The Base Case                              892
+       Credit Policy Effects                       857         Both Firms Have Debt                       892
+       Evaluating a Proposed Credit Policy         857         How Can Shareholders Reduce Their
+28.4   Optimal Credit Policy                       859         Losses from the Coinsurance Effect?        894
+       The Total Credit Cost Curve                 860   29.6 The NPV of a Merger                         894
+       Organizing the Credit Function              861         Cash                                       894
+28.5   Credit Analysis                             861         Common Stock                               896
+       When Should Credit Be Granted?              861         Cash versus Common Stock                   897
+       Credit Information                          863   29.7 Friendly versus Hostile Takeovers           898
+       Credit Evaluation and Scoring               864   29.8 Defensive Tactics                           900
+28.6   Collection Policy                           864         Deterring Takeovers before Being in Play   900
+       Monitoring Receivables                      864         Deterring a Takeover after the
+       Collection Effort                           865         Company Is in Play                         901
+28.7   Inventory Management                        865   29.9 Have Mergers Added Value?                   903
+       The Financial Manager                                   Returns to Bidders                         905
+       and Inventory Policy                        866         Target Companies                           906
+       Inventory Types                             866         The Managers versus the Stockholders       906
+       Inventory Costs                             866   29.10 The Tax Forms of Acquisitions              908
+28.8   Inventory Management Techniques             867   29.11 Accounting for Acquisitions                910
+       The ABC Approach                            867   29.12 Going Private and Leveraged Buyouts        911
+       The Economic Order Quantity Model           867   29.13 Divestitures                               912
+       Extensions to the EOQ Model                 872         Sale                                       912
+       Managing Derived-Demand Inventories         872         Spin-Off                                   912
+       Summary and Conclusions                     874         Carve-Out                                  913
+       Concept Questions                           875         Tracking Stocks                            913
+       Questions and Problems                      876         Summary and Conclusions                    914
+       Mini Case: Credit Policy at                             Concept Questions                          914
+       Braam Industries                            879         Questions and Problems                     915
+       Appendix 28A: More about                               Mini Case: The Birdie Golf–Hybrid
+                         Credit Policy Analysis   879         Golf Merger                                921
+
+
+                                                                                                          xxxi
+Chapter 30                                                  Covered Interest Arbitrage                949
+                                                            Interest Rate Parity                      950
+Financial Distress                             923          Forward Rates and Future Spot Rates       951
+30.1    What Is Financial Distress?            923          Putting It All Together                   952
+30.2    What Happens in Financial Distress?    925   31.5   International Capital Budgeting           953
+30.3    Bankruptcy Liquidation and                          Method 1: The Home Currency Approach      954
+        Reorganization                         927          Method 2: The Foreign Currency
+        Bankruptcy Liquidation                 927          Approach                                  955
+        Bankruptcy Reorganization              929          Unremitted Cash Flows                     955
+30.4    Private Workout or Bankruptcy:                      The Cost of Capital for International
+        Which Is Best?                         932          Firms                                     956
+        The Marginal Firm                      933   31.6   Exchange Rate Risk                        956
+        Holdouts                               933          Short-Term Exposure                       956
+        Complexity                             933          Long-Term Exposure                        957
+        Lack of Information                    933          Translation Exposure                      958
+30.5    Prepackaged Bankruptcy                 933          Managing Exchange Rate Risk               959
+30.6    Predicting Corporate Bankruptcy:             31.7   Political Risk                            959
+        The Z-Score Model                      935          The Tax Cuts and Jobs Act of 2017         959
+        Summary and Conclusions                936          Managing Political Risk                   960
+        Concept Questions                      937          Summary and Conclusions                   961
+        Questions and Problems                 937          Concept Questions                         961
+                                                            Questions and Problems                    963
+                                                            Excel Master It! Problem                  965
+Chapter 31                                                  Mini Case: East Coast Yachts Goes
+International Corporate Finance                939          International                             966
+31.1    Terminology                            940
+31.2    Foreign Exchange Markets and
+        Exchange Rates                         941   Appendix A: Mathematical Tables                  967
+        Exchange Rates                         942   Appendix B: Solutions to Selected
+31.3    Purchasing Power Parity                946   End-of-Chapter Problems                          976
+        Absolute Purchasing Power Parity       946   Appendix C: Using the HP 10B and TI BA II Plus
+        Relative Purchasing Power Parity       947   Financial Calculators                            979
+31.4    Interest Rate Parity, Unbiased               Glossary                                         983
+        Forward Rates, and the International         Name Index                                       991
+        Fisher Effect                          949   Subject Index                                    994
+
+
+
+
+xxxii
+

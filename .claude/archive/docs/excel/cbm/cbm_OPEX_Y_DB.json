@@ -1,0 +1,352 @@
+{
+  "sheet": "OPEX-Y_DB ",
+  "state": "visible",
+  "sheet_type": "Worksheet",
+  "max_row": 40,
+  "max_column": 9,
+  "cells_count": 173,
+  "formulas_count": 139,
+  "constants_count": 34,
+  "merged_count": 0,
+  "tables": [],
+  "sample_formulas": [
+    [
+      "C5",
+      "='OPEX-M_CWS'!E6"
+    ],
+    [
+      "D5",
+      "=SUM('OPEX-M_CWS'!F6:Q6)"
+    ],
+    [
+      "E5",
+      "=SUM('OPEX-M_CWS'!R6:AC6)"
+    ],
+    [
+      "F5",
+      "=SUM('OPEX-M_CWS'!AD6:AO6)"
+    ],
+    [
+      "G5",
+      "=SUM('OPEX-M_CWS'!AP6:BA6)"
+    ],
+    [
+      "H5",
+      "=SUM('OPEX-M_CWS'!BB6:BM6)"
+    ],
+    [
+      "C8",
+      "='OPEX-M_CWS'!E9"
+    ],
+    [
+      "D8",
+      "=SUM('OPEX-M_CWS'!F9:Q9)"
+    ],
+    [
+      "E8",
+      "=SUM('OPEX-M_CWS'!R9:AC9)"
+    ],
+    [
+      "F8",
+      "=SUM('OPEX-M_CWS'!AD9:AO9)"
+    ],
+    [
+      "G8",
+      "=SUM('OPEX-M_CWS'!AP9:BA9)"
+    ],
+    [
+      "H8",
+      "=SUM('OPEX-M_CWS'!BB9:BM9)"
+    ],
+    [
+      "C9",
+      "='OPEX-M_CWS'!E10"
+    ],
+    [
+      "D9",
+      "=SUM('OPEX-M_CWS'!F10:Q10)"
+    ],
+    [
+      "E9",
+      "=SUM('OPEX-M_CWS'!R10:AC10)"
+    ],
+    [
+      "F9",
+      "=SUM('OPEX-M_CWS'!AD10:AO10)"
+    ],
+    [
+      "G9",
+      "=SUM('OPEX-M_CWS'!AP10:BA10)"
+    ],
+    [
+      "H9",
+      "=SUM('OPEX-M_CWS'!BB10:BM10)"
+    ],
+    [
+      "C10",
+      "='OPEX-M_CWS'!E11"
+    ],
+    [
+      "D10",
+      "=SUM('OPEX-M_CWS'!F11:Q11)"
+    ],
+    [
+      "E10",
+      "=SUM('OPEX-M_CWS'!R11:AC11)"
+    ],
+    [
+      "F10",
+      "=SUM('OPEX-M_CWS'!AD11:AO11)"
+    ],
+    [
+      "G10",
+      "=SUM('OPEX-M_CWS'!AP11:BA11)"
+    ],
+    [
+      "H10",
+      "=SUM('OPEX-M_CWS'!BB11:BM11)"
+    ],
+    [
+      "C11",
+      "='OPEX-M_CWS'!E12"
+    ],
+    [
+      "D11",
+      "=SUM('OPEX-M_CWS'!F12:Q12)"
+    ],
+    [
+      "E11",
+      "=SUM('OPEX-M_CWS'!R12:AC12)"
+    ],
+    [
+      "F11",
+      "=SUM('OPEX-M_CWS'!AD12:AO12)"
+    ],
+    [
+      "G11",
+      "=SUM('OPEX-M_CWS'!AP12:BA12)"
+    ],
+    [
+      "H11",
+      "=SUM('OPEX-M_CWS'!BB12:BM12)"
+    ],
+    [
+      "C12",
+      "='OPEX-M_CWS'!E13"
+    ],
+    [
+      "D12",
+      "=SUM('OPEX-M_CWS'!F13:Q13)"
+    ],
+    [
+      "E12",
+      "=SUM('OPEX-M_CWS'!R13:AC13)"
+    ],
+    [
+      "F12",
+      "=SUM('OPEX-M_CWS'!AD13:AO13)"
+    ],
+    [
+      "G12",
+      "=SUM('OPEX-M_CWS'!AP13:BA13)"
+    ],
+    [
+      "H12",
+      "=SUM('OPEX-M_CWS'!BB13:BM13)"
+    ],
+    [
+      "C15",
+      "='OPEX-M_CWS'!E16"
+    ],
+    [
+      "D15",
+      "=SUM('OPEX-M_CWS'!F16:Q16)"
+    ],
+    [
+      "E15",
+      "=SUM('OPEX-M_CWS'!R16:AC16)"
+    ],
+    [
+      "F15",
+      "=SUM('OPEX-M_CWS'!AD16:AO16)"
+    ],
+    [
+      "G15",
+      "=SUM('OPEX-M_CWS'!AP16:BA16)"
+    ],
+    [
+      "H15",
+      "=SUM('OPEX-M_CWS'!BB16:BM16)"
+    ],
+    [
+      "C16",
+      "='OPEX-M_CWS'!E17"
+    ],
+    [
+      "D16",
+      "=SUM('OPEX-M_CWS'!F17:Q17)"
+    ],
+    [
+      "E16",
+      "=SUM('OPEX-M_CWS'!R17:AC17)"
+    ],
+    [
+      "F16",
+      "=SUM('OPEX-M_CWS'!AD17:AO17)"
+    ],
+    [
+      "G16",
+      "=SUM('OPEX-M_CWS'!AP17:BA17)"
+    ],
+    [
+      "H16",
+      "=SUM('OPEX-M_CWS'!BB17:BM17)"
+    ],
+    [
+      "C17",
+      "='OPEX-M_CWS'!E18"
+    ],
+    [
+      "D17",
+      "=SUM('OPEX-M_CWS'!F18:Q18)"
+    ]
+  ],
+  "sample_constants": [
+    [
+      "C1",
+      "YR 0"
+    ],
+    [
+      "D1",
+      "YR 1"
+    ],
+    [
+      "E1",
+      "YR 2"
+    ],
+    [
+      "F1",
+      "YR 3"
+    ],
+    [
+      "G1",
+      "YR 4"
+    ],
+    [
+      "H1",
+      "YR 5"
+    ],
+    [
+      "B3",
+      "General Operating"
+    ],
+    [
+      "B5",
+      "Rent"
+    ],
+    [
+      "B7",
+      "Phone"
+    ],
+    [
+      "B8",
+      "Local Service"
+    ],
+    [
+      "B9",
+      "Long Distance"
+    ],
+    [
+      "B10",
+      "800 Service"
+    ],
+    [
+      "B11",
+      "Cell Phones"
+    ],
+    [
+      "B12",
+      "Total Phone"
+    ],
+    [
+      "B14",
+      "Office & Admin"
+    ],
+    [
+      "B15",
+      "Postage"
+    ],
+    [
+      "B16",
+      "Office Shipping"
+    ],
+    [
+      "B17",
+      "Banking Fees"
+    ],
+    [
+      "B18",
+      "Miscellaneous"
+    ],
+    [
+      "B19",
+      "Total Office and Admin"
+    ],
+    [
+      "B21",
+      "Accounting & Other"
+    ],
+    [
+      "B22",
+      "Accounting General"
+    ],
+    [
+      "B23",
+      "Accounting Tax Prep"
+    ],
+    [
+      "B24",
+      "Other Consulting Fees"
+    ],
+    [
+      "B25",
+      "Total Accounting & Other"
+    ],
+    [
+      "B27",
+      "Legal "
+    ],
+    [
+      "B28",
+      "Corporate"
+    ],
+    [
+      "B29",
+      "Partnership Ageements"
+    ],
+    [
+      "B30",
+      "Patent Protection"
+    ],
+    [
+      "B31",
+      "Total Legal "
+    ],
+    [
+      "B33",
+      "Licenses and Permits"
+    ],
+    [
+      "B35",
+      "Sales and Use Taxes"
+    ],
+    [
+      "B37",
+      "Depreciation"
+    ],
+    [
+      "B39",
+      "Total Expense"
+    ]
+  ]
+}

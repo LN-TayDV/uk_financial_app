@@ -1,0 +1,137 @@
+/* ACC003-A — SDL-G/T6 export modal: trigger + dialog + radio format + estimate. */
+.acc003-a-page {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.acc003-a-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.acc003-trigger {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--uk-app-border, #c8ced6);
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.acc003-trigger__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.acc003-sub {
+    font-size: 11px;
+    opacity: 0.65;
+}
+
+.acc003-overlay {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.acc003-dialog {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    max-width: 680px;
+    padding: 14px 16px;
+    border: 1px solid var(--uk-app-border, #c8ced6);
+    border-radius: 6px;
+    background: var(--uk-app-surface, #fff);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+    box-sizing: border-box;
+}
+
+.acc003-dialog__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--uk-app-border, #c8ced6);
+}
+
+.acc003-dialog__title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.acc003-state {
+    margin: 0;
+    font-size: 13px;
+    opacity: 0.75;
+}
+
+.acc003-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+}
+
+.acc003-detail__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.acc003-detail__label {
+    min-width: 150px;
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+.acc003-strong {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.acc003-mono {
+    font-family: var(--uk-app-font-mono, ui-monospace, monospace);
+    font-size: 12px;
+}
+
+.acc003-radio {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-right: 12px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.acc003-error {
+    margin: 0;
+    color: #b00020;
+    font-size: 12px;
+}
+
+.acc003-cmd {
+    padding-top: 8px;
+    border-top: 1px solid var(--uk-app-border, #c8ced6);
+}
+
+@media (max-width: 640px) {
+    .acc003-detail__label {
+        min-width: 0;
+    }
+}

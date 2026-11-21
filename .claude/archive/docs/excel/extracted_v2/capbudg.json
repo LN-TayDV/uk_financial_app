@@ -1,0 +1,1996 @@
+{
+  "file": "capbudg",
+  "type": "xlsx",
+  "sheets": [
+    {
+      "sheet": "CapBudgWS",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {
+          "1": "Equity Analysis of a Project",
+          "3": "INITIAL INVESTMENT",
+          "4": "Initial Investment=",
+          "5": "Opportunity cost (if any)=",
+          "6": "Lifetime of the investment",
+          "7": "Salvage Value at end of project=",
+          "8": "Deprec. method(1:St.line;2:DDB)=",
+          "9": "Tax Credit (if any )=",
+          "10": "Other invest.(non-depreciable)=",
+          "12": "WORKING CAPITAL",
+          "13": "Initial Investment in Work. Cap=",
+          "14": "Working Capital as % of Rev=",
+          "15": "Salvageable fraction at end=",
+          "17": "GROWTH RATES",
+          "19": "Revenues",
+          "20": "Fixed Expenses",
+          "21": "Default: The fixed expense growth rate is set equal to the growth rate in revenues by default.",
+          "24": "INITIAL INVESTMENT",
+          "25": "Investment",
+          "26": "- Tax Credit",
+          "27": "Net Investment",
+          "28": "+ Working Cap",
+          "29": "+ Opp. Cost",
+          "30": "+ Other invest.",
+          "31": "Initial Investment",
+          "33": "SALVAGE VALUE",
+          "34": "Equipment",
+          "35": "Working Capital",
+          "37": "OPERATING CASHFLOWS",
+          "38": "Lifetime Index",
+          "39": "Revenues",
+          "40": "-Var. Expenses",
+          "41": "- Fixed Expenses",
+          "42": "EBITDA",
+          "43": "- Depreciation",
+          "44": "EBIT",
+          "45": "-Tax",
+          "46": "EBIT(1-t)",
+          "47": "+ Depreciation",
+          "48": "- ∂ Work. Cap",
+          "49": "NATCF",
+          "50": "Discount Factor",
+          "51": "Discounted CF",
+          "60": "Book Value (beginning)",
+          "61": "Depreciation",
+          "62": "BV(ending)"
+        },
+        "col_labels": {
+          "1": "Equity Analysis of a Project"
+        },
+        "row_label_count": 46,
+        "col_label_count": 1
+      },
+      "formulas": [
+        {
+          "cell": "K11",
+          "formula": "=IF(K4=1,K5,(K7+K6*K8)*(1-K9)+K10*(1-G7)*K9)",
+          "semantic": "=IF([Initial Investment=]=1,[Opportunity cost (if any)=],([Salvage Value at end of project=]+[Lifetime of the investment]*[Deprec. method(1:St.line;2:DDB)=])*(1-[Tax Credit (if any )=])+[Other invest.(non-depreciable)=]*(1-[Salvage Value at end of project=])*[Tax Credit (if any )=])"
+        },
+        {
+          "cell": "D20",
+          "formula": "=D19",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "E20",
+          "formula": "=E19",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "F20",
+          "formula": "=F19",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "G20",
+          "formula": "=G19",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "H20",
+          "formula": "=H19",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "I20",
+          "formula": "=I19",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "J20",
+          "formula": "=J19",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "K20",
+          "formula": "=K19",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "L20",
+          "formula": "=L19",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "B25",
+          "formula": "=C4",
+          "semantic": "=[Initial Investment=]"
+        },
+        {
+          "cell": "B26",
+          "formula": "=C4*C9",
+          "semantic": "=[Initial Investment=]*[Tax Credit (if any )=]"
+        },
+        {
+          "cell": "B27",
+          "formula": "=B25-B26",
+          "semantic": "=[Investment]-[- Tax Credit]"
+        },
+        {
+          "cell": "B28",
+          "formula": "=C13",
+          "semantic": "=[Initial Investment in Work. Cap=]"
+        },
+        {
+          "cell": "B29",
+          "formula": "=C5",
+          "semantic": "=[Opportunity cost (if any)=]"
+        },
+        {
+          "cell": "B30",
+          "formula": "=C10",
+          "semantic": "=[Other invest.(non-depreciable)=]"
+        },
+        {
+          "cell": "B31",
+          "formula": "=B27+B28+B29+B30",
+          "semantic": "=[Net Investment]+[+ Working Cap]+[+ Opp. Cost]+[+ Other invest.]"
+        },
+        {
+          "cell": "C34",
+          "formula": "=IF(C23=C6,C7,0)",
+          "semantic": "=IF(C23=[Lifetime of the investment],[Salvage Value at end of project=],0)"
+        },
+        {
+          "cell": "D34",
+          "formula": "=IF(D23=C6,C7,0)",
+          "semantic": "=IF(D23=[Lifetime of the investment],[Salvage Value at end of project=],0)"
+        },
+        {
+          "cell": "E34",
+          "formula": "=IF(E23=C6,C7,0)",
+          "semantic": "=IF(E23=[Lifetime of the investment],[Salvage Value at end of project=],0)"
+        },
+        {
+          "cell": "F34",
+          "formula": "=IF(F23=C6,C7,0)",
+          "semantic": "=IF(F23=[Lifetime of the investment],[Salvage Value at end of project=],0)"
+        },
+        {
+          "cell": "G34",
+          "formula": "=IF(G23=C6,C7,0)",
+          "semantic": "=IF(G23=[Lifetime of the investment],[Salvage Value at end of project=],0)"
+        },
+        {
+          "cell": "H34",
+          "formula": "=IF(H23=C6,C7,0)",
+          "semantic": "=IF(H23=[Lifetime of the investment],[Salvage Value at end of project=],0)"
+        },
+        {
+          "cell": "I34",
+          "formula": "=IF(I23=C6,C7,0)",
+          "semantic": "=IF(I23=[Lifetime of the investment],[Salvage Value at end of project=],0)"
+        },
+        {
+          "cell": "J34",
+          "formula": "=IF(J23=C6,C7,0)",
+          "semantic": "=IF(J23=[Lifetime of the investment],[Salvage Value at end of project=],0)"
+        },
+        {
+          "cell": "K34",
+          "formula": "=IF(K23=C6,C7,0)",
+          "semantic": "=IF(K23=[Lifetime of the investment],[Salvage Value at end of project=],0)"
+        },
+        {
+          "cell": "L34",
+          "formula": "=IF(L23=C6,C7,0)",
+          "semantic": "=IF(L23=[Lifetime of the investment],[Salvage Value at end of project=],0)"
+        },
+        {
+          "cell": "C35",
+          "formula": "=IF(C23=C6,(C13+SUM(C48:L48))*C15,0)",
+          "semantic": "=IF(C23=[Lifetime of the investment],([Initial Investment in Work. Cap=]+SUM([- ∂ Work. Cap]:[- ∂ Work. Cap]))*[Salvageable fraction at end=],0)"
+        },
+        {
+          "cell": "D35",
+          "formula": "=IF(D23=C6,(C13+SUM(C48:L48))*C15,0)",
+          "semantic": "=IF(D23=[Lifetime of the investment],([Initial Investment in Work. Cap=]+SUM([- ∂ Work. Cap]:[- ∂ Work. Cap]))*[Salvageable fraction at end=],0)"
+        },
+        {
+          "cell": "E35",
+          "formula": "=IF(E23=C6,(C13+SUM(C48:L48))*C15,0)",
+          "semantic": "=IF(E23=[Lifetime of the investment],([Initial Investment in Work. Cap=]+SUM([- ∂ Work. Cap]:[- ∂ Work. Cap]))*[Salvageable fraction at end=],0)"
+        },
+        {
+          "cell": "F35",
+          "formula": "=IF(F23=C6,(C13+SUM(C48:L48))*C15,0)",
+          "semantic": "=IF(F23=[Lifetime of the investment],([Initial Investment in Work. Cap=]+SUM([- ∂ Work. Cap]:[- ∂ Work. Cap]))*[Salvageable fraction at end=],0)"
+        },
+        {
+          "cell": "G35",
+          "formula": "=IF(G23=C6,(C13+SUM(C48:L48))*C15,0)",
+          "semantic": "=IF(G23=[Lifetime of the investment],([Initial Investment in Work. Cap=]+SUM([- ∂ Work. Cap]:[- ∂ Work. Cap]))*[Salvageable fraction at end=],0)"
+        },
+        {
+          "cell": "H35",
+          "formula": "=IF(21=C6,(C13+SUM(C48:L48))*C15,0)",
+          "semantic": "=IF(21=[Lifetime of the investment],([Initial Investment in Work. Cap=]+SUM([- ∂ Work. Cap]:[- ∂ Work. Cap]))*[Salvageable fraction at end=],0)"
+        },
+        {
+          "cell": "I35",
+          "formula": "=IF(I23=C6,(C13+SUM(C48:L48))*C15,0)",
+          "semantic": "=IF(I23=[Lifetime of the investment],([Initial Investment in Work. Cap=]+SUM([- ∂ Work. Cap]:[- ∂ Work. Cap]))*[Salvageable fraction at end=],0)"
+        },
+        {
+          "cell": "J35",
+          "formula": "=IF(J23=C6,(C13+SUM(C48:L48))*C15,0)",
+          "semantic": "=IF(J23=[Lifetime of the investment],([Initial Investment in Work. Cap=]+SUM([- ∂ Work. Cap]:[- ∂ Work. Cap]))*[Salvageable fraction at end=],0)"
+        },
+        {
+          "cell": "K35",
+          "formula": "=IF(K23=C6,(C13+SUM(C48:L48))*C15,0)",
+          "semantic": "=IF(K23=[Lifetime of the investment],([Initial Investment in Work. Cap=]+SUM([- ∂ Work. Cap]:[- ∂ Work. Cap]))*[Salvageable fraction at end=],0)"
+        },
+        {
+          "cell": "L35",
+          "formula": "=IF(L23=C6,(C13+SUM(C48:L48))*C15,0)",
+          "semantic": "=IF(L23=[Lifetime of the investment],([Initial Investment in Work. Cap=]+SUM([- ∂ Work. Cap]:[- ∂ Work. Cap]))*[Salvageable fraction at end=],0)"
+        },
+        {
+          "cell": "C38",
+          "formula": "=IF(C23>C6,0,1)",
+          "semantic": "=IF(C23>[Lifetime of the investment],0,1)"
+        },
+        {
+          "cell": "D38",
+          "formula": "=IF(D23>C6,0,1)",
+          "semantic": "=IF(D23>[Lifetime of the investment],0,1)"
+        },
+        {
+          "cell": "E38",
+          "formula": "=IF(E23>C6,0,1)",
+          "semantic": "=IF(E23>[Lifetime of the investment],0,1)"
+        },
+        {
+          "cell": "F38",
+          "formula": "=IF(F23>C6,0,1)",
+          "semantic": "=IF(F23>[Lifetime of the investment],0,1)"
+        },
+        {
+          "cell": "G38",
+          "formula": "=IF(G23>C6,0,1)",
+          "semantic": "=IF(G23>[Lifetime of the investment],0,1)"
+        },
+        {
+          "cell": "H38",
+          "formula": "=IF(H23>C6,0,1)",
+          "semantic": "=IF(H23>[Lifetime of the investment],0,1)"
+        },
+        {
+          "cell": "I38",
+          "formula": "=IF(I23>C6,0,1)",
+          "semantic": "=IF(I23>[Lifetime of the investment],0,1)"
+        },
+        {
+          "cell": "J38",
+          "formula": "=IF(J23>C6,0,1)",
+          "semantic": "=IF(J23>[Lifetime of the investment],0,1)"
+        },
+        {
+          "cell": "K38",
+          "formula": "=IF(K23>C6,0,1)",
+          "semantic": "=IF(K23>[Lifetime of the investment],0,1)"
+        },
+        {
+          "cell": "L38",
+          "formula": "=IF(L23>C6,0,1)",
+          "semantic": "=IF(L23>[Lifetime of the investment],0,1)"
+        },
+        {
+          "cell": "C39",
+          "formula": "=G4",
+          "semantic": "=[Initial Investment=]"
+        },
+        {
+          "cell": "D39",
+          "formula": "=C39*(1+D19)*D38",
+          "semantic": "=[Revenues]*(1+[Revenues])*[Lifetime Index]"
+        },
+        {
+          "cell": "E39",
+          "formula": "=D39*(1+E19)*E38",
+          "semantic": "=[Revenues]*(1+[Revenues])*[Lifetime Index]"
+        },
+        {
+          "cell": "F39",
+          "formula": "=E39*(1+F19)*F38",
+          "semantic": "=[Revenues]*(1+[Revenues])*[Lifetime Index]"
+        },
+        {
+          "cell": "G39",
+          "formula": "=F39*(1+G19)*G38",
+          "semantic": "=[Revenues]*(1+[Revenues])*[Lifetime Index]"
+        },
+        {
+          "cell": "H39",
+          "formula": "=G39*(1+H19)*H38",
+          "semantic": "=[Revenues]*(1+[Revenues])*[Lifetime Index]"
+        },
+        {
+          "cell": "I39",
+          "formula": "=H39*(1+I19)*I38",
+          "semantic": "=[Revenues]*(1+[Revenues])*[Lifetime Index]"
+        },
+        {
+          "cell": "J39",
+          "formula": "=I39*(1+J19)*J38",
+          "semantic": "=[Revenues]*(1+[Revenues])*[Lifetime Index]"
+        },
+        {
+          "cell": "K39",
+          "formula": "=J39*(1+K19)*K38",
+          "semantic": "=[Revenues]*(1+[Revenues])*[Lifetime Index]"
+        },
+        {
+          "cell": "L39",
+          "formula": "=K39*(1+L19)*L38",
+          "semantic": "=[Revenues]*(1+[Revenues])*[Lifetime Index]"
+        },
+        {
+          "cell": "C40",
+          "formula": "=C39*G5",
+          "semantic": "=[Revenues]*[Opportunity cost (if any)=]"
+        },
+        {
+          "cell": "D40",
+          "formula": "=D39*G5",
+          "semantic": "=[Revenues]*[Opportunity cost (if any)=]"
+        },
+        {
+          "cell": "E40",
+          "formula": "=E39*G5",
+          "semantic": "=[Revenues]*[Opportunity cost (if any)=]"
+        },
+        {
+          "cell": "F40",
+          "formula": "=F39*G5",
+          "semantic": "=[Revenues]*[Opportunity cost (if any)=]"
+        },
+        {
+          "cell": "G40",
+          "formula": "=G39*G5",
+          "semantic": "=[Revenues]*[Opportunity cost (if any)=]"
+        },
+        {
+          "cell": "H40",
+          "formula": "=H39*G5",
+          "semantic": "=[Revenues]*[Opportunity cost (if any)=]"
+        },
+        {
+          "cell": "I40",
+          "formula": "=I39*G5",
+          "semantic": "=[Revenues]*[Opportunity cost (if any)=]"
+        },
+        {
+          "cell": "J40",
+          "formula": "=J39*G5",
+          "semantic": "=[Revenues]*[Opportunity cost (if any)=]"
+        },
+        {
+          "cell": "K40",
+          "formula": "=K39*G5",
+          "semantic": "=[Revenues]*[Opportunity cost (if any)=]"
+        },
+        {
+          "cell": "L40",
+          "formula": "=L39*G5",
+          "semantic": "=[Revenues]*[Opportunity cost (if any)=]"
+        },
+        {
+          "cell": "C41",
+          "formula": "=G6",
+          "semantic": "=[Lifetime of the investment]"
+        },
+        {
+          "cell": "D41",
+          "formula": "=C41*(1+D20)*D38",
+          "semantic": "=[- Fixed Expenses]*(1+[Fixed Expenses])*[Lifetime Index]"
+        },
+        {
+          "cell": "E41",
+          "formula": "=D41*(1+E20)*E38",
+          "semantic": "=[- Fixed Expenses]*(1+[Fixed Expenses])*[Lifetime Index]"
+        },
+        {
+          "cell": "F41",
+          "formula": "=E41*(1+F20)*F38",
+          "semantic": "=[- Fixed Expenses]*(1+[Fixed Expenses])*[Lifetime Index]"
+        },
+        {
+          "cell": "G41",
+          "formula": "=F41*(1+G20)*G38",
+          "semantic": "=[- Fixed Expenses]*(1+[Fixed Expenses])*[Lifetime Index]"
+        },
+        {
+          "cell": "H41",
+          "formula": "=G41*(1+H20)*H38",
+          "semantic": "=[- Fixed Expenses]*(1+[Fixed Expenses])*[Lifetime Index]"
+        },
+        {
+          "cell": "I41",
+          "formula": "=H41*(1+I20)*I38",
+          "semantic": "=[- Fixed Expenses]*(1+[Fixed Expenses])*[Lifetime Index]"
+        },
+        {
+          "cell": "J41",
+          "formula": "=I41*(1+J20)*J38",
+          "semantic": "=[- Fixed Expenses]*(1+[Fixed Expenses])*[Lifetime Index]"
+        },
+        {
+          "cell": "K41",
+          "formula": "=J41*(1+K20)*K38",
+          "semantic": "=[- Fixed Expenses]*(1+[Fixed Expenses])*[Lifetime Index]"
+        },
+        {
+          "cell": "L41",
+          "formula": "=K41*(1+L20)*L38",
+          "semantic": "=[- Fixed Expenses]*(1+[Fixed Expenses])*[Lifetime Index]"
+        },
+        {
+          "cell": "C42",
+          "formula": "=C39-C40-C41",
+          "semantic": "=[Revenues]-[-Var. Expenses]-[- Fixed Expenses]"
+        },
+        {
+          "cell": "D42",
+          "formula": "=D39-D40-D41",
+          "semantic": "=[Revenues]-[-Var. Expenses]-[- Fixed Expenses]"
+        },
+        {
+          "cell": "E42",
+          "formula": "=E39-E40-E41",
+          "semantic": "=[Revenues]-[-Var. Expenses]-[- Fixed Expenses]"
+        },
+        {
+          "cell": "F42",
+          "formula": "=F39-F40-F41",
+          "semantic": "=[Revenues]-[-Var. Expenses]-[- Fixed Expenses]"
+        },
+        {
+          "cell": "G42",
+          "formula": "=G39-G40-G41",
+          "semantic": "=[Revenues]-[-Var. Expenses]-[- Fixed Expenses]"
+        },
+        {
+          "cell": "H42",
+          "formula": "=H39-H40-H41",
+          "semantic": "=[Revenues]-[-Var. Expenses]-[- Fixed Expenses]"
+        },
+        {
+          "cell": "I42",
+          "formula": "=I39-I40-I41",
+          "semantic": "=[Revenues]-[-Var. Expenses]-[- Fixed Expenses]"
+        },
+        {
+          "cell": "J42",
+          "formula": "=J39-J40-J41",
+          "semantic": "=[Revenues]-[-Var. Expenses]-[- Fixed Expenses]"
+        },
+        {
+          "cell": "K42",
+          "formula": "=K39-K40-K41",
+          "semantic": "=[Revenues]-[-Var. Expenses]-[- Fixed Expenses]"
+        },
+        {
+          "cell": "L42",
+          "formula": "=L39-L40-L41",
+          "semantic": "=[Revenues]-[-Var. Expenses]-[- Fixed Expenses]"
+        },
+        {
+          "cell": "C43",
+          "formula": "=C61",
+          "semantic": "=[Depreciation]"
+        },
+        {
+          "cell": "D43",
+          "formula": "=D61",
+          "semantic": "=[Depreciation]"
+        },
+        {
+          "cell": "E43",
+          "formula": "=E61",
+          "semantic": "=[Depreciation]"
+        },
+        {
+          "cell": "F43",
+          "formula": "=F61",
+          "semantic": "=[Depreciation]"
+        },
+        {
+          "cell": "G43",
+          "formula": "=G61",
+          "semantic": "=[Depreciation]"
+        },
+        {
+          "cell": "H43",
+          "formula": "=H61",
+          "semantic": "=[Depreciation]"
+        },
+        {
+          "cell": "I43",
+          "formula": "=I61",
+          "semantic": "=[Depreciation]"
+        },
+        {
+          "cell": "J43",
+          "formula": "=J61",
+          "semantic": "=[Depreciation]"
+        },
+        {
+          "cell": "K43",
+          "formula": "=K61",
+          "semantic": "=[Depreciation]"
+        },
+        {
+          "cell": "L43",
+          "formula": "=L61",
+          "semantic": "=[Depreciation]"
+        },
+        {
+          "cell": "C44",
+          "formula": "=C42-C43",
+          "semantic": "=[EBITDA]-[- Depreciation]"
+        },
+        {
+          "cell": "D44",
+          "formula": "=D42-D43",
+          "semantic": "=[EBITDA]-[- Depreciation]"
+        },
+        {
+          "cell": "E44",
+          "formula": "=E42-E43",
+          "semantic": "=[EBITDA]-[- Depreciation]"
+        },
+        {
+          "cell": "F44",
+          "formula": "=F42-F43",
+          "semantic": "=[EBITDA]-[- Depreciation]"
+        },
+        {
+          "cell": "G44",
+          "formula": "=G42-G43",
+          "semantic": "=[EBITDA]-[- Depreciation]"
+        },
+        {
+          "cell": "H44",
+          "formula": "=H42-H43",
+          "semantic": "=[EBITDA]-[- Depreciation]"
+        },
+        {
+          "cell": "I44",
+          "formula": "=I42-I43",
+          "semantic": "=[EBITDA]-[- Depreciation]"
+        },
+        {
+          "cell": "J44",
+          "formula": "=J42-J43",
+          "semantic": "=[EBITDA]-[- Depreciation]"
+        },
+        {
+          "cell": "K44",
+          "formula": "=K42-K43",
+          "semantic": "=[EBITDA]-[- Depreciation]"
+        },
+        {
+          "cell": "L44",
+          "formula": "=L42-L43",
+          "semantic": "=[EBITDA]-[- Depreciation]"
+        },
+        {
+          "cell": "C45",
+          "formula": "=C44*G7",
+          "semantic": "=[EBIT]*[Salvage Value at end of project=]"
+        },
+        {
+          "cell": "D45",
+          "formula": "=D44*G7",
+          "semantic": "=[EBIT]*[Salvage Value at end of project=]"
+        },
+        {
+          "cell": "E45",
+          "formula": "=E44*G7",
+          "semantic": "=[EBIT]*[Salvage Value at end of project=]"
+        },
+        {
+          "cell": "F45",
+          "formula": "=F44*G7",
+          "semantic": "=[EBIT]*[Salvage Value at end of project=]"
+        },
+        {
+          "cell": "G45",
+          "formula": "=G44*G7",
+          "semantic": "=[EBIT]*[Salvage Value at end of project=]"
+        },
+        {
+          "cell": "H45",
+          "formula": "=H44*G7",
+          "semantic": "=[EBIT]*[Salvage Value at end of project=]"
+        },
+        {
+          "cell": "I45",
+          "formula": "=I44*G7",
+          "semantic": "=[EBIT]*[Salvage Value at end of project=]"
+        },
+        {
+          "cell": "J45",
+          "formula": "=J44*G7",
+          "semantic": "=[EBIT]*[Salvage Value at end of project=]"
+        },
+        {
+          "cell": "K45",
+          "formula": "=K44*G7",
+          "semantic": "=[EBIT]*[Salvage Value at end of project=]"
+        },
+        {
+          "cell": "L45",
+          "formula": "=L44*G7",
+          "semantic": "=[EBIT]*[Salvage Value at end of project=]"
+        },
+        {
+          "cell": "C46",
+          "formula": "=C44-C45",
+          "semantic": "=[EBIT]-[-Tax]"
+        },
+        {
+          "cell": "D46",
+          "formula": "=D44-D45",
+          "semantic": "=[EBIT]-[-Tax]"
+        },
+        {
+          "cell": "E46",
+          "formula": "=E44-E45",
+          "semantic": "=[EBIT]-[-Tax]"
+        },
+        {
+          "cell": "F46",
+          "formula": "=F44-F45",
+          "semantic": "=[EBIT]-[-Tax]"
+        },
+        {
+          "cell": "G46",
+          "formula": "=G44-G45",
+          "semantic": "=[EBIT]-[-Tax]"
+        },
+        {
+          "cell": "H46",
+          "formula": "=H44-H45",
+          "semantic": "=[EBIT]-[-Tax]"
+        },
+        {
+          "cell": "I46",
+          "formula": "=I44-I45",
+          "semantic": "=[EBIT]-[-Tax]"
+        },
+        {
+          "cell": "J46",
+          "formula": "=J44-J45",
+          "semantic": "=[EBIT]-[-Tax]"
+        },
+        {
+          "cell": "K46",
+          "formula": "=K44-K45",
+          "semantic": "=[EBIT]-[-Tax]"
+        },
+        {
+          "cell": "L46",
+          "formula": "=L44-L45",
+          "semantic": "=[EBIT]-[-Tax]"
+        },
+        {
+          "cell": "C47",
+          "formula": "=C43",
+          "semantic": "=[- Depreciation]"
+        },
+        {
+          "cell": "D47",
+          "formula": "=D43",
+          "semantic": "=[- Depreciation]"
+        },
+        {
+          "cell": "E47",
+          "formula": "=E43",
+          "semantic": "=[- Depreciation]"
+        },
+        {
+          "cell": "F47",
+          "formula": "=F43",
+          "semantic": "=[- Depreciation]"
+        },
+        {
+          "cell": "G47",
+          "formula": "=G43",
+          "semantic": "=[- Depreciation]"
+        },
+        {
+          "cell": "H47",
+          "formula": "=H43",
+          "semantic": "=[- Depreciation]"
+        },
+        {
+          "cell": "I47",
+          "formula": "=I43",
+          "semantic": "=[- Depreciation]"
+        },
+        {
+          "cell": "J47",
+          "formula": "=J43",
+          "semantic": "=[- Depreciation]"
+        },
+        {
+          "cell": "K47",
+          "formula": "=K43",
+          "semantic": "=[- Depreciation]"
+        },
+        {
+          "cell": "L47",
+          "formula": "=L43",
+          "semantic": "=[- Depreciation]"
+        },
+        {
+          "cell": "C48",
+          "formula": "=(C14*C39-B28)*C38",
+          "semantic": "=([Working Capital as % of Rev=]*[Revenues]-[+ Working Cap])*[Lifetime Index]"
+        },
+        {
+          "cell": "D48",
+          "formula": "=(C14*D39-B28)*D38",
+          "semantic": "=([Working Capital as % of Rev=]*[Revenues]-[+ Working Cap])*[Lifetime Index]"
+        },
+        {
+          "cell": "E48",
+          "formula": "=(C14*E39-B28-SUM(C48,D48))*E38",
+          "semantic": "=([Working Capital as % of Rev=]*[Revenues]-[+ Working Cap]-SUM([- ∂ Work. Cap],[- ∂ Work. Cap]))*[Lifetime Index]"
+        },
+        {
+          "cell": "F48",
+          "formula": "=(C14*F39-B28-SUM(C48:E48))*F38",
+          "semantic": "=([Working Capital as % of Rev=]*[Revenues]-[+ Working Cap]-SUM([- ∂ Work. Cap]:[- ∂ Work. Cap]))*[Lifetime Index]"
+        },
+        {
+          "cell": "G48",
+          "formula": "=(C14*G39-B28-SUM(C48:F48))*G38",
+          "semantic": "=([Working Capital as % of Rev=]*[Revenues]-[+ Working Cap]-SUM([- ∂ Work. Cap]:[- ∂ Work. Cap]))*[Lifetime Index]"
+        },
+        {
+          "cell": "H48",
+          "formula": "=(C14*H39-B28-SUM(C48:G48))*H38",
+          "semantic": "=([Working Capital as % of Rev=]*[Revenues]-[+ Working Cap]-SUM([- ∂ Work. Cap]:[- ∂ Work. Cap]))*[Lifetime Index]"
+        },
+        {
+          "cell": "I48",
+          "formula": "=(C14*I39-B28-SUM(C48:H48))*I38",
+          "semantic": "=([Working Capital as % of Rev=]*[Revenues]-[+ Working Cap]-SUM([- ∂ Work. Cap]:[- ∂ Work. Cap]))*[Lifetime Index]"
+        },
+        {
+          "cell": "J48",
+          "formula": "=(C14*J39-B28-SUM(C48:I48))*J38",
+          "semantic": "=([Working Capital as % of Rev=]*[Revenues]-[+ Working Cap]-SUM([- ∂ Work. Cap]:[- ∂ Work. Cap]))*[Lifetime Index]"
+        },
+        {
+          "cell": "K48",
+          "formula": "=(C14*K39-B28-SUM(C48:J48))*K38",
+          "semantic": "=([Working Capital as % of Rev=]*[Revenues]-[+ Working Cap]-SUM([- ∂ Work. Cap]:[- ∂ Work. Cap]))*[Lifetime Index]"
+        },
+        {
+          "cell": "L48",
+          "formula": "=(C14*L39-B28-SUM(C48:K48))*L38",
+          "semantic": "=([Working Capital as % of Rev=]*[Revenues]-[+ Working Cap]-SUM([- ∂ Work. Cap]:[- ∂ Work. Cap]))*[Lifetime Index]"
+        },
+        {
+          "cell": "B49",
+          "formula": "=0-B31",
+          "semantic": "=0-[Initial Investment]"
+        },
+        {
+          "cell": "C49",
+          "formula": "=C46+C47-C48",
+          "semantic": "=[EBIT(1-t)]+[+ Depreciation]-[- ∂ Work. Cap]"
+        },
+        {
+          "cell": "D49",
+          "formula": "=D46+D47-D48",
+          "semantic": "=[EBIT(1-t)]+[+ Depreciation]-[- ∂ Work. Cap]"
+        },
+        {
+          "cell": "E49",
+          "formula": "=E46+E47-E48",
+          "semantic": "=[EBIT(1-t)]+[+ Depreciation]-[- ∂ Work. Cap]"
+        },
+        {
+          "cell": "F49",
+          "formula": "=F46+F47-F48",
+          "semantic": "=[EBIT(1-t)]+[+ Depreciation]-[- ∂ Work. Cap]"
+        },
+        {
+          "cell": "G49",
+          "formula": "=G46+G47-G48",
+          "semantic": "=[EBIT(1-t)]+[+ Depreciation]-[- ∂ Work. Cap]"
+        },
+        {
+          "cell": "H49",
+          "formula": "=H46+H47-H48",
+          "semantic": "=[EBIT(1-t)]+[+ Depreciation]-[- ∂ Work. Cap]"
+        },
+        {
+          "cell": "I49",
+          "formula": "=I46+I47-I48",
+          "semantic": "=[EBIT(1-t)]+[+ Depreciation]-[- ∂ Work. Cap]"
+        },
+        {
+          "cell": "J49",
+          "formula": "=J46+J47-J48",
+          "semantic": "=[EBIT(1-t)]+[+ Depreciation]-[- ∂ Work. Cap]"
+        },
+        {
+          "cell": "K49",
+          "formula": "=K46+K47-K48",
+          "semantic": "=[EBIT(1-t)]+[+ Depreciation]-[- ∂ Work. Cap]"
+        },
+        {
+          "cell": "L49",
+          "formula": "=L46+L47-L48",
+          "semantic": "=[EBIT(1-t)]+[+ Depreciation]-[- ∂ Work. Cap]"
+        },
+        {
+          "cell": "B50",
+          "formula": "=1",
+          "semantic": "=1"
+        },
+        {
+          "cell": "C50",
+          "formula": "=C38*(1+K11)^C23",
+          "semantic": "=[Lifetime Index]*(1+K11)^C23"
+        },
+        {
+          "cell": "D50",
+          "formula": "=D38*(1+K11)^D23",
+          "semantic": "=[Lifetime Index]*(1+K11)^D23"
+        },
+        {
+          "cell": "E50",
+          "formula": "=E38*(1+K11)^E23",
+          "semantic": "=[Lifetime Index]*(1+K11)^E23"
+        },
+        {
+          "cell": "F50",
+          "formula": "=F38*(1+K11)^F23",
+          "semantic": "=[Lifetime Index]*(1+K11)^F23"
+        },
+        {
+          "cell": "G50",
+          "formula": "=G38*(1+K11)^G23",
+          "semantic": "=[Lifetime Index]*(1+K11)^G23"
+        },
+        {
+          "cell": "H50",
+          "formula": "=H38*(1+K11)^H23",
+          "semantic": "=[Lifetime Index]*(1+K11)^H23"
+        },
+        {
+          "cell": "I50",
+          "formula": "=I38*(1+K11)^I23",
+          "semantic": "=[Lifetime Index]*(1+K11)^I23"
+        },
+        {
+          "cell": "J50",
+          "formula": "=J38*(1+K11)^J23",
+          "semantic": "=[Lifetime Index]*(1+K11)^J23"
+        },
+        {
+          "cell": "K50",
+          "formula": "=K38*(1+K11)^K23",
+          "semantic": "=[Lifetime Index]*(1+K11)^K23"
+        },
+        {
+          "cell": "L50",
+          "formula": "=L38*(1+K11)^L23",
+          "semantic": "=[Lifetime Index]*(1+K11)^L23"
+        },
+        {
+          "cell": "B51",
+          "formula": "=0-B31",
+          "semantic": "=0-[Initial Investment]"
+        },
+        {
+          "cell": "C51",
+          "formula": "=(C49+C34+C35)/(1+K11)^C23",
+          "semantic": "=([NATCF]+[Equipment]+[Working Capital])/(1+K11)^C23"
+        },
+        {
+          "cell": "D51",
+          "formula": "=(D49+D34+D35)/(1+K11)^D23",
+          "semantic": "=([NATCF]+[Equipment]+[Working Capital])/(1+K11)^D23"
+        },
+        {
+          "cell": "E51",
+          "formula": "=(E49+E34+E35)/(1+K11)^E23",
+          "semantic": "=([NATCF]+[Equipment]+[Working Capital])/(1+K11)^E23"
+        },
+        {
+          "cell": "F51",
+          "formula": "=(F49+F34+F35)/(1+K11)^F23",
+          "semantic": "=([NATCF]+[Equipment]+[Working Capital])/(1+K11)^F23"
+        },
+        {
+          "cell": "G51",
+          "formula": "=(G49+G34+G35)/(1+K11)^G23",
+          "semantic": "=([NATCF]+[Equipment]+[Working Capital])/(1+K11)^G23"
+        },
+        {
+          "cell": "H51",
+          "formula": "=(H49+H34+H35)/(1+K11)^H23",
+          "semantic": "=([NATCF]+[Equipment]+[Working Capital])/(1+K11)^H23"
+        },
+        {
+          "cell": "I51",
+          "formula": "=(I49+I34+I35)/(1+K11)^I23",
+          "semantic": "=([NATCF]+[Equipment]+[Working Capital])/(1+K11)^I23"
+        },
+        {
+          "cell": "J51",
+          "formula": "=(J49+J34+J35)/(1+K11)^J23",
+          "semantic": "=([NATCF]+[Equipment]+[Working Capital])/(1+K11)^J23"
+        },
+        {
+          "cell": "K51",
+          "formula": "=(K49+K34+K35)/(1+K11)^K23",
+          "semantic": "=([NATCF]+[Equipment]+[Working Capital])/(1+K11)^K23"
+        },
+        {
+          "cell": "L51",
+          "formula": "=(L49+L34+L35)/(1+K11)^L23",
+          "semantic": "=([NATCF]+[Equipment]+[Working Capital])/(1+K11)^L23"
+        },
+        {
+          "cell": "C54",
+          "formula": "=SUM(B51:L51)",
+          "semantic": "=SUM([Discounted CF]:[Discounted CF])"
+        },
+        {
+          "cell": "C55",
+          "formula": "=IRR(B49:L49,K11)",
+          "semantic": "=IRR([NATCF]:[NATCF],K11)"
+        },
+        {
+          "cell": "C56",
+          "formula": "=SUM(C46:L46)/SUM(B62:K62)",
+          "semantic": "=SUM([EBIT(1-t)]:[EBIT(1-t)])/SUM([BV(ending)]:[BV(ending)])"
+        },
+        {
+          "cell": "C60",
+          "formula": "=C4",
+          "semantic": "=[Initial Investment=]"
+        },
+        {
+          "cell": "D60",
+          "formula": "=(C60-C61)*D38",
+          "semantic": "=([Book Value (beginning)]-[Depreciation])*[Lifetime Index]"
+        },
+        {
+          "cell": "E60",
+          "formula": "=(D60-D61)*E38",
+          "semantic": "=([Book Value (beginning)]-[Depreciation])*[Lifetime Index]"
+        },
+        {
+          "cell": "F60",
+          "formula": "=(E60-E61)*F38",
+          "semantic": "=([Book Value (beginning)]-[Depreciation])*[Lifetime Index]"
+        },
+        {
+          "cell": "G60",
+          "formula": "=(F60-F61)*G38",
+          "semantic": "=([Book Value (beginning)]-[Depreciation])*[Lifetime Index]"
+        },
+        {
+          "cell": "H60",
+          "formula": "=(G60-G61)*H38",
+          "semantic": "=([Book Value (beginning)]-[Depreciation])*[Lifetime Index]"
+        },
+        {
+          "cell": "I60",
+          "formula": "=(H60-H61)*I38",
+          "semantic": "=([Book Value (beginning)]-[Depreciation])*[Lifetime Index]"
+        },
+        {
+          "cell": "J60",
+          "formula": "=(I60-I61)*J38",
+          "semantic": "=([Book Value (beginning)]-[Depreciation])*[Lifetime Index]"
+        },
+        {
+          "cell": "K60",
+          "formula": "=(J60-J61)*K38",
+          "semantic": "=([Book Value (beginning)]-[Depreciation])*[Lifetime Index]"
+        },
+        {
+          "cell": "L60",
+          "formula": "=(K60-K61)*L38",
+          "semantic": "=([Book Value (beginning)]-[Depreciation])*[Lifetime Index]"
+        },
+        {
+          "cell": "C61",
+          "formula": "=IF(C8=1,((C4-C7)/C6)*C38,(IF(C7<C4*(1-2/C6)^(C23),C4*(1-2/C6)^(C23-1)*(2/C6)*C38,(IF(0<(C4*(1-2/C6)^(C23-1))-C7,0,C4*C38*(1-2/C6)^(C23-1)-C7)))))",
+          "semantic": "=IF([Deprec. method(1:St.line;2:DDB)=]=1,(([Initial Investment=]-[Salvage Value at end of project=])/[Lifetime of the investment])*[Lifetime Index],(IF([Salvage Value at end of project=]<[Initial Investment=]*(1-2/[Lifetime of the investment])^(C23),[Initial Investment=]*(1-2/[Lifetime of the investment])^(C23-1)*(2/[Lifetime of the investment])*[Lifetime Index],(IF(0<([Initial Investment=]*(1-2/[Lifetime of the investment])^(C23-1))-[Salvage Value at end of project=],0,[Initial Investment=]*[Lifetime Index]*(1-2/[Lifetime of the investment])^(C23-1)-[Salvage Value at end of project=])))))"
+        },
+        {
+          "cell": "D61",
+          "formula": "=IF(C8=1,((C4-C7)/C6)*D38,(IF(C7<C4*(1-2/C6)^(D23),C4*(1-2/C6)^(D23-1)*(2/C6)*D38,(IF(0<(C4*(1-2/C6)^(D23-1))-C7,0,C4*D38*(1-2/C6)^(D23-1)-C7)))))",
+          "semantic": "=IF([Deprec. method(1:St.line;2:DDB)=]=1,(([Initial Investment=]-[Salvage Value at end of project=])/[Lifetime of the investment])*[Lifetime Index],(IF([Salvage Value at end of project=]<[Initial Investment=]*(1-2/[Lifetime of the investment])^(D23),[Initial Investment=]*(1-2/[Lifetime of the investment])^(D23-1)*(2/[Lifetime of the investment])*[Lifetime Index],(IF(0<([Initial Investment=]*(1-2/[Lifetime of the investment])^(D23-1))-[Salvage Value at end of project=],0,[Initial Investment=]*[Lifetime Index]*(1-2/[Lifetime of the investment])^(D23-1)-[Salvage Value at end of project=])))))"
+        },
+        {
+          "cell": "E61",
+          "formula": "=IF(C8=1,((C4-C7)/C6)*E38,(IF(C7<C4*(1-2/C6)^(E23),C4*(1-2/C6)^(E23-1)*(2/C6)*E38,(IF(0<(C4*(1-2/C6)^(E23-1))-C7,0,C4*E38*(1-2/C6)^(E23-1)-C7)))))",
+          "semantic": "=IF([Deprec. method(1:St.line;2:DDB)=]=1,(([Initial Investment=]-[Salvage Value at end of project=])/[Lifetime of the investment])*[Lifetime Index],(IF([Salvage Value at end of project=]<[Initial Investment=]*(1-2/[Lifetime of the investment])^(E23),[Initial Investment=]*(1-2/[Lifetime of the investment])^(E23-1)*(2/[Lifetime of the investment])*[Lifetime Index],(IF(0<([Initial Investment=]*(1-2/[Lifetime of the investment])^(E23-1))-[Salvage Value at end of project=],0,[Initial Investment=]*[Lifetime Index]*(1-2/[Lifetime of the investment])^(E23-1)-[Salvage Value at end of project=])))))"
+        },
+        {
+          "cell": "F61",
+          "formula": "=IF(C8=1,((C4-C7)/C6)*F38,(IF(C7<C4*(1-2/C6)^(F23),C4*(1-2/C6)^(F23-1)*(2/C6)*F38,(IF(0>(C4*(1-2/C6)^(F23-1))-C7,0,C4*F38*(1-2/C6)^(F23-1)-C7)))))",
+          "semantic": "=IF([Deprec. method(1:St.line;2:DDB)=]=1,(([Initial Investment=]-[Salvage Value at end of project=])/[Lifetime of the investment])*[Lifetime Index],(IF([Salvage Value at end of project=]<[Initial Investment=]*(1-2/[Lifetime of the investment])^(F23),[Initial Investment=]*(1-2/[Lifetime of the investment])^(F23-1)*(2/[Lifetime of the investment])*[Lifetime Index],(IF(0>([Initial Investment=]*(1-2/[Lifetime of the investment])^(F23-1))-[Salvage Value at end of project=],0,[Initial Investment=]*[Lifetime Index]*(1-2/[Lifetime of the investment])^(F23-1)-[Salvage Value at end of project=])))))"
+        },
+        {
+          "cell": "G61",
+          "formula": "=IF(C8=1,((C4-C7)/C6)*F38,(IF(C7<C4*(1-2/C6)^(G23),C4*(1-2/C6)^(G23-1)*(2/C6)*G38,(IF(0>(C4*(1-2/C6)^(G23-1))-C7,0,C4*G38*(1-2/C6)^(G23-1)-C7)))))",
+          "semantic": "=IF([Deprec. method(1:St.line;2:DDB)=]=1,(([Initial Investment=]-[Salvage Value at end of project=])/[Lifetime of the investment])*[Lifetime Index],(IF([Salvage Value at end of project=]<[Initial Investment=]*(1-2/[Lifetime of the investment])^(G23),[Initial Investment=]*(1-2/[Lifetime of the investment])^(G23-1)*(2/[Lifetime of the investment])*[Lifetime Index],(IF(0>([Initial Investment=]*(1-2/[Lifetime of the investment])^(G23-1))-[Salvage Value at end of project=],0,[Initial Investment=]*[Lifetime Index]*(1-2/[Lifetime of the investment])^(G23-1)-[Salvage Value at end of project=])))))"
+        },
+        {
+          "cell": "H61",
+          "formula": "=IF(C8=1,((C4-C7)/C6)*H38,(IF(C7<C4*(1-2/C6)^(H23),C4*(1-2/C6)^(H23-1)*(2/C6)*H38,(IF(0>(C4*(1-2/C6)^(H23-1))-C7,0,C4*H38*(1-2/C6)^(H23-1)-C7)))))",
+          "semantic": "=IF([Deprec. method(1:St.line;2:DDB)=]=1,(([Initial Investment=]-[Salvage Value at end of project=])/[Lifetime of the investment])*[Lifetime Index],(IF([Salvage Value at end of project=]<[Initial Investment=]*(1-2/[Lifetime of the investment])^(H23),[Initial Investment=]*(1-2/[Lifetime of the investment])^(H23-1)*(2/[Lifetime of the investment])*[Lifetime Index],(IF(0>([Initial Investment=]*(1-2/[Lifetime of the investment])^(H23-1))-[Salvage Value at end of project=],0,[Initial Investment=]*[Lifetime Index]*(1-2/[Lifetime of the investment])^(H23-1)-[Salvage Value at end of project=])))))"
+        },
+        {
+          "cell": "I61",
+          "formula": "=IF(C8=1,((C4-C7)/C6)*I38,(IF(C7<C4*(1-2/C6)^(I23),C4*(1-2/C6)^(I23-1)*(2/C6)*I38,(IF(0>(C4*(1-2/C6)^(I23-1))-C7,0,C4*I38*(1-2/C6)^(I23-1)-C7)))))",
+          "semantic": "=IF([Deprec. method(1:St.line;2:DDB)=]=1,(([Initial Investment=]-[Salvage Value at end of project=])/[Lifetime of the investment])*[Lifetime Index],(IF([Salvage Value at end of project=]<[Initial Investment=]*(1-2/[Lifetime of the investment])^(I23),[Initial Investment=]*(1-2/[Lifetime of the investment])^(I23-1)*(2/[Lifetime of the investment])*[Lifetime Index],(IF(0>([Initial Investment=]*(1-2/[Lifetime of the investment])^(I23-1))-[Salvage Value at end of project=],0,[Initial Investment=]*[Lifetime Index]*(1-2/[Lifetime of the investment])^(I23-1)-[Salvage Value at end of project=])))))"
+        },
+        {
+          "cell": "J61",
+          "formula": "=IF(C8=1,((C4-C7)/C6)*J38,(IF(C7<C4*(1-2/C6)^(J23),C4*(1-2/C6)^(J23-1)*(2/C6)*J38,(IF(0>(C4*(1-2/C6)^(J23-1))-C7,0,C4*J38*(1-2/C6)^(J23-1)-C7)))))",
+          "semantic": "=IF([Deprec. method(1:St.line;2:DDB)=]=1,(([Initial Investment=]-[Salvage Value at end of project=])/[Lifetime of the investment])*[Lifetime Index],(IF([Salvage Value at end of project=]<[Initial Investment=]*(1-2/[Lifetime of the investment])^(J23),[Initial Investment=]*(1-2/[Lifetime of the investment])^(J23-1)*(2/[Lifetime of the investment])*[Lifetime Index],(IF(0>([Initial Investment=]*(1-2/[Lifetime of the investment])^(J23-1))-[Salvage Value at end of project=],0,[Initial Investment=]*[Lifetime Index]*(1-2/[Lifetime of the investment])^(J23-1)-[Salvage Value at end of project=])))))"
+        },
+        {
+          "cell": "K61",
+          "formula": "=IF(C8=1,((C4-C7)/C6)*K38,(IF(C7<C4*(1-2/C6)^(K23),C4*(1-2/C6)^(K23-1)*(2/C6)*K38,(IF(0>(C4*(1-2/C6)^(K23-1))-C7,0,C4*K38*(1-2/C6)^(K23-1)-C7)))))",
+          "semantic": "=IF([Deprec. method(1:St.line;2:DDB)=]=1,(([Initial Investment=]-[Salvage Value at end of project=])/[Lifetime of the investment])*[Lifetime Index],(IF([Salvage Value at end of project=]<[Initial Investment=]*(1-2/[Lifetime of the investment])^(K23),[Initial Investment=]*(1-2/[Lifetime of the investment])^(K23-1)*(2/[Lifetime of the investment])*[Lifetime Index],(IF(0>([Initial Investment=]*(1-2/[Lifetime of the investment])^(K23-1))-[Salvage Value at end of project=],0,[Initial Investment=]*[Lifetime Index]*(1-2/[Lifetime of the investment])^(K23-1)-[Salvage Value at end of project=])))))"
+        },
+        {
+          "cell": "L61",
+          "formula": "=IF(C8=1,((C4-C7)/C6)*L38,(IF(C7<C4*(1-2/C6)^(L23),C4*(1-2/C6)^(L23-1)*(2/C6)*L38,(IF(0>(C4*(1-2/C6)^(L23-1))-C7,0,C4*L38*(1-2/C6)^(L23-1)-C7)))))",
+          "semantic": "=IF([Deprec. method(1:St.line;2:DDB)=]=1,(([Initial Investment=]-[Salvage Value at end of project=])/[Lifetime of the investment])*[Lifetime Index],(IF([Salvage Value at end of project=]<[Initial Investment=]*(1-2/[Lifetime of the investment])^(L23),[Initial Investment=]*(1-2/[Lifetime of the investment])^(L23-1)*(2/[Lifetime of the investment])*[Lifetime Index],(IF(0>([Initial Investment=]*(1-2/[Lifetime of the investment])^(L23-1))-[Salvage Value at end of project=],0,[Initial Investment=]*[Lifetime Index]*(1-2/[Lifetime of the investment])^(L23-1)-[Salvage Value at end of project=])))))"
+        },
+        {
+          "cell": "B62",
+          "formula": "=C4",
+          "semantic": "=[Initial Investment=]"
+        },
+        {
+          "cell": "C62",
+          "formula": "=C60-C61",
+          "semantic": "=[Book Value (beginning)]-[Depreciation]"
+        },
+        {
+          "cell": "D62",
+          "formula": "=D60-D61",
+          "semantic": "=[Book Value (beginning)]-[Depreciation]"
+        },
+        {
+          "cell": "E62",
+          "formula": "=E60-E61",
+          "semantic": "=[Book Value (beginning)]-[Depreciation]"
+        },
+        {
+          "cell": "F62",
+          "formula": "=F60-F61",
+          "semantic": "=[Book Value (beginning)]-[Depreciation]"
+        },
+        {
+          "cell": "G62",
+          "formula": "=G60-G61",
+          "semantic": "=[Book Value (beginning)]-[Depreciation]"
+        },
+        {
+          "cell": "H62",
+          "formula": "=H60-H61",
+          "semantic": "=[Book Value (beginning)]-[Depreciation]"
+        },
+        {
+          "cell": "I62",
+          "formula": "=I60-I61",
+          "semantic": "=[Book Value (beginning)]-[Depreciation]"
+        },
+        {
+          "cell": "J62",
+          "formula": "=J60-J61",
+          "semantic": "=[Book Value (beginning)]-[Depreciation]"
+        },
+        {
+          "cell": "K62",
+          "formula": "=K60-K61",
+          "semantic": "=[Book Value (beginning)]-[Depreciation]"
+        },
+        {
+          "cell": "L62",
+          "formula": "=L60-L61",
+          "semantic": "=[Book Value (beginning)]-[Depreciation]"
+        }
+      ],
+      "semantic_formulas": [
+        {
+          "cell": "K11",
+          "semantic": "=IF([Initial Investment=]=1,[Opportunity cost (if any)=],([Salvage Value at end of project=]+[Lifetime of the investment]*[Deprec. method(1:St.line;2:DDB)=])*(1-[Tax Credit (if any )=])+[Other invest.(non-depreciable)=]*(1-[Salvage Value at end of project=])*[Tax Credit (if any )=])"
+        },
+        {
+          "cell": "D20",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "E20",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "F20",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "G20",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "H20",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "I20",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "J20",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "K20",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "L20",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "B25",
+          "semantic": "=[Initial Investment=]"
+        },
+        {
+          "cell": "B26",
+          "semantic": "=[Initial Investment=]*[Tax Credit (if any )=]"
+        },
+        {
+          "cell": "B27",
+          "semantic": "=[Investment]-[- Tax Credit]"
+        },
+        {
+          "cell": "B28",
+          "semantic": "=[Initial Investment in Work. Cap=]"
+        },
+        {
+          "cell": "B29",
+          "semantic": "=[Opportunity cost (if any)=]"
+        },
+        {
+          "cell": "B30",
+          "semantic": "=[Other invest.(non-depreciable)=]"
+        },
+        {
+          "cell": "B31",
+          "semantic": "=[Net Investment]+[+ Working Cap]+[+ Opp. Cost]+[+ Other invest.]"
+        },
+        {
+          "cell": "C34",
+          "semantic": "=IF(C23=[Lifetime of the investment],[Salvage Value at end of project=],0)"
+        },
+        {
+          "cell": "D34",
+          "semantic": "=IF(D23=[Lifetime of the investment],[Salvage Value at end of project=],0)"
+        },
+        {
+          "cell": "E34",
+          "semantic": "=IF(E23=[Lifetime of the investment],[Salvage Value at end of project=],0)"
+        },
+        {
+          "cell": "F34",
+          "semantic": "=IF(F23=[Lifetime of the investment],[Salvage Value at end of project=],0)"
+        },
+        {
+          "cell": "G34",
+          "semantic": "=IF(G23=[Lifetime of the investment],[Salvage Value at end of project=],0)"
+        },
+        {
+          "cell": "H34",
+          "semantic": "=IF(H23=[Lifetime of the investment],[Salvage Value at end of project=],0)"
+        },
+        {
+          "cell": "I34",
+          "semantic": "=IF(I23=[Lifetime of the investment],[Salvage Value at end of project=],0)"
+        },
+        {
+          "cell": "J34",
+          "semantic": "=IF(J23=[Lifetime of the investment],[Salvage Value at end of project=],0)"
+        },
+        {
+          "cell": "K34",
+          "semantic": "=IF(K23=[Lifetime of the investment],[Salvage Value at end of project=],0)"
+        },
+        {
+          "cell": "L34",
+          "semantic": "=IF(L23=[Lifetime of the investment],[Salvage Value at end of project=],0)"
+        },
+        {
+          "cell": "C35",
+          "semantic": "=IF(C23=[Lifetime of the investment],([Initial Investment in Work. Cap=]+SUM([- ∂ Work. Cap]:[- ∂ Work. Cap]))*[Salvageable fraction at end=],0)"
+        },
+        {
+          "cell": "D35",
+          "semantic": "=IF(D23=[Lifetime of the investment],([Initial Investment in Work. Cap=]+SUM([- ∂ Work. Cap]:[- ∂ Work. Cap]))*[Salvageable fraction at end=],0)"
+        },
+        {
+          "cell": "E35",
+          "semantic": "=IF(E23=[Lifetime of the investment],([Initial Investment in Work. Cap=]+SUM([- ∂ Work. Cap]:[- ∂ Work. Cap]))*[Salvageable fraction at end=],0)"
+        },
+        {
+          "cell": "F35",
+          "semantic": "=IF(F23=[Lifetime of the investment],([Initial Investment in Work. Cap=]+SUM([- ∂ Work. Cap]:[- ∂ Work. Cap]))*[Salvageable fraction at end=],0)"
+        },
+        {
+          "cell": "G35",
+          "semantic": "=IF(G23=[Lifetime of the investment],([Initial Investment in Work. Cap=]+SUM([- ∂ Work. Cap]:[- ∂ Work. Cap]))*[Salvageable fraction at end=],0)"
+        },
+        {
+          "cell": "H35",
+          "semantic": "=IF(21=[Lifetime of the investment],([Initial Investment in Work. Cap=]+SUM([- ∂ Work. Cap]:[- ∂ Work. Cap]))*[Salvageable fraction at end=],0)"
+        },
+        {
+          "cell": "I35",
+          "semantic": "=IF(I23=[Lifetime of the investment],([Initial Investment in Work. Cap=]+SUM([- ∂ Work. Cap]:[- ∂ Work. Cap]))*[Salvageable fraction at end=],0)"
+        },
+        {
+          "cell": "J35",
+          "semantic": "=IF(J23=[Lifetime of the investment],([Initial Investment in Work. Cap=]+SUM([- ∂ Work. Cap]:[- ∂ Work. Cap]))*[Salvageable fraction at end=],0)"
+        },
+        {
+          "cell": "K35",
+          "semantic": "=IF(K23=[Lifetime of the investment],([Initial Investment in Work. Cap=]+SUM([- ∂ Work. Cap]:[- ∂ Work. Cap]))*[Salvageable fraction at end=],0)"
+        },
+        {
+          "cell": "L35",
+          "semantic": "=IF(L23=[Lifetime of the investment],([Initial Investment in Work. Cap=]+SUM([- ∂ Work. Cap]:[- ∂ Work. Cap]))*[Salvageable fraction at end=],0)"
+        },
+        {
+          "cell": "C38",
+          "semantic": "=IF(C23>[Lifetime of the investment],0,1)"
+        },
+        {
+          "cell": "D38",
+          "semantic": "=IF(D23>[Lifetime of the investment],0,1)"
+        },
+        {
+          "cell": "E38",
+          "semantic": "=IF(E23>[Lifetime of the investment],0,1)"
+        },
+        {
+          "cell": "F38",
+          "semantic": "=IF(F23>[Lifetime of the investment],0,1)"
+        },
+        {
+          "cell": "G38",
+          "semantic": "=IF(G23>[Lifetime of the investment],0,1)"
+        },
+        {
+          "cell": "H38",
+          "semantic": "=IF(H23>[Lifetime of the investment],0,1)"
+        },
+        {
+          "cell": "I38",
+          "semantic": "=IF(I23>[Lifetime of the investment],0,1)"
+        },
+        {
+          "cell": "J38",
+          "semantic": "=IF(J23>[Lifetime of the investment],0,1)"
+        },
+        {
+          "cell": "K38",
+          "semantic": "=IF(K23>[Lifetime of the investment],0,1)"
+        },
+        {
+          "cell": "L38",
+          "semantic": "=IF(L23>[Lifetime of the investment],0,1)"
+        },
+        {
+          "cell": "C39",
+          "semantic": "=[Initial Investment=]"
+        },
+        {
+          "cell": "D39",
+          "semantic": "=[Revenues]*(1+[Revenues])*[Lifetime Index]"
+        },
+        {
+          "cell": "E39",
+          "semantic": "=[Revenues]*(1+[Revenues])*[Lifetime Index]"
+        },
+        {
+          "cell": "F39",
+          "semantic": "=[Revenues]*(1+[Revenues])*[Lifetime Index]"
+        },
+        {
+          "cell": "G39",
+          "semantic": "=[Revenues]*(1+[Revenues])*[Lifetime Index]"
+        },
+        {
+          "cell": "H39",
+          "semantic": "=[Revenues]*(1+[Revenues])*[Lifetime Index]"
+        },
+        {
+          "cell": "I39",
+          "semantic": "=[Revenues]*(1+[Revenues])*[Lifetime Index]"
+        },
+        {
+          "cell": "J39",
+          "semantic": "=[Revenues]*(1+[Revenues])*[Lifetime Index]"
+        },
+        {
+          "cell": "K39",
+          "semantic": "=[Revenues]*(1+[Revenues])*[Lifetime Index]"
+        },
+        {
+          "cell": "L39",
+          "semantic": "=[Revenues]*(1+[Revenues])*[Lifetime Index]"
+        },
+        {
+          "cell": "C40",
+          "semantic": "=[Revenues]*[Opportunity cost (if any)=]"
+        },
+        {
+          "cell": "D40",
+          "semantic": "=[Revenues]*[Opportunity cost (if any)=]"
+        },
+        {
+          "cell": "E40",
+          "semantic": "=[Revenues]*[Opportunity cost (if any)=]"
+        },
+        {
+          "cell": "F40",
+          "semantic": "=[Revenues]*[Opportunity cost (if any)=]"
+        },
+        {
+          "cell": "G40",
+          "semantic": "=[Revenues]*[Opportunity cost (if any)=]"
+        },
+        {
+          "cell": "H40",
+          "semantic": "=[Revenues]*[Opportunity cost (if any)=]"
+        },
+        {
+          "cell": "I40",
+          "semantic": "=[Revenues]*[Opportunity cost (if any)=]"
+        },
+        {
+          "cell": "J40",
+          "semantic": "=[Revenues]*[Opportunity cost (if any)=]"
+        },
+        {
+          "cell": "K40",
+          "semantic": "=[Revenues]*[Opportunity cost (if any)=]"
+        },
+        {
+          "cell": "L40",
+          "semantic": "=[Revenues]*[Opportunity cost (if any)=]"
+        },
+        {
+          "cell": "C41",
+          "semantic": "=[Lifetime of the investment]"
+        },
+        {
+          "cell": "D41",
+          "semantic": "=[- Fixed Expenses]*(1+[Fixed Expenses])*[Lifetime Index]"
+        },
+        {
+          "cell": "E41",
+          "semantic": "=[- Fixed Expenses]*(1+[Fixed Expenses])*[Lifetime Index]"
+        },
+        {
+          "cell": "F41",
+          "semantic": "=[- Fixed Expenses]*(1+[Fixed Expenses])*[Lifetime Index]"
+        },
+        {
+          "cell": "G41",
+          "semantic": "=[- Fixed Expenses]*(1+[Fixed Expenses])*[Lifetime Index]"
+        },
+        {
+          "cell": "H41",
+          "semantic": "=[- Fixed Expenses]*(1+[Fixed Expenses])*[Lifetime Index]"
+        },
+        {
+          "cell": "I41",
+          "semantic": "=[- Fixed Expenses]*(1+[Fixed Expenses])*[Lifetime Index]"
+        },
+        {
+          "cell": "J41",
+          "semantic": "=[- Fixed Expenses]*(1+[Fixed Expenses])*[Lifetime Index]"
+        },
+        {
+          "cell": "K41",
+          "semantic": "=[- Fixed Expenses]*(1+[Fixed Expenses])*[Lifetime Index]"
+        },
+        {
+          "cell": "L41",
+          "semantic": "=[- Fixed Expenses]*(1+[Fixed Expenses])*[Lifetime Index]"
+        },
+        {
+          "cell": "C42",
+          "semantic": "=[Revenues]-[-Var. Expenses]-[- Fixed Expenses]"
+        },
+        {
+          "cell": "D42",
+          "semantic": "=[Revenues]-[-Var. Expenses]-[- Fixed Expenses]"
+        },
+        {
+          "cell": "E42",
+          "semantic": "=[Revenues]-[-Var. Expenses]-[- Fixed Expenses]"
+        },
+        {
+          "cell": "F42",
+          "semantic": "=[Revenues]-[-Var. Expenses]-[- Fixed Expenses]"
+        },
+        {
+          "cell": "G42",
+          "semantic": "=[Revenues]-[-Var. Expenses]-[- Fixed Expenses]"
+        },
+        {
+          "cell": "H42",
+          "semantic": "=[Revenues]-[-Var. Expenses]-[- Fixed Expenses]"
+        },
+        {
+          "cell": "I42",
+          "semantic": "=[Revenues]-[-Var. Expenses]-[- Fixed Expenses]"
+        },
+        {
+          "cell": "J42",
+          "semantic": "=[Revenues]-[-Var. Expenses]-[- Fixed Expenses]"
+        },
+        {
+          "cell": "K42",
+          "semantic": "=[Revenues]-[-Var. Expenses]-[- Fixed Expenses]"
+        },
+        {
+          "cell": "L42",
+          "semantic": "=[Revenues]-[-Var. Expenses]-[- Fixed Expenses]"
+        },
+        {
+          "cell": "C43",
+          "semantic": "=[Depreciation]"
+        },
+        {
+          "cell": "D43",
+          "semantic": "=[Depreciation]"
+        },
+        {
+          "cell": "E43",
+          "semantic": "=[Depreciation]"
+        },
+        {
+          "cell": "F43",
+          "semantic": "=[Depreciation]"
+        },
+        {
+          "cell": "G43",
+          "semantic": "=[Depreciation]"
+        },
+        {
+          "cell": "H43",
+          "semantic": "=[Depreciation]"
+        },
+        {
+          "cell": "I43",
+          "semantic": "=[Depreciation]"
+        },
+        {
+          "cell": "J43",
+          "semantic": "=[Depreciation]"
+        },
+        {
+          "cell": "K43",
+          "semantic": "=[Depreciation]"
+        },
+        {
+          "cell": "L43",
+          "semantic": "=[Depreciation]"
+        },
+        {
+          "cell": "C44",
+          "semantic": "=[EBITDA]-[- Depreciation]"
+        },
+        {
+          "cell": "D44",
+          "semantic": "=[EBITDA]-[- Depreciation]"
+        },
+        {
+          "cell": "E44",
+          "semantic": "=[EBITDA]-[- Depreciation]"
+        },
+        {
+          "cell": "F44",
+          "semantic": "=[EBITDA]-[- Depreciation]"
+        },
+        {
+          "cell": "G44",
+          "semantic": "=[EBITDA]-[- Depreciation]"
+        },
+        {
+          "cell": "H44",
+          "semantic": "=[EBITDA]-[- Depreciation]"
+        },
+        {
+          "cell": "I44",
+          "semantic": "=[EBITDA]-[- Depreciation]"
+        },
+        {
+          "cell": "J44",
+          "semantic": "=[EBITDA]-[- Depreciation]"
+        },
+        {
+          "cell": "K44",
+          "semantic": "=[EBITDA]-[- Depreciation]"
+        },
+        {
+          "cell": "L44",
+          "semantic": "=[EBITDA]-[- Depreciation]"
+        },
+        {
+          "cell": "C45",
+          "semantic": "=[EBIT]*[Salvage Value at end of project=]"
+        },
+        {
+          "cell": "D45",
+          "semantic": "=[EBIT]*[Salvage Value at end of project=]"
+        },
+        {
+          "cell": "E45",
+          "semantic": "=[EBIT]*[Salvage Value at end of project=]"
+        },
+        {
+          "cell": "F45",
+          "semantic": "=[EBIT]*[Salvage Value at end of project=]"
+        },
+        {
+          "cell": "G45",
+          "semantic": "=[EBIT]*[Salvage Value at end of project=]"
+        },
+        {
+          "cell": "H45",
+          "semantic": "=[EBIT]*[Salvage Value at end of project=]"
+        },
+        {
+          "cell": "I45",
+          "semantic": "=[EBIT]*[Salvage Value at end of project=]"
+        },
+        {
+          "cell": "J45",
+          "semantic": "=[EBIT]*[Salvage Value at end of project=]"
+        },
+        {
+          "cell": "K45",
+          "semantic": "=[EBIT]*[Salvage Value at end of project=]"
+        },
+        {
+          "cell": "L45",
+          "semantic": "=[EBIT]*[Salvage Value at end of project=]"
+        },
+        {
+          "cell": "C46",
+          "semantic": "=[EBIT]-[-Tax]"
+        },
+        {
+          "cell": "D46",
+          "semantic": "=[EBIT]-[-Tax]"
+        },
+        {
+          "cell": "E46",
+          "semantic": "=[EBIT]-[-Tax]"
+        },
+        {
+          "cell": "F46",
+          "semantic": "=[EBIT]-[-Tax]"
+        },
+        {
+          "cell": "G46",
+          "semantic": "=[EBIT]-[-Tax]"
+        },
+        {
+          "cell": "H46",
+          "semantic": "=[EBIT]-[-Tax]"
+        },
+        {
+          "cell": "I46",
+          "semantic": "=[EBIT]-[-Tax]"
+        },
+        {
+          "cell": "J46",
+          "semantic": "=[EBIT]-[-Tax]"
+        },
+        {
+          "cell": "K46",
+          "semantic": "=[EBIT]-[-Tax]"
+        },
+        {
+          "cell": "L46",
+          "semantic": "=[EBIT]-[-Tax]"
+        },
+        {
+          "cell": "C47",
+          "semantic": "=[- Depreciation]"
+        },
+        {
+          "cell": "D47",
+          "semantic": "=[- Depreciation]"
+        },
+        {
+          "cell": "E47",
+          "semantic": "=[- Depreciation]"
+        },
+        {
+          "cell": "F47",
+          "semantic": "=[- Depreciation]"
+        },
+        {
+          "cell": "G47",
+          "semantic": "=[- Depreciation]"
+        },
+        {
+          "cell": "H47",
+          "semantic": "=[- Depreciation]"
+        },
+        {
+          "cell": "I47",
+          "semantic": "=[- Depreciation]"
+        },
+        {
+          "cell": "J47",
+          "semantic": "=[- Depreciation]"
+        },
+        {
+          "cell": "K47",
+          "semantic": "=[- Depreciation]"
+        },
+        {
+          "cell": "L47",
+          "semantic": "=[- Depreciation]"
+        },
+        {
+          "cell": "C48",
+          "semantic": "=([Working Capital as % of Rev=]*[Revenues]-[+ Working Cap])*[Lifetime Index]"
+        },
+        {
+          "cell": "D48",
+          "semantic": "=([Working Capital as % of Rev=]*[Revenues]-[+ Working Cap])*[Lifetime Index]"
+        },
+        {
+          "cell": "E48",
+          "semantic": "=([Working Capital as % of Rev=]*[Revenues]-[+ Working Cap]-SUM([- ∂ Work. Cap],[- ∂ Work. Cap]))*[Lifetime Index]"
+        },
+        {
+          "cell": "F48",
+          "semantic": "=([Working Capital as % of Rev=]*[Revenues]-[+ Working Cap]-SUM([- ∂ Work. Cap]:[- ∂ Work. Cap]))*[Lifetime Index]"
+        },
+        {
+          "cell": "G48",
+          "semantic": "=([Working Capital as % of Rev=]*[Revenues]-[+ Working Cap]-SUM([- ∂ Work. Cap]:[- ∂ Work. Cap]))*[Lifetime Index]"
+        },
+        {
+          "cell": "H48",
+          "semantic": "=([Working Capital as % of Rev=]*[Revenues]-[+ Working Cap]-SUM([- ∂ Work. Cap]:[- ∂ Work. Cap]))*[Lifetime Index]"
+        },
+        {
+          "cell": "I48",
+          "semantic": "=([Working Capital as % of Rev=]*[Revenues]-[+ Working Cap]-SUM([- ∂ Work. Cap]:[- ∂ Work. Cap]))*[Lifetime Index]"
+        },
+        {
+          "cell": "J48",
+          "semantic": "=([Working Capital as % of Rev=]*[Revenues]-[+ Working Cap]-SUM([- ∂ Work. Cap]:[- ∂ Work. Cap]))*[Lifetime Index]"
+        },
+        {
+          "cell": "K48",
+          "semantic": "=([Working Capital as % of Rev=]*[Revenues]-[+ Working Cap]-SUM([- ∂ Work. Cap]:[- ∂ Work. Cap]))*[Lifetime Index]"
+        },
+        {
+          "cell": "L48",
+          "semantic": "=([Working Capital as % of Rev=]*[Revenues]-[+ Working Cap]-SUM([- ∂ Work. Cap]:[- ∂ Work. Cap]))*[Lifetime Index]"
+        },
+        {
+          "cell": "B49",
+          "semantic": "=0-[Initial Investment]"
+        },
+        {
+          "cell": "C49",
+          "semantic": "=[EBIT(1-t)]+[+ Depreciation]-[- ∂ Work. Cap]"
+        },
+        {
+          "cell": "D49",
+          "semantic": "=[EBIT(1-t)]+[+ Depreciation]-[- ∂ Work. Cap]"
+        },
+        {
+          "cell": "E49",
+          "semantic": "=[EBIT(1-t)]+[+ Depreciation]-[- ∂ Work. Cap]"
+        },
+        {
+          "cell": "F49",
+          "semantic": "=[EBIT(1-t)]+[+ Depreciation]-[- ∂ Work. Cap]"
+        },
+        {
+          "cell": "G49",
+          "semantic": "=[EBIT(1-t)]+[+ Depreciation]-[- ∂ Work. Cap]"
+        },
+        {
+          "cell": "H49",
+          "semantic": "=[EBIT(1-t)]+[+ Depreciation]-[- ∂ Work. Cap]"
+        },
+        {
+          "cell": "I49",
+          "semantic": "=[EBIT(1-t)]+[+ Depreciation]-[- ∂ Work. Cap]"
+        },
+        {
+          "cell": "J49",
+          "semantic": "=[EBIT(1-t)]+[+ Depreciation]-[- ∂ Work. Cap]"
+        },
+        {
+          "cell": "K49",
+          "semantic": "=[EBIT(1-t)]+[+ Depreciation]-[- ∂ Work. Cap]"
+        },
+        {
+          "cell": "L49",
+          "semantic": "=[EBIT(1-t)]+[+ Depreciation]-[- ∂ Work. Cap]"
+        },
+        {
+          "cell": "C50",
+          "semantic": "=[Lifetime Index]*(1+K11)^C23"
+        },
+        {
+          "cell": "D50",
+          "semantic": "=[Lifetime Index]*(1+K11)^D23"
+        },
+        {
+          "cell": "E50",
+          "semantic": "=[Lifetime Index]*(1+K11)^E23"
+        },
+        {
+          "cell": "F50",
+          "semantic": "=[Lifetime Index]*(1+K11)^F23"
+        },
+        {
+          "cell": "G50",
+          "semantic": "=[Lifetime Index]*(1+K11)^G23"
+        },
+        {
+          "cell": "H50",
+          "semantic": "=[Lifetime Index]*(1+K11)^H23"
+        },
+        {
+          "cell": "I50",
+          "semantic": "=[Lifetime Index]*(1+K11)^I23"
+        },
+        {
+          "cell": "J50",
+          "semantic": "=[Lifetime Index]*(1+K11)^J23"
+        },
+        {
+          "cell": "K50",
+          "semantic": "=[Lifetime Index]*(1+K11)^K23"
+        },
+        {
+          "cell": "L50",
+          "semantic": "=[Lifetime Index]*(1+K11)^L23"
+        },
+        {
+          "cell": "B51",
+          "semantic": "=0-[Initial Investment]"
+        },
+        {
+          "cell": "C51",
+          "semantic": "=([NATCF]+[Equipment]+[Working Capital])/(1+K11)^C23"
+        },
+        {
+          "cell": "D51",
+          "semantic": "=([NATCF]+[Equipment]+[Working Capital])/(1+K11)^D23"
+        },
+        {
+          "cell": "E51",
+          "semantic": "=([NATCF]+[Equipment]+[Working Capital])/(1+K11)^E23"
+        },
+        {
+          "cell": "F51",
+          "semantic": "=([NATCF]+[Equipment]+[Working Capital])/(1+K11)^F23"
+        },
+        {
+          "cell": "G51",
+          "semantic": "=([NATCF]+[Equipment]+[Working Capital])/(1+K11)^G23"
+        },
+        {
+          "cell": "H51",
+          "semantic": "=([NATCF]+[Equipment]+[Working Capital])/(1+K11)^H23"
+        },
+        {
+          "cell": "I51",
+          "semantic": "=([NATCF]+[Equipment]+[Working Capital])/(1+K11)^I23"
+        },
+        {
+          "cell": "J51",
+          "semantic": "=([NATCF]+[Equipment]+[Working Capital])/(1+K11)^J23"
+        },
+        {
+          "cell": "K51",
+          "semantic": "=([NATCF]+[Equipment]+[Working Capital])/(1+K11)^K23"
+        },
+        {
+          "cell": "L51",
+          "semantic": "=([NATCF]+[Equipment]+[Working Capital])/(1+K11)^L23"
+        },
+        {
+          "cell": "C54",
+          "semantic": "=SUM([Discounted CF]:[Discounted CF])"
+        },
+        {
+          "cell": "C55",
+          "semantic": "=IRR([NATCF]:[NATCF],K11)"
+        },
+        {
+          "cell": "C56",
+          "semantic": "=SUM([EBIT(1-t)]:[EBIT(1-t)])/SUM([BV(ending)]:[BV(ending)])"
+        },
+        {
+          "cell": "C60",
+          "semantic": "=[Initial Investment=]"
+        },
+        {
+          "cell": "D60",
+          "semantic": "=([Book Value (beginning)]-[Depreciation])*[Lifetime Index]"
+        },
+        {
+          "cell": "E60",
+          "semantic": "=([Book Value (beginning)]-[Depreciation])*[Lifetime Index]"
+        },
+        {
+          "cell": "F60",
+          "semantic": "=([Book Value (beginning)]-[Depreciation])*[Lifetime Index]"
+        },
+        {
+          "cell": "G60",
+          "semantic": "=([Book Value (beginning)]-[Depreciation])*[Lifetime Index]"
+        },
+        {
+          "cell": "H60",
+          "semantic": "=([Book Value (beginning)]-[Depreciation])*[Lifetime Index]"
+        },
+        {
+          "cell": "I60",
+          "semantic": "=([Book Value (beginning)]-[Depreciation])*[Lifetime Index]"
+        },
+        {
+          "cell": "J60",
+          "semantic": "=([Book Value (beginning)]-[Depreciation])*[Lifetime Index]"
+        },
+        {
+          "cell": "K60",
+          "semantic": "=([Book Value (beginning)]-[Depreciation])*[Lifetime Index]"
+        },
+        {
+          "cell": "L60",
+          "semantic": "=([Book Value (beginning)]-[Depreciation])*[Lifetime Index]"
+        },
+        {
+          "cell": "C61",
+          "semantic": "=IF([Deprec. method(1:St.line;2:DDB)=]=1,(([Initial Investment=]-[Salvage Value at end of project=])/[Lifetime of the investment])*[Lifetime Index],(IF([Salvage Value at end of project=]<[Initial Investment=]*(1-2/[Lifetime of the investment])^(C23),[Initial Investment=]*(1-2/[Lifetime of the investment])^(C23-1)*(2/[Lifetime of the investment])*[Lifetime Index],(IF(0<([Initial Investment=]*(1-2/[Lifetime of the investment])^(C23-1))-[Salvage Value at end of project=],0,[Initial Investment=]*[Lifetime Index]*(1-2/[Lifetime of the investment])^(C23-1)-[Salvage Value at end of project=])))))"
+        },
+        {
+          "cell": "D61",
+          "semantic": "=IF([Deprec. method(1:St.line;2:DDB)=]=1,(([Initial Investment=]-[Salvage Value at end of project=])/[Lifetime of the investment])*[Lifetime Index],(IF([Salvage Value at end of project=]<[Initial Investment=]*(1-2/[Lifetime of the investment])^(D23),[Initial Investment=]*(1-2/[Lifetime of the investment])^(D23-1)*(2/[Lifetime of the investment])*[Lifetime Index],(IF(0<([Initial Investment=]*(1-2/[Lifetime of the investment])^(D23-1))-[Salvage Value at end of project=],0,[Initial Investment=]*[Lifetime Index]*(1-2/[Lifetime of the investment])^(D23-1)-[Salvage Value at end of project=])))))"
+        },
+        {
+          "cell": "E61",
+          "semantic": "=IF([Deprec. method(1:St.line;2:DDB)=]=1,(([Initial Investment=]-[Salvage Value at end of project=])/[Lifetime of the investment])*[Lifetime Index],(IF([Salvage Value at end of project=]<[Initial Investment=]*(1-2/[Lifetime of the investment])^(E23),[Initial Investment=]*(1-2/[Lifetime of the investment])^(E23-1)*(2/[Lifetime of the investment])*[Lifetime Index],(IF(0<([Initial Investment=]*(1-2/[Lifetime of the investment])^(E23-1))-[Salvage Value at end of project=],0,[Initial Investment=]*[Lifetime Index]*(1-2/[Lifetime of the investment])^(E23-1)-[Salvage Value at end of project=])))))"
+        },
+        {
+          "cell": "F61",
+          "semantic": "=IF([Deprec. method(1:St.line;2:DDB)=]=1,(([Initial Investment=]-[Salvage Value at end of project=])/[Lifetime of the investment])*[Lifetime Index],(IF([Salvage Value at end of project=]<[Initial Investment=]*(1-2/[Lifetime of the investment])^(F23),[Initial Investment=]*(1-2/[Lifetime of the investment])^(F23-1)*(2/[Lifetime of the investment])*[Lifetime Index],(IF(0>([Initial Investment=]*(1-2/[Lifetime of the investment])^(F23-1))-[Salvage Value at end of project=],0,[Initial Investment=]*[Lifetime Index]*(1-2/[Lifetime of the investment])^(F23-1)-[Salvage Value at end of project=])))))"
+        },
+        {
+          "cell": "G61",
+          "semantic": "=IF([Deprec. method(1:St.line;2:DDB)=]=1,(([Initial Investment=]-[Salvage Value at end of project=])/[Lifetime of the investment])*[Lifetime Index],(IF([Salvage Value at end of project=]<[Initial Investment=]*(1-2/[Lifetime of the investment])^(G23),[Initial Investment=]*(1-2/[Lifetime of the investment])^(G23-1)*(2/[Lifetime of the investment])*[Lifetime Index],(IF(0>([Initial Investment=]*(1-2/[Lifetime of the investment])^(G23-1))-[Salvage Value at end of project=],0,[Initial Investment=]*[Lifetime Index]*(1-2/[Lifetime of the investment])^(G23-1)-[Salvage Value at end of project=])))))"
+        },
+        {
+          "cell": "H61",
+          "semantic": "=IF([Deprec. method(1:St.line;2:DDB)=]=1,(([Initial Investment=]-[Salvage Value at end of project=])/[Lifetime of the investment])*[Lifetime Index],(IF([Salvage Value at end of project=]<[Initial Investment=]*(1-2/[Lifetime of the investment])^(H23),[Initial Investment=]*(1-2/[Lifetime of the investment])^(H23-1)*(2/[Lifetime of the investment])*[Lifetime Index],(IF(0>([Initial Investment=]*(1-2/[Lifetime of the investment])^(H23-1))-[Salvage Value at end of project=],0,[Initial Investment=]*[Lifetime Index]*(1-2/[Lifetime of the investment])^(H23-1)-[Salvage Value at end of project=])))))"
+        },
+        {
+          "cell": "I61",
+          "semantic": "=IF([Deprec. method(1:St.line;2:DDB)=]=1,(([Initial Investment=]-[Salvage Value at end of project=])/[Lifetime of the investment])*[Lifetime Index],(IF([Salvage Value at end of project=]<[Initial Investment=]*(1-2/[Lifetime of the investment])^(I23),[Initial Investment=]*(1-2/[Lifetime of the investment])^(I23-1)*(2/[Lifetime of the investment])*[Lifetime Index],(IF(0>([Initial Investment=]*(1-2/[Lifetime of the investment])^(I23-1))-[Salvage Value at end of project=],0,[Initial Investment=]*[Lifetime Index]*(1-2/[Lifetime of the investment])^(I23-1)-[Salvage Value at end of project=])))))"
+        },
+        {
+          "cell": "J61",
+          "semantic": "=IF([Deprec. method(1:St.line;2:DDB)=]=1,(([Initial Investment=]-[Salvage Value at end of project=])/[Lifetime of the investment])*[Lifetime Index],(IF([Salvage Value at end of project=]<[Initial Investment=]*(1-2/[Lifetime of the investment])^(J23),[Initial Investment=]*(1-2/[Lifetime of the investment])^(J23-1)*(2/[Lifetime of the investment])*[Lifetime Index],(IF(0>([Initial Investment=]*(1-2/[Lifetime of the investment])^(J23-1))-[Salvage Value at end of project=],0,[Initial Investment=]*[Lifetime Index]*(1-2/[Lifetime of the investment])^(J23-1)-[Salvage Value at end of project=])))))"
+        },
+        {
+          "cell": "K61",
+          "semantic": "=IF([Deprec. method(1:St.line;2:DDB)=]=1,(([Initial Investment=]-[Salvage Value at end of project=])/[Lifetime of the investment])*[Lifetime Index],(IF([Salvage Value at end of project=]<[Initial Investment=]*(1-2/[Lifetime of the investment])^(K23),[Initial Investment=]*(1-2/[Lifetime of the investment])^(K23-1)*(2/[Lifetime of the investment])*[Lifetime Index],(IF(0>([Initial Investment=]*(1-2/[Lifetime of the investment])^(K23-1))-[Salvage Value at end of project=],0,[Initial Investment=]*[Lifetime Index]*(1-2/[Lifetime of the investment])^(K23-1)-[Salvage Value at end of project=])))))"
+        },
+        {
+          "cell": "L61",
+          "semantic": "=IF([Deprec. method(1:St.line;2:DDB)=]=1,(([Initial Investment=]-[Salvage Value at end of project=])/[Lifetime of the investment])*[Lifetime Index],(IF([Salvage Value at end of project=]<[Initial Investment=]*(1-2/[Lifetime of the investment])^(L23),[Initial Investment=]*(1-2/[Lifetime of the investment])^(L23-1)*(2/[Lifetime of the investment])*[Lifetime Index],(IF(0>([Initial Investment=]*(1-2/[Lifetime of the investment])^(L23-1))-[Salvage Value at end of project=],0,[Initial Investment=]*[Lifetime Index]*(1-2/[Lifetime of the investment])^(L23-1)-[Salvage Value at end of project=])))))"
+        },
+        {
+          "cell": "B62",
+          "semantic": "=[Initial Investment=]"
+        },
+        {
+          "cell": "C62",
+          "semantic": "=[Book Value (beginning)]-[Depreciation]"
+        },
+        {
+          "cell": "D62",
+          "semantic": "=[Book Value (beginning)]-[Depreciation]"
+        },
+        {
+          "cell": "E62",
+          "semantic": "=[Book Value (beginning)]-[Depreciation]"
+        },
+        {
+          "cell": "F62",
+          "semantic": "=[Book Value (beginning)]-[Depreciation]"
+        },
+        {
+          "cell": "G62",
+          "semantic": "=[Book Value (beginning)]-[Depreciation]"
+        },
+        {
+          "cell": "H62",
+          "semantic": "=[Book Value (beginning)]-[Depreciation]"
+        },
+        {
+          "cell": "I62",
+          "semantic": "=[Book Value (beginning)]-[Depreciation]"
+        },
+        {
+          "cell": "J62",
+          "semantic": "=[Book Value (beginning)]-[Depreciation]"
+        },
+        {
+          "cell": "K62",
+          "semantic": "=[Book Value (beginning)]-[Depreciation]"
+        },
+        {
+          "cell": "L62",
+          "semantic": "=[Book Value (beginning)]-[Depreciation]"
+        }
+      ],
+      "formula_count": 214,
+      "semantic_count": 213
+    }
+  ],
+  "total_formulas": 214,
+  "total_semantic": 213
+}

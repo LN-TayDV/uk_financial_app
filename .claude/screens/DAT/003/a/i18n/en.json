@@ -1,0 +1,22 @@
+{
+  "screenId": "DAT003A",
+  "screenName": "DAT-003",
+  "DAT003A_1": "Bank Data",
+  "DAT003A_10": "Error occurred",
+  "DAT003A_11": "Balance",
+  "DAT003A_12": "Transaction Count",
+  "DAT003A_13": "Unmatched",
+  "DAT003A_14": "Transaction List",
+  "DAT003A_15": "Date",
+  "DAT003A_16": "Transaction ID",
+  "DAT003A_17": "Description",
+  "DAT003A_18": "Account Balance",
+  "DAT003A_2": "Movement",
+  "DAT003A_3": "Status",
+  "DAT003A_4": "Source",
+  "DAT003A_5": "Matched",
+  "DAT003A_6": "Sync Bank",
+  "DAT003A_7": "Reconcile",
+  "DAT003A_8": "Download Statement",
+  "DAT003A_9": "No transactions."
+}

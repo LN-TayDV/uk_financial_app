@@ -1,0 +1,140 @@
+/**
+ * Grid / Table チェックボックス列 — 行セレクター・tree-checkbox 中央揃え
+ */
+@use '../theme/hr-tokens' as t;
+@use '../theme/hr-mixins' as hr-mixins;
+
+@function _grid-rowselector-important($important: false) {
+    @if $important {
+        @return !important;
+    }
+    @return null;
+}
+
+@mixin _grid-rowselector-checkbox-in-cell($important: false) {
+    $i: _grid-rowselector-important($important);
+
+    .ui-igcheckbox-normal {
+        position: relative $i;
+        left: auto $i;
+        top: auto $i;
+        transform: none $i;
+        display: inline-block $i;
+        width: 20px;
+        height: 20px;
+        margin: 0 $i;
+        margin-left: 0 $i;
+        margin-right: 0 $i;
+        float: none $i;
+        vertical-align: middle $i;
+        box-sizing: border-box;
+        cursor: pointer;
+        outline: none;
+        border: 1px solid t.$hr-checkbox-border;
+        background-color: t.$hr-checkbox-off;
+
+        .ui-icon {
+            display: none $i;
+        }
+
+        &::after {
+            content: '';
+            position: absolute;
+            box-sizing: border-box;
+            width: 11px;
+            height: 6px;
+            transform: rotate(-59deg);
+            border: 2px solid #fff;
+            border-top: none;
+            border-right: none;
+            top: 4px;
+            left: 3px;
+            opacity: 0;
+        }
+
+        &[data-chk='on'] {
+            @include hr-mixins.hr-grid-checkbox-on;
+            border-color: var(--hr-checkbox-checked, #{t.$hr-checkbox-checked}) $i;
+
+            &::after {
+                opacity: 1;
+            }
+        }
+    }
+}
+
+@mixin grid-rowselector-column($host: '.nts-gridlist.ui-iggrid', $important: false) {
+    $i: _grid-rowselector-important($important);
+
+    #{$host} table {
+        col[data-role='rs'],
+        th.ui-iggrid-rowselector-header,
+        td.ui-iggrid-rowselector-class {
+            width: 40px $i;
+            max-width: 40px;
+            min-width: 40px;
+            padding: 0 $i;
+            text-align: center $i;
+            vertical-align: middle $i;
+            box-sizing: border-box;
+        }
+
+        th.ui-iggrid-rowselector-header,
+        td.ui-iggrid-rowselector-class {
+            overflow: visible;
+
+            @include _grid-rowselector-checkbox-in-cell($important);
+        }
+    }
+}
+
+/* 全 igGrid / Table — 行セレクター checkbox 中央（L3 で !important） */
+@mixin grid-checkbox-column-global($important: false) {
+    $i: _grid-rowselector-important($important);
+
+    .ui-iggrid table th.ui-iggrid-rowselector-header,
+    .ui-iggrid table td.ui-iggrid-rowselector-class,
+    .nts-gridlist.ui-iggrid table th.ui-iggrid-rowselector-header,
+    .nts-gridlist.ui-iggrid table td.ui-iggrid-rowselector-class,
+    .ntsSwapList .ui-iggrid table th.ui-iggrid-rowselector-header,
+    .ntsSwapList .ui-iggrid table td.ui-iggrid-rowselector-class,
+    .ntsSwapList .ntsSwapGridArea > .ui-iggrid.nts-gridlist table th.ui-iggrid-rowselector-header,
+    .ntsSwapList .ntsSwapGridArea > .ui-iggrid.nts-gridlist table td.ui-iggrid-rowselector-class,
+    table.fixed-table th.ui-iggrid-rowselector-header,
+    table.fixed-table td.ui-iggrid-rowselector-class {
+        padding-left: 0 $i;
+        padding-right: 0 $i;
+        text-align: center $i;
+        vertical-align: middle $i;
+        overflow: visible;
+    }
+
+    .ui-iggrid table th.ui-iggrid-rowselector-header .ui-igcheckbox-normal,
+    .ui-iggrid table td.ui-iggrid-rowselector-class .ui-igcheckbox-normal,
+    .nts-gridlist.ui-iggrid table th .ui-igcheckbox-normal,
+    .nts-gridlist.ui-iggrid table td .ui-igcheckbox-normal,
+    .ntsSwapList .ui-iggrid table th.ui-iggrid-rowselector-header .ui-igcheckbox-normal,
+    .ntsSwapList .ui-iggrid table td.ui-iggrid-rowselector-class .ui-igcheckbox-normal,
+    .ntsSwapList .ntsSwapGridArea > .ui-iggrid.nts-gridlist table th.ui-iggrid-rowselector-header .ui-igcheckbox-normal,
+    .ntsSwapList .ntsSwapGridArea > .ui-iggrid.nts-gridlist table td.ui-iggrid-rowselector-class .ui-igcheckbox-normal {
+        position: relative $i;
+        left: auto $i;
+        top: auto $i;
+        transform: none $i;
+        display: inline-block $i;
+        margin: 0 $i;
+        margin-left: 0 $i;
+        margin-right: 0 $i;
+        float: none $i;
+        vertical-align: middle $i;
+    }
+
+    /* TreeGrid checkbox 列 */
+    .ui-iggrid table thead th.tree-checkbox-col,
+    .ui-iggrid table tbody td.tree-checkbox-col {
+        padding-left: 0 $i;
+        padding-right: 0 $i;
+        text-align: center $i;
+        vertical-align: middle $i;
+    }
+}

@@ -1,0 +1,20 @@
+/**
+ * nts-tab-rounded — chỉ layout L1 (màu ở L2/L3 hr-theme)
+ */
+@use '../theme/hr-tokens' as hr;
+
+.nts-tab-rounded .tab-list {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 4px;
+}
+
+.nts-tab-rounded .tab-list li {
+    padding: 6px 14px;
+    border-radius: var(--uk-app-radius-lg, hr.$hr-radius-lg) var(--uk-app-radius-lg, hr.$hr-radius-lg) 0 0;
+    cursor: pointer;
+    font-size: 12px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}

@@ -1,0 +1,67 @@
+/* SET001-B — chỉ giữ layout riêng; form dùng .uk-app-form-row chuẩn. */
+.set001b-a-page {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.set001b-a-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.set001b-state {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+}
+
+.set001b-state__text {
+    margin: 0;
+    font-size: 13px;
+    opacity: 0.75;
+}
+
+.set001b-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.set001b-section__title {
+    margin: 0;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--uk-app-border, #c8ced6);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.set001b-readonly {
+    font-size: 13px;
+    opacity: 0.85;
+}
+
+.set001b-field-error {
+    margin: 0;
+    font-size: 12px;
+    color: #b00020;
+}
+
+.set001b-avatar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.set001b-avatar__img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}

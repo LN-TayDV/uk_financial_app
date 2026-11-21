@@ -1,0 +1,1257 @@
+{
+  "file": "optst.xls",
+  "type": "xls",
+  "sheets": [
+    {
+      "name": "NewShTermOptions",
+      "max_row": 93,
+      "max_col": 8,
+      "cells": [
+        {
+          "addr": "A1",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "VALUING A SHORT TERM OPTION - WITH DIVIDEND ADJUSTMENT"
+        },
+        {
+          "addr": "B1",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C1",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D1",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E1",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F1",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G1",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "H1",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A3",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "This program calculates the value of a short term option (< 1 year)"
+        },
+        {
+          "addr": "B3",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C3",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D3",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E3",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F3",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G3",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "H3",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A4",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "adjusting for dividends by subtracting the present value of expected"
+        },
+        {
+          "addr": "B4",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C4",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D4",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E4",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F4",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G4",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "H4",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A5",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "dividend from the current value of the asset."
+        },
+        {
+          "addr": "B5",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C5",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D5",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E5",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F5",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G5",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "H5",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B7",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Assumptions"
+        },
+        {
+          "addr": "B8",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "1. All the assumptions underlying the Black-Scholes model apply"
+        },
+        {
+          "addr": "B9",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "2.The amount of the dividend and the ex-dividend date are known."
+        },
+        {
+          "addr": "B11",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "The user has to input the following variables"
+        },
+        {
+          "addr": "B12",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "1. Current market value of the underlying asset"
+        },
+        {
+          "addr": "B13",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "2. Variance in the ln(value) of the underlying asset"
+        },
+        {
+          "addr": "B14",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "3. Strike price of the option"
+        },
+        {
+          "addr": "B15",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "4. Riskless interest rate that corresponds to the life of the option"
+        },
+        {
+          "addr": "B16",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "5. Time to expiration on the option"
+        },
+        {
+          "addr": "B17",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "6. Expected dividends and date of ex-dividend payments."
+        },
+        {
+          "addr": "B18",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Inputs relating to the underlying asset"
+        },
+        {
+          "addr": "B19",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Enter the current market value of the underlying asset"
+        },
+        {
+          "addr": "G19",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 112.5
+        },
+        {
+          "addr": "H19",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "(in currency)"
+        },
+        {
+          "addr": "B20",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B21",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Enter the standard deviation in ln(market value) of the underlying asset"
+        },
+        {
+          "addr": "G21",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.3
+        },
+        {
+          "addr": "H21",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "(in %)"
+        },
+        {
+          "addr": "B22",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B23",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Are any dividends expected during the option's lifetime?"
+        },
+        {
+          "addr": "G23",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Yes"
+        },
+        {
+          "addr": "H23",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "(Yes or No)"
+        },
+        {
+          "addr": "B24",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "If yes, enter the number of dividends expected"
+        },
+        {
+          "addr": "G24",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 1.0
+        },
+        {
+          "addr": "H24",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "(in #)"
+        },
+        {
+          "addr": "B25",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G25",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "(Maximum=4)"
+        },
+        {
+          "addr": "H25",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B26",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Enter the expected value and time till each dividend payments"
+        },
+        {
+          "addr": "B27",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Dividend #"
+        },
+        {
+          "addr": "C27",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Expected $"
+        },
+        {
+          "addr": "D27",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Time until"
+        },
+        {
+          "addr": "B28",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C28",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "DPS"
+        },
+        {
+          "addr": "D28",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "payment (in days)"
+        },
+        {
+          "addr": "B29",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 1.0
+        },
+        {
+          "addr": "C29",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 1.1
+        },
+        {
+          "addr": "D29",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 45.0
+        },
+        {
+          "addr": "B30",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.0
+        },
+        {
+          "addr": "C30",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D30",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B31",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.0
+        },
+        {
+          "addr": "C31",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D31",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B32",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.0
+        },
+        {
+          "addr": "C32",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D32",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B33",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B34",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Inputs on the option"
+        },
+        {
+          "addr": "B35",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Enter the strike price of the option"
+        },
+        {
+          "addr": "F35",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 110.0
+        },
+        {
+          "addr": "G35",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "(in currency)"
+        },
+        {
+          "addr": "B36",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B37",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Enter the time to expiration on the option (in days)"
+        },
+        {
+          "addr": "F37",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 52.0
+        },
+        {
+          "addr": "G37",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "(in days)"
+        },
+        {
+          "addr": "B38",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B39",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "General Inputs"
+        },
+        {
+          "addr": "B40",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Enter the annualized riskless rate corresponding to option lifetime"
+        },
+        {
+          "addr": "G40",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.08
+        },
+        {
+          "addr": "H40",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "(in %)"
+        },
+        {
+          "addr": "A41",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "VALUING A LISTED OPTION"
+        },
+        {
+          "addr": "A42",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Stock Price="
+        },
+        {
+          "addr": "B42",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D42",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 112.5
+        },
+        {
+          "addr": "F42",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Interest rate="
+        },
+        {
+          "addr": "H42",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.07688365361336424
+        },
+        {
+          "addr": "A43",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Strike Price="
+        },
+        {
+          "addr": "B43",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D43",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 110.0
+        },
+        {
+          "addr": "F43",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Variance="
+        },
+        {
+          "addr": "H43",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.09
+        },
+        {
+          "addr": "A44",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Expiration (as fraction of yr) ="
+        },
+        {
+          "addr": "B44",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D44",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.14246575342465753
+        },
+        {
+          "addr": "F44",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "PV of Expected Dividend="
+        },
+        {
+          "addr": "H44",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 1.0896121772784368
+        },
+        {
+          "addr": "G45",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A47",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B47",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "d1 ="
+        },
+        {
+          "addr": "C47",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.2658607524856055
+        },
+        {
+          "addr": "D47",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E47",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A48",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B48",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "N(d1) ="
+        },
+        {
+          "addr": "C48",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.6048267737256611
+        },
+        {
+          "addr": "D48",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "      This is the option delta"
+        },
+        {
+          "addr": "B50",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "d2 ="
+        },
+        {
+          "addr": "C50",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.1526268449833949
+        },
+        {
+          "addr": "D50",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E50",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B51",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "N(d2)="
+        },
+        {
+          "addr": "C51",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.5606537231047691
+        },
+        {
+          "addr": "A53",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Value of the call = "
+        },
+        {
+          "addr": "D53",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 6.390817891680754
+        },
+        {
+          "addr": "A54",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Value of the put= Call - Stock Price + K e (-rt) ="
+        },
+        {
+          "addr": "F54",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 3.7707051791554136
+        },
+        {
+          "addr": "A55",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B55",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A56",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B56",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A57",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B57",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A58",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B58",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A59",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B59",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A60",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B60",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A61",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B61",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A62",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B62",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A63",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B63",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A64",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B64",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A65",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B65",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A66",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B66",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A67",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B67",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A68",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B68",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A69",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B69",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A70",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B70",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A71",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B71",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A72",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B72",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A73",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B73",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A74",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B74",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A75",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B75",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A76",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B76",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A77",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B77",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A78",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B78",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A79",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B79",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A80",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B80",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A81",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B81",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A82",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B82",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A83",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B83",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A84",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B84",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A85",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B85",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A86",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B86",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A87",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B87",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A88",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B88",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A89",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B89",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A90",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B90",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A91",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B91",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A92",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B92",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A93",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B93",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "note": "xlrd does not preserve formulas in .xls files. Only values extracted. For formulas, convert .xls to .xlsx.",
+  "formula_note": "To get formulas, open .xls in Excel and Save As .xlsx, or use xlcalc/xlwindll."
+}

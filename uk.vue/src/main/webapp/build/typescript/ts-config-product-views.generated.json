@@ -1,0 +1,269 @@
+{
+  "$comment": "@generated uk-build â€” npm run uk -- sync. Product WAR: view/ only.",
+  "extends": "./ts-config.base.json",
+  "compilerOptions": {
+    "baseUrl": "../..",
+    "types": [
+      "vite/client"
+    ],
+    "paths": {
+      "@/*": [
+        "vue-ui/src/*"
+      ],
+      "@common/screen": [
+        "runtime/index.ts"
+      ],
+      "@common/screen/*": [
+        "runtime/*"
+      ],
+      "nts.uk.vue.web": [
+        "vue-ui/src/index.ts"
+      ],
+      "vue": [
+        "node_modules/vue"
+      ],
+      "vue/*": [
+        "node_modules/vue/*"
+      ],
+      "dayjs": [
+        "node_modules/dayjs"
+      ],
+      "dayjs/*": [
+        "node_modules/dayjs/*"
+      ],
+      "katex": [
+        "node_modules/katex/dist/katex.mjs"
+      ],
+      "katex/*": [
+        "node_modules/katex/*"
+      ],
+      "vite": [
+        "node_modules/vite"
+      ],
+      "@vitejs/plugin-vue": [
+        "node_modules/@vitejs/plugin-vue"
+      ],
+      "@view/acc/001/a/*": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/acc/001/a/*"
+      ],
+      "@view/acc/001/a": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/acc/001/a"
+      ],
+      "@view/acc/002/a/*": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/acc/002/a/*"
+      ],
+      "@view/acc/002/a": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/acc/002/a"
+      ],
+      "@view/acc/002/b/*": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/acc/002/b/*"
+      ],
+      "@view/acc/002/b": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/acc/002/b"
+      ],
+      "@view/acc/002/c/*": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/acc/002/c/*"
+      ],
+      "@view/acc/002/c": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/acc/002/c"
+      ],
+      "@view/acc/003/a/*": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/acc/003/a/*"
+      ],
+      "@view/acc/003/a": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/acc/003/a"
+      ],
+      "@view/dat/001/a/*": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/dat/001/a/*"
+      ],
+      "@view/dat/001/a": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/dat/001/a"
+      ],
+      "@view/dat/002/a/*": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/dat/002/a/*"
+      ],
+      "@view/dat/002/a": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/dat/002/a"
+      ],
+      "@view/dat/003/a/*": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/dat/003/a/*"
+      ],
+      "@view/dat/003/a": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/dat/003/a"
+      ],
+      "@view/dat/004/a/*": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/dat/004/a/*"
+      ],
+      "@view/dat/004/a": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/dat/004/a"
+      ],
+      "@view/dat/005/a/*": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/dat/005/a/*"
+      ],
+      "@view/dat/005/a": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/dat/005/a"
+      ],
+      "@view/dat/006/a/*": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/dat/006/a/*"
+      ],
+      "@view/dat/006/a": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/dat/006/a"
+      ],
+      "@view/dat/007/a/*": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/dat/007/a/*"
+      ],
+      "@view/dat/007/a": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/dat/007/a"
+      ],
+      "@view/dat/101/a/*": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/dat/101/a/*"
+      ],
+      "@view/dat/101/a": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/dat/101/a"
+      ],
+      "@view/dat/102/a/*": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/dat/102/a/*"
+      ],
+      "@view/dat/102/a": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/dat/102/a"
+      ],
+      "@view/dat/103/a/*": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/dat/103/a/*"
+      ],
+      "@view/dat/103/a": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/dat/103/a"
+      ],
+      "@view/dat/104/a/*": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/dat/104/a/*"
+      ],
+      "@view/dat/104/a": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/dat/104/a"
+      ],
+      "@view/dat/200/a/*": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/dat/200/a/*"
+      ],
+      "@view/dat/200/a": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/dat/200/a"
+      ],
+      "@view/dat/201/a/*": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/dat/201/a/*"
+      ],
+      "@view/dat/201/a": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/dat/201/a"
+      ],
+      "@view/dat/202/a/*": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/dat/202/a/*"
+      ],
+      "@view/dat/202/a": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/dat/202/a"
+      ],
+      "@view/set/001/a/*": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/set/001/a/*"
+      ],
+      "@view/set/001/a": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/set/001/a"
+      ],
+      "@view/set/001/b/*": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/set/001/b/*"
+      ],
+      "@view/set/001/b": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/set/001/b"
+      ],
+      "@view/set/001/c/*": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/set/001/c/*"
+      ],
+      "@view/set/001/c": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/set/001/c"
+      ],
+      "@view/set/001/d/*": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/set/001/d/*"
+      ],
+      "@view/set/001/d": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/set/001/d"
+      ],
+      "@view/set/002/a/*": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/set/002/a/*"
+      ],
+      "@view/set/002/a": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/set/002/a"
+      ],
+      "@view/set/003/a/*": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/set/003/a/*"
+      ],
+      "@view/set/003/a": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/set/003/a"
+      ],
+      "@view/set/004/a/*": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/set/004/a/*"
+      ],
+      "@view/set/004/a": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/set/004/a"
+      ],
+      "@view/sys/101/a/*": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/sys/101/a/*"
+      ],
+      "@view/sys/101/a": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/sys/101/a"
+      ],
+      "@view/sys/102/a/*": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/sys/102/a/*"
+      ],
+      "@view/sys/102/a": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/sys/102/a"
+      ],
+      "@view/sys/103/a/*": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/sys/103/a/*"
+      ],
+      "@view/sys/103/a": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/sys/103/a"
+      ],
+      "@view/sys/104/a/*": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/sys/104/a/*"
+      ],
+      "@view/sys/104/a": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/sys/104/a"
+      ],
+      "@view/sys/105/a/*": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/sys/105/a/*"
+      ],
+      "@view/sys/105/a": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/sys/105/a"
+      ],
+      "@view/sys/106/a/*": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/sys/106/a/*"
+      ],
+      "@view/sys/106/a": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/sys/106/a"
+      ]
+    }
+  },
+  "vueCompilerOptions": {
+    "target": 3,
+    "globalTypesPath": "../../config/vue-volar-global.d.ts",
+    "strictTemplates": false
+  },
+  "include": [
+    "../../../config/env.d.ts",
+    "../../../config/global-components.d.ts",
+    "../../../config/screen-globals.d.ts",
+    "../../../config/i18n-globals.d.ts",
+    "../../../build/typescript/env-screen.d.ts",
+    "../../../runtime/types/ambient.d.ts",
+    "../../../runtime/types/screen-bean-ids.d.ts",
+    "../../../runtime/types/**/*.generated.ts",
+    "../../../vue-ui/types/env.d.ts",
+    "../../../vue-ui/types/vue-input-intellij.d.ts",
+    "../../../vue-ui/src/vue/components/registry.ts",
+    "../../../vue-ui/src/vue/**/*.vue",
+    "../../../runtime/**/*.ts",
+    "../../../runtime/**/*.vue",
+    "../../../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/**/*"
+  ],
+  "exclude": [
+    "../../runtime/test/**",
+    "../../node_modules/**",
+    "../../**/dist/**",
+    "../../**/.generated/**",
+    "../../**/assets/**"
+  ]
+}

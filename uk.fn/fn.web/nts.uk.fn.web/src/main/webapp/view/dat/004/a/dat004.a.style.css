@@ -1,0 +1,163 @@
+/* DAT004-A — bộ lọc AR/AP + KPI + bảng open items; bảng dùng .app-fin-table. */
+.dat004-a-page {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.dat004-a-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.dat004-cmd {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.dat004-kpis {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.dat004-kpi {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px 12px;
+    border: 1px solid var(--uk-app-border, #c8ced6);
+    border-radius: 4px;
+}
+
+.dat004-kpi--alert {
+    border-color: #b00020;
+}
+
+.dat004-kpi__label {
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+.dat004-kpi__value {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.dat004-kpi__value--danger {
+    color: #b00020;
+}
+
+.dat004-kpi__sub {
+    font-size: 11px;
+    opacity: 0.65;
+}
+
+.dat004-state {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+}
+
+.dat004-state__text {
+    margin: 0;
+    font-size: 13px;
+    opacity: 0.75;
+}
+
+.dat004-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.dat004-panel__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.dat004-panel__title {
+    margin: 0;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--uk-app-border, #c8ced6);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.dat004-items {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.dat004-items th,
+.dat004-items td {
+    padding: 6px 8px;
+    text-align: left;
+    border-bottom: 1px solid var(--uk-app-border, #c8ced6);
+}
+
+.dat004-row--overdue {
+    background: rgba(176, 0, 32, 0.06);
+}
+
+.dat004-badge {
+    display: inline-block;
+    min-width: 32px;
+    padding: 1px 8px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 11px;
+    text-align: right;
+}
+
+.dat004-badge--ok {
+    color: #0a6b2d;
+    border-color: #0a6b2d;
+}
+
+.dat004-badge--warn {
+    color: #8a5a00;
+    border-color: #8a5a00;
+}
+
+.dat004-badge--error {
+    color: #b00020;
+    border-color: #b00020;
+}
+
+.cert-badge {
+    padding: 1px 8px;
+    border-radius: 10px;
+    font-size: 12px;
+}
+
+.cert--draft {
+    color: #8a5a00;
+    border: 1px solid #8a5a00;
+}
+
+.cert--certified {
+    color: #0a6b2d;
+    border: 1px solid #0a6b2d;
+}
+
+@media (max-width: 960px) {
+    .dat004-kpis {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

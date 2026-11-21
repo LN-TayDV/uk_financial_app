@@ -1,0 +1,23 @@
+/* NtsScreenHeader — pattern chuẩn hoá từ .cfo010-a-header / .apar003-a-header (16 màn hand-roll) */
+.nts-screen-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--uk-app-gap-sm, 12px);
+}
+
+.nts-screen-header__field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uk-app-gap-xs, 8px);
+    min-width: 100px;
+}
+
+.nts-screen-header__period-badge {
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border: 1px solid var(--uk-app-border, #d1d5db);
+    border-radius: var(--uk-app-radius-sm, 6px);
+    width: fit-content;
+}

@@ -1,0 +1,162 @@
+{
+  "sheet": "Read me first",
+  "nrows": 17,
+  "ncols": 2,
+  "cells_count": 22,
+  "sample": [
+    [
+      "A1",
+      {
+        "v": "Questiion",
+        "t": "text"
+      }
+    ],
+    [
+      "B1",
+      {
+        "v": "Answer",
+        "t": "text"
+      }
+    ],
+    [
+      "A2",
+      {
+        "v": "What is this model trying to do?",
+        "t": "text"
+      }
+    ],
+    [
+      "B2",
+      {
+        "v": "We are trying to estimate how the cash flows of a firm, and its value change as a function of the",
+        "t": "text"
+      }
+    ],
+    [
+      "B3",
+      {
+        "v": "changes in macroeconomic variables. This will help us in the design of debt/",
+        "t": "text"
+      }
+    ],
+    [
+      "A4",
+      {
+        "v": "Inputs needed",
+        "t": "text"
+      }
+    ],
+    [
+      "B4",
+      {
+        "v": "You will need to input operating income, market value of equity and total debt ",
+        "t": "text"
+      }
+    ],
+    [
+      "B5",
+      {
+        "v": "outstanding each year for the periods, starting with the latest one. If your firm has been listed ",
+        "t": "text"
+      }
+    ],
+    [
+      "B6",
+      {
+        "v": "for 3 years or less, skip this spreadsheet.",
+        "t": "text"
+      }
+    ],
+    [
+      "A7",
+      {
+        "v": "Data on Macroeconomic variables",
+        "t": "text"
+      }
+    ],
+    [
+      "B7",
+      {
+        "v": "The updated macroeconomic data is available in a dataset called macro.xls which is",
+        "t": "text"
+      }
+    ],
+    [
+      "B8",
+      {
+        "v": "available under updated on my web site. You can get the data for yourself by visiting",
+        "t": "text"
+      }
+    ],
+    [
+      "B9",
+      {
+        "v": "the St.Louis Fed Reserve site. I have included the same data in the worksheets",
+        "t": "text"
+      }
+    ],
+    [
+      "B10",
+      {
+        "v": "that are attached to this spreadsheet. Please make sure that you match up the data",
+        "t": "text"
+      }
+    ],
+    [
+      "B11",
+      {
+        "v": "for your company with the right year. ",
+        "t": "text"
+      }
+    ],
+    [
+      "A12",
+      {
+        "v": "How do I read the outpout?",
+        "t": "text"
+      }
+    ],
+    [
+      "B12",
+      {
+        "v": "With a  grain of salt. These are regressions with relatively few observations and one outlier can cause",
+        "t": "text"
+      }
+    ],
+    [
+      "B13",
+      {
+        "v": "strange results. If the numbers from the regressiion do not make intuitive sense, use the sector",
+        "t": "text"
+      }
+    ],
+    [
+      "B14",
+      {
+        "v": "averages worksheet that is in this spreadsheet to estimate bottom up estimates. You will need to",
+        "t": "text"
+      }
+    ],
+    [
+      "B15",
+      {
+        "v": "know the SIC code for your company but you can look that up by downloading the entire company",
+        "t": "text"
+      }
+    ],
+    [
+      "B16",
+      {
+        "v": "excel spreadsheet under updated data on my website (it should be towards the top of the page),",
+        "t": "text"
+      }
+    ],
+    [
+      "B17",
+      {
+        "v": "looking for your company and checking for the SIC code. ",
+        "t": "text"
+      }
+    ]
+  ]
+}

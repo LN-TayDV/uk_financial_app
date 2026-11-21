@@ -1,0 +1,11 @@
+/**
+ * TSX001B Styles — Quy đổi đa tiền tệ (Multi-currency conversion)
+ * R-fin-L-11 Form + kết quả
+ * Base dùng chung: `../../tsx.shared.css` (class `tsx-shared-*`)
+ * Không hardcode màu — tất cả dùng biến CSS từ shared.
+ */
+
+/* Không cần class bổ sung — tất cả style đã có trong tsx.shared.css:
+   .tsx-shared-warn (cảnh báo tỷ giá cũ / không có chuỗi)
+   .tsx-shared-source-cell (ô nguồn trong bảng tỷ giá)
+ */

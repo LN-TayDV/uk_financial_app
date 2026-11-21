@@ -1,0 +1,23 @@
+{
+  "screenId": "DAT001A",
+  "screenName": "DAT-001",
+  "DAT001A_1": "Kỳ phân tích",
+  "DAT001A_10": "Kỳ hiện tại",
+  "DAT001A_11": "Ma trận pack×source",
+  "DAT001A_12": "Đã xảy ra lỗi",
+  "DAT001A_13": "Sẵn sàng",
+  "DAT001A_14": "% pack Đủ",
+  "DAT001A_15": "Việc cần làm",
+  "DAT001A_16": "Nháp / Đã chốt",
+  "DAT001A_17": "Đủ / Thiếu / Lỗi thời / Lỗi / Thiếu kỳ",
+  "DAT001A_18": "Lịch sử đa kỳ",
+  "DAT001A_19": "Làm mới ma trận",
+  "DAT001A_2": "Nạp / mở nguồn",
+  "DAT001A_3": "Nạp lịch sử",
+  "DAT001A_4": "Publish nháp tổng",
+  "DAT001A_5": "Chốt số kỳ",
+  "DAT001A_6": "Tải bộ mẫu",
+  "DAT001A_7": "Chưa cấu hình SYS",
+  "DAT001A_8": "Chưa có dữ liệu kỳ này",
+  "DAT001A_9": "Lỗi thời ô"
+}

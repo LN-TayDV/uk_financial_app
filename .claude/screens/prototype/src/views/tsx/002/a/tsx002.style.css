@@ -1,0 +1,263 @@
+/**
+ * TSX002A Styles — Ma trận chỉ tiêu × kỳ (Metric × period matrix)
+ * Chỉ chứa style riêng của màn; cơ bản kế thừa từ tsx.shared.css.
+ * Không định nghĩa :root (scoped CSS không áp dụng toàn cục).
+ */
+
+/* ── Toast notifications ── */
+.tsx002-toast {
+    position: fixed;
+    right: var(--space-lg);
+    bottom: var(--space-lg);
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--tsx-radius);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    z-index: 1000;
+    box-shadow: var(--tsx-shadow-lg);
+    animation: toast-in 200ms ease-out;
+}
+
+.tsx002-toast--success { background: var(--tsx-success); }
+.tsx002-toast--error { background: var(--tsx-error); }
+.tsx002-toast--info { background: #1d4ed8; }
+
+@keyframes toast-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Provenance notice ── */
+.tsx002-provenance-notice {
+    font-size: 12px;
+    color: var(--tsx-text-light);
+    margin: 0 0 var(--space-md) 0;
+    padding: var(--space-sm) var(--space-md);
+    background: #f1f5f9;
+    border-radius: var(--tsx-radius-sm);
+    border-left: 3px solid var(--tsx-primary);
+}
+
+/* ── Heatmap matrix cell ── */
+.tsx002-cell {
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-variant-numeric: inherit;
+    text-align: inherit;
+    cursor: pointer;
+    width: 100%;
+    display: block;
+}
+
+.tsx002-cell__open:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+/* ── Row header ── */
+.tsx002-code {
+    font-family: 'Noto Sans Mono', monospace;
+    font-size: 11px;
+    color: var(--tsx-text-muted);
+    margin-right: var(--space-sm);
+}
+
+.tsx002-label {
+    font-weight: 600;
+    color: var(--tsx-text);
+}
+
+.tsx002-model {
+    display: block;
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--tsx-text-light);
+    margin-top: 2px;
+}
+
+/* ── Period header ── */
+.tsx002-period {
+    display: block;
+    margin-bottom: 2px;
+    font-weight: 600;
+    font-size: 12px;
+}
+
+/* ── Legend ── */
+.tsx002-legend {
+    display: flex;
+    gap: var(--space-lg);
+    list-style: none;
+    padding: 0;
+    margin: var(--space-md) 0 0 0;
+    flex-wrap: wrap;
+}
+
+.tsx002-legend__item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-size: 12px;
+    color: var(--tsx-text-light);
+}
+
+.tsx002-legend__swatch {
+    width: 18px;
+    height: 12px;
+    border-radius: 3px;
+    display: inline-block;
+    border: 1px solid var(--tsx-border);
+}
+
+/* ── Provenance cards ── */
+.tsx002-prov-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-md);
+}
+
+.tsx002-prov-card {
+    border: 1px solid var(--tsx-border);
+    border-radius: var(--tsx-radius);
+    padding: var(--space-md);
+    background: var(--tsx-bg);
+}
+
+.tsx002-prov-formula {
+    font-family: 'Noto Sans Mono', monospace;
+    font-size: 11px;
+    background: var(--tsx-card-bg);
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--tsx-radius-sm);
+    border: 1px solid var(--tsx-border);
+    word-break: break-all;
+    max-width: 100%;
+}
+
+.tsx002-prov-text {
+    font-weight: 400;
+    color: var(--tsx-text);
+    word-break: break-word;
+    max-width: 100%;
+}
+
+/* ── Period sources list ── */
+.tsx002-source-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.tsx002-source-row {
+    display: flex;
+    gap: var(--space-md);
+    align-items: baseline;
+    font-size: 12px;
+    padding: var(--space-sm) 0;
+    border-bottom: 1px dashed var(--tsx-border);
+}
+
+.tsx002-source-row .tsx-shared-period {
+    display: inline-block;
+    min-width: 80px;
+    font-weight: 600;
+}
+
+.tsx002-source-text {
+    color: var(--tsx-text-light);
+    flex: 1;
+}
+
+/* ── Source catalog ── */
+.tsx002-catalog-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.tsx002-catalog-row {
+    display: flex;
+    gap: var(--space-md);
+    align-items: baseline;
+    font-size: 12px;
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--tsx-radius-sm);
+    background: var(--tsx-bg);
+    border: 1px solid var(--tsx-border);
+}
+
+.tsx002-catalog-row .tsx-shared-period {
+    display: inline-block;
+    min-width: 120px;
+    font-weight: 600;
+    color: var(--tsx-primary);
+}
+
+.tsx002-catalog-text {
+    color: var(--tsx-text-light);
+    flex: 1;
+}
+
+/* ── Action bar (footer) ── */
+.tsx002-action-bar {
+    font-size: 12px;
+    color: var(--tsx-text-muted);
+}
+
+.tsx002-mock-notice {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--tsx-text-muted);
+}
+
+/* ── Responsive ── */
+@media (max-width: 1200px) {
+    .tsx002-prov-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 1024px) {
+    .tsx002-matrix-table th,
+    .tsx002-matrix-table td {
+        padding: var(--space-xs) var(--space-sm);
+        font-size: 12px;
+    }
+}
+
+/* ── Print ── */
+@media print {
+    .tsx002-toast,
+    .tsx-shared-cmd,
+    .tsx-shared-action-bar,
+    .tsx-shared-btn {
+        display: none !important;
+    }
+
+    .tsx-shared-page {
+        background: #fff;
+    }
+
+    .tsx-shared-section {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .tsx002-provenance-notice {
+        border-left: none;
+        background: transparent;
+        font-size: 10px;
+        color: #666;
+    }
+}

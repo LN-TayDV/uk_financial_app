@@ -1,0 +1,44 @@
+{
+  "formulaId": "FM-{workbook}-{NNN}",
+  "metricId": "MTX-{category}-{NNN}",
+  "sourceFile": "workbook_name",
+  "sourceSheet": "sheet_name",
+  "sourceCell": "cell_address",
+  "rawFormula": "=Excel formula string",
+  "semanticFormula": "Interpreted formula with labeled references",
+  "inputs": [
+    {
+      "cell": "A1",
+      "label": "Input label",
+      "meaning": "Business meaning",
+      "metricId": "MTX-{category}-{NNN}",
+      "type": "INPUT|INTERMEDIATE|PARAMETER"
+    }
+  ],
+  "dependsOn": ["cell_B3", "cell_C5"],
+  "crossSheetReferences": [
+    {
+      "sheet": "Other Sheet",
+      "range": "A1:B10",
+      "purpose": "VLOOKUP / reference data"
+    }
+  ],
+  "financialMeaning": "Clear business/technical meaning of what this formula computes",
+  "unit": "PERCENT|NUMBER|MONETARY|RATIO|BOOLEAN",
+  "applicabilityConditions": [
+    "Condition when formula applies",
+    "Edge case handling"
+  ],
+  "missingDataHandling": "How formula handles #N/A, empty cells, errors",
+  "expectedOutput": {
+    "metricId": "MTX-{category}-{NNN}",
+    "unit": "PERCENT",
+    "range": "expected min/max"
+  },
+  "verificationStatus": "VERIFIED|PARTIALLY_VERIFIED|SOURCE_GAP|UNVERIFIED",
+  "evidence": {
+    "source": "Damodaran workbook cell",
+    "cellContent": "Actual cell content or formula",
+    "confidence": "HIGH|MEDIUM|LOW"
+  }
+}

@@ -1,0 +1,218 @@
+{
+  "sheet": "Earnings Normalizer",
+  "nrows": 35,
+  "ncols": 7,
+  "cells_count": 93,
+  "sample": [
+    [
+      "A1",
+      {
+        "v": "Normalizing Earnings",
+        "t": "text"
+      }
+    ],
+    [
+      "A2",
+      {
+        "v": "Approach used to normalize earnings =",
+        "t": "text"
+      }
+    ],
+    [
+      "D2",
+      {
+        "v": "1.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A4",
+      {
+        "v": "If historical average,",
+        "t": "text"
+      }
+    ],
+    [
+      "A5",
+      {
+        "v": "Average Earnings before interest and taxes =",
+        "t": "text"
+      }
+    ],
+    [
+      "D5",
+      {
+        "v": "970.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A7",
+      {
+        "v": "If historical average ROC,",
+        "t": "text"
+      }
+    ],
+    [
+      "A8",
+      {
+        "v": "Historical average pre-tax return on capital =",
+        "t": "text"
+      }
+    ],
+    [
+      "D8",
+      {
+        "v": "0.22",
+        "t": "number"
+      }
+    ],
+    [
+      "A10",
+      {
+        "v": "If sector margin",
+        "t": "text"
+      }
+    ],
+    [
+      "A11",
+      {
+        "v": "Pre-tax Operating Margin for Sector =",
+        "t": "text"
+      }
+    ],
+    [
+      "D11",
+      {
+        "v": "0.1095797559873475",
+        "t": "number"
+      }
+    ],
+    [
+      "E11",
+      {
+        "v": "! Look at industry average",
+        "t": "text"
+      }
+    ],
+    [
+      "A14",
+      {
+        "v": "Normalized Earnings before interest and taxes =",
+        "t": "text"
+      }
+    ],
+    [
+      "D14",
+      {
+        "v": "970.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A17",
+      {
+        "v": "Worksheet for normalization (Last 5 years of data)",
+        "t": "text"
+      }
+    ],
+    [
+      "B18",
+      {
+        "v": "-5.0",
+        "t": "number"
+      }
+    ],
+    [
+      "C18",
+      {
+        "v": "-4.0",
+        "t": "number"
+      }
+    ],
+    [
+      "D18",
+      {
+        "v": "-3.0",
+        "t": "number"
+      }
+    ],
+    [
+      "E18",
+      {
+        "v": "-2.0",
+        "t": "number"
+      }
+    ],
+    [
+      "F18",
+      {
+        "v": "-1.0",
+        "t": "number"
+      }
+    ],
+    [
+      "G18",
+      {
+        "v": "Total",
+        "t": "text"
+      }
+    ],
+    [
+      "A19",
+      {
+        "v": "Revenues",
+        "t": "text"
+      }
+    ],
+    [
+      "B19",
+      {
+        "v": "6571.0",
+        "t": "number"
+      }
+    ],
+    [
+      "C19",
+      {
+        "v": "10231.0",
+        "t": "number"
+      }
+    ],
+    [
+      "D19",
+      {
+        "v": "9133.0",
+        "t": "number"
+      }
+    ],
+    [
+      "E19",
+      {
+        "v": "8342.0",
+        "t": "number"
+      }
+    ],
+    [
+      "F19",
+      {
+        "v": "9983.0",
+        "t": "number"
+      }
+    ],
+    [
+      "G19",
+      {
+        "v": "44260.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A20",
+      {
+        "v": "EBIT",
+        "t": "text"
+      }
+    ]
+  ]
+}

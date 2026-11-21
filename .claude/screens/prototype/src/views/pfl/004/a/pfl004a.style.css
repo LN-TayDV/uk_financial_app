@@ -1,0 +1,183 @@
+/*
+ * PFL-004 — Phân tích danh mục (Phân bổ & Phối hợp)
+ * Pattern E — Portfolio / Investment Analysis (KB_UI_UX_REDESIGN §5)
+ *
+ * Base dùng chung: `src/assets/css/pfl-common.css` (marker `.pfl-root`).
+ * File này CHỈ chứa phần đặc thù của màn.
+ */
+
+.pfl-root .pfl004a {
+    gap: 16px;
+}
+
+.pfl-root .pfl004a__work {
+    align-items: flex-start;
+}
+
+/* Panel (dùng cho 2 panel: allocation & composition) */
+.pfl-root .pfl004a__panel {
+    flex: 1 1 0;
+    min-width: 0;
+    background: var(--pfl-surface);
+    border: 1px solid var(--pfl-border);
+    border-radius: var(--pfl-radius-lg);
+    box-shadow: var(--pfl-shadow-sm);
+    overflow: hidden;
+}
+
+.pfl-root .panel__header {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px var(--pfl-card-pad);
+    border-bottom: 1px solid var(--pfl-border);
+}
+
+.pfl-root .panel__title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--pfl-text);
+}
+
+.pfl-root .panel__subtitle {
+    margin: 0;
+    font-size: 12px;
+    color: var(--pfl-text-muted);
+}
+
+.pfl-root .panel__body { padding: var(--pfl-card-pad); }
+
+/* Donut — cấu trúc phân bổ tài sản */
+.pfl-root .donut-wrap {
+    display: flex;
+    justify-content: center;
+    padding: 8px 0 16px;
+}
+
+.pfl-root .donut {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: conic-gradient(var(--pfl-primary) 0 38%, #14b8a6 38% 62%, #f59e0b 62% 80%, #a78bfa 80% 92%, var(--pfl-border) 92% 100%);
+}
+
+.pfl-root .donut__center {
+    position: absolute;
+    inset: 26px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    background: var(--pfl-surface);
+    border-radius: 50%;
+    text-align: center;
+}
+
+.pfl-root .donut__main {
+    font-size: 20px;
+    font-weight: 700;
+    font-family: var(--pfl-font-mono);
+    color: var(--pfl-text);
+}
+
+.pfl-root .donut__sub {
+    font-size: 11px;
+    color: var(--pfl-text-muted);
+}
+
+.pfl-root .donut__track {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.pfl-root .donut__progress {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(var(--pfl-positive) 0 var(--pfl-donut-pct, 0%), transparent var(--pfl-donut-pct, 0%) 100%);
+    opacity: 0.28;
+}
+
+/* Legend */
+.pfl-root .allocation-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.pfl-root .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--pfl-text-secondary);
+}
+
+.pfl-root .legend-color {
+    width: 10px;
+    height: 10px;
+    flex: 0 0 auto;
+    border-radius: 3px;
+}
+
+.pfl-root .legend-label { flex: 1; }
+
+.pfl-root .legend-value {
+    font-family: var(--pfl-font-mono);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    color: var(--pfl-text);
+}
+
+/* Composition table */
+.pfl-root .composition-row td { vertical-align: middle; }
+
+.pfl-root .composition-total td {
+    background: var(--pfl-surface-sunken);
+    font-weight: 700;
+    border-top: 2px solid var(--pfl-border);
+}
+
+/* KPI card modifier cards — visual distinction per metric type */
+.pfl-root .kpi-card--value { border-left: 4px solid var(--pfl-primary); }
+.pfl-root .kpi-card--pl { border-left: 4px solid var(--pfl-positive); }
+.pfl-root .kpi-card--return { border-left: 4px solid var(--pfl-info); }
+.pfl-root .kpi-card--risk { border-left: 4px solid var(--pfl-warning); }
+
+/* Panel modifier classes — allocation vs composition panel distinction */
+.pfl-root .pfl004a__panel--allocation {
+    border-left: 4px solid var(--pfl-primary);
+}
+.pfl-root .pfl004a__panel--composition {
+    border-left: 4px solid var(--pfl-info);
+}
+
+/* State classes — loading / error / empty for PFL-004a */
+.pfl-root .pfl004a__loading,
+.pfl-root .pfl004a__error,
+.pfl-root .pfl004a__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 300px;
+    padding: var(--pfl-gap-lg);
+    text-align: center;
+    color: var(--pfl-text-muted);
+    background: var(--pfl-surface);
+    border: 1px dashed var(--pfl-border);
+    border-radius: var(--pfl-radius-lg);
+}
+
+.pfl-root .pfl004a__error {
+    border-style: solid;
+    border-color: #fecaca;
+    background: #fff7f7;
+    color: #991b1b;
+}

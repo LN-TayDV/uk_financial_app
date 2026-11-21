@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="ACC005_1">Danh mục mã mô tả dòng tiền</title>
+
+    <!--
+    ==============================================================================
+     * ACC-005 — Danh mục mã mô tả dòng tiền
+    ==============================================================================
+     * Screen type : S11 Config (master data)  ·  Screen role: main
+     * Pattern     : PATTERN-005 Master-Detail CRUD  (skills/uk-design/screen/form.md)
+     * Density     : D2 — declared once, whole screen uses D2 spacing only (DENS-001/002)
+     * Anchor      : PRIMARY = codeTable
+     *               CONTEXT  = criteria strip + resultSummary
+     *               DETAIL   = editModal (2 field — IX-004)
+     *               ACTION   = function area directly under the page header
+     *
+     * DOMAIN TRACE (entity/design.md -> domain/design.md -> screen items)
+     *   DescriptionCode (Entity)       -> tableRow / colCode / colLabel
+     *   DescriptionCodeId (VO)         -> colCode, row identity + selection
+     *   FlowCategory (Enum)            -> filterCategory / colCategory
+     *   DescriptionCodeStatus (Enum)   -> filterStatus / colStatus / button enable rules
+     *   isSelectable (derived VO)      -> colStatus meaning
+     *   isCategoryLocked (derived VO)  -> colUsage lock mark / editCategorySelect.disabled
+     *   usageCount (read-model)        -> colUsage / btnDeactivate / btnReactivate / editUsageNote
+     *   createdAt, updatedAt           -> not shown: no domain question on this screen
+     *   DescriptionCodeBook (Aggregate)-> MockService store
+     *   INV-DESC-001..009, INV-AGGR-01 -> validation + business errors
+     *
+     * ALGO MAP
+     *   ALGO-101 list          -> filters, table body, resultSummary, pagination, btnRetry
+     *   ALGO-102 create        -> view `create` + btnSave
+     *   ALGO-103 update        -> editModal + btnModalSave
+     *   ALGO-104 deactivate    -> confirmDialog <- btnDeactivate
+     *   ALGO-105 getUsageCount -> colUsage, editUsageNote, 3 button enable rules
+     *   ALGO-106 reactivate    -> confirmDialog <- btnReactivate
+     *
+     * RULE COMPLIANCE
+     *   §A2.1     container 1400 / padding 24 / gap 15 / cell 8px 16px / btn 36 / radius 10
+     *   LINT-L1   purposeLine carries the "De ..." sentence
+     *   FA-001    every command sits in a function area directly under the page header
+     *   FA-003    primary command right-aligned, secondary left
+     *   REL-004   exactly ONE visual anchor (table). The form is a modal, not a side pane
+     *   REL-005   criteria strip sits directly above the result it controls
+     *   REL-006   selection drives the modal; marked by aria-selected + accent border
+     *   REL-008   resultSummary sits in the panel header, next to the evidence it counts
+     *   TABLE-FIRST-001  table is the answer; no chart (see SPEC 6.2)
+     *   A11Y-001  status = symbol + text + colour, never colour alone
+     *   A11Y-002  every metric has a label; the table has an accessible name
+     *   A11Y-004  loading / empty / empty-filtered / error states all implemented
+     *   A11Y-005  table named by aria-labelledby — no duplicated <caption>
+     *   A11Y-006  multi-class assignment uses classList.add(), never className='a b'
+     *   R-ix-01   the table is ONE tab stop; arrows move inside; rows carry no tabindex
+     *   R-ix-06   dialogs trap focus, restore focus on close, close on Escape
+     *   R-ix-07   every click action is keyboard reachable
+     *   I18N-006  every user-visible string comes from i18nGetText()
+     *   I18N-LOCAL-001  i18n bundle is inlined (file:// safe: no fetch, no <script src=json>)
+     *
+     * TOKEN NOTE — BTN-HEIGHT-001 names a 30px fallback while §A2.1.1 and LINT R-08
+     * mandate 36px. §A2.1.1 is the token SoT, so --uk-app-action-height is 36px here.
+    ==============================================================================
+    -->
+    <style>
+        :root {
+            --uk-app-primary:        #2563eb;
+            --uk-app-primary-hover:  #1d4ed8;
+            --uk-app-success:        #16a34a;
+            --uk-app-success-bg:     #dcfce7;
+            --uk-app-danger:         #dc2626;
+            --uk-app-danger-bg:      #fee2e2;
+            --uk-app-warning:        #d97706;
+            --uk-app-warning-bg:     #fef3c7;
+            --uk-app-info:           #3b82f6;
+            --uk-app-info-bg:        #dbeafe;
+            --uk-app-canvas:         #f8fafc;
+            --uk-app-surface:        #ffffff;
+            --uk-app-surface-sunken: #f8fafc;
+            --uk-app-border:         #e2e8f0;
+            --uk-app-text:           #1e293b;
+            --uk-app-text-muted:     #64748b;
+            --uk-app-radius-lg:      10px;
+            --uk-app-radius-sm:      6px;
+            --uk-app-shadow-sm:      0 1px 3px rgba(0, 0, 0, 0.1);
+            --uk-app-gap-xs:         8px;
+            --uk-app-gap-sm:         12px;
+            --uk-app-gap:            15px;
+            --uk-app-gap-lg:         24px;
+            --uk-app-action-height:  36px;
+            --uk-app-action-gap:     12px;
+            --uk-app-card-pad:       16px;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Noto Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+            background: var(--uk-app-canvas);
+            color: var(--uk-app-text);
+            font-size: 13px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ===== §A2.1 Step 1 — container =========================================
+           1440 viewport -> max-width 1400 -> padding 24*2=48 -> usable 1352px     */
+        .container {
+            --uk-density: D2;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: var(--uk-app-gap-lg);
+            display: flex;
+            flex-direction: column;
+            gap: var(--uk-app-gap);          /* section-to-section = 15px */
+        }
+
+        .sr-only {
+            position: absolute; width: 1px; height: 1px;
+            padding: 0; margin: -1px; overflow: hidden;
+            clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+        }
+
+        /* ===== L0 PAGE HEADER ================================================= */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: var(--uk-app-gap-sm);
+            padding-bottom: var(--uk-app-card-pad);
+            border-bottom: 1px solid var(--uk-app-border);
+        }
+        .page-header__title { font-size: 20px; font-weight: 700; line-height: 1.3; }
+        .page-header__purpose { font-size: 13px; color: var(--uk-app-text-muted); margin-top: var(--uk-app-gap-xs); max-width: 820px; }
+        .breadcrumb { display: flex; align-items: center; gap: var(--uk-app-gap-xs); font-size: 12px; color: var(--uk-app-text-muted); }
+        .breadcrumb__sep { color: var(--uk-app-text-muted); }
+        .breadcrumb__current { color: var(--uk-app-text); font-weight: 600; }
+
+        /* ===== L1 FUNCTION AREA — FA-001 / FA-003 ============================== */
+        .function-area {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: var(--uk-app-action-gap);
+            background: var(--uk-app-surface);
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-lg);
+            padding: var(--uk-app-card-pad);
+        }
+        .function-area__group { display: flex; align-items: center; gap: var(--uk-app-action-gap); flex-wrap: wrap; }
+
+        /* ===== BUTTON — R-08 height 36px ======================================= */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--uk-app-gap-xs);
+            height: var(--uk-app-action-height);
+            padding: 0 var(--uk-app-card-pad);
+            border: 1px solid transparent;
+            border-radius: var(--uk-app-radius-sm);
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background .15s, border-color .15s, color .15s;
+        }
+        .btn--primary   { background: var(--uk-app-primary); color: #fff; }
+        .btn--primary:hover:not(:disabled) { background: var(--uk-app-primary-hover); }
+        .btn--default   { background: var(--uk-app-surface); color: var(--uk-app-text); border-color: var(--uk-app-border); }
+        .btn--default:hover:not(:disabled) { background: var(--uk-app-surface-sunken); }
+        .btn--danger    { background: var(--uk-app-danger); color: #fff; }
+        .btn--danger:hover:not(:disabled) { background: #b91c1c; }
+        .btn--success   { background: var(--uk-app-success); color: #fff; }
+        .btn--success:hover:not(:disabled) { background: #15803d; }
+
+        .btn:focus-visible { outline: 2px solid var(--uk-app-info); outline-offset: 2px; }
+        .btn:disabled { opacity: .45; cursor: not-allowed; }
+        /* R-ix-04 — loading is NOT disabled */
+        .btn.is-loading { pointer-events: none; opacity: .7; }
+        .btn.is-loading .btn__spinner { display: inline-block; }
+        .btn__spinner { display: none; width: 12px; height: 12px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: uk-spin .6s linear infinite; }
+        @keyframes uk-spin { to { transform: rotate(360deg); } }
+
+        /* ===== L1 CRITERIA STRIP — REL-005 ====================================== */
+        .criteria-strip {
+            display: flex;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: var(--uk-app-gap);
+            background: var(--uk-app-surface);
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-lg);
+            padding: var(--uk-app-card-pad);
+        }
+        .criteria-strip__field { display: flex; flex-direction: column; gap: var(--uk-app-gap-xs); }
+        .criteria-strip__field--grow { flex: 1 1 320px; }
+        .criteria-strip__label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--uk-app-text-muted); }
+
+        .input, .select {
+            height: var(--uk-app-action-height);
+            padding: 0 12px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-sm);
+            background: var(--uk-app-surface);
+            color: var(--uk-app-text);
+            font-family: inherit;
+            font-size: 13px;
+        }
+        .input--grow { width: 100%; }
+        .input:focus-visible, .select:focus-visible { outline: 2px solid var(--uk-app-info); outline-offset: -1px; border-color: var(--uk-app-primary); }
+        .input[readonly] { background: var(--uk-app-surface-sunken); color: var(--uk-app-text-muted); }
+        .input.is-invalid { border-color: var(--uk-app-danger); background: var(--uk-app-danger-bg); }
+        .input.is-invalid:focus-visible { outline-color: var(--uk-app-danger); }
+        .select:disabled { background: var(--uk-app-surface-sunken); color: var(--uk-app-text-muted); cursor: not-allowed; }
+
+        /* ===== PANEL — PRIMARY ANCHOR ========================================= */
+        .panel {
+            background: var(--uk-app-surface);
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-lg);
+            box-shadow: var(--uk-app-shadow-sm);
+            overflow: hidden;
+        }
+        .panel__header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: var(--uk-app-gap-sm);
+            padding: var(--uk-app-card-pad);
+            border-bottom: 1px solid var(--uk-app-border);
+            background: var(--uk-app-surface-sunken);
+        }
+        .panel__title { font-size: 14px; font-weight: 600; }
+        .panel__body { padding: 0; }
+        .panel__body--padded { padding: var(--uk-app-card-pad); }
+
+        /* REL-008 — summary lives with the evidence it counts */
+        .result-summary { display: flex; align-items: center; gap: var(--uk-app-gap-sm); flex-wrap: wrap; font-size: 12px; color: var(--uk-app-text-muted); }
+        .result-summary__item { display: inline-flex; align-items: center; gap: var(--uk-app-gap-xs); }
+        .result-summary__value { font-weight: 700; color: var(--uk-app-text); font-size: 13px; }
+
+        /* ===== TABLE — §A2.1 Step 5 cell padding 8px 16px ===================== */
+        .table-wrap { overflow-x: auto; }
+        .data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        .data-table th, .data-table td { padding: 8px 16px; text-align: left; border-bottom: 1px solid var(--uk-app-border); }
+        .data-table thead th {
+            background: var(--uk-app-surface-sunken);
+            font-size: 10px; font-weight: 600; text-transform: uppercase;
+            letter-spacing: .04em; color: var(--uk-app-text-muted);
+            border-bottom: 1px solid var(--uk-app-border);
+            position: sticky; top: 0; z-index: 1;
+        }
+        .data-table tbody tr { cursor: pointer; }
+        .data-table tbody tr:hover { background: var(--uk-app-surface-sunken); }
+        .data-table tbody tr:focus-visible { outline: 2px solid var(--uk-app-info); outline-offset: -2px; }
+        .data-table tbody tr.is-keyboard-focus { box-shadow: inset 0 0 0 2px var(--uk-app-info); }
+        .data-table tbody tr.is-selected { background: var(--uk-app-info-bg); }
+        .data-table tbody tr.is-selected td:first-child { box-shadow: inset 4px 0 0 var(--uk-app-primary); }
+        .col-code { width: 96px; }
+        .col-category { width: 200px; }
+        .col-status { width: 150px; }
+        .col-usage { width: 150px; }
+        .cell-code { font-family: 'JetBrains Mono', Consolas, monospace; font-weight: 600; }
+        .cell-usage { display: inline-flex; align-items: center; gap: var(--uk-app-gap-xs); }
+        .lock-mark { color: var(--uk-app-warning); font-weight: 700; }
+        .table-wrap:focus-visible { outline: 2px solid var(--uk-app-info); outline-offset: -2px; }
+
+        /* ===== BADGE / CHIP — R-09 height 28px, radius 14px =================== */
+        .badge {
+            display: inline-flex; align-items: center; gap: var(--uk-app-gap-xs);
+            height: 28px; padding: 0 12px;
+            border: 1px solid transparent; border-radius: 14px;
+            font-size: 12px; font-weight: 600; white-space: nowrap;
+        }
+        .badge--active   { background: var(--uk-app-success-bg); color: var(--uk-app-success); }
+        .badge--inactive { background: var(--uk-app-surface-sunken); color: var(--uk-app-text-muted); border-color: var(--uk-app-border); }
+        .badge__symbol { font-weight: 700; }
+
+        /* ===== STATES — A11Y-004 =============================================== */
+        .state { padding: 40px var(--uk-app-card-pad); text-align: center; }
+        .state__title { font-size: 14px; font-weight: 600; }
+        .state__hint { font-size: 13px; color: var(--uk-app-text-muted); margin-top: var(--uk-app-gap-xs); }
+        .state__actions { margin-top: var(--uk-app-gap); display: flex; justify-content: center; gap: var(--uk-app-action-gap); }
+        .state--error .state__title { color: var(--uk-app-danger); }
+
+        .skeleton-row { display: flex; align-items: center; gap: var(--uk-app-gap); padding: 8px 16px; border-bottom: 1px solid var(--uk-app-border); }
+        .skeleton-bar { height: 10px; border-radius: 5px; background: var(--uk-app-surface-sunken); animation: uk-pulse 1.2s ease-in-out infinite; }
+        @keyframes uk-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+
+        /* ===== PAGINATION ====================================================== */
+        .panel__footer {
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: var(--uk-app-gap-sm);
+            padding: var(--uk-app-card-pad);
+            border-top: 1px solid var(--uk-app-border);
+        }
+        .pagination { display: flex; align-items: center; gap: var(--uk-app-gap-xs); font-size: 12px; color: var(--uk-app-text-muted); }
+        .pagination__btn {
+            height: var(--uk-app-action-height); min-width: var(--uk-app-action-height);
+            padding: 0 var(--uk-app-gap-sm);
+            border: 1px solid var(--uk-app-border); border-radius: var(--uk-app-radius-sm);
+            background: var(--uk-app-surface); color: var(--uk-app-text);
+            font-family: inherit; font-size: 13px; cursor: pointer;
+        }
+        .pagination__btn:hover:not(:disabled) { background: var(--uk-app-surface-sunken); }
+        .pagination__btn:disabled { opacity: .4; cursor: not-allowed; }
+        .pagination__btn:focus-visible { outline: 2px solid var(--uk-app-info); outline-offset: 2px; }
+
+        /* ===== VIEW create — PATTERN-005 Man B ================================= */
+        .view[hidden] { display: none; }
+        .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--uk-app-gap); }
+        .form-field { display: flex; flex-direction: column; gap: var(--uk-app-gap-xs); }
+        .form-field--full { grid-column: 1 / -1; }
+        .form-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--uk-app-text-muted); }
+        .form-required { color: var(--uk-app-danger); margin-left: 2px; }
+        .form-error { font-size: 12px; color: var(--uk-app-danger); min-height: 16px; }
+        .form-note { font-size: 12px; color: var(--uk-app-text-muted); margin-top: var(--uk-app-gap-xs); }
+
+        /* ===== DIALOG — IX-002 / R-ix-06 ======================================= */
+        .dialog-backdrop {
+            position: fixed; inset: 0; background: rgba(15, 23, 42, .5);
+            display: none; align-items: center; justify-content: center;
+            z-index: 100; padding: var(--uk-app-gap-lg);
+        }
+        .dialog-backdrop.is-open { display: flex; }
+        .dialog {
+            background: var(--uk-app-surface);
+            border-radius: var(--uk-app-radius-lg);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
+            width: 100%; max-width: 520px;
+            padding: var(--uk-app-gap-lg);
+        }
+        .dialog__title { font-size: 16px; font-weight: 600; margin-bottom: var(--uk-app-gap-sm); }
+        .dialog__body { font-size: 13px; color: var(--uk-app-text); }
+        .dialog__actions { display: flex; justify-content: flex-end; gap: var(--uk-app-action-gap); margin-top: var(--uk-app-gap-lg); }
+
+        .info-note {
+            display: flex; gap: var(--uk-app-gap-xs);
+            margin-top: var(--uk-app-gap-sm); padding: var(--uk-app-gap-sm);
+            background: var(--uk-app-info-bg); border-radius: var(--uk-app-radius-sm);
+            font-size: 12px; color: var(--uk-app-text);
+        }
+        .info-note--warning { background: var(--uk-app-warning-bg); }
+
+        /* ===== TOAST — SPEC 10 ================================================= */
+        .toast-region { position: fixed; right: var(--uk-app-gap-lg); bottom: var(--uk-app-gap-lg); z-index: 200; display: flex; flex-direction: column; gap: var(--uk-app-gap-xs); }
+        .toast {
+            display: flex; align-items: center; gap: var(--uk-app-gap-xs);
+            padding: var(--uk-app-card-pad); border-radius: var(--uk-app-radius-lg);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .16); font-size: 13px; font-weight: 600;
+            background: var(--uk-app-text); color: #fff; max-width: 420px;
+        }
+        .toast--error { background: var(--uk-app-danger); }
+
+        /* ===== RESPONSIVE — desktop-first (RESP-003) ============================ */
+        @media (max-width: 1199px) {
+            .criteria-strip__field--grow { flex-basis: 100%; }
+        }
+        @media (max-width: 899px) {
+            /* RESP-001: the table keeps all 5 domain columns and scrolls inside the
+               panel; columns are never hidden and never become cards. */
+            .form-grid { grid-template-columns: 1fr; }
+            .function-area { justify-content: flex-start; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" role="main" aria-label="ACC005">
+
+    <!-- ===================== L0 PAGE HEADER ===================== -->
+    <header class="page-header">
+        <div>
+            <h1 class="page-header__title" data-i18n="ACC005_2">Danh mục mã mô tả</h1>
+            <p class="page-header__purpose" data-i18n="ACC005_3">Để gắn đúng một mã có kiểm soát cho mỗi dòng tiền.</p>
+        </div>
+        <nav class="breadcrumb" id="breadcrumb" aria-label="breadcrumb">
+            <span data-i18n="ACC005_4">Báo cáo lưu tiền</span>
+            <span class="breadcrumb__sep" aria-hidden="true">/</span>
+            <span class="breadcrumb__current" data-i18n="ACC005_5">Danh mục mã mô tả</span>
+        </nav>
+    </header>
+
+    <!-- ===================== VIEW: list (PRIMARY anchor) ===================== -->
+    <section class="view" id="view-list">
+
+        <!-- L1 FUNCTION AREA — FA-001 / FA-003: secondary left, primary right -->
+        <div class="function-area" role="toolbar" aria-label="commands">
+            <div class="function-area__group">
+                <button type="button" class="btn btn--default" id="btn-create" data-i18n="ACC005_10">Thêm mới</button>
+                <button type="button" class="btn btn--default" id="btn-edit" data-i18n="ACC005_11">Sửa</button>
+                <button type="button" class="btn btn--default" id="btn-deactivate" data-i18n="ACC005_12">Ngưng dùng</button>
+                <button type="button" class="btn btn--default" id="btn-reactivate" data-i18n="ACC005_13">Kích hoạt lại</button>
+            </div>
+            <div class="function-area__group">
+                <button type="button" class="btn btn--default" id="btn-reset-filters" data-i18n="ACC005_14">Xoá bộ lọc</button>
+            </div>
+        </div>
+
+        <!-- L1 CRITERIA STRIP — REL-005: directly above the result it controls -->
+        <div class="criteria-strip" role="search" aria-label="filters">
+            <div class="criteria-strip__field criteria-strip__field--grow">
+                <label class="criteria-strip__label" for="filter-search" data-i18n="ACC005_32">Tên mô tả</label>
+                <input type="search" id="filter-search" class="input input--grow"
+                       data-i18n-placeholder="ACC005_40" data-i18n-aria="ACC005_41"
+                       placeholder="Tìm theo mã hoặc tên mô tả" autocomplete="off">
+            </div>
+            <div class="criteria-strip__field">
+                <label class="criteria-strip__label" for="filter-category" data-i18n="ACC005_42">Nhóm tổng hợp</label>
+                <select id="filter-category" class="select">
+                    <option value="" data-i18n="ACC005_44">Tất cả</option>
+                    <option value="OPERATING" data-i18n="ACC005_50">Hoạt động kinh doanh</option>
+                    <option value="INVESTING" data-i18n="ACC005_51">Hoạt động đầu tư</option>
+                    <option value="FINANCING" data-i18n="ACC005_52">Hoạt động tài trợ</option>
+                </select>
+            </div>
+            <div class="criteria-strip__field">
+                <label class="criteria-strip__label" for="filter-status" data-i18n="ACC005_43">Trạng thái</label>
+                <select id="filter-status" class="select">
+                    <option value="" data-i18n="ACC005_44">Tất cả</option>
+                    <option value="ACTIVE" data-i18n="ACC005_53">Đang dùng</option>
+                    <option value="INACTIVE" data-i18n="ACC005_54">Ngưng dùng</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- PRIMARY: table + summary + pagination + all four states -->
+        <div class="panel" id="panel-table">
+            <div class="panel__header">
+                <h2 class="panel__title" id="panel-title" data-i18n="ACC005_30">Danh mục mã mô tả dùng cho báo cáo lưu tiền</h2>
+                <!-- REL-008: summary sits beside the evidence it counts -->
+                <div class="result-summary" id="result-summary" aria-live="polite"></div>
+            </div>
+            <div class="panel__body" id="panel-body"></div>
+            <div class="panel__footer" id="panel-footer" hidden>
+                <div class="pagination" id="pagination"></div>
+                <div class="criteria-strip__field">
+                    <label class="criteria-strip__label" for="page-size" data-i18n="ACC005_94">Số dòng mỗi trang</label>
+                    <select id="page-size" class="select">
+                        <option value="20">20</option>
+                        <option value="50">50</option>
+                        <option value="100">100</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== VIEW: create (PATTERN-005 Man B) ===================== -->
+    <section class="view" id="view-create" hidden>
+        <div class="function-area" role="toolbar" aria-label="commands">
+            <div class="function-area__group">
+                <button type="button" class="btn btn--primary" id="btn-save" data-i18n="ACC005_24">Đăng ký</button>
+            </div>
+            <div class="function-area__group">
+                <button type="button" class="btn btn--default" id="btn-cancel-create" data-i18n="ACC005_25">Huỷ</button>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel__header">
+                <h2 class="panel__title" data-i18n="ACC005_20">Thêm mã mô tả mới</h2>
+            </div>
+            <div class="panel__body panel__body--padded">
+                <form id="form-create" novalidate>
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label class="form-label" for="code-input">
+                                <span data-i18n="ACC005_21">Mã</span><span class="form-required" aria-hidden="true">*</span>
+                            </label>
+                            <input type="text" id="code-input" name="id" class="input"
+                                   maxlength="4" inputmode="numeric" autocomplete="off"
+                                   data-i18n-aria="ACC005_21" aria-required="true">
+                            <div class="form-error" id="code-error"></div>
+                        </div>
+                        <div class="form-field">
+                            <label class="form-label" for="label-input">
+                                <span data-i18n="ACC005_22">Tên mô tả</span><span class="form-required" aria-hidden="true">*</span>
+                            </label>
+                            <input type="text" id="label-input" name="label" class="input"
+                                   maxlength="120" autocomplete="off"
+                                   data-i18n-aria="ACC005_22" aria-required="true">
+                            <div class="form-error" id="label-error"></div>
+                        </div>
+                        <div class="form-field form-field--full">
+                            <label class="form-label" for="category-input">
+                                <span data-i18n="ACC005_23">Nhóm tổng hợp</span><span class="form-required" aria-hidden="true">*</span>
+                            </label>
+                            <select id="category-input" name="category" class="select" aria-required="true">
+                                <option value="" data-i18n="ACC005_44">Tất cả</option>
+                                <option value="OPERATING" data-i18n="ACC005_50">Hoạt động kinh doanh</option>
+                                <option value="INVESTING" data-i18n="ACC005_51">Hoạt động đầu tư</option>
+                                <option value="FINANCING" data-i18n="ACC005_52">Hoạt động tài trợ</option>
+                            </select>
+                            <div class="form-error" id="category-error"></div>
+                            <p class="form-note" data-i18n="ACC005_26">Có dấu * là bắt buộc</p>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- ===================== EDIT MODAL (DETAIL, ALGO-103) ===================== -->
+<div class="dialog-backdrop" id="edit-dialog" role="dialog" aria-modal="true" aria-labelledby="edit-dialog-title">
+    <div class="dialog" role="document">
+        <h2 class="dialog__title" id="edit-dialog-title" data-i18n="ACC005_70">Sửa mã mô tả</h2>
+        <div class="dialog__body">
+            <div class="form-field">
+                <label class="form-label" for="edit-label-input">
+                    <span data-i18n="ACC005_22">Tên mô tả</span><span class="form-required" aria-hidden="true">*</span>
+                </label>
+                <input type="text" id="edit-label-input" class="input" maxlength="120" autocomplete="off"
+                       data-i18n-aria="ACC005_22" aria-required="true">
+                <div class="form-error" id="edit-label-error"></div>
+            </div>
+            <div class="form-field" style="margin-top: 12px">
+                <label class="form-label" for="edit-category-select" data-i18n="ACC005_23">Nhóm tổng hợp</label>
+                <select id="edit-category-select" class="select">
+                    <option value="OPERATING" data-i18n="ACC005_50">Hoạt động kinh doanh</option>
+                    <option value="INVESTING" data-i18n="ACC005_51">Hoạt động đầu tư</option>
+                    <option value="FINANCING" data-i18n="ACC005_52">Hoạt động tài trợ</option>
+                </select>
+                <div class="form-error" id="edit-category-error"></div>
+            </div>
+            <div class="info-note" id="edit-usage-note"></div>
+        </div>
+        <div class="dialog__actions">
+            <button type="button" class="btn btn--default" id="btn-modal-cancel" data-i18n="ACC005_84">Huỷ</button>
+            <button type="button" class="btn btn--primary" id="btn-modal-save" data-i18n="ACC005_73">Lưu thay đổi</button>
+        </div>
+    </div>
+</div>
+
+<!-- ===================== CONFIRM DIALOG (ALGO-104 / ALGO-106) ===================== -->
+<div class="dialog-backdrop" id="confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-body">
+    <div class="dialog" role="document">
+        <h2 class="dialog__title" id="confirm-title" data-i18n="ACC005_85">Xác nhận</h2>
+        <div class="dialog__body" id="confirm-body"></div>
+        <div class="dialog__actions">
+            <button type="button" class="btn btn--default" id="btn-confirm-cancel" data-i18n="ACC005_84">Huỷ</button>
+            <button type="button" class="btn btn--danger" id="btn-confirm-ok" data-i18n="ACC005_85">Xác nhận</button>
+        </div>
+    </div>
+</div>
+
+<!-- ===================== TOAST REGION (FEEDBACK) ===================== -->
+<div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
+
+<script>
+/* ============================================================================
+ * ACC-005 — 5-LAYER ARCHITECTURE
+ *   1. I18NService      — inline bundle, getText(key), applyAll()
+ *   2. DomainDataSource — applies ALGO-101..106, returns DTO / VM only
+ *   3. DialogService    — confirm + focus trap + focus restore + Escape
+ *   4. MockService      — in-memory DescriptionCodeBook + event bus + listeners
+ *   5. ComponentFactory — every DOM node built here; no raw HTML in this script
+ *   → ScreenController — state machine INITIAL→LOADING→LOADED→ERROR + wiring
+ * ========================================================================== */
+
+/* ---------------------------------------------------------------- LAYER 1 */
+var I18NService = (function () {
+    var BUNDLE = {
+        vi: {
+            ACC005_1: "Danh mục mã mô tả dòng tiền",
+            ACC005_2: "Danh mục mã mô tả",
+            ACC005_3: "Để gắn đúng một mã có kiểm soát cho mỗi dòng tiền, và không xoá mất lịch sử đã ghi nhận.",
+            ACC005_4: "Báo cáo lưu tiền",
+            ACC005_5: "Danh mục mã mô tả",
+            ACC005_10: "Thêm mới",
+            ACC005_11: "Sửa",
+            ACC005_12: "Ngưng dùng",
+            ACC005_13: "Kích hoạt lại",
+            ACC005_14: "Xoá bộ lọc",
+            ACC005_20: "Thêm mã mô tả mới",
+            ACC005_21: "Mã",
+            ACC005_22: "Tên mô tả",
+            ACC005_23: "Nhóm tổng hợp",
+            ACC005_24: "Đăng ký",
+            ACC005_25: "Huỷ",
+            ACC005_26: "Có dấu * là bắt buộc",
+            ACC005_30: "Danh mục mã mô tả dùng cho báo cáo lưu tiền",
+            ACC005_31: "Mã",
+            ACC005_32: "Tên mô tả",
+            ACC005_33: "Nhóm tổng hợp",
+            ACC005_34: "Trạng thái",
+            ACC005_35: "Số lượt đã dùng",
+            ACC005_36: "mã đang dùng",
+            ACC005_37: "mã ngưng dùng",
+            ACC005_38: "mã",
+            ACC005_40: "Tìm theo mã hoặc tên mô tả",
+            ACC005_41: "Tìm trong danh mục mã mô tả",
+            ACC005_42: "Nhóm tổng hợp",
+            ACC005_43: "Trạng thái",
+            ACC005_44: "Tất cả",
+            ACC005_50: "Hoạt động kinh doanh",
+            ACC005_51: "Hoạt động đầu tư",
+            ACC005_52: "Hoạt động tài trợ",
+            ACC005_53: "Đang dùng",
+            ACC005_54: "Ngưng dùng",
+            ACC005_60: "Đang tải danh mục mã mô tả",
+            ACC005_61: "Danh mục chưa có mã nào",
+            ACC005_62: "Bấm Thêm mới để đăng ký mã mô tả đầu tiên cho báo cáo lưu tiền.",
+            ACC005_63: "Không có mã nào khớp bộ lọc hiện tại",
+            ACC005_64: "Không tải được danh mục mã mô tả",
+            ACC005_65: "Thử lại",
+            ACC005_66: "Hãy chọn một mã trong bảng trước khi dùng chức năng này.",
+            ACC005_67: "Chưa chọn mã nào",
+            ACC005_70: "Sửa mã mô tả",
+            ACC005_71: "Nhóm tổng hợp đang mở vì mã này chưa có lịch sử nào.",
+            ACC005_72: "Mã này đã dùng trong {n} lượt ghi nhận nên không thể đổi nhóm tổng hợp. Bạn vẫn có thể sửa tên mô tả.",
+            ACC005_73: "Lưu thay đổi",
+            ACC005_80: "Ngưng dùng mã này",
+            ACC005_81: "Mã {code} sẽ không còn xuất hiện trong danh sách chọn khi nhập dòng tiền mới. Các dòng tiền đã ghi nhận vẫn hiển thị đúng. Bạn có thể kích hoạt lại sau.",
+            ACC005_82: "Kích hoạt lại mã này",
+            ACC005_83: "Mã {code} sẽ trở lại danh sách chọn khi nhập dòng tiền mới.",
+            ACC005_84: "Huỷ",
+            ACC005_85: "Xác nhận",
+            ACC005_90: "Trang",
+            ACC005_91: "trên",
+            ACC005_92: "Trang trước",
+            ACC005_93: "Trang sau",
+            ACC005_94: "Số dòng mỗi trang",
+            ACC005_95: "Không có trang nào",
+            ACC005_96: "Mã phải gồm đúng 4 chữ số",
+            ACC005_A2: "Mã này đã có trong danh mục",
+            ACC005_A3: "Tên mô tả không được để trống",
+            ACC005_A4: "Tên mô tả không được vượt quá 120 ký tự",
+            ACC005_A5: "Vui lòng chọn nhóm tổng hợp",
+            ACC005_A6: "Không thể ngưng — mã đang được dùng trong {n} lượt ghi nhận",
+            ACC005_A7: "Không thể kích hoạt lại — mã vẫn đang được dùng",
+            ACC005_A8: "Không thể đổi nhóm tổng hợp khi mã đã có lịch sử ghi nhận",
+            ACC005_A9: "Phải giữ ít nhất 1 mã hoạt động kinh doanh đang dùng",
+            ACC005_B1: "Đã đăng ký mã {code}",
+            ACC005_B2: "Đã cập nhật mã {code}",
+            ACC005_B3: "Đã ngưng mã {code}",
+            ACC005_B4: "Đã kích hoạt lại mã {code}",
+            ACC005_C1: "Mã đang được dùng trong lịch sử nên không thể ngưng"
+        },
+        en: {
+            ACC005_1: "Cash flow description code catalogue",
+            ACC005_2: "Description code catalogue",
+            ACC005_3: "Assign one controlled code to every cash flow entry without losing the records that already reference it.",
+            ACC005_4: "Cash flow statement",
+            ACC005_5: "Description code catalogue",
+            ACC005_10: "Add new",
+            ACC005_11: "Edit",
+            ACC005_12: "Deactivate",
+            ACC005_13: "Reactivate",
+            ACC005_14: "Clear filters",
+            ACC005_20: "Add a new description code",
+            ACC005_21: "Code",
+            ACC005_22: "Description",
+            ACC005_23: "Category",
+            ACC005_24: "Register",
+            ACC005_25: "Cancel",
+            ACC005_26: "Fields marked * are required",
+            ACC005_30: "Description code catalogue used by cash flow statements",
+            ACC005_31: "Code",
+            ACC005_32: "Description",
+            ACC005_33: "Category",
+            ACC005_34: "Status",
+            ACC005_35: "Times used",
+            ACC005_36: "in use",
+            ACC005_37: "deactivated",
+            ACC005_38: "codes",
+            ACC005_40: "Search by code or description",
+            ACC005_41: "Search the description code catalogue",
+            ACC005_42: "Category",
+            ACC005_43: "Status",
+            ACC005_44: "All",
+            ACC005_50: "Operating activities",
+            ACC005_51: "Investing activities",
+            ACC005_52: "Financing activities",
+            ACC005_53: "Active",
+            ACC005_54: "Inactive",
+            ACC005_60: "Loading the description code catalogue",
+            ACC005_61: "No description codes yet",
+            ACC005_62: "Use Add new to register the first description code for cash flow statements.",
+            ACC005_63: "No codes match the current filters",
+            ACC005_64: "The description code catalogue could not be loaded",
+            ACC005_65: "Try again",
+            ACC005_66: "Select a code in the table first.",
+            ACC005_67: "No code selected",
+            ACC005_70: "Edit description code",
+            ACC005_71: "Category is editable because this code has no history yet.",
+            ACC005_72: "This code is used in {n} recorded entries, so its category cannot be changed. You can still edit the description.",
+            ACC005_73: "Save changes",
+            ACC005_80: "Deactivate this code",
+            ACC005_81: "Code {code} will no longer appear in the picker for new cash flow entries. Entries already recorded keep showing it. You can reactivate it later.",
+            ACC005_82: "Reactivate this code",
+            ACC005_83: "Code {code} will return to the picker for new cash flow entries.",
+            ACC005_84: "Cancel",
+            ACC005_85: "Confirm",
+            ACC005_90: "Page",
+            ACC005_91: "of",
+            ACC005_92: "Previous page",
+            ACC005_93: "Next page",
+            ACC005_94: "Rows per page",
+            ACC005_95: "No pages",
+            ACC005_96: "The code must be exactly 4 digits",
+            ACC005_A2: "This code already exists in the catalogue",
+            ACC005_A3: "Description is required",
+            ACC005_A4: "Description must not exceed 120 characters",
+            ACC005_A5: "Please choose a category",
+            ACC005_A6: "Cannot deactivate — referenced by {n} recorded entries",
+            ACC005_A7: "Cannot reactivate — still referenced",
+            ACC005_A8: "Cannot change the category once the code has history",
+            ACC005_A9: "Must keep at least one active Operating code",
+            ACC005_B1: "Registered code {code}",
+            ACC005_B2: "Updated code {code}",
+            ACC005_B3: "Deactivated code {code}",
+            ACC005_B4: "Reactivated code {code}",
+            ACC005_C1: "This code is referenced by history and cannot be deactivated"
+        }
+    };
+
+    var lang = (navigator.language || 'vi').toLowerCase().indexOf('en') === 0 ? 'en' : 'vi';
+
+    /* Enum -> i18n key. Values stay enum on the wire; only rendering resolves labels. */
+    var CATEGORY_KEY = { OPERATING: 'ACC005_50', INVESTING: 'ACC005_51', FINANCING: 'ACC005_52' };
+    var STATUS_KEY   = { ACTIVE: 'ACC005_53', INACTIVE: 'ACC005_54' };
+    var STATUS_MARK  = { ACTIVE: '●', INACTIVE: '○' };
+
+    function getText(key) {
+        return (BUNDLE[lang] && BUNDLE[lang][key]) || BUNDLE.vi[key] || key;
+    }
+    function format(key, vars) {
+        var out = getText(key);
+        Object.keys(vars).forEach(function (k) {
+            out = out.split('{' + k + '}').join(String(vars[k]));
+        });
+        return out;
+    }
+    function categoryLabel(v) { return getText(CATEGORY_KEY[v]); }
+    function statusLabel(v)   { return getText(STATUS_KEY[v]); }
+    function statusMark(v)    { return STATUS_MARK[v]; }
+
+    function applyAll(root) {
+        (root || document).querySelectorAll('[data-i18n]').forEach(function (el) {
+            el.textContent = getText(el.getAttribute('data-i18n'));
+        });
+        (root || document).querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+            el.setAttribute('placeholder', getText(el.getAttribute('data-i18n-placeholder')));
+        });
+        (root || document).querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+            el.setAttribute('aria-label', getText(el.getAttribute('data-i18n-aria')));
+        });
+    }
+
+    return {
+        getText: getText,
+        format: format,
+        categoryLabel: categoryLabel,
+        statusLabel: statusLabel,
+        statusMark: statusMark,
+        applyAll: applyAll
+    };
+})();
+
+/* ---------------------------------------------------------------- LAYER 4
+ * MockService — the in-memory DescriptionCodeBook (aggregate root) + event bus.
+ * Every write goes through here, so the aggregate invariants are enforced once.
+ * Declared after I18N, consumed by Layer 2.
+ */
+var MockService = (function () {
+    /* seed mirrors entity/design.md §8 exactly. `status` is stored, never derived. */
+    var items = [
+        { id: '0001', label: 'Chi phí cuối kỳ',        category: 'OPERATING', status: 'ACTIVE',   usageCount: 1, createdAt: '2026-08-01T09:00:00Z', updatedAt: '2026-09-15T10:30:00Z' },
+        { id: '0002', label: 'Đầu tư cổ phiếu',        category: 'INVESTING', status: 'ACTIVE',   usageCount: 1, createdAt: '2026-08-01T09:00:00Z', updatedAt: '2026-08-01T09:00:00Z' },
+        { id: '0003', label: 'Vay ngân hàng',          category: 'FINANCING', status: 'ACTIVE',   usageCount: 1, createdAt: '2026-08-01T09:00:00Z', updatedAt: '2026-08-01T09:00:00Z' },
+        { id: '0004', label: 'Trả lương',              category: 'OPERATING', status: 'ACTIVE',   usageCount: 1, createdAt: '2026-08-01T09:00:00Z', updatedAt: '2026-08-01T09:00:00Z' },
+        { id: '0005', label: 'Mua thiết bị',           category: 'INVESTING', status: 'ACTIVE',   usageCount: 1, createdAt: '2026-08-01T09:00:00Z', updatedAt: '2026-08-01T09:00:00Z' },
+        { id: '0006', label: 'Thu tiền bán hàng',      category: 'OPERATING', status: 'ACTIVE',   usageCount: 1, createdAt: '2026-08-01T09:00:00Z', updatedAt: '2026-08-01T09:00:00Z' },
+        { id: '0007', label: 'Chi trả nhà cung cấp',   category: 'OPERATING', status: 'ACTIVE',   usageCount: 1, createdAt: '2026-08-01T09:00:00Z', updatedAt: '2026-08-01T09:00:00Z' },
+        { id: '0008', label: 'Hoàn tất danh mục cũ',   category: 'OPERATING', status: 'INACTIVE', usageCount: 0, createdAt: '2026-07-15T09:00:00Z', updatedAt: '2026-07-20T09:00:00Z' },
+        { id: '0009', label: 'Dự phòng tài chính',     category: 'FINANCING', status: 'INACTIVE', usageCount: 0, createdAt: '2026-07-15T09:00:00Z', updatedAt: '2026-07-20T09:00:00Z' },
+        { id: '0010', label: 'Đầu tư trái phiếu',      category: 'INVESTING', status: 'ACTIVE',   usageCount: 0, createdAt: '2026-09-01T09:00:00Z', updatedAt: '2026-09-01T09:00:00Z' }
+    ];
+
+    var listeners = [];
+    /* the three consumers named in entity/design.md §7 — all wired, none dangling */
+    var auditLog = [];
+    var cache = { generation: 0, invalidatedAt: null };
+    var entryPicker = { visibleIds: {} };
+
+    function emit(event) { listeners.forEach(function (fn) { fn(event); }); }
+
+    return {
+        all: function () { return items.map(function (x) { return Object.assign({}, x); }); },
+        emit: function (event) { emit(event); },
+        findById: function (id) {
+            var hit = items.filter(function (x) { return x.id === id; })[0];
+            return hit ? Object.assign({}, hit) : null;
+        },
+        exists: function (id) { return items.some(function (x) { return x.id === id; }); },
+        existsLabelIn: function (label, category, exceptId) {
+            return items.some(function (x) {
+                return x.label === label && x.category === category && x.id !== exceptId;
+            });
+        },
+        countByStatus: function (status) {
+            return items.filter(function (x) { return x.status === status; }).length;
+        },
+        countActiveByCategory: function (category) {
+            return items.filter(function (x) { return x.category === category && x.status === 'ACTIVE'; }).length;
+        },
+        nextCode: function () {
+            var max = 0;
+            items.forEach(function (x) {
+                var n = parseInt(x.id, 10);
+                if (!isNaN(n) && n > max) max = n;
+            });
+            return String(Math.min(max + 1, 9999)).padStart(4, '0');
+        },
+        store: function (record) {
+            var i = items.findIndex(function (x) { return x.id === record.id; });
+            if (i >= 0) items[i] = Object.assign({}, record); else items.push(Object.assign({}, record));
+        },
+
+        /* --- event consumers (entity/design.md §7) --- */
+        onEvent: function (fn) { listeners.push(fn); },
+        auditLog: auditLog,
+        cache: cache,
+        entryPicker: entryPicker,
+
+        /* registers all 3 consumers once — a previously dead event bus */
+        wireConsumers: function () {
+            this.onEvent(function (ev) {
+                auditLog.push({ type: ev.type, payload: ev, at: ev.occurredAt });
+                cache.generation += 1;
+                cache.invalidatedAt = ev.occurredAt;
+                if (ev.type === 'DescriptionCodeDeactivated') delete entryPicker.visibleIds[ev.id];
+                if (ev.type === 'DescriptionCodeReactivated') entryPicker.visibleIds[ev.id] = true;
+            });
+        }
+    };
+})();
+
+/* ---------------------------------------------------------------- LAYER 2
+ * DomainDataSource — the only place ALGO-101..106 live. Returns DTO / VM only;
+ * it never touches the DOM.
+ */
+var DomainDataSource = (function () {
+    var CATEGORIES = ['OPERATING', 'INVESTING', 'FINANCING'];
+    var PAGE_SIZES = [20, 50, 100];
+
+    function now() { return new Date().toISOString(); }
+
+    /* ALGO-105 — usageCount is a read-model; it NEVER drives `status`. */
+    function getUsageCount(id) {
+        var item = MockService.findById(id);
+        if (!item) return 0;
+        return Math.max(0, item.usageCount);
+    }
+
+    /* ALGO-101 */
+    function list(query) {
+        query = query || {};
+        var pageSize = PAGE_SIZES.indexOf(query.pageSize) >= 0 ? query.pageSize : 20;
+        var search = (query.search || '').trim();
+        if (search.length > 120) search = '';
+        var page = Math.max(1, query.page || 1);
+
+        var rows = MockService.all().map(function (x) {
+            return {
+                id: x.id,
+                label: x.label,
+                category: x.category,
+                status: x.status,
+                usageCount: Math.max(0, x.usageCount),
+                isCategoryLocked: x.usageCount > 0,
+                isSelectable: x.status === 'ACTIVE',
+                createdAt: x.createdAt,
+                updatedAt: x.updatedAt
+            };
+        });
+
+        if (search) {
+            var needle = search.toLocaleLowerCase();
+            rows = rows.filter(function (r) {
+                return r.id.toLocaleLowerCase().indexOf(needle) >= 0
+                    || r.label.toLocaleLowerCase().indexOf(needle) >= 0;
+            });
+        }
+        if (query.category && CATEGORIES.indexOf(query.category) >= 0) {
+            rows = rows.filter(function (r) { return r.category === query.category; });
+        }
+        if (query.status === 'ACTIVE' || query.status === 'INACTIVE') {
+            rows = rows.filter(function (r) { return r.status === query.status; });
+        }
+
+        rows.sort(function (a, b) { return a.id < b.id ? -1 : (a.id > b.id ? 1 : 0); });
+
+        var totalItems = rows.length;
+        var totalActive = rows.filter(function (r) { return r.status === 'ACTIVE'; }).length;
+        var totalPages = totalItems === 0 ? 0 : Math.ceil(totalItems / pageSize);
+        if (totalPages === 0) page = 1;
+        else if (page > totalPages) page = totalPages;
+
+        var offset = (page - 1) * pageSize;
+
+        return {
+            items: rows.slice(offset, offset + pageSize),
+            page: page,
+            pageSize: pageSize,
+            totalItems: totalItems,
+            totalPages: totalPages,
+            totalActive: totalActive,
+            totalInactive: totalItems - totalActive
+        };
+    }
+
+    /* ALGO-102 */
+    function create(input) {
+        var id = String(input.id || '').trim();
+        var label = String(input.label || '').trim();
+        var category = input.category;
+
+        if (!/^[0-9]{4}$/.test(id)) throw fail('id', 'ACC005_96');
+        if (MockService.exists(id)) throw fail('id', 'ACC005_A2');
+        if (!label) throw fail('label', 'ACC005_A3');
+        if (label.length > 120) throw fail('label', 'ACC005_A4');
+        if (CATEGORIES.indexOf(category) < 0) throw fail('category', 'ACC005_A5');
+        if (MockService.existsLabelIn(label, category, null)) throw fail('label', 'ACC005_A3');
+
+        var ts = now();
+        var record = {
+            id: id, label: label, category: category,
+            status: 'ACTIVE', usageCount: 0, createdAt: ts, updatedAt: ts
+        };
+        MockService.store(record);
+        MockService.entryPicker.visibleIds[id] = true;
+        MockService.emit({ type: 'DescriptionCodeCreated', id: id, label: label, category: category, occurredAt: ts });
+        return Object.assign({}, record);
+    }
+
+    /* ALGO-103 */
+    function update(id, patch) {
+        var item = MockService.findById(id);
+        if (!item) throw fail('id', 'ACC005_96');
+
+        var nextLabel = patch.label !== undefined ? String(patch.label).trim() : item.label;
+        var nextCategory = patch.category !== undefined ? patch.category : item.category;
+
+        if (patch.label !== undefined) {
+            if (!nextLabel) throw fail('label', 'ACC005_A3');
+            if (nextLabel.length > 120) throw fail('label', 'ACC005_A4');
+        }
+        if (patch.category !== undefined) {
+            if (CATEGORIES.indexOf(patch.category) < 0) throw fail('category', 'ACC005_A5');
+            if (item.usageCount > 0) throw fail('category', 'ACC005_A8');
+        }
+        if (MockService.existsLabelIn(nextLabel, nextCategory, id)) throw fail('label', 'ACC005_A3');
+
+        if (nextLabel === item.label && nextCategory === item.category) {
+            return Object.assign({}, item);            /* ALGO-103 step 6 — no-op */
+        }
+
+        var previousValues = { label: item.label, category: item.category };
+        item.label = nextLabel;
+        item.category = nextCategory;
+        item.updatedAt = now();
+        MockService.store(item);
+        MockService.emit({ type: 'DescriptionCodeUpdated', id: id, patch: { label: nextLabel, category: nextCategory }, previousValues: previousValues, occurredAt: item.updatedAt });
+        return Object.assign({}, item);
+    }
+
+    /* ALGO-104 */
+    function deactivate(id) {
+        var item = MockService.findById(id);
+        if (!item) throw fail('id', 'ACC005_96');
+        if (item.status === 'INACTIVE') return Object.assign({}, item);          /* idempotent */
+        if (item.usageCount > 0) throw fail(null, 'ACC005_A6', { n: item.usageCount });
+        if (item.category === 'OPERATING' && MockService.countActiveByCategory('OPERATING') === 1) {
+            throw fail(null, 'ACC005_A9');
+        }
+        item.status = 'INACTIVE';
+        item.updatedAt = now();
+        MockService.store(item);
+        MockService.emit({ type: 'DescriptionCodeDeactivated', id: id, reason: 'manual', occurredAt: item.updatedAt });
+        return Object.assign({}, item);
+    }
+
+    /* ALGO-106 */
+    function reactivate(id) {
+        var item = MockService.findById(id);
+        if (!item) throw fail('id', 'ACC005_96');
+        if (item.usageCount > 0) throw fail(null, 'ACC005_A7');
+        if (item.status === 'ACTIVE') return Object.assign({}, item);           /* idempotent */
+        item.status = 'ACTIVE';
+        item.updatedAt = now();
+        MockService.store(item);
+        MockService.emit({ type: 'DescriptionCodeReactivated', id: id, occurredAt: item.updatedAt });
+        return Object.assign({}, item);
+    }
+
+    function fail(field, key, vars) {
+        return { isDomainError: true, field: field, key: key, vars: vars || {} };
+    }
+
+    return {
+        list: list,
+        get: function (id) { return MockService.findById(id); },
+        getUsageCount: getUsageCount,
+        create: create,
+        update: update,
+        deactivate: deactivate,
+        reactivate: reactivate
+    };
+})();
+/* ---------------------------------------------------------------- LAYER 3
+ * DialogService — IX-002 (no alert/confirm), R-ix-06 (trap + restore + Escape).
+ */
+var DialogService = (function () {
+    var FOCUSABLE = 'button:not(:disabled), select:not(:disabled), input:not(:disabled), [href]';
+    var sessions = {};
+
+    function focusables(root) {
+        return Array.prototype.filter.call(
+            root.querySelectorAll(FOCUSABLE),
+            function (n) { return n.offsetParent !== null; }
+        );
+    }
+
+    /* R-ix-06 — trap Tab inside the backdrop, close on Escape, restore focus on close */
+    function trap(backdropId) {
+        var backdrop = document.getElementById(backdropId);
+        var restoreTo = document.activeElement;
+        backdrop.classList.add('is-open');
+
+        function onKeyDown(e) {
+            if (e.key === 'Escape') {
+                e.preventDefault();
+                DialogService.close(backdropId);
+                if (sessions[backdropId] && sessions[backdropId].onEscape) sessions[backdropId].onEscape();
+                return;
+            }
+            if (e.key !== 'Tab') return;
+            var list = focusables(backdrop);
+            if (list.length === 0) return;
+            var first = list[0];
+            var last = list[list.length - 1];
+            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+        document.addEventListener('keydown', onKeyDown, true);
+        sessions[backdropId] = { onKeyDown: onKeyDown, restoreTo: restoreTo };
+        return focusables(backdrop);
+    }
+
+    function release(backdropId) {
+        var session = sessions[backdropId];
+        document.getElementById(backdropId).classList.remove('is-open');
+        if (!session) return;
+        document.removeEventListener('keydown', session.onKeyDown, true);
+        delete sessions[backdropId];
+        if (session.restoreTo && typeof session.restoreTo.focus === 'function') session.restoreTo.focus();
+    }
+
+    var service = {
+        open: function (backdropId, onEscape) {
+            var list = trap(backdropId);
+            sessions[backdropId].onEscape = onEscape || null;
+            if (list.length > 0) list[0].focus();
+            return list;
+        },
+        close: release,
+        isOpen: function (backdropId) {
+            return !!sessions[backdropId];
+        },
+
+        /* IX-002 — no native alert()/confirm(); this is the single confirm path */
+        confirm: function (config) {
+            var titleEl = document.getElementById(config.titleId);
+            var bodyEl = document.getElementById(config.bodyId);
+            var okBtn = document.getElementById(config.okId);
+            var cancelBtn = document.getElementById(config.cancelId);
+
+            titleEl.textContent = config.title;
+            bodyEl.textContent = config.body;
+
+            /* A11Y-006 — one classList call per class, never a joined className */
+            okBtn.classList.remove('btn--danger');
+            okBtn.classList.remove('btn--primary');
+            okBtn.classList.add(config.danger ? 'btn--danger' : 'btn--primary');
+            okBtn.textContent = config.confirmLabel;
+
+            return new Promise(function (resolve) {
+                var settled = false;
+                service.open(config.backdropId, function () {
+                    settled = true;
+                    okBtn.onclick = null;
+                    cancelBtn.onclick = null;
+                    resolve(false);
+                });
+                okBtn.onclick = function () {
+                    settled = true;
+                    okBtn.onclick = null;
+                    cancelBtn.onclick = null;
+                    release(config.backdropId);
+                    resolve(true);
+                };
+                cancelBtn.onclick = function () {
+                    settled = true;
+                    okBtn.onclick = null;
+                    cancelBtn.onclick = null;
+                    release(config.backdropId);
+                    resolve(false);
+                };
+                void settled;
+            });
+        }
+    };
+
+    return service;
+})();
+
+/* ---------------------------------------------------------------- LAYER 5
+ * ComponentFactory — every node in the panel is built here. A11Y-006 holds:
+ * multi-class assignment always uses classList.add / remove / toggle.
+ */
+var ComponentFactory = (function () {
+    var T = I18NService.getText;
+
+    function el(tag, attrs, children) {
+        var node = document.createElement(tag);
+        if (attrs) {
+            Object.keys(attrs).forEach(function (k) {
+                var v = attrs[k];
+                if (v === null || v === undefined || v === false) return;
+                if (k === 'class') {
+                    String(v).split(' ').filter(Boolean).forEach(function (c) { node.classList.add(c); });
+                } else if (k === 'text') {
+                    node.textContent = v;
+                } else if (k === 'dataset') {
+                    Object.keys(v).forEach(function (d) { node.dataset[d] = v[d]; });
+                } else if (k.indexOf('on') === 0 && typeof v === 'function') {
+                    node.addEventListener(k.slice(2).toLowerCase(), v);
+                } else {
+                    node.setAttribute(k, v === true ? '' : String(v));
+                }
+            });
+        }
+        (children || []).forEach(function (c) {
+            if (c === null || c === undefined) return;
+            node.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+        });
+        return node;
+    }
+
+    function srOnly(key) { return el('span', { class: 'sr-only', 'data-i18n': key, text: T(key) }); }
+
+    /* --- REL-008: summary next to the evidence it counts ---------------------- */
+    function buildSummary(vm) {
+        return el('div', { class: 'result-summary', 'aria-live': 'polite' }, [
+            el('span', { class: 'result-summary__item' }, [
+                el('span', { class: 'result-summary__value', text: String(vm.totalItems) }),
+                el('span', { 'data-i18n': 'ACC005_38', text: T('ACC005_38') })
+            ]),
+            el('span', { class: 'result-summary__item' }, [
+                el('span', { class: 'result-summary__value', text: String(vm.totalActive) }),
+                el('span', { 'data-i18n': 'ACC005_36', text: T('ACC005_36') })
+            ]),
+            el('span', { class: 'result-summary__item' }, [
+                el('span', { class: 'result-summary__value', text: String(vm.totalInactive) }),
+                el('span', { 'data-i18n': 'ACC005_37', text: T('ACC005_37') })
+            ])
+        ]);
+    }
+
+    /* --- A11Y-004 loading: skeleton rows, never a lone spinner ---------------- */
+    function buildSkeleton() {
+        var widths = ['96px', '1fr', '200px', '150px', '150px'];
+        var frag = document.createDocumentFragment();
+        for (var i = 0; i < 5; i++) {
+            frag.appendChild(el('div', { class: 'skeleton-row', 'aria-hidden': 'true' }, widths.map(function (w) {
+                return el('div', { class: 'skeleton-bar', style: 'flex:0 0 ' + w });
+            })));
+        }
+        return el('div', {
+            id: 'state-loading',
+            role: 'status',
+            'aria-live': 'polite',
+            'aria-label': T('ACC005_60')
+        }, [frag]);
+    }
+
+    function buildTable(vm, selectedId) {
+        var colgroup = el('colgroup', null, [
+            el('col', { class: 'col-code' }),
+            el('col', null, []),
+            el('col', { class: 'col-category' }),
+            el('col', { class: 'col-status' }),
+            el('col', { class: 'col-usage' })
+        ]);
+
+        function head(key, extraClass) {
+            var th = el('th', { scope: 'col', role: 'columnheader', 'data-i18n': key, text: T(key) });
+            if (extraClass) th.classList.add(extraClass);
+            return th;
+        }
+
+        var thead = el('thead', null, [
+            el('tr', { role: 'row' }, [
+                head('ACC005_31', 'col-code'),
+                head('ACC005_32'),
+                head('ACC005_33', 'col-category'),
+                head('ACC005_34', 'col-status'),
+                head('ACC005_35', 'col-usage')
+            ])
+        ]);
+
+        var tbody = el('tbody', { id: 'code-table-body', role: 'rowgroup', tabindex: '0' });
+
+        vm.items.forEach(function (item) {
+            var selected = item.id === selectedId;
+            var tr = el('tr', {
+                id: 'row-' + item.id,
+                role: 'row',
+                dataset: { id: item.id },
+                'aria-selected': selected ? 'true' : 'false'
+            }, [
+                el('td', { role: 'gridcell', class: 'cell-code', text: item.id }),
+                el('td', { role: 'gridcell', text: item.label }),
+                el('td', { role: 'gridcell', text: I18NService.categoryLabel(item.category) })
+            ]);
+            if (selected) tr.classList.add('is-selected');
+
+            /* A11Y-001 — status = symbol + text + colour, never colour alone */
+            var badge = el('span', { class: 'badge' }, [
+                el('span', { class: 'badge__symbol', 'aria-hidden': 'true', text: I18NService.statusMark(item.status) }),
+                el('span', { text: I18NService.statusLabel(item.status) })
+            ]);
+            badge.classList.add(item.status === 'ACTIVE' ? 'badge--active' : 'badge--inactive');
+            tr.appendChild(el('td', { role: 'gridcell' }, [badge]));
+
+            /* usageCount decides the 3 action buttons — it is decision data, not decoration */
+            var usageCell = el('td', { role: 'gridcell' }, [
+                el('span', { class: 'cell-usage' }, [srOnly('ACC005_35'), document.createTextNode(String(item.usageCount))])
+            ]);
+            if (item.isCategoryLocked) {
+                usageCell.firstChild.appendChild(el('span', { class: 'lock-mark', 'aria-hidden': 'true', text: '🔒' }));
+            }
+            tr.appendChild(usageCell);
+
+            tbody.appendChild(tr);
+        });
+
+        return el('div', { class: 'table-wrap' }, [
+            el('table', {
+                class: 'data-table',
+                id: 'code-table',
+                role: 'grid',
+                'aria-labelledby': 'panel-title',
+                'aria-rowcount': String(vm.totalItems)
+            }, [colgroup, thead, tbody])
+        ]);
+    }
+
+    /* --- A11Y-004 empty: domain-meaningful message + hint navigation ---------- */
+    function buildEmpty(filtered, actionKey, onAction) {
+        var body = el('div', { class: 'state', role: 'status' }, [
+            el('div', { class: 'state__title', 'data-i18n': filtered ? 'ACC005_63' : 'ACC005_61', text: T(filtered ? 'ACC005_63' : 'ACC005_61') }),
+            el('div', { class: 'state__hint', 'data-i18n': 'ACC005_62', text: T('ACC005_62') })
+        ]);
+        if (actionKey) {
+            body.appendChild(el('div', { class: 'state__actions' }, [
+                el('button', { type: 'button', class: 'btn btn--default', 'data-i18n': actionKey, text: T(actionKey), onclick: onAction })
+            ]));
+        }
+        return body;
+    }
+
+    /* --- A11Y-004 error: message + retry button (ALGO-101 re-run) ------------ */
+    function buildError(onRetry) {
+        return el('div', { class: 'state state--error', role: 'alert' }, [
+            el('div', { class: 'state__title', 'data-i18n': 'ACC005_64', text: T('ACC005_64') }),
+            el('div', { class: 'state__actions' }, [
+                el('button', { type: 'button', class: 'btn btn--primary', id: 'btn-retry', 'data-i18n': 'ACC005_65', text: T('ACC005_65'), onclick: onRetry })
+            ])
+        ]);
+    }
+
+    /* --- pagination — 4-digit catalogue caps at 9999 rows --------------------- */
+    function buildPagination(vm, onGo) {
+        var prev = el('button', {
+            type: 'button', class: 'pagination__btn', 'data-i18n': 'ACC005_92',
+            'aria-label': T('ACC005_92'), text: '‹', onclick: function () { onGo(vm.page - 1); }
+        });
+        var next = el('button', {
+            type: 'button', class: 'pagination__btn', 'data-i18n': 'ACC005_93',
+            'aria-label': T('ACC005_93'), text: '›', onclick: function () { onGo(vm.page + 1); }
+        });
+        prev.disabled = vm.page <= 1;
+        next.disabled = vm.totalPages === 0 || vm.page >= vm.totalPages;
+
+        var position = el('span', { class: 'pagination__position' }, [
+            document.createTextNode(T('ACC005_90') + ' '),
+            el('strong', { text: String(vm.page) }),
+            document.createTextNode(' ' + T('ACC005_91') + ' '),
+            el('strong', { text: vm.totalPages === 0 ? T('ACC005_95') : String(vm.totalPages) })
+        ]);
+
+        return el('div', { class: 'pagination', role: 'group', 'aria-label': T('ACC005_90') }, [prev, position, next]);
+    }
+
+    function buildToast(message, isError) {
+        var node = el('div', { class: 'toast' }, [
+            el('span', { class: 'badge__symbol', 'aria-hidden': 'true', text: isError ? '✕' : '✓' }),
+            el('span', { text: message })
+        ]);
+        if (isError) node.classList.add('toast--error');
+        return node;
+    }
+
+    return {
+        el: el,
+        buildSummary: buildSummary,
+        buildSkeleton: buildSkeleton,
+        buildTable: buildTable,
+        buildEmpty: buildEmpty,
+        buildError: buildError,
+        buildPagination: buildPagination,
+        buildToast: buildToast
+    };
+})();
+
+/* ------------------------------------------------------------- SCREEN CONTROLLER
+ * State machine: INITIAL → LOADING → LOADED → ERROR
+ *                LOADED ↔ EMPTY | EMPTY_FILTERED
+ * Command flow: IDLE → RUNNING → COMPLETED → RESULT
+ */
+var ScreenController = (function () {
+    var el = ComponentFactory.el;
+    var T = I18NService.getText;
+    var fmt = I18NService.format;
+
+    var state = 'INITIAL';
+    var selectedId = null;
+    var editTargetId = null;
+    var query = { search: '', category: '', status: '', page: 1, pageSize: 20 };
+    var lastVm = null;
+    var searchTimer = null;
+
+    var dom = {};
+
+    function cache() {
+        dom.viewList = document.getElementById('view-list');
+        dom.viewCreate = document.getElementById('view-create');
+        dom.panelBody = document.getElementById('panel-body');
+        dom.panelFooter = document.getElementById('panel-footer');
+        dom.summary = document.getElementById('result-summary');
+        dom.pagination = document.getElementById('pagination');
+        dom.search = document.getElementById('filter-search');
+        dom.category = document.getElementById('filter-category');
+        dom.status = document.getElementById('filter-status');
+        dom.pageSize = document.getElementById('page-size');
+        dom.btnCreate = document.getElementById('btn-create');
+        dom.btnEdit = document.getElementById('btn-edit');
+        dom.btnDeactivate = document.getElementById('btn-deactivate');
+        dom.btnReactivate = document.getElementById('btn-reactivate');
+        dom.btnReset = document.getElementById('btn-reset-filters');
+        dom.btnSave = document.getElementById('btn-save');
+        dom.btnCancelCreate = document.getElementById('btn-cancel-create');
+        dom.codeInput = document.getElementById('code-input');
+        dom.labelInput = document.getElementById('label-input');
+        dom.categoryInput = document.getElementById('category-input');
+        dom.codeError = document.getElementById('code-error');
+        dom.labelError = document.getElementById('label-error');
+        dom.categoryError = document.getElementById('category-error');
+        dom.editLabel = document.getElementById('edit-label-input');
+        dom.editCategory = document.getElementById('edit-category-select');
+        dom.editLabelError = document.getElementById('edit-label-error');
+        dom.editCategoryError = document.getElementById('edit-category-error');
+        dom.editUsageNote = document.getElementById('edit-usage-note');
+        dom.toast = document.getElementById('toast-region');
+    }
+
+    /* ---- renderers per state ------------------------------------------------ */
+    function renderLoading() {
+        state = 'LOADING';
+        dom.panelBody.textContent = '';
+        dom.panelBody.appendChild(ComponentFactory.buildSkeleton());
+        dom.summary.textContent = '';
+        dom.panelFooter.hidden = true;
+    }
+
+    function renderLoaded(vm) {
+        dom.panelBody.textContent = '';
+        dom.panelBody.appendChild(ComponentFactory.buildTable(vm, selectedId));
+        dom.summary.textContent = '';
+        dom.summary.appendChild(ComponentFactory.buildSummary(vm));
+        dom.panelFooter.hidden = false;
+        dom.pagination.textContent = '';
+        dom.pagination.appendChild(ComponentFactory.buildPagination(vm, function (page) {
+            if (page === vm.page) return;
+            query.page = page;
+            load();
+        }));
+        wireTableKeyboard();
+        syncActions();
+    }
+
+    function renderEmpty(vm) {
+        var hasFilter = query.search !== '' || query.category !== '' || query.status !== '';
+        state = hasFilter ? 'EMPTY_FILTERED' : 'EMPTY';
+        dom.panelBody.textContent = '';
+        dom.panelBody.appendChild(ComponentFactory.buildEmpty(
+            hasFilter,
+            hasFilter ? 'ACC005_14' : 'ACC005_10',
+            hasFilter ? function () { resetFilters(); } : function () { openCreate(); }
+        ));
+        dom.summary.textContent = '';
+        dom.panelFooter.hidden = true;
+        syncActions();
+    }
+
+    function renderError() {
+        state = 'ERROR';
+        dom.panelBody.textContent = '';
+        dom.panelBody.appendChild(ComponentFactory.buildError(function () { load(); }));
+        dom.summary.textContent = '';
+        dom.panelFooter.hidden = true;
+        syncActions();
+    }
+
+    /* ---- ALGO-101 with LOADING + ERROR -------------------------------------- */
+    function load() {
+        renderLoading();
+        window.setTimeout(function () {
+            if (ACC005_MOCK.failNextLoad) { ACC005_MOCK.failNextLoad = false; renderError(); return; }
+            try {
+                var vm = DomainDataSource.list(query);
+                lastVm = vm;
+                if (vm.totalItems === 0) renderEmpty(vm);
+                else { state = 'LOADED'; renderLoaded(vm); }
+            } catch (e) {
+                renderError();
+            }
+        }, 180);
+    }
+
+    /* ---- R-ix-01: the table is ONE tab stop, arrows move inside -------------- */
+    function wireTableKeyboard() {
+        var body = document.getElementById('code-table-body');
+        if (!body) return;
+        var rows = Array.prototype.slice.call(body.querySelectorAll('tr[data-id]'));
+
+        function markFocus(tr) {
+            rows.forEach(function (r) { r.classList.toggle('is-keyboard-focus', r === tr); });
+            if (tr) body.setAttribute('aria-activedescendant', tr.id);
+        }
+        function moveTo(tr) {
+            if (!tr) return;
+            select(tr.dataset.id);
+            markFocus(tr);
+        }
+        function move(delta) {
+            var current = body.querySelector('tr.is-selected');
+            var idx = current ? rows.indexOf(current) : -1;
+            var next = idx < 0 ? (delta > 0 ? 0 : rows.length - 1) : idx + delta;
+            moveTo(rows[Math.min(Math.max(next, 0), rows.length - 1)]);
+        }
+
+        body.addEventListener('keydown', function (e) {
+            var key = e.key;
+            if (key !== 'ArrowDown' && key !== 'ArrowUp' && key !== 'Home' && key !== 'End' && key !== 'Enter') return;
+            e.preventDefault();
+            if (key === 'ArrowDown') move(1);
+            else if (key === 'ArrowUp') move(-1);
+            else if (key === 'Home') moveTo(rows[0]);
+            else if (key === 'End') moveTo(rows[rows.length - 1]);
+            else if (key === 'Enter' && selectedId) openEdit();
+        });
+        body.addEventListener('click', function (e) {
+            var tr = e.target.closest('tr[data-id]');
+            if (tr) select(tr.dataset.id);
+        });
+    }
+
+    function select(id) {
+        selectedId = id;
+        var body = document.getElementById('code-table-body');
+        if (body) {
+            Array.prototype.forEach.call(body.querySelectorAll('tr[data-id]'), function (tr) {
+                var on = tr.dataset.id === id;
+                tr.setAttribute('aria-selected', on ? 'true' : 'false');
+                tr.classList.toggle('is-selected', on);
+            });
+        }
+        syncActions();
+    }
+
+    /* ---- ALGO-105 drives the three command enable rules ---------------------- */
+    function syncActions() {
+        var item = selectedId ? DomainDataSource.get(selectedId) : null;
+        if (!item) selectedId = null;
+
+        dom.btnEdit.disabled = !item;
+
+        /* INV-DESC-004 — a code with history cannot be deactivated */
+        var canDeactivate = !!item && item.status === 'ACTIVE' && item.usageCount === 0;
+        dom.btnDeactivate.disabled = !canDeactivate;
+        dom.btnDeactivate.title = (!canDeactivate && item && item.usageCount > 0) ? T('ACC005_C1') : '';
+
+        /* INV-DESC-005 — reactivate only an unused, currently inactive code */
+        dom.btnReactivate.disabled = !(item && item.status === 'INACTIVE' && item.usageCount === 0);
+    }
+
+    /* ---- view switching ------------------------------------------------------ */
+    function openCreate() {
+        dom.viewList.hidden = true;
+        dom.viewCreate.hidden = false;
+        clearError(dom.codeInput, dom.codeError);
+        clearError(dom.labelInput, dom.labelError);
+        clearError(dom.categoryInput, dom.categoryError);
+        dom.codeInput.value = MockService.nextCode();
+        dom.labelInput.value = '';
+        dom.categoryInput.value = '';
+        dom.labelInput.focus();
+    }
+
+    function closeCreate() {
+        dom.viewCreate.hidden = true;
+        dom.viewList.hidden = false;
+        load();
+    }
+
+    function resetFilters() {
+        query.search = ''; query.category = ''; query.status = ''; query.page = 1;
+        dom.search.value = ''; dom.category.value = ''; dom.status.value = '';
+        load();
+    }
+
+    /* ---- validation helpers -------------------------------------------------- */
+    function setError(input, box, key, vars) {
+        box.textContent = fmt(key, vars || {});
+        input.classList.add('is-invalid');
+        input.setAttribute('aria-invalid', 'true');
+    }
+    function clearError(input, box) {
+        box.textContent = '';
+        input.classList.remove('is-invalid');
+        input.removeAttribute('aria-invalid');
+    }
+
+    function toast(key, isError, vars) {
+        var node = ComponentFactory.buildToast(fmt(key, vars || {}), !!isError);
+        dom.toast.appendChild(node);
+        window.setTimeout(function () { node.remove(); }, 4000);
+    }
+
+    /* ---- ALGO-102 ------------------------------------------------------------ */
+    function saveCreate() {
+        clearError(dom.codeInput, dom.codeError);
+        clearError(dom.labelInput, dom.labelError);
+        clearError(dom.categoryInput, dom.categoryError);
+        try {
+            var created = DomainDataSource.create({
+                id: dom.codeInput.value,
+                label: dom.labelInput.value,
+                category: dom.categoryInput.value
+            });
+            selectedId = created.id;
+            query.page = 1;
+            dom.viewCreate.hidden = true;
+            dom.viewList.hidden = false;
+            load();
+            toast('ACC005_B1', false, { code: created.id });
+        } catch (err) {
+            if (err.field === 'id') setError(dom.codeInput, dom.codeError, err.key, err.vars);
+            else if (err.field === 'label') setError(dom.labelInput, dom.labelError, err.key, err.vars);
+            else if (err.field === 'category') setError(dom.categoryInput, dom.categoryError, err.key, err.vars);
+            else toast(err.key, true, err.vars);
+        }
+    }
+
+    /* ---- ALGO-103 ------------------------------------------------------------ */
+    function openEdit() {
+        if (!selectedId) { toast('ACC005_66', true); return; }
+        var item = DomainDataSource.get(selectedId);
+        if (!item) return;
+        editTargetId = item.id;
+
+        var usage = DomainDataSource.getUsageCount(item.id);   /* ALGO-105 */
+        dom.editLabel.value = item.label;
+        dom.editCategory.value = item.category;
+        clearError(dom.editLabel, dom.editLabelError);
+        clearError(dom.editCategory, dom.editCategoryError);
+
+        /* INV-DESC-009 — category is locked once the code has history */
+        dom.editCategory.disabled = usage > 0;
+        dom.editUsageNote.textContent = usage > 0 ? fmt('ACC005_72', { n: usage }) : T('ACC005_71');
+        dom.editUsageNote.classList.toggle('info-note--warning', usage > 0);
+
+        DialogService.open('edit-dialog');
+        dom.editLabel.focus();
+    }
+
+    function saveEdit() {
+        try {
+            var updated = DomainDataSource.update(editTargetId, {
+                label: dom.editLabel.value,
+                category: dom.editCategory.value
+            });
+            DialogService.close('edit-dialog');
+            load();
+            toast('ACC005_B2', false, { code: updated.id });
+        } catch (err) {
+            if (err.field === 'label') setError(dom.editLabel, dom.editLabelError, err.key, err.vars);
+            else if (err.field === 'category') setError(dom.editCategory, dom.editCategoryError, err.key, err.vars);
+            else toast(err.key, true, err.vars);
+        }
+    }
+
+    function closeEdit() { DialogService.close('edit-dialog'); }
+
+    /* ---- ALGO-104 / ALGO-106 -------------------------------------------------- */
+    function runStatusCommand(kind) {
+        if (!selectedId) { toast('ACC005_66', true); return; }
+        var code = selectedId;
+        var usage = DomainDataSource.getUsageCount(code);
+        var title = kind === 'deactivate' ? T('ACC005_80') : T('ACC005_82');
+        var body = fmt(kind === 'deactivate' ? 'ACC005_81' : 'ACC005_83', { code: code });
+
+        DialogService.confirm({
+            backdropId: 'confirm-dialog', titleId: 'confirm-title', bodyId: 'confirm-body',
+            okId: 'btn-confirm-ok', cancelId: 'btn-confirm-cancel',
+            title: title, body: body,
+            confirmLabel: kind === 'deactivate' ? T('ACC005_12') : T('ACC005_13'),
+            danger: kind === 'deactivate'
+        }).then(function (ok) {
+            if (!ok) return;
+            try {
+                if (kind === 'deactivate') {
+                    DomainDataSource.deactivate(code);
+                    toast('ACC005_B3', false, { code: code });
+                } else {
+                    DomainDataSource.reactivate(code);
+                    toast('ACC005_B4', false, { code: code });
+                }
+                selectedId = null;
+                load();
+            } catch (err) {
+                toast(err.key, true, err.vars);
+            }
+        });
+    }
+
+    /* ---- wiring --------------------------------------------------------------- */
+    function bind() {
+        dom.search.addEventListener('input', function () {
+            window.clearTimeout(searchTimer);
+            searchTimer = window.setTimeout(function () {
+                query.search = dom.search.value;
+                query.page = 1;
+                load();
+            }, 250);
+        });
+        dom.category.addEventListener('change', function () { query.category = dom.category.value; query.page = 1; load(); });
+        dom.status.addEventListener('change', function () { query.status = dom.status.value; query.page = 1; load(); });
+        dom.pageSize.addEventListener('change', function () { query.pageSize = parseInt(dom.pageSize.value, 10); query.page = 1; load(); });
+
+        dom.btnCreate.addEventListener('click', openCreate);
+        dom.btnCancelCreate.addEventListener('click', closeCreate);
+        dom.btnSave.addEventListener('click', saveCreate);
+        dom.btnReset.addEventListener('click', resetFilters);
+        dom.btnEdit.addEventListener('click', openEdit);
+        dom.btnDeactivate.addEventListener('click', function () { runStatusCommand('deactivate'); });
+        dom.btnReactivate.addEventListener('click', function () { runStatusCommand('reactivate'); });
+
+        document.getElementById('btn-modal-save').addEventListener('click', saveEdit);
+        document.getElementById('btn-modal-cancel').addEventListener('click', closeEdit);
+
+        dom.codeInput.addEventListener('input', function () { clearError(dom.codeInput, dom.codeError); });
+        dom.labelInput.addEventListener('input', function () { clearError(dom.labelInput, dom.labelError); });
+        dom.categoryInput.addEventListener('change', function () { clearError(dom.categoryInput, dom.categoryError); });
+        dom.editLabel.addEventListener('input', function () { clearError(dom.editLabel, dom.editLabelError); });
+    }
+
+    return {
+        init: function () {
+            cache();
+            MockService.wireConsumers();
+            I18NService.applyAll();
+            bind();
+            load();
+        }
+    };
+})();
+
+/* MOCK ONLY — test hook so the ERROR state (SPEC UAT-19/20) can be exercised.
+   Not a screen element: call ACC005_MOCK.failNextLoad = true from the console. */
+var ACC005_MOCK = { failNextLoad: false };
+
+document.addEventListener('DOMContentLoaded', function () {
+    ScreenController.init();
+});
+</script>
+
+</body>
+</html>
+</html>

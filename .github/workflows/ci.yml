@@ -1,0 +1,60 @@
+name: ci-python-vue
+
+on:
+  push:
+    paths:
+      - "uk.core/**"
+      - "uk.fn/fn.ctx/**"
+      - "uk.vue/src/main/webapp/**"
+      - ".github/workflows/**"
+  pull_request:
+    paths:
+      - "uk.core/**"
+      - "uk.fn/fn.ctx/**"
+      - "uk.vue/src/main/webapp/**"
+      - ".github/workflows/**"
+
+jobs:
+  be:
+    name: BE Python (uk.core)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: uk.core
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: uk.core/requirements.txt
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Pytest
+        run: python -m pytest
+      - name: Smoke healthz
+        run: |
+          python manage.py migrate --run-syncdb
+          python manage.py runserver 8082 &
+          sleep 3
+          curl -fsS http://127.0.0.1:8082/healthz
+
+  fe:
+    name: FE Vue-TS (uk.vue)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: uk.vue/src/main/webapp
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: uk.vue/src/main/webapp/package-lock.json
+      - name: Install
+        run: npm ci
+      - name: Build
+        run: npm run build

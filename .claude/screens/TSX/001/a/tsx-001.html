@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="TSX001A_TITLE">TSX-001a — Workspace đa kỳ</title>
+    <!-- @screen TSX-001a | @pattern R-fin-L-12 Dashboard/Matrix | @density D2 | @anchor workspace | @domain TSX — Time Series Analytics | @api POST /api/v1/insight/{periods,dupont,roic,zscore,explain} + POST /api/v1/formulas/catalog + GET /api/v1/sys/period -->
+    <style>
+        /*
+         * TSX-001a — Workspace đa kỳ
+         * Screen Type: S1 Analysis | Pattern: R-fin-L-12 Dashboard/Matrix | Density: D2 | Anchor: workspace
+         *
+         * Domain trace (xem ../domain/design.md §6.1 — 26 screen items):
+         *   ALGO-TSX001-001: loadWorkspace  → kpiTiles · chartSeries · metricTable · catalogList
+         *   ALGO-TSX001-002: filterRange    → fromFilter · toFilter · certifiedOnlyFilter · kpiCertBadge
+         *   ALGO-TSX001-003: getExplainCard → explainSection · explainStubBadge
+         *
+         * ⚠ Không có endpoint /api/v1/tsx — màn tiêu thụ 3 pack insight/* + formulas/catalog + sys/period.
+         */
+        :root {
+            --uk-app-primary: #2563eb;
+            --uk-app-primary-hover: #1d4ed8;
+            --uk-app-success: #16a34a;
+            --uk-app-success-bg: #dcfce7;
+            --uk-app-danger: #dc2626;
+            --uk-app-danger-bg: #fee2e2;
+            --uk-app-warning: #d97706;
+            --uk-app-warning-bg: #fef3c7;
+            --uk-app-info-bg: #dbeafe;
+            --uk-app-canvas: #f8fafc;
+            --uk-app-surface: #ffffff;
+            --uk-app-border: #e2e8f0;
+            --uk-app-text: #1e293b;
+            --uk-app-text-muted: #64748b;
+            --uk-app-radius: 8px;
+            --uk-app-radius-lg: 12px;
+            --uk-app-shadow: 0 1px 3px rgba(0, 0, 0, .1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--uk-app-canvas);
+            color: var(--uk-app-text);
+            font-size: 14px;
+            min-height: 100vh;
+        }
+
+        /* ===== Z-CMD ===== */
+        .z-cmd {
+            display: flex; justify-content: space-between; align-items: center;
+            gap: 16px; flex-wrap: wrap;
+            padding: 16px 24px; background: var(--uk-app-surface);
+            border-bottom: 1px solid var(--uk-app-border);
+        }
+        .z-cmd__title { font-size: 22px; font-weight: 700; }
+        .z-cmd__subtitle { font-size: 13px; color: var(--uk-app-text-muted); margin-top: 2px; }
+        .z-cmd__right { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+        .z-cmd__filters { display: flex; align-items: flex-end; gap: 14px; flex-wrap: wrap; }
+        .z-cmd__actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+        .field { display: flex; flex-direction: column; gap: 2px; }
+        .field__label {
+            font-size: 11px; font-weight: 600; text-transform: uppercase;
+            letter-spacing: .4px; color: var(--uk-app-text-muted);
+        }
+        .select {
+            padding: 6px 10px; border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius); font-size: 12px; font-family: inherit;
+            background: var(--uk-app-surface); color: var(--uk-app-text); min-width: 118px;
+        }
+        .checkbox { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--uk-app-text-muted); }
+
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+            height: 34px; padding: 0 14px; border: none; border-radius: var(--uk-app-radius);
+            font-size: 13px; font-weight: 500; font-family: inherit; cursor: pointer;
+            transition: background .15s ease;
+        }
+        .btn--primary { background: var(--uk-app-primary); color: #fff; }
+        .btn--primary:hover { background: var(--uk-app-primary-hover); }
+        .btn--outline { background: transparent; border: 1px solid var(--uk-app-border); color: var(--uk-app-text); }
+        .btn--outline:hover { background: var(--uk-app-canvas); }
+        .btn--ghost { background: transparent; color: var(--uk-app-primary); height: 28px; padding: 0 8px; font-size: 12px; }
+        .btn--ghost:hover { background: #eff6ff; }
+        .btn:focus-visible { outline: 2px solid var(--uk-app-primary); outline-offset: 2px; }
+
+        /* ===== Z-WORK ===== */
+        .z-work { padding: 24px; max-width: 1400px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+        .section { display: flex; flex-direction: column; gap: 12px; }
+        .card {
+            background: var(--uk-app-surface); border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-lg); padding: 18px; box-shadow: var(--uk-app-shadow);
+        }
+        .section__title { font-size: 15px; font-weight: 600; }
+        .subsection__title { font-size: 13px; font-weight: 600; color: var(--uk-app-text-muted); margin-top: 8px; }
+
+        /* ===== KPI ===== */
+        .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+        .kpi {
+            display: flex; flex-direction: column; gap: 4px; align-items: flex-start;
+            background: var(--uk-app-surface); border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-lg); padding: 14px; box-shadow: var(--uk-app-shadow);
+        }
+        .kpi__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; }
+        .kpi__label { font-size: 12px; font-weight: 600; color: var(--uk-app-text-muted); }
+        .kpi__value { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
+        .kpi__delta { font-size: 12px; font-variant-numeric: tabular-nums; }
+        .kpi__delta.is-up { color: var(--uk-app-success); }
+        .kpi__delta.is-down { color: var(--uk-app-danger); }
+        .kpi__delta.is-flat { color: var(--uk-app-text-muted); }
+        .kpi__zone { font-size: 11px; color: var(--uk-app-warning); }
+
+        .badge {
+            display: inline-flex; align-items: center; height: 20px; padding: 0 8px;
+            border-radius: 999px; font-size: 11px; font-weight: 600;
+            background: #e2e8f0; color: var(--uk-app-text-muted);
+        }
+        .badge--ok { background: var(--uk-app-success-bg); color: #15803d; }
+        .badge--warn { background: var(--uk-app-warning-bg); color: #92400e; }
+
+        /* ===== Chart ===== */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .chart { width: 100%; height: 220px; }
+        .chart__axis { stroke: var(--uk-app-border); stroke-width: 1; }
+        .chart__line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+        .legend { list-style: none; display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
+        .legend li { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--uk-app-text-muted); }
+        .legend__swatch { width: 10px; height: 10px; border-radius: 2px; }
+
+        /* ===== Explain card ===== */
+        .explain__decision { font-weight: 600; margin-bottom: 8px; }
+        .explain__formula { font-size: 12px; color: var(--uk-app-text-muted); margin-bottom: 8px; }
+        .explain__label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .4px; color: var(--uk-app-text-muted); }
+        .explain__note { font-size: 12px; color: var(--uk-app-text-muted); margin-top: 8px; }
+        .deflist { display: flex; flex-direction: column; gap: 4px; }
+        .deflist__row { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; padding: 4px 0; border-bottom: 1px dashed var(--uk-app-border); }
+        .deflist__row dt { color: var(--uk-app-text-muted); }
+        .deflist__row dd { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+        /* ===== Table ===== */
+        .table-scroll { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td {
+            padding: 10px 12px; font-size: 13px; border-bottom: 1px solid var(--uk-app-border);
+            text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap;
+        }
+        thead th {
+            font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .4px;
+            color: var(--uk-app-text-muted); background: var(--uk-app-canvas);
+        }
+        thead th:first-child, tbody th { text-align: left; }
+        tbody th { font-weight: 500; white-space: normal; }
+        td.is-missing { color: var(--uk-app-text-muted); }
+        .metric-code { font-size: 11px; color: var(--uk-app-text-muted); display: inline-block; min-width: 48px; }
+        .metric-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+        .metric-list li { display: flex; gap: 8px; align-items: baseline; font-size: 12px; }
+        .muted { color: var(--uk-app-text-muted); font-size: 13px; }
+
+        /* ===== Z-ACTION ===== */
+        .z-action {
+            display: flex; justify-content: space-between; align-items: center; gap: 16px;
+            padding: 14px 24px; background: var(--uk-app-surface); border-top: 1px solid var(--uk-app-border);
+        }
+        .hint { font-size: 12px; color: var(--uk-app-text-muted); }
+.mock-notice { color: var(--uk-app-warning); font-style: italic; }
+
+        /* ===== A11y ===== */
+        .sr-only {
+            position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+            overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+        }
+
+        @media (max-width: 1199px) {
+            .grid-2 { grid-template-columns: 1fr; }
+            .kpi-row { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 767px) {
+            .kpi-row { grid-template-columns: 1fr; }
+            .z-cmd { flex-direction: column; align-items: flex-start; }
+            .z-cmd__right { align-items: flex-start; }
+            .z-work { padding: 16px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container" id="app" role="main">
+
+    <!-- ===== Z-CMD ===== -->
+    <header class="z-cmd">
+        <div>
+            <h1 class="z-cmd__title" data-i18n="TSX001A_TITLE">Workspace đa kỳ</h1>
+            <p class="z-cmd__subtitle" data-i18n="TSX001A_SUBTITLE">Chuỗi chỉ tiêu theo kỳ: DuPont · ROIC · Spread · EVA · Altman Z</p>
+        </div>
+
+        <div class="z-cmd__right">
+            <div class="z-cmd__filters">
+                <label class="field">
+                    <span class="field__label" data-i18n="TSX001A_FILTER_FROM">Từ kỳ</span>
+                    <select class="select" id="from-period">
+                        <option>2024-Q4</option>
+                        <option selected>2025-Q1</option>
+                        <option>2025-Q2</option>
+                        <option>2025-Q3</option>
+                        <option>2025-Q4</option>
+                        <option>2026-Q1</option>
+                        <option>2026-Q2</option>
+                    </select>
+                </label>
+
+                <label class="field">
+                    <span class="field__label" data-i18n="TSX001A_FILTER_TO">Đến kỳ</span>
+                    <select class="select" id="to-period">
+                        <option>2024-Q4</option>
+                        <option>2025-Q1</option>
+                        <option>2025-Q2</option>
+                        <option>2025-Q3</option>
+                        <option selected>2025-Q4</option>
+                        <option>2026-Q1</option>
+                        <option>2026-Q2</option>
+                    </select>
+                </label>
+
+                <label class="checkbox">
+                    <input type="checkbox" id="certified-only">
+                    <span data-i18n="TSX001A_FILTER_CERTIFIED_ONLY">Chỉ hiện kỳ đã chứng thực</span>
+                </label>
+            </div>
+
+            <div class="z-cmd__actions">
+                <button class="btn btn--outline" type="button" data-i18n="TSX001A_ACTION_MATRIX">Ma trận chỉ tiêu</button>
+                <button class="btn btn--outline" type="button" data-i18n="TSX001A_ACTION_COMPARE">So sánh kỳ</button>
+                <button class="btn btn--primary" type="button" data-i18n="TSX001A_ACTION_EXPORT">Xuất dữ liệu</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== Z-WORK ===== -->
+    <main class="z-work">
+
+        <!-- KPI row -->
+        <section class="section" aria-labelledby="kpi-heading">
+            <h2 class="section__title" id="kpi-heading" data-i18n="TSX001A_SECTION_KPI">Chỉ số chính</h2>
+
+            <div class="kpi-row">
+                <article class="kpi">
+                    <header class="kpi__head">
+                        <span class="kpi__label" data-i18n="TSX001A_KPI_ROE">ROE</span>
+                        <span class="badge badge--warn" data-i18n="TSX001A_CERT_DRAFT">Bản nháp</span>
+                    </header>
+                    <p class="kpi__value">9.29%</p>
+                    <p class="kpi__delta is-up">+2.84%</p>
+                    <button class="btn btn--ghost" type="button" data-i18n="TSX001A_EXPLAIN_OPEN">Xem thẻ giải thích</button>
+                </article>
+
+                <article class="kpi">
+                    <header class="kpi__head">
+                        <span class="kpi__label" data-i18n="TSX001A_KPI_ROIC">ROIC</span>
+                        <span class="badge badge--warn" data-i18n="TSX001A_CERT_DRAFT">Bản nháp</span>
+                    </header>
+                    <p class="kpi__value">4.84%</p>
+                    <p class="kpi__delta is-up">+0.20%</p>
+                    <button class="btn btn--ghost" type="button" data-i18n="TSX001A_EXPLAIN_OPEN">Xem thẻ giải thích</button>
+                </article>
+
+                <article class="kpi">
+                    <header class="kpi__head">
+                        <span class="kpi__label" data-i18n="TSX001A_KPI_SPREAD">Spread ROIC−WACC</span>
+                        <span class="badge badge--warn" data-i18n="TSX001A_CERT_DRAFT">Bản nháp</span>
+                    </header>
+                    <p class="kpi__value">−6.31%</p>
+                    <p class="kpi__delta is-down">+0.03%</p>
+                    <button class="btn btn--ghost" type="button" data-i18n="TSX001A_EXPLAIN_OPEN">Xem thẻ giải thích</button>
+                </article>
+
+                <article class="kpi">
+                    <header class="kpi__head">
+                        <span class="kpi__label" data-i18n="TSX001A_KPI_ZSCORE">Altman Z″</span>
+                        <span class="badge badge--warn" data-i18n="TSX001A_CERT_DRAFT">Bản nháp</span>
+                    </header>
+                    <p class="kpi__value">2.42</p>
+                    <p class="kpi__delta is-down">−0.03</p>
+                    <p class="kpi__zone">Cảnh báo</p>
+                    <button class="btn btn--ghost" type="button" data-i18n="TSX001A_EXPLAIN_OPEN">Xem thẻ giải thích</button>
+                </article>
+            </div>
+        </section>
+
+        <div class="grid-2">
+            <!-- Chart -->
+            <section class="section card" aria-labelledby="chart-heading">
+                <h2 class="section__title" id="chart-heading" data-i18n="TSX001A_SECTION_CHART">Diễn biến theo kỳ</h2>
+
+                <svg class="chart" viewBox="0 0 640 220" role="img" aria-label="Diễn biến theo kỳ">
+                    <title>Diễn biến theo kỳ</title>
+                    <line class="chart__axis" x1="28" y1="192" x2="612" y2="192"></line>
+                    <!-- ROE (%) — đứt đường ở kỳ thiếu pack (2026-Q1) -->
+                    <polyline class="chart__line" stroke="#2f6feb" points="28,150 137,138 246,132 355,126 464,120 573,114"></polyline>
+                    <!-- ROIC (%) -->
+                    <polyline class="chart__line" stroke="#1f9d55" points="28,178 137,177 246,176 355,175 464,175 573,170"></polyline>
+                    <!-- WACC (%) — hằng số -->
+                    <polyline class="chart__line" stroke="#d97706" points="28,160 137,160 246,160 355,160 464,160 573,160"></polyline>
+                </svg>
+
+                <ul class="legend">
+                    <li><span class="legend__swatch" style="background:#2f6feb"></span><span data-i18n="TSX001A_CHART_ROE">ROE (%)</span></li>
+                    <li><span class="legend__swatch" style="background:#1f9d55"></span><span data-i18n="TSX001A_CHART_ROIC">ROIC (%)</span></li>
+                    <li><span class="legend__swatch" style="background:#d97706"></span><span data-i18n="TSX001A_CHART_WACC">WACC (%)</span></li>
+                </ul>
+            </section>
+
+            <!-- Explain card -->
+            <section class="section card" aria-labelledby="explain-heading">
+                <h2 class="section__title" id="explain-heading" data-i18n="TSX001A_SECTION_EXPLAIN">Thẻ giải thích chỉ tiêu</h2>
+
+                <p class="explain__decision">Lợi nhuận trên vốn chủ — kỳ 2025-Q4</p>
+                <p class="explain__formula">
+                    <span class="explain__label" data-i18n="TSX001A_EXPLAIN_FORMULA">Công thức</span>
+                    ROE = Biên LN ròng × Vòng quay TS × Đòn bẩy
+                </p>
+
+                <h3 class="subsection__title" data-i18n="TSX001A_EXPLAIN_INPUTS">Đầu vào</h3>
+                <dl class="deflist">
+                    <div class="deflist__row"><dt>Doanh thu</dt><dd>180.000.000.000</dd></div>
+                    <div class="deflist__row"><dt>LN sau thuế</dt><dd>40.700.000.000</dd></div>
+                    <div class="deflist__row"><dt>Tổng tài sản</dt><dd>500.000.000.000</dd></div>
+                    <div class="deflist__row"><dt>Vốn CSH</dt><dd>220.000.000.000</dd></div>
+                    <div class="deflist__row"><dt>ROE</dt><dd>0.185</dd></div>
+                </dl>
+
+                <p class="explain__note">
+                    <span class="explain__label" data-i18n="TSX001A_EXPLAIN_NOTE">Ghi chú</span>
+                    Lineage: BCTC → pack Dupont → #30.
+                </p>
+
+                <p><span class="badge badge--warn" data-i18n="TSX001A_EXPLAIN_STUB">Số liệu mô phỏng theo contract backend</span></p>
+                <button class="btn btn--ghost" type="button" data-i18n="TSX001A_EXPLAIN_CLOSE">Đóng thẻ giải thích</button>
+            </section>
+        </div>
+
+        <!-- Metric table -->
+        <section class="section card" aria-labelledby="table-heading">
+            <h2 class="section__title" id="table-heading" data-i18n="TSX001A_SECTION_TABLE">Bảng chỉ tiêu theo kỳ</h2>
+
+            <div class="table-scroll">
+                <table>
+                    <caption class="sr-only">Bảng chỉ tiêu theo kỳ</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col" data-i18n="TSX001A_CATALOG_ACTIVE">Chỉ tiêu khả dụng</th>
+                            <th scope="col">2024-Q4</th>
+                            <th scope="col">2025-Q1</th>
+                            <th scope="col">2025-Q2</th>
+                            <th scope="col">2025-Q3</th>
+                            <th scope="col">2025-Q4</th>
+                            <th scope="col">2026-Q1</th>
+                            <th scope="col">2026-Q2</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row"><span class="metric-code">#30.1</span>Biên lợi nhuận ròng</th>
+                            <td>10.00%</td><td>10.67%</td><td>10.89%</td><td>10.91%</td><td>11.14%</td>
+                            <td class="is-missing" title="Kỳ thiếu pack dữ liệu">—</td><td>22.61%</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><span class="metric-code">#30.2</span>Vòng quay tài sản</th>
+                            <td>0.32×</td><td>0.33×</td><td>0.34×</td><td>0.35×</td><td>0.36×</td>
+                            <td class="is-missing" title="Kỳ thiếu pack dữ liệu">—</td><td>0.36×</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><span class="metric-code">#30.3</span>Đòn bẩy tài chính</th>
+                            <td>2.38×</td><td>2.37×</td><td>2.36×</td><td>2.35×</td><td>2.31×</td>
+                            <td class="is-missing" title="Kỳ thiếu pack dữ liệu">—</td><td>2.27×</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><span class="metric-code">#30</span>ROE</th>
+                            <td>7.57%</td><td>8.42%</td><td>8.82%</td><td>9.00%</td><td>9.29%</td>
+                            <td class="is-missing" title="Kỳ thiếu pack dữ liệu">—</td><td>18.50%</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><span class="metric-code">#234</span>ROIC</th>
+                            <td>4.35%</td><td>4.64%</td><td>4.73%</td><td>4.81%</td><td>4.84%</td>
+                            <td>4.61%</td><td>14.27%</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><span class="metric-code">#233</span>Spread ROIC−WACC</th>
+                            <td>−6.80%</td><td>−6.51%</td><td>−6.42%</td><td>−6.34%</td><td>−6.31%</td>
+                            <td>−6.54%</td><td>3.12%</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><span class="metric-code">#141</span>EVA</th>
+                            <td>−27,54 tỷ</td><td>−26,96 tỷ</td><td>−27,19 tỷ</td><td>−27,41 tỷ</td><td>−28,15 tỷ</td>
+                            <td>−29,46 tỷ</td><td>4,28 tỷ</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><span class="metric-code">#257</span>Altman Z″</th>
+                            <td>2.55</td><td>2.54</td><td>2.49</td><td>2.45</td><td>2.42</td>
+                            <td>2.41</td><td>2.33</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="subsection__title" data-i18n="TSX001A_CATALOG_ACTIVE">Chỉ tiêu khả dụng</h3>
+            <ul class="metric-list">
+                <li><span class="metric-code">#30</span><span>ROE (DuPont)</span><span class="muted">BCTC &amp; Ross · P1</span></li>
+                <li><span class="metric-code">#234</span><span>ROIC</span><span class="muted">Vốn · P1</span></li>
+                <li><span class="metric-code">#233</span><span>Spread ROIC−WACC</span><span class="muted">Vốn · P1</span></li>
+                <li><span class="metric-code">#141</span><span>EVA</span><span class="muted">Vốn · P1</span></li>
+                <li><span class="metric-code">#1</span><span>NWC — Vốn lưu động ròng</span><span class="muted">Vốn lưu động · P1</span></li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- ===== Z-ACTION ===== -->
+    <footer class="z-action">
+        <p class="hint">
+            <span data-i18n="TSX001A_ACTION_HINT">Nguồn: /api/v1/insight · /api/v1/formulas/catalog · /api/v1/sys/period</span>
+            <span class="mock-notice" data-i18n="TSX001A_MOCK_NOTICE">Dữ liệu mô phỏng theo contract backend (fixture).</span>
+        </p>
+        <button class="btn btn--outline" type="button" data-i18n="TSX001A_ACTION_FX">Quy đổi đa tiền tệ</button>
+    </footer>
+</div>
+</body>
+</html>

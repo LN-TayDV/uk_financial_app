@@ -1,0 +1,639 @@
+/**
+ * Forms — Hỗ trợ Vue DOM (tương đương ko-ext)
+ * Khung input cố định trong bundle (datepicker vẫn hiện sau L0 async & S6 lite)
+ */
+@use '../theme/hr-tokens' as hr;
+@use '../theme/hr-mixins' as hr-mixins;
+
+/* Vue 3 host — display:contents gây thiếu DOM với date nên dùng inline-block */
+nts-form-label,
+nts-text-editor,
+nts-number-editor,
+nts-combo-box,
+nts-time-editor,
+nts-multiline-editor,
+nts-time-with-day-editor,
+nts-color-picker,
+nts-month-days,
+nts-checkbox,
+nts-multi-checkbox,
+nts-radio-box,
+nts-radio-box-group {
+    display: contents;
+}
+
+/* modal 本文 — display:contents だと dialog flex 列が崩れる */
+.ui-dialog-content,
+.screen-body--dialog {
+    nts-form-label,
+    nts-text-editor,
+    nts-number-editor,
+    nts-combo-box,
+    nts-multiline-editor,
+    nts-time-editor,
+    nts-time-with-day-editor,
+    nts-color-picker,
+    nts-month-days,
+    nts-checkbox,
+    nts-multi-checkbox,
+    nts-radio-box,
+    nts-radio-box-group {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
+/* form-label — bundle 内（base.css 未注入時も icon サイズを固定） */
+label.form-label,
+div.form-label,
+label.ntsLabel,
+div.ntsLabel {
+    outline: none;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0;
+    padding-right: 8px;
+    max-width: 100%;
+
+    /* ラベル文字 — ほぼ黒・太字（セクション見出しと同等の視認性） */
+    > span.text {
+        line-height: 32px;
+        display: inline-block;
+        color: #1a1a1a !important;
+        font-weight: 700;
+        font-size: hr.$hr-font-size-base;
+        letter-spacing: 0.01em;
+        -webkit-font-smoothing: auto;
+
+        > .text-body {
+            display: inline;
+        }
+
+        /* Chỉ số dưới — nhỏ hơn nhãn, mỏng, đỏ (#db4f51) */
+        > sub.required-mark {
+            display: inline;
+            margin-left: 1px;
+            color: #db4f51 !important;
+            font-size: 11px !important;
+            font-weight: 400 !important;
+            line-height: 1 !important;
+            letter-spacing: 0.02em;
+            vertical-align: baseline;
+            position: relative;
+            top: 0.38em;
+            white-space: nowrap;
+            cursor: default;
+            pointer-events: none;
+            text-decoration: none;
+            -webkit-font-smoothing: antialiased;
+        }
+    }
+
+    > svg.info-icon,
+    > svg {
+        display: none;
+    }
+
+    &:not(.required) > span.text > sub.required-mark {
+        display: none;
+    }
+
+    /* base-lite L0 — ẩn （必須）::after legacy, dùng .required-mark */
+    &.required > span.text::after {
+        content: none !important;
+        display: none !important;
+    }
+
+    /* Vô hiệu — giữ màu chữ nhãn (#1a1a1a), không làm mờ opacity */
+    &.disabled {
+        opacity: 1;
+
+        > span.text {
+            color: #1a1a1a !important;
+        }
+
+        > span.text > sub.required-mark {
+            color: #db4f51 !important;
+        }
+    }
+}
+
+nts-date-picker,
+nts-date-range-picker,
+nts-datetime-pair-editor,
+nts-datetime-pair-range-editor,
+nts-help-button {
+    display: inline-block;
+    vertical-align: middle;
+    max-width: 100%;
+}
+
+/* legacy _editor.scss — khung input .ntsControl (gồm datepicker) */
+.ntsControl {
+    display: inline-block;
+    vertical-align: middle;
+
+    input.nts-input:not(.ntsDatepicker):not([type='radio']):not([type='checkbox']),
+    input.nts-editor:not([type='radio']):not([type='checkbox']),
+    textarea.nts-input:not([type='radio']):not([type='checkbox']) {
+        @include hr-mixins.hr-editor-field;
+        padding: 6px 10px;
+        overflow: visible;
+        box-sizing: border-box;
+        min-height: 32px;
+        line-height: normal;
+        background-color: hr.$hr-bg-surface;
+        color: hr.$hr-text-primary;
+
+        &.fit-to-right {
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+
+        /* Vô hiệu — giữ màu chữ, không dùng gray mặc định của browser */
+        &:disabled {
+            color: hr.$hr-text-primary;
+            -webkit-text-fill-color: hr.$hr-text-primary;
+            opacity: 1;
+        }
+    }
+
+    textarea.nts-input {
+        cursor: auto;
+    }
+}
+
+/* editor-ko-ext — inline giống .ntsControl (viền đỏ ở theme hr-editor-error-chrome) */
+.nts-editor-wrapped {
+    display: inline-block;
+    vertical-align: middle;
+}
+
+/* _editor.scss — symbol gắn .ntsControl nhưng Vue cũng dùng .nts-editor-wrapped */
+.nts-editor-wrapped.ntsControl.symbol {
+    position: relative;
+
+    &::after {
+        position: absolute;
+        content: attr(data-content);
+        top: 6px;
+        color: hr.$hr-text-symbol;
+    }
+
+    &.symbol-left {
+        .nts-input {
+            padding-left: 20px;
+        }
+
+        &::after {
+            left: 5px;
+            text-align: left;
+        }
+
+        /* TimeEditor mode year/fiscal — khớp .ntsDatepicker.year-only-picker */
+        .nts-input.year-only-picker {
+            box-sizing: border-box;
+            padding-left: 36px;
+            padding-right: 8px;
+            min-width: 88px;
+            width: 88px;
+            text-align: right;
+        }
+
+        &.symbol-fiscal .nts-input.year-only-picker.fiscal-year-picker {
+            padding-left: 108px;
+            min-width: 168px;
+            width: 168px;
+        }
+    }
+
+    &.symbol-right {
+        .nts-input {
+            padding-right: 20px;
+        }
+
+        &::after {
+            right: 5px;
+            text-align: right;
+        }
+    }
+}
+
+/* checkbox-wrappers / radio-wrappers — gắn trực tiếp label con (KO multicheckbox / radiobox group) */
+.checkbox-wrappers,
+.radio-wrappers {
+    outline: none;
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: hr.$hr-space-3;
+    border: none;
+    background: transparent;
+    padding: 0;
+    vertical-align: middle;
+
+    > label.checkbox-wrapper,
+    > label.radio-wrapper,
+    > .checkbox-wrapper,
+    > .radio-wrapper {
+        vertical-align: top;
+    }
+}
+
+/* ntsColorPicker_Container — colorpicker-ko.ext */
+.ntsColorPicker_Container {
+    display: inline-block;
+    vertical-align: middle;
+    outline: none;
+    min-height: 32px;
+
+    /* spectrum tạo sp-replacer — ẩn input gốc */
+    > input.ntsColorPicker {
+        display: none;
+    }
+
+    .sp-replacer {
+        vertical-align: middle;
+    }
+}
+
+/* ntsMonthDays_Container（_monthdays.scss） */
+.ntsMonthDays_Container {
+    position: relative;
+    vertical-align: middle;
+    display: inline-block;
+
+    > .ui-igcombo-wrapper,
+    > .ntsMonthLabel,
+    > .ntsDayLabel {
+        vertical-align: middle;
+        display: inline-block;
+    }
+
+    .ntsMonthLabel,
+    .ntsDayLabel {
+        margin: 0 5px 0 2px;
+        line-height: 32px;
+
+        label {
+            line-height: 32px;
+        }
+    }
+}
+
+/* datepicker — click mở lịch (UK datepicker.js) */
+.nts-datepicker-wrapper {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    overflow: visible;
+
+    /* chiều rộng gồm border-box + padding (hiện đủ YYYY/MM/DD) */
+    .ntsDatepicker.nts-input {
+        @include hr-mixins.hr-editor-field;
+        box-sizing: border-box;
+        padding: 6px 8px;
+        min-height: 32px;
+        line-height: normal;
+        background-color: hr.$hr-bg-surface;
+        color: hr.$hr-text-primary;
+        cursor: pointer;
+
+        &:disabled {
+            color: hr.$hr-text-primary;
+            -webkit-text-fill-color: hr.$hr-text-primary;
+            opacity: 1;
+        }
+
+        flex-shrink: 0;
+        min-width: 102px;
+        width: 102px;
+
+        &.yearmonth-picker {
+            min-width: 80px;
+            width: 80px;
+        }
+
+        &.year-only-picker {
+            min-width: 88px;
+            width: 88px;
+            padding-left: 36px;
+            padding-right: 8px;
+            text-align: right;
+        }
+
+        &.year-only-picker.fiscal-year-picker {
+            min-width: 168px;
+            width: 168px;
+            padding-left: 108px;
+            padding-right: 8px;
+            text-align: right;
+        }
+
+        &.short-day {
+            min-width: 134px;
+            width: 134px;
+            padding-right: 36px;
+        }
+
+        &.long-day {
+            min-width: 164px;
+            width: 164px;
+            padding-right: 64px;
+        }
+    }
+
+    > .ntsDatePickerButton {
+        height: 32px;
+        position: relative;
+        z-index: 1;
+        flex-shrink: 0;
+    }
+
+    .ntsDateNextButton,
+    .ntsDatePrevButton {
+        color: hr.$hr-text-hint;
+        font-size: 18px;
+        position: relative;
+        z-index: 20;
+        pointer-events: auto;
+        cursor: pointer;
+        flex-shrink: 0;
+
+        &:not(:hover) {
+            background-color: transparent;
+        }
+    }
+
+    .ntsDateNextButton {
+        margin-right: 3px;
+    }
+
+    .ntsDatePrevButton {
+        margin-left: 3px;
+    }
+
+    .nts-date-year-prefix,
+    .nts-date-year-suffix {
+        position: absolute;
+        line-height: 32px;
+        top: 0;
+        pointer-events: none;
+        white-space: nowrap;
+        color: hr.$hr-text-primary;
+    }
+
+    .nts-date-year-prefix {
+        font-size: 13px;
+    }
+
+    .dayofweek-label {
+        position: absolute;
+        line-height: 30px;
+        right: 10px;
+        top: 1px;
+        pointer-events: none;
+        white-space: nowrap;
+    }
+
+    /* bindFlip — trong wrapper (tương thích legacy) */
+    > .datepicker-dropdown,
+    > .datepicker-container.datepicker-dropdown {
+        position: absolute !important;
+        z-index: 11000 !important;
+    }
+
+    > .datepicker-dropdown.datepicker-hide,
+    > .datepicker-container.datepicker-dropdown.datepicker-hide {
+        pointer-events: none !important;
+    }
+
+    /* bindFlip — mũi tên căn đáy input (không dùng khi gắn body · tương thích legacy) */
+    &.arrow-bottom {
+        &::before,
+        &::after {
+            top: var(--nts-dp-arrow-top);
+            bottom: auto;
+            left: var(--nts-dp-arrow-left, 10px);
+            border-bottom: 0;
+            z-index: 11001;
+            pointer-events: none;
+        }
+
+        &::before {
+            border-top-color: hr.$hr-border-editor;
+        }
+
+        &::after {
+            top: calc(var(--nts-dp-arrow-top) + 1px);
+            border-top-color: hr.$hr-bg-surface;
+        }
+    }
+
+    &.arrow-top {
+        &::before,
+        &::after {
+            top: calc(var(--nts-dp-arrow-top) - 5px);
+            bottom: auto;
+            left: var(--nts-dp-arrow-left, 10px);
+            border-top: 0;
+            z-index: 11001;
+            pointer-events: none;
+        }
+
+        &::before {
+            border-bottom-color: hr.$hr-border-editor;
+        }
+
+        &::after {
+            top: calc(var(--nts-dp-arrow-top) - 4px);
+            border-bottom-color: hr.$hr-bg-surface;
+        }
+    }
+
+    /* KO bindFlip — không dùng mũi tên placement phía picker */
+    &[class*='arrow-'] > .datepicker-container::before,
+    &[class*='arrow-'] > .datepicker-container::after {
+        display: none;
+    }
+}
+
+/* picker gắn body — vẫn hiện trong container overflow:hidden / scroll */
+body > .datepicker-dropdown,
+body > .datepicker-container.datepicker-dropdown {
+    position: fixed !important;
+    z-index: 11000 !important;
+    /* top/left set ngay trong TS — không transition (tránh nhảy) */
+    transition: opacity 0.14s ease-out;
+
+    &.datepicker-hide {
+        pointer-events: none !important;
+        opacity: 0 !important;
+    }
+}
+
+/* Date range — inline row: ◀ start ~ end ▶ (daterangepicker-ko.ext) */
+.ntsDateRangePicker_Container {
+    display: inline-block;
+    width: fit-content;
+    max-width: 100%;
+    vertical-align: middle;
+
+    > .ntsDateRange_Container {
+        display: inline-flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 4px;
+        width: fit-content;
+        max-width: 100%;
+
+        .ntsDateRangeComponent.ntsRangeButton_Container {
+            flex: 0 0 auto;
+        }
+
+        .ntsDateNextButton,
+        .ntsDatePrevButton {
+            color: hr.$hr-text-hint;
+            font-size: 16px;
+            line-height: 1;
+            min-width: 28px;
+            min-height: 32px;
+            padding: 0 6px;
+
+            &:not(:hover) {
+                background-color: transparent;
+            }
+        }
+
+        > .ntsDateRangeComponent.ntsControl.ntsDateRange {
+            display: inline-flex;
+            flex: 0 1 auto;
+            align-items: center;
+            flex-wrap: nowrap;
+            gap: 6px;
+            width: auto;
+            max-width: none;
+            vertical-align: middle;
+
+            > .ntsStartDate,
+            > .ntsEndDate {
+                flex: 0 0 auto;
+                width: auto;
+                max-width: none;
+            }
+
+            > .ntsRangeLabel {
+                margin: 0;
+                flex: 0 0 auto;
+                line-height: 32px;
+                text-align: center;
+                min-width: 12px;
+
+                label {
+                    margin: 0;
+                    font-weight: 500;
+                }
+            }
+
+            .nts-datepicker-wrapper {
+                flex: 0 0 auto;
+                width: auto;
+                max-width: none;
+            }
+        }
+    }
+
+    &.fit-to-right .ntsEndDatePicker {
+        border-top-right-radius: 0 !important;
+        border-bottom-right-radius: 0 !important;
+    }
+}
+
+/* _datetime.scss — datetimepair / datetimerange */
+.component-container {
+    display: inline-block;
+}
+
+.time-container {
+    margin-left: 5px;
+}
+
+.datetimepairrange-component {
+    display: inline-block;
+    vertical-align: middle;
+
+    &.seperator {
+        padding: 0 5px;
+        line-height: 32px;
+    }
+}
+
+.datetimerange-editor.datetimepairrange-container {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    vertical-align: middle;
+
+    > .start-datetime-editor.datetimepairrange-component,
+    > .end-datetime-editor.datetimepairrange-component,
+    > .seperator.datetimepairrange-component {
+        display: inline-block;
+        vertical-align: middle;
+        flex-shrink: 0;
+    }
+
+    > .seperator.datetimepairrange-component.ntsRangeLabel {
+        margin: 0 8px;
+        padding: 0;
+        line-height: 32px;
+        text-align: center;
+
+        > label {
+            margin: 0;
+            line-height: 32px;
+            vertical-align: middle;
+        }
+    }
+}
+
+.datetime-editor.datetimepair-container {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    vertical-align: middle;
+
+    > .date-container.component-container,
+    > .time-container.component-container {
+        display: inline-block;
+        vertical-align: middle;
+        flex-shrink: 0;
+    }
+
+    > .time-container.component-container {
+        margin-left: 5px;
+    }
+
+    > .date-container .nts-datepicker-wrapper,
+    > .time-container .nts-editor-wrapped {
+        display: inline-block;
+        vertical-align: middle;
+    }
+
+    /* H:mm:ss — 88px gồm border-box (tương đương legacy 70px + content-box) */
+    .time-container input.time-editor.nts-input {
+        @include hr-mixins.hr-editor-field;
+        box-sizing: border-box;
+        min-width: 88px;
+        width: 88px;
+        padding: 6px 8px;
+        line-height: normal;
+        background-color: hr.$hr-bg-surface;
+        color: hr.$hr-text-primary;
+    }
+}
+
+/* viền đỏ validate — common theme mixin (cuối L1 = sau editor-field) */
+@include hr-mixins.hr-editor-error-chrome(false);

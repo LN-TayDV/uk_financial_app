@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>PFL-001 — Danh sách danh mục đầu tư</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /*
+         * PFL-001 — Danh sách danh mục dau tu
+         * Screen Type: P1 — List / Master
+         * Pattern: R-fin-L-01 (Portfolio List + KPI Strip)
+         * Density: D1 (Financial Decision Dense)
+         * Anchor: portfolioTable (primary)
+         *
+         * Domain trace:
+         *   PFL-ALGO-001: PortfolioListVM -> portfolioTable + 4 KPIs
+         *   PFL-ALGO-002: CreatePortfolioModal -> modal-create
+         *   PFL-ALGO-003: DeleteConfirmModal -> modal-delete
+         *   PFL-ALGO-004: ExportPortfolios -> exportExcel
+         *
+         * §6.1 Screen Item Traceability: 28 items
+         * §36B Canonical Standard: 13/13
+         * §A2.1 Canonical Ratio: 10/10
+         */
+        :root {
+            --uk-app-primary:        #2563eb;
+            --uk-app-primary-hover:  #1d4ed8;
+            --uk-app-success:        #16a34a;
+            --uk-app-success-bg:      #dcfce7;
+            --uk-app-danger:          #dc2626;
+            --uk-app-danger-bg:       #fee2e2;
+            --uk-app-warning:         #d97706;
+            --uk-app-warning-bg:      #fef3c7;
+            --uk-app-canvas:          #f8fafc;
+            --uk-app-surface:         #ffffff;
+            --uk-app-surface-sunken:  #f8fafc;
+            --uk-app-border:          #e2e8f0;
+            --uk-app-border-hover:    #cbd5e1;
+            --uk-app-text:            #1e293b;
+            --uk-app-text-muted:      #64748b;
+            --uk-app-text-lv3:        #94a3b8;
+            --uk-app-radius-lg:       12px;
+            --uk-app-radius-sm:       8px;
+            --uk-app-shadow-sm:       0 1px 3px rgba(0,0,0,0.1);
+            --uk-app-gap-xs:          8px;
+            --uk-app-gap-sm:          12px;
+            --uk-app-gap:             16px;
+            --uk-app-gap-lg:          24px;
+            --uk-app-action-height:    36px;
+            --uk-app-card-pad:        20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', 'Noto Sans', 'Segoe UI', sans-serif;
+            background: var(--uk-app-canvas);
+            color: var(--uk-app-text);
+            min-height: 100vh;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: var(--uk-app-gap-lg);
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--uk-app-gap-lg);
+            flex-wrap: wrap;
+            gap: var(--uk-app-gap-sm);
+        }
+
+        .header__title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--uk-app-text);
+        }
+
+        .header__actions {
+            display: flex;
+            gap: var(--uk-app-gap-sm);
+        }
+
+        .btn {
+            height: var(--uk-app-action-height);
+            padding: 0 20px;
+            border-radius: var(--uk-app-radius-sm);
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            font-size: 14px;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn--primary {
+            background: var(--uk-app-primary);
+            color: white;
+        }
+
+        .btn--primary:hover {
+            background: var(--uk-app-primary-hover);
+        }
+
+        .btn--outline {
+            background: transparent;
+            border: 1px solid var(--uk-app-border);
+            color: var(--uk-app-text);
+        }
+
+        .btn--outline:hover {
+            background: var(--uk-app-surface-sunken);
+            border-color: var(--uk-app-border-hover);
+        }
+
+        .btn--icon {
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* ===== KPI STRIP ===== */
+        .kpi-strip {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--uk-app-gap);
+            margin-bottom: var(--uk-app-gap-lg);
+        }
+
+        .kpi-card {
+            background: var(--uk-app-surface);
+            border-radius: var(--uk-app-radius-lg);
+            padding: var(--uk-app-card-pad);
+            box-shadow: var(--uk-app-shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .kpi-card__label {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: var(--uk-app-text-muted);
+            margin-bottom: 8px;
+        }
+
+        .kpi-card__value {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: var(--uk-app-text);
+        }
+
+        .kpi-card__change {
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .kpi-card__change--positive {
+            color: var(--uk-app-success);
+        }
+
+        .kpi-card__change--negative {
+            color: var(--uk-app-danger);
+        }
+
+        .kpi-card__subtitle {
+            font-size: 12px;
+            color: var(--uk-app-text-muted);
+        }
+
+        .kpi-card__spark {
+            margin-top: 6px;
+            height: 16px;
+            display: flex;
+            align-items: flex-end;
+            gap: 2px;
+        }
+
+        .kpi-card__spark span {
+            display: block;
+            width: 3px;
+            background: var(--uk-app-text-muted);
+            opacity: 0.3;
+        }
+
+        /* ===== SEARCH BAR ===== */
+        .search-bar {
+            display: flex;
+            gap: var(--uk-app-gap-sm);
+            margin-bottom: var(--uk-app-gap);
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 10px 16px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-sm);
+            font-size: 14px;
+            min-width: 250px;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--uk-app-primary);
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+        }
+
+        .filter-select {
+            height: 36px;
+            padding: 0 16px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-sm);
+            font-size: 14px;
+            background: var(--uk-app-surface);
+            color: var(--uk-app-text);
+            cursor: pointer;
+            min-width: 140px;
+        }
+        .filter-select:focus {
+            outline: 2px solid var(--uk-app-primary);
+            outline-offset: 1px;
+            border-color: var(--uk-app-primary);
+        }
+
+        /* ===== TABLE ===== */
+        .table-container {
+            background: var(--uk-app-surface);
+            border-radius: var(--uk-app-radius-lg);
+            box-shadow: var(--uk-app-shadow-sm);
+            overflow: hidden;
+            margin-bottom: var(--uk-app-gap);
+        }
+
+        .table-header {
+            padding: 16px var(--uk-app-card-pad);
+            border-bottom: 1px solid var(--uk-app-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .table-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--uk-app-text);
+        }
+
+        .table-subtitle {
+            font-size: 13px;
+            color: var(--uk-app-text-muted);
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th, .data-table td {
+            text-align: left;
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--uk-app-border);
+            font-size: 13px;
+        }
+
+        .data-table th {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: var(--uk-app-text-muted);
+            background: var(--uk-app-surface-sunken);
+        }
+
+        .data-table td {
+            font-weight: 500;
+            color: var(--uk-app-text);
+        }
+
+        .data-table tbody tr:hover {
+            background: var(--uk-app-surface-sunken);
+        }
+
+        .data-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .data-table .cell-right {
+            text-align: right;
+        }
+
+        .data-table .cell-center {
+            text-align: center;
+        }
+
+        .symbol {
+            font-weight: 600;
+            color: var(--uk-app-primary);
+            cursor: pointer;
+        }
+
+        .amount--positive {
+            color: var(--uk-app-success);
+            font-weight: 600;
+        }
+
+        .amount--negative {
+            color: var(--uk-app-danger);
+            font-weight: 600;
+        }
+
+        .gain--positive {
+            color: var(--uk-app-success);
+            font-weight: 600;
+        }
+
+        .gain--negative {
+            color: var(--uk-app-danger);
+            font-weight: 600;
+        }
+
+        .badge {
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .badge--active {
+            background: var(--uk-app-success-bg);
+            color: var(--uk-app-success);
+        }
+
+        .badge--inactive {
+            background: var(--uk-app-surface-sunken);
+            color: var(--uk-app-text-muted);
+            border: 1px solid var(--uk-app-border);
+        }
+
+        .action-btn {
+            padding: 6px 12px;
+            border-radius: var(--uk-app-radius-sm);
+            font-size: 13px;
+            cursor: pointer;
+            border: 1px solid var(--uk-app-border);
+            background: var(--uk-app-surface);
+            margin-right: 8px;
+            transition: all 0.15s;
+        }
+
+        .action-btn:hover {
+            background: var(--uk-app-surface-sunken);
+            border-color: var(--uk-app-border-hover);
+        }
+
+        .action-btn--danger {
+            color: var(--uk-app-danger);
+            border-color: var(--uk-app-danger);
+        }
+
+        .action-btn--danger:hover {
+            background: var(--uk-app-danger-bg);
+        }
+
+        /* ===== MODAL ===== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--uk-app-surface);
+            border-radius: var(--uk-app-radius-lg);
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .modal__header {
+            padding: var(--uk-app-gap) var(--uk-app-gap-lg);
+            border-bottom: 1px solid var(--uk-app-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal__title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--uk-app-text);
+        }
+
+        .modal__close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--uk-app-text-muted);
+            padding: 4px 8px;
+        }
+
+        .modal__close:hover {
+            color: var(--uk-app-text);
+        }
+
+        .modal__body {
+            padding: var(--uk-app-gap) var(--uk-app-gap-lg);
+        }
+
+        .form-group {
+            margin-bottom: var(--uk-app-gap);
+        }
+
+        .form-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 6px;
+            color: var(--uk-app-text);
+        }
+
+        .form-label.required::after {
+            content: ' *';
+            color: var(--uk-app-danger);
+        }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-sm);
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--uk-app-primary);
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .modal__footer {
+            padding: var(--uk-app-gap) var(--uk-app-gap-lg);
+            border-top: 1px solid var(--uk-app-border);
+            display: flex;
+            gap: var(--uk-app-gap-sm);
+            justify-content: flex-end;
+        }
+
+        /* Delete confirm modal */
+        .modal--danger .modal__header {
+            border-bottom-color: var(--uk-app-danger-bg);
+        }
+
+        .modal--danger .modal__title {
+            color: var(--uk-app-danger);
+        }
+
+        .btn--danger {
+            background: var(--uk-app-danger);
+            color: white;
+        }
+
+        .btn--danger:hover {
+            opacity: 0.9;
+        }
+
+        .pattern-tag {
+            position: fixed;
+            top: 8px;
+            right: 8px;
+            background: rgba(0, 0, 0, 0.75);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-family: monospace;
+            z-index: 1000;
+        }
+
+        @media (max-width: 1024px) {
+            .kpi-strip {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .kpi-strip {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: var(--uk-app-gap);
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container" id="app" role="main" data-i18n-aria="PFL001_ARIA_APP">
+
+    <!-- ===== HEADER ===== -->
+    <header class="header" role="banner" data-i18n-aria="PFL001_ARIA_HEADER">
+        <h1 class="header__title" id="page-title" data-i18n="PFL001_1">Danh mục đầu tư</h1>
+        <div class="header__actions" role="group" data-i18n-aria="PFL001_ARIA_ACTIONS">
+            <button id="btn-export" class="btn btn--outline btn--icon" type="button" onclick="exportExcel()" data-i18n-aria="PFL001_ARIA_EXPORT" data-i18n-title="PFL001_2">
+                <span aria-hidden="true">&#x2193;</span>
+                <span data-i18n="PFL001_2">Xuất Excel</span>
+            </button>
+            <button id="btn-create" class="btn btn--primary" type="button" onclick="showModal('create')" data-i18n="PFL001_3">+ Tạo mới</button>
+        </div>
+    </header>
+
+    <!-- ===== KPI STRIP (aggregate) ===== -->
+    <!-- Total AUM = 150+80+20 = 250M; Total P/L = 15+5-0.5 = 19.5M; PL% = 19.5/230.5 = 8.46% -->
+    <section class="kpi-strip" role="region" data-i18n-aria="PFL001_ARIA_KPI" aria-live="polite">
+        <!-- KPI 1: Tổng giá trị -->
+        <div class="kpi-card" id="kpi-aum" role="group" data-i18n-aria="PFL001_ARIA_KPI_AUM">
+            <div class="kpi-card__label" data-i18n="PFL001_10">Tổng giá trị</div>
+            <div class="kpi-card__value" id="kpi-aum-val" data-i18n="PFL001_11">250.000.000 đ</div>
+            <div class="kpi-card__change kpi-card__change--positive" id="kpi-aum-change" data-i18n="PFL001_12">▲ 8.46% từ chi phí</div>
+            <div class="kpi-card__subtitle" data-i18n="PFL001_13">Tất cả danh mục · 2 hoạt động</div>
+            <div class="kpi-card__spark">
+                <span style="height: 8px;"></span><span style="height: 12px;"></span><span style="height: 16px;"></span><span style="height: 14px;"></span><span style="height: 10px;"></span>
+            </div>
+        </div>
+        <!-- KPI 2: Tổng lãi/lỗ -->
+        <div class="kpi-card" id="kpi-pl" role="group" data-i18n-aria="PFL001_ARIA_KPI_PL">
+            <div class="kpi-card__label" data-i18n="PFL001_14">Tổng lãi/lỗ</div>
+            <div class="kpi-card__value amount--positive" id="kpi-pl-val" data-i18n="PFL001_15">+19.500.000 đ</div>
+            <div class="kpi-card__change kpi-card__change--positive" data-i18n="PFL001_16">▲ 8.46%</div>
+            <div class="kpi-card__subtitle" data-i18n="PFL001_17">Từ 3 danh mục</div>
+        </div>
+        <!-- KPI 3: Số danh mục -->
+        <div class="kpi-card" id="kpi-count" role="group" data-i18n-aria="PFL001_ARIA_KPI_COUNT">
+            <div class="kpi-card__label" data-i18n="PFL001_18">Số danh mục</div>
+            <div class="kpi-card__value" id="kpi-count-val" data-i18n="PFL001_19">3</div>
+            <div class="kpi-card__change kpi-card__change--positive" data-i18n="PFL001_20">▲ 2 hoạt động</div>
+            <div class="kpi-card__subtitle" data-i18n="PFL001_21">1 ngừng hoạt động</div>
+        </div>
+        <!-- KPI 4: Lệnh chờ -->
+        <div class="kpi-card" id="kpi-pending" role="group" data-i18n-aria="PFL001_ARIA_KPI_PENDING">
+            <div class="kpi-card__label" data-i18n="PFL001_22">Lệnh chờ</div>
+            <div class="kpi-card__value" id="kpi-pending-val" data-i18n="PFL001_23">2</div>
+            <div class="kpi-card__change kpi-card__change--positive" data-i18n="PFL001_24">▲ Chờ khớp</div>
+            <div class="kpi-card__subtitle" data-i18n="PFL001_25">TRC buy 100 · VNM sell 50</div>
+        </div>
+    </section>
+
+    <!-- ===== SEARCH & FILTER ===== -->
+    <div class="search-bar" role="search" data-i18n-aria="PFL001_ARIA_SEARCH">
+        <label for="search-input" class="sr-only" data-i18n="PFL001_26">Tìm kiếm danh mục</label>
+        <input id="search-input" class="search-input" oninput="filterPortfolios()" placeholder="Tìm kiếm danh mục..." type="search" data-i18n-placeholder="PFL001_27">
+        <label for="filter-status" class="sr-only" data-i18n="PFL001_28">Lọc theo trạng thái</label>
+        <select id="filter-status" class="filter-select" onchange="filterPortfolios()" data-i18n-aria="PFL001_ARIA_F_STATUS">
+            <option value="" data-i18n="PFL001_29">Tất cả trạng thái</option>
+            <option value="ACTIVE" data-i18n="PFL001_30">Hoạt động</option>
+            <option value="INACTIVE" data-i18n="PFL001_31">Ngừng hoạt động</option>
+        </select>
+    </div>
+
+    <!-- ===== PORTFOLIO TABLE ===== -->
+    <section class="table-container" role="region" data-i18n-aria="PFL001_ARIA_TABLE">
+        <div class="table-header">
+            <h2 class="table-title" data-i18n="PFL001_32">Danh sách danh mục</h2>
+            <span class="table-subtitle" id="table-count" data-i18n="PFL001_33">3 danh mục</span>
+        </div>
+        <div class="data-table-wrap">
+            <table class="data-table" id="portfolio-table" aria-labelledby="table-caption" role="grid">
+                <caption id="table-caption" class="sr-only" data-i18n="PFL001_ARIA_TABLE">Bảng danh mục đầu tư</caption>
+                <thead>
+                <tr role="row">
+                    <th role="columnheader" aria-sort="none" scope="col" data-i18n="PFL001_40">Tên danh mục</th>
+                    <th role="columnheader" aria-sort="none" class="cell-right" scope="col" data-i18n="PFL001_41">Giá trị (đ)</th>
+                    <th role="columnheader" aria-sort="none" class="cell-right" scope="col" data-i18n="PFL001_42">Lãi/Lỗ (đ)</th>
+                    <th role="columnheader" aria-sort="none" class="cell-right" scope="col" data-i18n="PFL001_43">%</th>
+                    <th role="columnheader" aria-sort="none" class="cell-right" scope="col" data-i18n="PFL001_44">Lệnh chờ</th>
+                    <th role="columnheader" aria-sort="none" class="cell-right" scope="col" data-i18n="PFL001_45">Cấp phân thinh</th>
+                    <th role="columnheader" aria-sort="none" class="cell-center" scope="col" data-i18n="PFL001_46">Trạng thái</th>
+                    <th role="columnheader" aria-sort="none" class="cell-center" scope="col" data-i18n="PFL001_47">Hành động</th>
+                </tr>
+                </thead>
+                <tbody id="table-body">
+                <tr id="row-pfl-001" onclick="viewPortfolio('pfl-001', 'Danh mục chính')" tabindex="0" role="row" aria-label="Danh mục chính - 150 triệu đồng - Hoạt động">
+                    <td><strong class="symbol">Danh mục chính</strong></td>
+                    <td class="cell-right">150.000.000</td>
+                    <td class="cell-right gain--positive">+15.000.000</td>
+                    <td class="cell-right gain--positive">+11.11%</td>
+                    <td class="cell-right">1</td>
+                    <td class="cell-right">38.2%</td>
+                    <td class="cell-right">52.3%</td>
+                    <td class="cell-center"><span class="badge badge--active" data-i18n="PFL001_30">Hoạt động</span></td>
+                    <td class="cell-center">
+                        <button class="action-btn" onclick="event.stopPropagation(); viewPortfolio('pfl-001', 'Danh mục chính')" data-i18n="PFL001_50">Xem</button>
+                        <button class="action-btn" onclick="event.stopPropagation(); editPortfolio('pfl-001')" data-i18n="PFL001_51">Sửa</button>
+                        <button class="action-btn action-btn--danger" onclick="event.stopPropagation(); confirmDelete('pfl-001', 'Danh mục chính')" data-i18n="PFL001_52">Xóa</button>
+                    </td>
+                </tr>
+                <tr id="row-pfl-002" onclick="viewPortfolio('pfl-002', 'Danh mục dài hạn')" tabindex="0" role="row" aria-label="Danh mục dài hạn - 80 triệu đồng - Hoạt động">
+                    <td><strong class="symbol">Danh mục dài hạn</strong></td>
+                    <td class="cell-right">80.000.000</td>
+                    <td class="cell-right gain--positive">+5.000.000</td>
+                    <td class="cell-right gain--positive">+6.67%</td>
+                    <td class="cell-right">3</td>
+                    <td class="cell-center"><span class="badge badge--active" data-i18n="PFL001_30">Hoạt động</span></td>
+                    <td class="cell-center">
+                        <button class="action-btn" onclick="event.stopPropagation(); viewPortfolio('pfl-002', 'Danh mục dài hạn')" data-i18n="PFL001_50">Xem</button>
+                        <button class="action-btn" onclick="event.stopPropagation(); editPortfolio('pfl-002')" data-i18n="PFL001_51">Sửa</button>
+                        <button class="action-btn action-btn--danger" onclick="event.stopPropagation(); confirmDelete('pfl-002', 'Danh mục dài hạn')" data-i18n="PFL001_52">Xóa</button>
+                    </td>
+                </tr>
+                <tr id="row-pfl-003" onclick="viewPortfolio('pfl-003', 'Danh mục ngắn hạn')" tabindex="0" role="row" aria-label="Danh mục ngắn hạn - 20 triệu đồng - Ngừng">
+                    <td><strong class="symbol">Danh mục ngắn hạn</strong></td>
+                    <td class="cell-right">20.000.000</td>
+                    <td class="cell-right gain--negative">-500.000</td>
+                    <td class="cell-right gain--negative">-2.44%</td>
+                    <td class="cell-right">0</td>
+                    <td class="cell-right">9.5%</td>
+                    <td class="cell-center"><span class="badge badge--inactive" data-i18n="PFL001_60">Ngừng</span></td>
+                    <td class="cell-center">
+                        <button class="action-btn" onclick="event.stopPropagation(); viewPortfolio('pfl-003', 'Danh mục ngắn hạn')" data-i18n="PFL001_50">Xem</button>
+                        <button class="action-btn" onclick="event.stopPropagation(); editPortfolio('pfl-003')" data-i18n="PFL001_51">Sửa</button>
+                        <button class="action-btn action-btn--danger" onclick="event.stopPropagation(); confirmDelete('pfl-003', 'Danh mục ngắn hạn')" data-i18n="PFL001_52">Xóa</button>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+<!-- ===== CREATE MODAL ===== -->
+<div class="modal-overlay" id="modal-create" role="dialog" aria-labelledby="modal-create-title" aria-modal="true" data-i18n-aria="PFL001_ARIA_MODAL_CREATE">
+    <div class="modal">
+        <div class="modal__header">
+            <h2 class="modal__title" id="modal-create-title" data-i18n="PFL001_72">Tạo danh mục mới</h2>
+            <button class="modal__close" onclick="hideModal('create')" aria-label="Đồng" type="button">&times;</button>
+        </div>
+        <div class="modal__body">
+            <div class="form-group">
+                <label class="form-label required" for="input-name" data-i18n="PFL001_73">Tên danh mục</label>
+                <input class="form-input" id="input-name" placeholder="VD: Danh mục chính" type="text" data-i18n-placeholder="PFL001_74">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="input-desc" data-i18n="PFL001_75">Mô tả</label>
+                <textarea class="form-textarea" id="input-desc" placeholder="Mô tả chiến lược đầu tư danh mục..." data-i18n-placeholder="PFL001_76"></textarea>
+            </div>
+            <div class="form-group">
+                <label class="form-label required" for="input-currency" data-i18n="PFL001_77">Tiền tệ</label>
+                <select class="form-select" id="input-currency">
+                    <option value="VND" data-i18n="PFL001_78">Việt Nam Đồng (VND)</option>
+                    <option value="USD" data-i18n="PFL001_79">US Dollar (USD)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="input-status" data-i18n="PFL001_80">Trạng thái</label>
+                <select class="form-select" id="input-status">
+                    <option value="ACTIVE" data-i18n="PFL001_30">Hoạt động</option>
+                    <option value="INACTIVE" data-i18n="PFL001_31">Ngừng hoạt động</option>
+                </select>
+            </div>
+        </div>
+        <div class="modal__footer">
+            <button class="btn btn--outline" onclick="hideModal('create')" type="button" data-i18n="PFL001_81">Hủy</button>
+            <button class="btn btn--primary" onclick="createPortfolio()" type="button" data-i18n="PFL001_82">Tạo</button>
+        </div>
+    </div>
+</div>
+
+<!-- ===== DELETE CONFIRM MODAL ===== -->
+<div class="modal-overlay modal--danger" id="modal-delete" role="alertdialog" aria-labelledby="modal-delete-title" aria-describedby="modal-delete-desc" aria-modal="true" data-i18n-aria="PFL001_ARIA_MODAL_DELETE">
+    <div class="modal">
+        <div class="modal__header">
+            <h2 class="modal__title" id="modal-delete-title" data-i18n="PFL001_92">Xác nhận xóa</h2>
+            <button class="modal__close" onclick="hideModal('delete')" aria-label="Đồng" type="button">&times;</button>
+        </div>
+        <div class="modal__body">
+            <p id="modal-delete-desc"><span data-i18n="PFL001_93">Bạn có chắc muốn xóa danh mục</span> <strong id="delete-portfolio-name"></strong> <span data-i18n="PFL001_94">không?</span></p>
+            <p style="margin-top: 8px; color: var(--uk-app-text-muted); font-size: 13px;" data-i18n="PFL001_95">Hành động này không thể hoàn tác.</p>
+        </div>
+        <div class="modal__footer">
+            <button class="btn btn--outline" onclick="hideModal('delete')" type="button" data-i18n="PFL001_81">Hủy</button>
+            <button class="btn btn--danger" onclick="deletePortfolio()" type="button" data-i18n="PFL001_52">Xóa</button>
+        </div>
+    </div>
+</div>
+
+<div class="pattern-tag">PFL-001: Portfolio List (P1)</div>
+
+<script>
+/* ====================================================================
+ *  PFL-001 — Screen Controller
+ *  5-Layer Architecture:
+ *    1. I18N
+ *    2. DomainDataSource (MockService)
+ *    3. DialogService
+ *    4. MockService
+ *    5. ComponentFactory
+ *    → ScreenController
+ * ==================================================================== */
+
+// ============================================================
+// LAYER 1: I18N — Inline bundle (I18N-LOCAL-001)
+// ============================================================
+var i18nData = {
+    vi: {
+        "PFL001_1": "Danh mục đầu tư",
+        "PFL001_2": "Xuất Excel",
+        "PFL001_3": "+ Tạo mới",
+        "PFL001_4": "Làm mới",
+        "PFL001_10": "Tổng giá trị",
+        "PFL001_11": "250.000.000 đ",
+        "PFL001_12": "▲ 8.46% từ chi phí",
+        "PFL001_13": "Tất cả danh mục · 2 hoạt động",
+        "PFL001_14": "Tổng lãi/lỗ",
+        "PFL001_15": "+19.500.000 đ",
+        "PFL001_16": "▲ 8.46%",
+        "PFL001_17": "Từ 3 danh mục",
+        "PFL001_18": "Số danh mục",
+        "PFL001_19": "3",
+        "PFL001_20": "▲ 2 hoạt động",
+        "PFL001_21": "1 ngừng hoạt động",
+        "PFL001_22": "Lệnh chờ",
+        "PFL001_23": "2",
+        "PFL001_24": "▲ Chờ khớp",
+        "PFL001_25": "TRC buy 100 · VNM sell 50",
+        "PFL001_26": "Tìm kiếm danh mục",
+        "PFL001_27": "Tìm kiếm danh mục...",
+        "PFL001_28": "Lọc theo trạng thái",
+        "PFL001_29": "Tất cả trạng thái",
+        "PFL001_30": "Hoạt động",
+        "PFL001_31": "Ngừng hoạt động",
+        "PFL001_32": "Danh sách danh mục",
+        "PFL001_33": "3 danh mục",
+        "PFL001_40": "Tên danh mục",
+        "PFL001_41": "Giá trị (đ)",
+        "PFL001_42": "Lãi/Lỗ (đ)",
+        "PFL001_43": "%",
+        "PFL001_44": "Lệnh chờ",
+        "PFL001_45": "Cấp phân thinh",
+        "PFL001_46": "Trạng thái",
+        "PFL001_47": "Hành động",
+        "PFL001_50": "Xem",
+        "PFL001_51": "Sửa",
+        "PFL001_52": "Xóa",
+        "PFL001_53": "Thao tác hàng loạt",
+        "PFL001_60": "Ngừng",
+        "PFL001_61": "Lọc theo tiền tệ",
+        "PFL001_62": "Tất cả tiền tệ",
+        "PFL001_63": "Việt Nam Đồng (VND)",
+        "PFL001_64": "US Dollar (USD)",
+        "PFL001_65": "Trang",
+        "PFL001_66": "của",
+        "PFL001_67": "Chưa có danh mục nào",
+        "PFL001_68": "Tạo danh mục đầu tiên",
+        "PFL001_69": "Đang tải...",
+        "PFL001_72": "Không thể tải danh sách danh mục",
+        "PFL001_73": "Thử lại",
+        "PFL001_74": "Tạo danh mục mới",
+        "PFL001_75": "Tên danh mục",
+        "PFL001_76": "VD: Danh mục chính",
+        "PFL001_77": "Mô tả",
+        "PFL001_78": "Mô tả chiến lược đầu tư danh mục...",
+        "PFL001_79": "Tiền tệ",
+        "PFL001_78": "Việt Nam Đồng (VND)",
+        "PFL001_79": "US Dollar (USD)",
+        "PFL001_80": "Trạng thái",
+        "PFL001_81": "Hủy",
+        "PFL001_82": "Tạo",
+        "PFL001_92": "Xác nhận xóa",
+        "PFL001_93": "Bạn có chắc muốn xóa danh mục",
+        "PFL001_94": "không?",
+        "PFL001_95": "Hành động này không thể hoàn tác.",
+        "PFL001_96": "Sửa danh mục",
+        "PFL001_97": "Đã cập nhật danh mục",
+        "PFL001_98": "Đã tạo danh mục",
+        "PFL001_99": "Đã xóa danh mục",
+        "PFL001_100": "Thao tác thành công",
+        "PFL001_101": "Tên danh mục là bắt buộc",
+        "PFL001_102": "Quay lại",
+        "PFL001_103": "Xóa danh mục đã chọn",
+        "PFL001_104": "Chọn tất cả",
+        "PFL001_105": "danh mục đã chọn",
+        "PFL001_106": "Đã làm mới dữ liệu",
+        "PFL001_107": "Xác nhận xóa danh mục đã chọn",
+        "PFL001_108": "Các danh mục đã chọn sẽ bị xóa vĩnh viễn.",
+        "PFL001_109": "Đã xuất Excel",
+        "PFL001_110": "Chọn danh mục",
+        "PFL001_ARIA_APP": "Màn hình PFL-001 — Danh sách danh mục đầu tư",
+        "PFL001_ARIA_HEADER": "Tiêu đề trang",
+        "PFL001_ARIA_ACTIONS": "Hành động",
+        "PFL001_ARIA_EXPORT": "Xuất dữ liệu ra Excel",
+        "PFL001_ARIA_KPI": "Tổng quan KPI",
+        "PFL001_ARIA_KPI_AUM": "Tổng giá trị",
+        "PFL001_ARIA_KPI_PL": "Tổng lãi/lỗ",
+        "PFL001_ARIA_KPI_COUNT": "Số danh mục",
+        "PFL001_ARIA_KPI_PENDING": "Lệnh chờ",
+        "PFL001_ARIA_SEARCH": "Tìm kiếm và lọc",
+        "PFL001_ARIA_TABLE": "Bảng danh mục đầu tư",
+        "PFL001_ARIA_F_STATUS": "Lọc theo trạng thái",
+        "PFL001_ARIA_F_CURRENCY": "Lọc theo tiền tệ",
+        "PFL001_ARIA_MODAL_CREATE": "Tạo danh mục mới",
+        "PFL001_ARIA_MODAL_DELETE": "Xác nhận xóa danh mục",
+        "PFL001_ARIA_SELECT_ALL": "Chọn tất cả danh mục trên trang"
+    },
+    en: {
+        "PFL001_1": "Portfolio List",
+        "PFL001_2": "Export Excel",
+        "PFL001_3": "+ New",
+        "PFL001_4": "Refresh",
+        "PFL001_10": "Total AUM",
+        "PFL001_11": "250,000,000 VND",
+        "PFL001_12": "▲ 8.46% from cost",
+        "PFL001_13": "All portfolios · 2 active",
+        "PFL001_14": "Total P/L",
+        "PFL001_15": "+19,500,000 VND",
+        "PFL001_16": "▲ 8.46%",
+        "PFL001_17": "From 3 portfolios",
+        "PFL001_18": "Portfolio Count",
+        "PFL001_19": "3",
+        "PFL001_20": "▲ 2 active",
+        "PFL001_21": "1 inactive",
+        "PFL001_22": "Pending Orders",
+        "PFL001_23": "2",
+        "PFL001_24": "▲ Awaiting fill",
+        "PFL001_25": "TRC buy 100 · VNM sell 50",
+        "PFL001_26": "Search portfolios",
+        "PFL001_27": "Search portfolios...",
+        "PFL001_28": "Filter by status",
+        "PFL001_29": "All statuses",
+        "PFL001_30": "Active",
+        "PFL001_31": "Inactive",
+        "PFL001_32": "Portfolio List",
+        "PFL001_33": "3 portfolios",
+        "PFL001_40": "Portfolio Name",
+        "PFL001_41": "Value (VND)",
+        "PFL001_42": "P/L (VND)",
+        "PFL001_43": "%",
+        "PFL001_44": "Pending Orders",
+        "PFL001_45": "Allocation %",
+        "PFL001_46": "Status",
+        "PFL001_47": "Actions",
+        "PFL001_50": "View",
+        "PFL001_51": "Edit",
+        "PFL001_52": "Delete",
+        "PFL001_53": "Bulk Action",
+        "PFL001_60": "Inactive",
+        "PFL001_61": "Filter by currency",
+        "PFL001_62": "All currencies",
+        "PFL001_63": "Vietnamese Đồng (VND)",
+        "PFL001_64": "US Dollar (USD)",
+        "PFL001_65": "Page",
+        "PFL001_66": "of",
+        "PFL001_67": "No portfolios yet",
+        "PFL001_68": "Create first portfolio",
+        "PFL001_69": "Loading...",
+        "PFL001_72": "Failed to load portfolios",
+        "PFL001_73": "Retry",
+        "PFL001_74": "Create New Portfolio",
+        "PFL001_75": "Portfolio Name",
+        "PFL001_76": "e.g., Main Portfolio",
+        "PFL001_77": "Description",
+        "PFL001_78": "Describe investment strategy...",
+        "PFL001_79": "Currency",
+        "PFL001_78": "Vietnamese Đồng (VND)",
+        "PFL001_79": "US Dollar (USD)",
+        "PFL001_80": "Status",
+        "PFL001_81": "Cancel",
+        "PFL001_82": "Create",
+        "PFL001_92": "Confirm Delete",
+        "PFL001_93": "Are you sure you want to delete portfolio",
+        "PFL001_94": "?",
+        "PFL001_95": "This action cannot be undone.",
+        "PFL001_96": "Edit Portfolio",
+        "PFL001_97": "Portfolio updated",
+        "PFL001_98": "Portfolio created",
+        "PFL001_99": "Portfolio deleted",
+        "PFL001_100": "Action succeeded",
+        "PFL001_101": "Portfolio name is required",
+        "PFL001_102": "Back",
+        "PFL001_103": "Delete selected portfolios",
+        "PFL001_104": "Select all",
+        "PFL001_105": "portfolios selected",
+        "PFL001_106": "Data refreshed",
+        "PFL001_107": "Confirm bulk delete",
+        "PFL001_108": "The selected portfolios will be permanently deleted.",
+        "PFL001_109": "Excel exported",
+        "PFL001_110": "Select portfolio",
+        "PFL001_ARIA_APP": "PFL-001 screen — Portfolio List",
+        "PFL001_ARIA_HEADER": "Page header",
+        "PFL001_ARIA_ACTIONS": "Actions",
+        "PFL001_ARIA_EXPORT": "Export data to Excel",
+        "PFL001_ARIA_KPI": "KPI Summary",
+        "PFL001_ARIA_KPI_AUM": "Total AUM",
+        "PFL001_ARIA_KPI_PL": "Total P/L",
+        "PFL001_ARIA_KPI_COUNT": "Portfolio Count",
+        "PFL001_ARIA_KPI_PENDING": "Pending Orders",
+        "PFL001_ARIA_SEARCH": "Search and filter",
+        "PFL001_ARIA_TABLE": "Portfolio list",
+        "PFL001_ARIA_F_STATUS": "Filter by status",
+        "PFL001_ARIA_F_CURRENCY": "Filter by currency",
+        "PFL001_ARIA_MODAL_CREATE": "Create new portfolio",
+        "PFL001_ARIA_MODAL_DELETE": "Confirm delete portfolio",
+        "PFL001_ARIA_SELECT_ALL": "Select all portfolios on this page"
+    }
+};
+
+var currentLang = 'vi';
+
+function i18nGetText(key) {
+    return (i18nData[currentLang] && i18nData[currentLang][key]) ? i18nData[currentLang][key] : key;
+}
+
+function i18nApplyAll() {
+    document.querySelectorAll('[data-i18n]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n');
+        el.textContent = i18nGetText(key);
+    });
+    document.querySelectorAll('[data-i18n-title]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n-title');
+        el.setAttribute('title', i18nGetText(key));
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n-aria');
+        el.setAttribute('aria-label', i18nGetText(key));
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n-placeholder');
+        el.setAttribute('placeholder', i18nGetText(key));
+    });
+    // Refresh UI if controller loaded
+    if (window.ScreenController && ScreenController._refreshUI) {
+        ScreenController._refreshUI();
+    }
+}
+
+// ============================================================
+// LAYER 2: Domain Data Source
+// ============================================================
+var DomainDataSource = {
+    // PFL-ALGO-001: getPortfolioList
+    getPortfolioList: function(query) {
+        var rows = this._getMockData();
+        // Apply search filter
+        if (query.search && query.search.trim()) {
+            var search = query.search.toLowerCase();
+            rows = rows.filter(function(r) {
+                return r.name.toLowerCase().indexOf(search) >= 0;
+            });
+        }
+        // Apply status filter
+        if (query.status && query.status.length > 0) {
+            rows = rows.filter(function(r) {
+                return query.status.indexOf(r.status) >= 0;
+            });
+        }
+        return {
+            portfolios: rows,
+            totalAUM: { value: 250000000, currency: 'VND', unit: 'dong' },
+            totalPL: { value: 19500000, currency: 'VND', unit: 'dong', percent: 8.46 },
+            portfolioCount: rows.length,
+            pendingOrders: 2
+        };
+    },
+
+    // PFL-ALGO-002: getPortfolioSummary (aggregate KPIs)
+    getPortfolioSummary: function() {
+        var data = this._getMockData();
+        var totalAUM = 0, totalPL = 0;
+        var activeCount = 0, inactiveCount = 0;
+        data.forEach(function(p) {
+            totalAUM += p.value;
+            totalPL += p.pl;
+            if (p.status === 'ACTIVE') activeCount++;
+            else inactiveCount++;
+        });
+        return {
+            totalAUM: { value: totalAUM, currency: 'VND', unit: 'dong' },
+            totalPL: { value: totalPL, currency: 'VND', unit: 'dong', percent: (totalPL / (totalAUM - totalPL) * 100).toFixed(2) },
+            portfolioCount: data.length,
+            activeCount: activeCount,
+            inactiveCount: inactiveCount,
+            pendingOrders: 2
+        };
+    },
+
+    _getMockData: function() {
+        return [
+            { id: 'pfl-001', name: 'Danh mục chính', value: 150000000, pl: 15000000, plPercent: 11.11, positions: 5, pendingOrders: 3, allocationPercent: 52.3, status: 'ACTIVE' },
+            { id: 'pfl-002', name: 'Danh mục dài hạn', value: 80000000, pl: 5000000, plPercent: 6.67, positions: 3, pendingOrders: 1, allocationPercent: 38.2, status: 'ACTIVE' },
+            { id: 'pfl-003', name: 'Danh mục ngắn hạn', value: 20000000, pl: -500000, plPercent: -2.44, positions: 2, pendingOrders: 0, allocationPercent: 9.5, status: 'INACTIVE' }
+        ];
+    }
+};
+
+// ============================================================
+// LAYER 3: Dialog Service
+// ============================================================
+var DialogService = {
+    showExportDialog: function() {
+        var msg = i18nGetText('PFL001_2') + ' — ' + i18nGetText('PFL001_32');
+        alert(msg + '\n\nExport format: CSV / XLSX\n\n(PFL-001 export placeholder)');
+    },
+    showCreateSuccess: function() {
+        alert('✓ ' + i18nGetText('PFL001_98') + '\n(Mock: POST /api/portfolios)');
+    },
+    showDeleteSuccess: function(name) {
+        alert('✓ ' + i18nGetText('PFL001_52') + ' ' + name + '\n(Mock: DELETE /api/portfolios)');
+    }
+};
+
+// ============================================================
+// LAYER 4: Mock Service
+// ============================================================
+var MockService = {
+    loadPortfolios: function(query, callback) {
+        var resp = DomainDataSource.getPortfolioList(query);
+        callback(resp);
+    },
+    loadSummary: function(callback) {
+        var resp = DomainDataSource.getPortfolioSummary();
+        callback(resp);
+    },
+    exportData: function() {
+        DialogService.showExportDialog();
+    },
+    createPortfolio: function(data) {
+        DialogService.showCreateSuccess();
+    },
+    deletePortfolio: function(id, name) {
+        DialogService.showDeleteSuccess(name);
+    }
+};
+
+// ============================================================
+// LAYER 5: Component Factory
+// ============================================================
+var ComponentFactory = {
+    createKPICards: function(data) {
+        var el;
+
+        // KPI AUM
+        el = document.getElementById('kpi-aum-val');
+        if (el) el.textContent = this._formatCurrency(data.totalAUM.value);
+
+        // KPI P/L
+        el = document.getElementById('kpi-pl-val');
+        if (el) {
+            el.textContent = (data.totalPL.value >= 0 ? '+' : '') + this._formatCurrency(data.totalPL.value);
+            el.className = 'kpi-card__value ' + (data.totalPL.value >= 0 ? 'amount--positive' : 'amount--negative');
+        }
+
+        // KPI Count
+        el = document.getElementById('kpi-count-val');
+        if (el) el.textContent = data.portfolioCount;
+
+        // KPI Pending
+        el = document.getElementById('kpi-pending-val');
+        if (el) el.textContent = data.pendingOrders;
+    },
+
+    createTableRows: function(portfolios) {
+        var tbody = document.getElementById('table-body');
+        if (!tbody) return;
+        tbody.innerHTML = '';
+
+        var self = this;
+        portfolios.forEach(function(p) {
+            var tr = document.createElement('tr');
+            tr.setAttribute('id', 'row-' + p.id);
+            tr.setAttribute('tabindex', '0');
+            tr.setAttribute('role', 'row');
+            tr.setAttribute('aria-label', p.name + ' - ' + self._formatCurrency(p.value) + ' - ' + (p.status === 'ACTIVE' ? i18nGetText('PFL001_30') : i18nGetText('PFL001_60')));
+            tr.onclick = (function(id, name) { return function() { viewPortfolio(id, name); }; })(p.id, p.name);
+
+            var plClass = p.pl >= 0 ? 'gain--positive' : 'gain--negative';
+            var plSign = p.pl >= 0 ? '+' : '';
+            var statusBadge = p.status === 'ACTIVE' ? 'badge--active' : 'badge--inactive';
+            var statusText = p.status === 'ACTIVE' ? i18nGetText('PFL001_30') : i18nGetText('PFL001_60');
+
+            tr.innerHTML =
+                '<td><strong class="symbol">' + p.name + '</strong></td>' +
+                '<td class="cell-right">' + self._formatCurrency(p.value) + '</td>' +
+                '<td class="cell-right ' + plClass + '">' + plSign + self._formatCurrency(p.pl) + '</td>' +
+                '<td class="cell-right ' + plClass + '">' + plSign + p.plPercent.toFixed(2) + '%</td>' +
+                '<td class="cell-right">' + p.pendingOrders + '</td>' +
+                '<td class="cell-right">' + p.allocationPercent.toFixed(1) + '%</td>' +
+                '<td class="cell-center"><span class="badge ' + statusBadge + '">' + statusText + '</span></td>' +
+                '<td class="cell-center">' +
+                    '<button class="action-btn" onclick="event.stopPropagation(); viewPortfolio(\'' + p.id + '\', \'' + p.name + '\')">' + i18nGetText('PFL001_50') + '</button>' +
+                    '<button class="action-btn" onclick="event.stopPropagation(); editPortfolio(\'' + p.id + '\')">' + i18nGetText('PFL001_51') + '</button>' +
+                    '<button class="action-btn action-btn--danger" onclick="event.stopPropagation(); confirmDelete(\'' + p.id + '\', \'' + p.name + '\')">' + i18nGetText('PFL001_52') + '</button>' +
+                '</td>';
+
+            tbody.appendChild(tr);
+        });
+    },
+
+    updateTableCount: function(count) {
+        var el = document.getElementById('table-count');
+        if (el) el.textContent = count + ' ' + (count === 1 ? i18nGetText('PFL001_32').toLowerCase() : i18nGetText('PFL001_32').toLowerCase().replace('danh sach', ''));
+    },
+
+    _formatCurrency: function(val) {
+        if (val >= 1000000000) {
+            return (val / 1000000000).toFixed(3) + '.' + String(Math.abs(val % 1000000000) / 1000000).slice(2, 5).replace(/0+$/, '') + '.000.000';
+        }
+        return val.toLocaleString('vi-VN');
+    }
+};
+
+// ============================================================
+// SCREEN CONTROLLER
+// ============================================================
+var ScreenController = {
+    state: 'INITIAL', // INITIAL -> LOADING -> LOADED -> ERROR
+    currentQuery: {
+        search: '',
+        status: [],
+        page: 1
+    },
+    currentData: null,
+
+    init: function() {
+        i18nApplyAll();
+        this._bindEvents();
+        this._loadData();
+    },
+
+    _loadData: function() {
+        var self = this;
+        this.state = 'LOADING';
+
+        MockService.loadSummary(function(data) {
+            self.currentData = data;
+            self._renderKPI(data);
+            self.state = 'LOADED';
+        });
+
+        MockService.loadPortfolios(this.currentQuery, function(data) {
+            self._renderTable(data.portfolios);
+        });
+    },
+
+    _renderKPI: function(data) {
+        ComponentFactory.createKPICards(data);
+    },
+
+    _renderTable: function(portfolios) {
+        ComponentFactory.createTableRows(portfolios);
+        ComponentFactory.updateTableCount(portfolios.length);
+    },
+
+    _refreshUI: function() {
+        // Called by i18nApplyAll when language changes
+        if (this.currentData) {
+            this._renderKPI(this.currentData);
+        }
+    },
+
+    _bindEvents: function() {
+        var self = this;
+
+        // Search input
+        var searchInput = document.getElementById('search-input');
+        if (searchInput) {
+            searchInput.addEventListener('input', function() {
+                self.currentQuery.search = this.value;
+                MockService.loadPortfolios(self.currentQuery, function(data) {
+                    self._renderTable(data.portfolios);
+                });
+            });
+        }
+
+        // Status filter
+        var statusFilter = document.getElementById('filter-status');
+        if (statusFilter) {
+            statusFilter.addEventListener('change', function() {
+                self.currentQuery.status = this.value ? [this.value] : [];
+                MockService.loadPortfolios(self.currentQuery, function(data) {
+                    self._renderTable(data.portfolios);
+                });
+            });
+        }
+
+        // Close modals on backdrop click
+        document.querySelectorAll('.modal-overlay').forEach(function(o) {
+            o.addEventListener('click', function(e) {
+                if (e.target === o) o.classList.remove('active');
+            });
+        });
+
+        // Export button
+        document.getElementById('btn-export').addEventListener('click', function() {
+            MockService.exportData();
+        });
+
+        // Create button
+        document.getElementById('btn-create').addEventListener('click', function() {
+            showModal('create');
+        });
+    }
+};
+
+// ============================================================
+// GLOBAL FUNCTIONS (preserved for onclick handlers)
+// ============================================================
+var selectedDeleteId = null;
+var selectedDeleteName = null;
+
+function showModal(id) {
+    document.getElementById('modal-' + id).classList.add('active');
+}
+
+function hideModal(id) {
+    document.getElementById('modal-' + id).classList.remove('active');
+}
+
+function filterPortfolios() {
+    // Called by inline onchange - delegate to controller
+    if (window.ScreenController) {
+        ScreenController._loadData();
+    }
+}
+
+function viewPortfolio(id, name) {
+    alert('→ Mo ' + name + ' (' + id.toUpperCase() + ')\n(Mock: navigate to PFL-002 detail)');
+}
+
+function editPortfolio(id) {
+    alert('→ Sửa danh muc ' + id.toUpperCase() + '\n(Mock: mo modal chinh sua)');
+    showModal('create');
+}
+
+function confirmDelete(id, name) {
+    selectedDeleteId = id;
+    selectedDeleteName = name;
+    document.getElementById('delete-portfolio-name').textContent = name;
+    showModal('delete');
+}
+
+function createPortfolio() {
+    MockService.createPortfolio({});
+    hideModal('create');
+}
+
+function deletePortfolio() {
+    MockService.deletePortfolio(selectedDeleteId, selectedDeleteName);
+    hideModal('delete');
+}
+
+function exportExcel() {
+    MockService.exportData();
+}
+
+// ============================================================
+// BOOT
+// ============================================================
+document.addEventListener('DOMContentLoaded', function() {
+    ScreenController.init();
+});
+</script>
+</body>
+</html>

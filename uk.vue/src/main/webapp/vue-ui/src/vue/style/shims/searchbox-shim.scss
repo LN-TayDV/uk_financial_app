@@ -1,0 +1,242 @@
+/**
+ * ntsSearchBox — base.web _searchbox.scss + gtt base
+ */
+@use '../theme/hr-tokens' as hr;
+@use '../theme/hr-mixins' as hr-mixins;
+@use '../shared/embedded-icons' as emb;
+@use '../../static-path.scss' as static;
+@use '../shared/grid-tree-table-base' as gtt;
+
+nts-search-box {
+    @include gtt.gtt-vue-host-inline(top);
+}
+
+@include gtt.gtt-search-gridlist-stack();
+@include gtt.gtt-search-tree-stack();
+
+/* SearchBox + TreeGrid — margin only */
+nts-search-box + nts-tree-grid-view {
+    margin-top: 0;
+}
+
+.nts-searchbbox-wrapper {
+    margin-bottom: 15px;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    gap: 6px;
+    /* 親幅未指定時は内容幅に収める */
+    width: fit-content;
+    max-width: 100%;
+    box-sizing: border-box;
+
+    /* 入力＋検索ボタン行 */
+    .nts-searchbbox-filter-bar {
+        display: inline-flex;
+        align-items: center;
+        flex-wrap: nowrap;
+        gap: 6px;
+        flex: 1 1 auto;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    button.search-btn,
+    button.clear-btn {
+        vertical-align: middle;
+        margin-left: 0;
+        min-width: 72px;
+        padding: 0 12px;
+        flex: 0 0 auto;
+        height: 32px;
+        min-height: 32px;
+        font-size: 13px;
+        box-sizing: border-box;
+    }
+
+    button.search-btn.fit-to-editor {
+        margin-left: 0;
+    }
+
+    button.clear-icon {
+        background-image: emb.$icon-clear;
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: 18px 18px;
+        margin-left: 0;
+        width: 32px;
+        height: 32px;
+        min-width: 32px;
+        min-height: 32px;
+        padding: 0;
+        border-style: none;
+        background-color: transparent;
+        cursor: pointer;
+        flex: 0 0 32px;
+        box-sizing: border-box;
+
+        &:hover {
+            opacity: 0.85;
+        }
+    }
+
+    .input-wrapper {
+        position: relative;
+        display: inline-block;
+        vertical-align: middle !important;
+        flex: 0 0 auto;
+
+        &:first-child {
+            flex: 0 1 auto;
+            min-width: 0;
+        }
+    }
+
+    .input-wrapper:first-child input.ntsSearchBox {
+        width: auto;
+        min-width: 12em;
+        max-width: 100%;
+        height: 32px;
+        min-height: 32px;
+    }
+
+    #search-icon,
+    .search-icon {
+        display: none;
+        background-color: hr.$hr-selected-color;
+        position: absolute;
+        right: 5px;
+        top: 3px;
+        border-radius: var(--uk-app-radius-sm, hr.$hr-radius-sm);
+        background-image: emb.$icon-search;
+        background-size: contain;
+        width: 25px;
+        height: 25px;
+    }
+
+    input.ntsSearchBox {
+        box-sizing: border-box;
+        vertical-align: middle;
+        width: auto;
+
+        &:focus {
+            box-shadow: 0 0 1px 1px hr.$hr-focus-input;
+            outline: none;
+        }
+    }
+
+    div {
+        vertical-align: middle !important;
+    }
+
+}
+
+/* SearchBox + Tree — 入力と Tree を同幅（幅は Tree / sync で確定） */
+.nts-searchbbox-wrapper.nts-searchbbox-wrapper--ig-tree {
+    width: fit-content;
+    max-width: 100%;
+    box-sizing: border-box;
+
+    .nts-searchbbox-filter-bar {
+        flex: 1 1 auto;
+        min-width: 0;
+        width: 100%;
+    }
+
+    .input-wrapper:first-child {
+        flex: 1 1 auto;
+        min-width: 0;
+        display: flex;
+        align-items: stretch;
+    }
+
+    .input-wrapper:first-child .nts-editor-wrapped {
+        display: flex;
+        flex: 1 1 auto;
+        min-width: 0;
+        width: 100%;
+    }
+
+    .input-wrapper:first-child input.ntsSearchBox {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    button.search-btn.fit-to-editor {
+        flex: 0 0 auto;
+    }
+}
+
+/* GridList / ListBox — base fit-to-right / fit-to-left + gap 3px（寸法のみ） */
+.nts-searchbbox-wrapper.nts-searchbbox-wrapper--sync-gridlist {
+    align-items: stretch;
+    gap: 3px;
+    margin-bottom: 0;
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    box-sizing: border-box;
+
+    .nts-searchbbox-filter-bar {
+        display: flex;
+        flex-direction: row;
+        align-items: stretch;
+        gap: 3px;
+        flex: 1 1 auto;
+        min-width: 0;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .nts-searchbbox-input-cell {
+        flex: 1 1 0;
+        min-width: 0;
+        display: flex;
+        align-items: stretch;
+        gap: 3px;
+        vertical-align: unset !important;
+    }
+
+    .nts-searchbbox-input-cell .nts-editor-wrapped {
+        display: flex !important;
+        flex: 1 1 auto;
+        min-width: 0;
+        width: auto;
+        vertical-align: unset !important;
+    }
+
+    .nts-searchbbox-input-cell input.ntsSearchBox.fit-to-right {
+        flex: 1 1 auto;
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    /* margin-left:0 のみ — 色・hover は base button.search-btn */
+    .nts-searchbbox-input-cell button.search-btn.fit-to-left.fit-to-editor {
+        flex: 0 0 auto;
+        margin-left: 0;
+        align-self: stretch;
+    }
+
+    .nts-searchbbox-clear-cell {
+        flex: 0 0 32px;
+        display: flex;
+        align-items: stretch;
+    }
+
+    .nts-searchbbox-clear-cell button.clear-icon {
+        width: 32px !important;
+        height: 32px !important;
+        min-width: 32px !important;
+        min-height: 32px !important;
+        flex: 0 0 32px !important;
+    }
+
+    div {
+        vertical-align: unset !important;
+    }
+}

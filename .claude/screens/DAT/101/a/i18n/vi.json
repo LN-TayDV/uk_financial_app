@@ -1,0 +1,23 @@
+{
+  "screenId": "DAT101A",
+  "screenName": "DAT-101",
+  "DAT101A_1": "Kết nối nguồn dữ liệu",
+  "DAT101A_10": "Không có kết nối nào.",
+  "DAT101A_11": "Đã xảy ra lỗi",
+  "DAT101A_12": "API",
+  "DAT101A_13": "SFTP",
+  "DAT101A_14": "Cơ sở dữ liệu",
+  "DAT101A_15": "File",
+  "DAT101A_16": "Tất cả",
+  "DAT101A_17": "Hoạt động",
+  "DAT101A_18": "Không hoạt động",
+  "DAT101A_19": "Lỗi",
+  "DAT101A_2": "Tổng kết nối",
+  "DAT101A_3": "Đang hoạt động",
+  "DAT101A_4": "Kết nối lỗi",
+  "DAT101A_5": "Danh sách kết nối",
+  "DAT101A_6": "Tên kết nối",
+  "DAT101A_7": "Thêm kết nối",
+  "DAT101A_8": "Kiểm tra tất cả",
+  "DAT101A_9": "Làm mới kết nối"
+}

@@ -1,0 +1,674 @@
+{
+  "file": "fcff2st",
+  "type": "xlsx",
+  "sheets": [
+    {
+      "sheet": "NewFCFF2Stage",
+      "label_map": {
+        "row_label_col": 2,
+        "row_labels": {
+          "1": "Two-Stage FCFF Discount Model",
+          "3": "This model is designed to value a firm, with two stages of growth, an initial",
+          "4": "period of higher growth and a subsequent period of stable growth.",
+          "6": "Assumptions",
+          "7": "1. The firm is expected to grow at a higher growth rate in the first period.",
+          "8": "2. The growth rate will drop at the end of the first period to the stable growth rate.",
+          "10": "The user has to define the following inputs:",
+          "11": "1. Length of high growth period",
+          "12": "2. Expected growth rate in earnings during the high growth period.",
+          "13": "3. Capital Spending, Depreciation and Working Capital needs during the high growth period.",
+          "14": "4. Expected growth rate in earnings during the stable growth period.",
+          "15": "5. Inputs for the cost of capital. (Cost of equity, Cost of debt, Weights on debt and equity)",
+          "19": "Inputs to the model",
+          "20": "Current EBIT =",
+          "21": "Current Interest Expense =",
+          "22": "Current Capital Spending",
+          "23": "Current Depreciation & Amort'n =",
+          "24": "Tax Rate on Income =",
+          "25": "Current Revenues =",
+          "26": "Current Non-cash Working Capital =",
+          "27": "Chg. Working Capital =",
+          "28": "Cash and Marketable Securities",
+          "29": "Value of equity options issued by firm =",
+          "30": "Book Value of Debt =",
+          "31": "Book Value of Equity =",
+          "33": "Weights on Debt and Equity",
+          "34": "Is the firm publicly traded ?",
+          "36": "If yes, enter the market price per share =",
+          "37": "& Number of shares outstanding  =",
+          "38": "& Market Value of Debt =",
+          "40": "If no, do you want to use the book value debt ratio ?",
+          "41": "If no, enter the debt to capital ratio to be used =",
+          "43": "Enter length of extraordinary growth period =",
+          "45": "Do you want to change the debt ratio in the stable growth period?",
+          "46": "If yes, enter the debt ratio for the stable growth period =",
+          "48": "Costs of Components",
+          "49": "Do you want to enter cost of equity directly?",
+          "50": "If yes, enter the cost of equity =",
+          "51": "If no, enter the inputs to the cost of equity",
+          "52": "Beta of the stock =",
+          "53": "Riskfree rate=",
+          "54": "Risk Premium=",
+          "56": "Enter the cost of debt for cost of capital calculation",
+          "58": "Earnings Inputs",
+          "59": "Do you want to use the historical growth rate?",
+          "60": "If yes, enter EBIT  from five years ago =",
+          "62": "Do you have an outside estimate of growth ?",
+          "63": "If yes, enter the estimated growth:",
+          "65": "Do you want to calculate the growth rate from fundamentals?",
+          "66": "The following will be the inputs to the fundamental growth formulation:",
+          "67": "ROC =",
+          "68": "Reinv. Rate =",
+          "69": "Do you want to change any of these inputs for the high growth period?",
+          "70": "If yes, specify the values for these inputs (Please enter all variables)",
+          "71": "ROC =",
+          "72": "Reinv. Rate =",
+          "74": "Specify weights to be assigned to each of these growth rates:",
+          "75": "Historical Growth Rate  =",
+          "76": "Outside Prediction of Growth =",
+          "77": "Fundamental Estimate of Growth =",
+          "79": "Enter growth rate in stable growth period?",
+          "81": "Beta",
+          "82": "Will the beta to change in the stable period?",
+          "83": "If yes, enter the beta for stable period =",
+          "85": "Will the cost of debt change in the stable period?",
+          "86": "If yes, enter the new cost of debt  =",
+          "88": "Capital Spending, Depreciation & Working Capital",
+          "89": "Do you want all these items to grow at the same rate as earnings ?",
+          "90": "If not, enter the growth rates for each of the following items:",
+          "92": "High Growth",
+          "93": "Stable Growth",
+          "95": "Do you want to keep the current fraction of working capital to revenues?",
+          "96": "Specify working capital as a percent of revenues:",
+          "98": "Capital Spending and Depreciation in Stable Growth",
+          "99": "Is capital spending to be offset by depreciation in stable period?",
+          "100": "Do you want your reinvestment to be computed from fundamentals?",
+          "101": "Return on captial in perpetuity",
+          "102": "If no, do you want to enter capital expenditure as % of depreciation",
+          "105": "Output from the program",
+          "106": "Cost of Equity =",
+          "107": "Equity/(Debt+Equity ) =",
+          "108": "After-tax Cost of debt =",
+          "109": "Debt/(Debt +Equity) =",
+          "110": "Cost of Capital =",
+          "113": "Current EBIT * (1 - tax rate) =",
+          "114": "- (Capital Spending - Depreciation)",
+          "115": "- Change in Working Capital",
+          "116": "Current FCFF",
+          "118": "Growth Rate in Earnings per share",
+          "120": "Historical Growth =",
+          "121": "Outside Estimates =",
+          "122": "Fundamental Growth =",
+          "123": "Weighted Average",
+          "125": "Growth Rate in capital spending, depreciation and working capital",
+          "127": "Growth rate in capital spending =",
+          "128": "Growth rate in depreciation =",
+          "129": "Growth rate in revenues =",
+          "131": "Working Capital as percent of revenues =",
+          "132": "The FCFE for the high growth phase are shown below (upto 10 years)",
+          "134": "EBIT * (1 - tax rate)",
+          "135": "- (CapEx-Depreciation)",
+          "136": "-Chg. Working Capital",
+          "137": "Free Cashflow to Firm",
+          "138": "Present Value",
+          "140": "Growth Rate in Stable Phase =",
+          "141": "FCFF in Stable Phase =",
+          "142": "Cost of Equity in Stable Phase =",
+          "143": "Equity/ (Equity + Debt) =",
+          "144": "AT Cost of Debt in Stable Phase =",
+          "145": "Debt/ (Equity + Debt)  =",
+          "146": "Cost of Capital in Stable Phase =",
+          "147": "Value at the end of growth phase =",
+          "149": "Present Value of FCFF in high growth phase =",
+          "150": "Present Value of Terminal Value of Firm =",
+          "151": "Value of the firm =",
+          "152": "Cash and Marketable Securities =",
+          "153": "Market Value of outstanding debt =",
+          "154": "Market Value of Equity =",
+          "155": "Value of Equity options issued by the company =",
+          "156": "Market Value of Equity/share ="
+        },
+        "row_label_count": 120
+      },
+      "formulas": [
+        {
+          "cell": "C67",
+          "formula": "=(D20*(1-D24))/(E30+E31)",
+          "semantic": "=([Current EBIT =]*(1-[Tax Rate on Income =]))/([Book Value of Debt =]+[Book Value of Equity =])"
+        },
+        {
+          "cell": "C68",
+          "formula": "=(D22-D23+D27)/(D20*(1-D24))",
+          "semantic": "=([Current Capital Spending]-[Current Depreciation & Amort'n =]+[Chg. Working Capital =])/([Current EBIT =]*(1-[Tax Rate on Income =]))"
+        },
+        {
+          "cell": "E77",
+          "formula": "=1-E75-E76",
+          "semantic": "=1-[Historical Growth Rate  =]-[Outside Prediction of Growth =]"
+        },
+        {
+          "cell": "E93",
+          "formula": "=E79",
+          "semantic": "=[Enter growth rate in stable growth period?]"
+        },
+        {
+          "cell": "D106",
+          "formula": "=IF(E49=\"Yes\",E50,D53+D52*D54)",
+          "semantic": "=IF([Do you want to enter cost of equity directly?]=\"Yes\",[If yes, enter the cost of equity =],[Riskfree rate=]+[Beta of the stock =]*[Risk Premium=])"
+        },
+        {
+          "cell": "D107",
+          "formula": "=IF(F34=\"Yes\",F36*F37/(F38+F36*F37),IF(F40=\"Yes\",D31/(D30+D31),1-F41))",
+          "semantic": "=IF([Is the firm publicly traded ?]=\"Yes\",[If yes, enter the market price per share =]*[& Number of shares outstanding  =]/([& Market Value of Debt =]+[If yes, enter the market price per share =]*[& Number of shares outstanding  =]),IF([If no, do you want to use the book value debt ratio ?]=\"Yes\",[Book Value of Equity =]/([Book Value of Debt =]+[Book Value of Equity =]),1-[If no, enter the debt to capital ratio to be used =]))"
+        },
+        {
+          "cell": "D108",
+          "formula": "=E56*(1-D24)",
+          "semantic": "=[Enter the cost of debt for cost of capital calculation]*(1-[Tax Rate on Income =])"
+        },
+        {
+          "cell": "D109",
+          "formula": "=1-D107",
+          "semantic": "=1-[Equity/(Debt+Equity ) =]"
+        },
+        {
+          "cell": "D110",
+          "formula": "=D106*D107+D108*D109",
+          "semantic": "=[Cost of Equity =]*[Equity/(Debt+Equity ) =]+[After-tax Cost of debt =]*[Debt/(Debt +Equity) =]"
+        },
+        {
+          "cell": "E113",
+          "formula": "=D20*(1-D24)",
+          "semantic": "=[Current EBIT =]*(1-[Tax Rate on Income =])"
+        },
+        {
+          "cell": "E114",
+          "formula": "=(D22-D23)",
+          "semantic": "=([Current Capital Spending]-[Current Depreciation & Amort'n =])"
+        },
+        {
+          "cell": "E115",
+          "formula": "=D27",
+          "semantic": "=[Chg. Working Capital =]"
+        },
+        {
+          "cell": "E116",
+          "formula": "=E113-E114-E115",
+          "semantic": "=[Current EBIT * (1 - tax rate) =]-[- (Capital Spending - Depreciation)]-[- Change in Working Capital]"
+        },
+        {
+          "cell": "D120",
+          "formula": "=(D20/E60)^(0.2)-1",
+          "semantic": "=([Current EBIT =]/[If yes, enter EBIT  from five years ago =])^(0.2)-1"
+        },
+        {
+          "cell": "E120",
+          "formula": "=E75",
+          "semantic": "=[Historical Growth Rate  =]"
+        },
+        {
+          "cell": "D121",
+          "formula": "=E63",
+          "semantic": "=[If yes, enter the estimated growth:]"
+        },
+        {
+          "cell": "E121",
+          "formula": "=E76",
+          "semantic": "=[Outside Prediction of Growth =]"
+        },
+        {
+          "cell": "D122",
+          "formula": "=IF(F69=\"No\",C68*C67,C72*C71)",
+          "semantic": "=IF([Do you want to change any of these inputs for the high growth period?]=\"No\",[Reinv. Rate =]*[ROC =],[Reinv. Rate =]*[ROC =])"
+        },
+        {
+          "cell": "E122",
+          "formula": "=E77",
+          "semantic": "=[Fundamental Estimate of Growth =]"
+        },
+        {
+          "cell": "D123",
+          "formula": "=D120*E120+D121*E121+D122*E122",
+          "semantic": "=[Historical Growth =]*[Historical Growth =]+[Outside Estimates =]*[Outside Estimates =]+[Fundamental Growth =]*[Fundamental Growth =]"
+        },
+        {
+          "cell": "D127",
+          "formula": "=IF(F89=\"Yes\",D123,C92)",
+          "semantic": "=IF([Do you want all these items to grow at the same rate as earnings ?]=\"Yes\",[Weighted Average],[High Growth])"
+        },
+        {
+          "cell": "E127",
+          "formula": "=IF(G89=\"Yes\",E140,C93)",
+          "semantic": "=IF([Do you want all these items to grow at the same rate as earnings ?]=\"Yes\",[Growth Rate in Stable Phase =],[Stable Growth])"
+        },
+        {
+          "cell": "D128",
+          "formula": "=IF(F89=\"Yes\",D123,D92)",
+          "semantic": "=IF([Do you want all these items to grow at the same rate as earnings ?]=\"Yes\",[Weighted Average],[High Growth])"
+        },
+        {
+          "cell": "E128",
+          "formula": "=IF(G89=\"Yes\",E140,D93)",
+          "semantic": "=IF([Do you want all these items to grow at the same rate as earnings ?]=\"Yes\",[Growth Rate in Stable Phase =],[Stable Growth])"
+        },
+        {
+          "cell": "D129",
+          "formula": "=IF(F89=\"Yes\",D123,E92)",
+          "semantic": "=IF([Do you want all these items to grow at the same rate as earnings ?]=\"Yes\",[Weighted Average],[High Growth])"
+        },
+        {
+          "cell": "E129",
+          "formula": "=IF(G89=\"Yes\",E140,E93)",
+          "semantic": "=IF([Do you want all these items to grow at the same rate as earnings ?]=\"Yes\",[Growth Rate in Stable Phase =],[Stable Growth])"
+        },
+        {
+          "cell": "E131",
+          "formula": "=IF(F95=\"Yes\",(IF(D26/D25<0,0,D26/D25)),E96)",
+          "semantic": "=IF([Do you want to keep the current fraction of working capital to revenues?]=\"Yes\",(IF([Current Non-cash Working Capital =]/[Current Revenues =]<0,0,[Current Non-cash Working Capital =]/[Current Revenues =])),[Specify working capital as a percent of revenues:])"
+        },
+        {
+          "cell": "D133",
+          "formula": "=IF(E43=0,\" \",1)",
+          "semantic": "=IF([Enter length of extraordinary growth period =]=0,\" \",1)"
+        },
+        {
+          "cell": "E133",
+          "formula": "=IF(E43=1,\" \",2)",
+          "semantic": "=IF([Enter length of extraordinary growth period =]=1,\" \",2)"
+        },
+        {
+          "cell": "F133",
+          "formula": "=IF(E43<3,\" \",3)",
+          "semantic": "=IF([Enter length of extraordinary growth period =]<3,\" \",3)"
+        },
+        {
+          "cell": "G133",
+          "formula": "=IF(E43<4,\" \",4)",
+          "semantic": "=IF([Enter length of extraordinary growth period =]<4,\" \",4)"
+        },
+        {
+          "cell": "H133",
+          "formula": "=IF(E43<5,\" \",5)",
+          "semantic": "=IF([Enter length of extraordinary growth period =]<5,\" \",5)"
+        },
+        {
+          "cell": "I133",
+          "formula": "=IF($E$43<6,\" \",6)",
+          "semantic": "=IF($E$43<6,\" \",6)"
+        },
+        {
+          "cell": "J133",
+          "formula": "=IF($E$43<7,\" \",7)",
+          "semantic": "=IF($E$43<7,\" \",7)"
+        },
+        {
+          "cell": "K133",
+          "formula": "=IF($E$43<8,\" \",8)",
+          "semantic": "=IF($E$43<8,\" \",8)"
+        },
+        {
+          "cell": "L133",
+          "formula": "=IF($E$43<9,\" \",9)",
+          "semantic": "=IF($E$43<9,\" \",9)"
+        },
+        {
+          "cell": "M133",
+          "formula": "=IF($E$43<10,\" \",10)",
+          "semantic": "=IF($E$43<10,\" \",10)"
+        },
+        {
+          "cell": "D134",
+          "formula": "=IF($E$43<D133,\" \",$E$113*(1+$D$123))",
+          "semantic": "=IF($E$43<D133,\" \",$E$113*(1+$D$123))"
+        },
+        {
+          "cell": "E134",
+          "formula": "=IF($E$43<E133,\" \",D134*(1+$D$123))",
+          "semantic": "=IF($E$43<E133,\" \",[EBIT * (1 - tax rate)]*(1+$D$123))"
+        },
+        {
+          "cell": "F134",
+          "formula": "=IF($E$43<F133,\" \",E134*(1+$D$123))",
+          "semantic": "=IF($E$43<F133,\" \",[EBIT * (1 - tax rate)]*(1+$D$123))"
+        },
+        {
+          "cell": "G134",
+          "formula": "=IF($E$43<G133,\" \",F134*(1+$D$123))",
+          "semantic": "=IF($E$43<G133,\" \",[EBIT * (1 - tax rate)]*(1+$D$123))"
+        },
+        {
+          "cell": "H134",
+          "formula": "=IF($E$43<H133,\" \",G134*(1+$D$123))",
+          "semantic": "=IF($E$43<H133,\" \",[EBIT * (1 - tax rate)]*(1+$D$123))"
+        },
+        {
+          "cell": "I134",
+          "formula": "=IF($E$43<I133,\" \",H134*(1+$D$123))",
+          "semantic": "=IF($E$43<I133,\" \",[EBIT * (1 - tax rate)]*(1+$D$123))"
+        },
+        {
+          "cell": "J134",
+          "formula": "=IF($E$43<J133,\" \",I134*(1+$D$123))",
+          "semantic": "=IF($E$43<J133,\" \",[EBIT * (1 - tax rate)]*(1+$D$123))"
+        },
+        {
+          "cell": "K134",
+          "formula": "=IF($E$43<K133,\" \",J134*(1+$D$123))",
+          "semantic": "=IF($E$43<K133,\" \",[EBIT * (1 - tax rate)]*(1+$D$123))"
+        },
+        {
+          "cell": "L134",
+          "formula": "=IF($E$43<L133,\" \",K134*(1+$D$123))",
+          "semantic": "=IF($E$43<L133,\" \",[EBIT * (1 - tax rate)]*(1+$D$123))"
+        },
+        {
+          "cell": "M134",
+          "formula": "=IF($E$43<M133,\" \",L134*(1+$D$123))",
+          "semantic": "=IF($E$43<M133,\" \",[EBIT * (1 - tax rate)]*(1+$D$123))"
+        },
+        {
+          "cell": "N134",
+          "formula": "=E113*(1+D123)^E43*(1+E140)",
+          "semantic": "=[Current EBIT * (1 - tax rate) =]*(1+[Weighted Average])^[Enter length of extraordinary growth period =]*(1+[Growth Rate in Stable Phase =])"
+        },
+        {
+          "cell": "D135",
+          "formula": "=IF($E$43<D133,\" \",($D$22*(1+$D$127)^D133-$D$23*(1+$D$128)^D133))",
+          "semantic": "=IF($E$43<D133,\" \",($D$22*(1+$D$127)^D133-$D$23*(1+$D$128)^D133))"
+        },
+        {
+          "cell": "E135",
+          "formula": "=IF($E$43<E133,\" \",($D$22*(1+$D$127)^E133-$D$23*(1+$D$128)^E133))",
+          "semantic": "=IF($E$43<E133,\" \",($D$22*(1+$D$127)^E133-$D$23*(1+$D$128)^E133))"
+        },
+        {
+          "cell": "F135",
+          "formula": "=IF($E$43<F133,\" \",($D$22*(1+$D$127)^F133-$D$23*(1+$D$128)^F133))",
+          "semantic": "=IF($E$43<F133,\" \",($D$22*(1+$D$127)^F133-$D$23*(1+$D$128)^F133))"
+        },
+        {
+          "cell": "G135",
+          "formula": "=IF($E$43<G133,\" \",($D$22*(1+$D$127)^G133-$D$23*(1+$D$128)^G133))",
+          "semantic": "=IF($E$43<G133,\" \",($D$22*(1+$D$127)^G133-$D$23*(1+$D$128)^G133))"
+        },
+        {
+          "cell": "H135",
+          "formula": "=IF($E$43<H133,\" \",($D$22*(1+$D$127)^H133-$D$23*(1+$D$128)^H133))",
+          "semantic": "=IF($E$43<H133,\" \",($D$22*(1+$D$127)^H133-$D$23*(1+$D$128)^H133))"
+        },
+        {
+          "cell": "I135",
+          "formula": "=IF($E$43<I133,\" \",($D$22*(1+$D$127)^I133-$D$23*(1+$D$128)^I133))",
+          "semantic": "=IF($E$43<I133,\" \",($D$22*(1+$D$127)^I133-$D$23*(1+$D$128)^I133))"
+        },
+        {
+          "cell": "J135",
+          "formula": "=IF($E$43<J133,\" \",($D$22*(1+$D$127)^J133-$D$23*(1+$D$128)^J133))",
+          "semantic": "=IF($E$43<J133,\" \",($D$22*(1+$D$127)^J133-$D$23*(1+$D$128)^J133))"
+        },
+        {
+          "cell": "K135",
+          "formula": "=IF($E$43<K133,\" \",($D$22*(1+$D$127)^K133-$D$23*(1+$D$128)^K133))",
+          "semantic": "=IF($E$43<K133,\" \",($D$22*(1+$D$127)^K133-$D$23*(1+$D$128)^K133))"
+        },
+        {
+          "cell": "L135",
+          "formula": "=IF($E$43<L133,\" \",($D$22*(1+$D$127)^L133-$D$23*(1+$D$128)^L133))",
+          "semantic": "=IF($E$43<L133,\" \",($D$22*(1+$D$127)^L133-$D$23*(1+$D$128)^L133))"
+        },
+        {
+          "cell": "M135",
+          "formula": "=IF($E$43<M133,\" \",($D$22*(1+$D$127)^M133-$D$23*(1+$D$128)^M133))",
+          "semantic": "=IF($E$43<M133,\" \",($D$22*(1+$D$127)^M133-$D$23*(1+$D$128)^M133))"
+        },
+        {
+          "cell": "N135",
+          "formula": "=IF(F99=\"Yes\",0,IF(F100=\"Yes\",(E140/F101)*N134-N136,(F102-1)*D23*(1+D128)^E43*(1+E140)))",
+          "semantic": "=IF([Is capital spending to be offset by depreciation in stable period?]=\"Yes\",0,IF([Do you want your reinvestment to be computed from fundamentals?]=\"Yes\",([Growth Rate in Stable Phase =]/[Return on captial in perpetuity])*[EBIT * (1 - tax rate)]-[-Chg. Working Capital],([If no, do you want to enter capital expenditure as % of depreciation]-1)*[Current Depreciation & Amort'n =]*(1+[Growth rate in depreciation =])^[Enter length of extraordinary growth period =]*(1+[Growth Rate in Stable Phase =])))"
+        },
+        {
+          "cell": "D136",
+          "formula": "=IF($E$43<D133,\" \",($D$25*$E$131*((1+$D$129)^D133-(1+$D$129)^(D133-1))))",
+          "semantic": "=IF($E$43<D133,\" \",($D$25*$E$131*((1+$D$129)^D133-(1+$D$129)^(D133-1))))"
+        },
+        {
+          "cell": "E136",
+          "formula": "=IF($E$43<E133,\" \",($D$25*$E$131*((1+$D$129)^E133-(1+$D$129)^(E133-1))))",
+          "semantic": "=IF($E$43<E133,\" \",($D$25*$E$131*((1+$D$129)^E133-(1+$D$129)^(E133-1))))"
+        },
+        {
+          "cell": "F136",
+          "formula": "=IF($E$43<F133,\" \",($D$25*$E$131*((1+$D$129)^F133-(1+$D$129)^(F133-1))))",
+          "semantic": "=IF($E$43<F133,\" \",($D$25*$E$131*((1+$D$129)^F133-(1+$D$129)^(F133-1))))"
+        },
+        {
+          "cell": "G136",
+          "formula": "=IF($E$43<G133,\" \",($D$25*$E$131*((1+$D$129)^G133-(1+$D$129)^(G133-1))))",
+          "semantic": "=IF($E$43<G133,\" \",($D$25*$E$131*((1+$D$129)^G133-(1+$D$129)^(G133-1))))"
+        },
+        {
+          "cell": "H136",
+          "formula": "=IF($E$43<H133,\" \",($D$25*$E$131*((1+$D$129)^H133-(1+$D$129)^(H133-1))))",
+          "semantic": "=IF($E$43<H133,\" \",($D$25*$E$131*((1+$D$129)^H133-(1+$D$129)^(H133-1))))"
+        },
+        {
+          "cell": "I136",
+          "formula": "=IF($E$43<I133,\" \",($D$25*$E$131*((1+$D$129)^I133-(1+$D$129)^(I133-1))))",
+          "semantic": "=IF($E$43<I133,\" \",($D$25*$E$131*((1+$D$129)^I133-(1+$D$129)^(I133-1))))"
+        },
+        {
+          "cell": "J136",
+          "formula": "=IF($E$43<J133,\" \",($D$25*$E$131*((1+$D$129)^J133-(1+$D$129)^(J133-1))))",
+          "semantic": "=IF($E$43<J133,\" \",($D$25*$E$131*((1+$D$129)^J133-(1+$D$129)^(J133-1))))"
+        },
+        {
+          "cell": "K136",
+          "formula": "=IF($E$43<K133,\" \",($D$25*$E$131*((1+$D$129)^K133-(1+$D$129)^(K133-1))))",
+          "semantic": "=IF($E$43<K133,\" \",($D$25*$E$131*((1+$D$129)^K133-(1+$D$129)^(K133-1))))"
+        },
+        {
+          "cell": "L136",
+          "formula": "=IF($E$43<L133,\" \",($D$25*$E$131*((1+$D$129)^L133-(1+$D$129)^(L133-1))))",
+          "semantic": "=IF($E$43<L133,\" \",($D$25*$E$131*((1+$D$129)^L133-(1+$D$129)^(L133-1))))"
+        },
+        {
+          "cell": "M136",
+          "formula": "=IF($E$43<M133,\" \",($D$25*$E$131*((1+$D$129)^M133-(1+$D$129)^(M133-1))))",
+          "semantic": "=IF($E$43<M133,\" \",($D$25*$E$131*((1+$D$129)^M133-(1+$D$129)^(M133-1))))"
+        },
+        {
+          "cell": "N136",
+          "formula": "=(D25*(1+D129)^E43*(1+E129)-D25*(1+D129)^E43)*E131",
+          "semantic": "=([Current Revenues =]*(1+[Growth rate in revenues =])^[Enter length of extraordinary growth period =]*(1+[Growth rate in revenues =])-[Current Revenues =]*(1+[Growth rate in revenues =])^[Enter length of extraordinary growth period =])*[Working Capital as percent of revenues =]"
+        },
+        {
+          "cell": "D137",
+          "formula": "=IF($E$43<D133,\" \",D134-D135-D136)",
+          "semantic": "=IF($E$43<D133,\" \",[EBIT * (1 - tax rate)]-[- (CapEx-Depreciation)]-[-Chg. Working Capital])"
+        },
+        {
+          "cell": "E137",
+          "formula": "=IF($E$43<E133,\" \",E134-E135-E136)",
+          "semantic": "=IF($E$43<E133,\" \",[EBIT * (1 - tax rate)]-[- (CapEx-Depreciation)]-[-Chg. Working Capital])"
+        },
+        {
+          "cell": "F137",
+          "formula": "=IF($E$43<F133,\" \",F134-F135-F136)",
+          "semantic": "=IF($E$43<F133,\" \",[EBIT * (1 - tax rate)]-[- (CapEx-Depreciation)]-[-Chg. Working Capital])"
+        },
+        {
+          "cell": "G137",
+          "formula": "=IF($E$43<G133,\" \",G134-G135-G136)",
+          "semantic": "=IF($E$43<G133,\" \",[EBIT * (1 - tax rate)]-[- (CapEx-Depreciation)]-[-Chg. Working Capital])"
+        },
+        {
+          "cell": "H137",
+          "formula": "=IF($E$43<H133,\" \",H134-H135-H136)",
+          "semantic": "=IF($E$43<H133,\" \",[EBIT * (1 - tax rate)]-[- (CapEx-Depreciation)]-[-Chg. Working Capital])"
+        },
+        {
+          "cell": "I137",
+          "formula": "=IF($E$43<I133,\" \",I134-I135-I136)",
+          "semantic": "=IF($E$43<I133,\" \",[EBIT * (1 - tax rate)]-[- (CapEx-Depreciation)]-[-Chg. Working Capital])"
+        },
+        {
+          "cell": "J137",
+          "formula": "=IF($E$43<J133,\" \",J134-J135-J136)",
+          "semantic": "=IF($E$43<J133,\" \",[EBIT * (1 - tax rate)]-[- (CapEx-Depreciation)]-[-Chg. Working Capital])"
+        },
+        {
+          "cell": "K137",
+          "formula": "=IF($E$43<K133,\" \",K134-K135-K136)",
+          "semantic": "=IF($E$43<K133,\" \",[EBIT * (1 - tax rate)]-[- (CapEx-Depreciation)]-[-Chg. Working Capital])"
+        },
+        {
+          "cell": "L137",
+          "formula": "=IF($E$43<L133,\" \",L134-L135-L136)",
+          "semantic": "=IF($E$43<L133,\" \",[EBIT * (1 - tax rate)]-[- (CapEx-Depreciation)]-[-Chg. Working Capital])"
+        },
+        {
+          "cell": "M137",
+          "formula": "=IF($E$43<M133,\" \",M134-M135-M136)",
+          "semantic": "=IF($E$43<M133,\" \",[EBIT * (1 - tax rate)]-[- (CapEx-Depreciation)]-[-Chg. Working Capital])"
+        },
+        {
+          "cell": "N137",
+          "formula": "=N134-N135-N136",
+          "semantic": "=[EBIT * (1 - tax rate)]-[- (CapEx-Depreciation)]-[-Chg. Working Capital]"
+        },
+        {
+          "cell": "D138",
+          "formula": "=IF($E$43<D133,\" \",D137/(1+$D$110)^D133)",
+          "semantic": "=IF($E$43<D133,\" \",[Free Cashflow to Firm]/(1+$D$110)^D133)"
+        },
+        {
+          "cell": "E138",
+          "formula": "=IF($E$43<E133,\" \",E137/(1+$D$110)^E133)",
+          "semantic": "=IF($E$43<E133,\" \",[Free Cashflow to Firm]/(1+$D$110)^E133)"
+        },
+        {
+          "cell": "F138",
+          "formula": "=IF($E$43<F133,\" \",F137/(1+$D$110)^F133)",
+          "semantic": "=IF($E$43<F133,\" \",[Free Cashflow to Firm]/(1+$D$110)^F133)"
+        },
+        {
+          "cell": "G138",
+          "formula": "=IF($E$43<G133,\" \",G137/(1+$D$110)^G133)",
+          "semantic": "=IF($E$43<G133,\" \",[Free Cashflow to Firm]/(1+$D$110)^G133)"
+        },
+        {
+          "cell": "H138",
+          "formula": "=IF($E$43<H133,\" \",H137/(1+$D$110)^H133)",
+          "semantic": "=IF($E$43<H133,\" \",[Free Cashflow to Firm]/(1+$D$110)^H133)"
+        },
+        {
+          "cell": "I138",
+          "formula": "=IF($E$43<I133,\" \",I137/(1+$D$110)^I133)",
+          "semantic": "=IF($E$43<I133,\" \",[Free Cashflow to Firm]/(1+$D$110)^I133)"
+        },
+        {
+          "cell": "J138",
+          "formula": "=IF($E$43<J133,\" \",J137/(1+$D$110)^J133)",
+          "semantic": "=IF($E$43<J133,\" \",[Free Cashflow to Firm]/(1+$D$110)^J133)"
+        },
+        {
+          "cell": "K138",
+          "formula": "=IF($E$43<K133,\" \",K137/(1+$D$110)^K133)",
+          "semantic": "=IF($E$43<K133,\" \",[Free Cashflow to Firm]/(1+$D$110)^K133)"
+        },
+        {
+          "cell": "L138",
+          "formula": "=IF($E$43<L133,\" \",L137/(1+$D$110)^L133)",
+          "semantic": "=IF($E$43<L133,\" \",[Free Cashflow to Firm]/(1+$D$110)^L133)"
+        },
+        {
+          "cell": "M138",
+          "formula": "=IF($E$43<M133,\" \",M137/(1+$D$110)^M133)",
+          "semantic": "=IF($E$43<M133,\" \",[Free Cashflow to Firm]/(1+$D$110)^M133)"
+        },
+        {
+          "cell": "E140",
+          "formula": "=E79",
+          "semantic": "=[Enter growth rate in stable growth period?]"
+        },
+        {
+          "cell": "E141",
+          "formula": "=N137",
+          "semantic": "=[Free Cashflow to Firm]"
+        },
+        {
+          "cell": "E142",
+          "formula": "=IF(E82=\"No\",D53+D52*D54,D53+E83*D54)",
+          "semantic": "=IF([Will the beta to change in the stable period?]=\"No\",[Riskfree rate=]+[Beta of the stock =]*[Risk Premium=],[Riskfree rate=]+[If yes, enter the beta for stable period =]*[Risk Premium=])"
+        },
+        {
+          "cell": "E143",
+          "formula": "=IF(F45=\"Yes\",1-F46,D107)",
+          "semantic": "=IF([Do you want to change the debt ratio in the stable growth period?]=\"Yes\",1-[If yes, enter the debt ratio for the stable growth period =],[Equity/(Debt+Equity ) =])"
+        },
+        {
+          "cell": "E144",
+          "formula": "=IF(E85=\"Yes\",E86*(1-D24),D108)",
+          "semantic": "=IF([Will the cost of debt change in the stable period?]=\"Yes\",[If yes, enter the new cost of debt  =]*(1-[Tax Rate on Income =]),[After-tax Cost of debt =])"
+        },
+        {
+          "cell": "E145",
+          "formula": "=1-E143",
+          "semantic": "=1-[Equity/ (Equity + Debt) =]"
+        },
+        {
+          "cell": "E146",
+          "formula": "=E142*E143+E144*E145",
+          "semantic": "=[Cost of Equity in Stable Phase =]*[Equity/ (Equity + Debt) =]+[AT Cost of Debt in Stable Phase =]*[Debt/ (Equity + Debt)  =]"
+        },
+        {
+          "cell": "E147",
+          "formula": "=E141/(E146-E140)",
+          "semantic": "=[FCFF in Stable Phase =]/([Cost of Capital in Stable Phase =]-[Growth Rate in Stable Phase =])"
+        },
+        {
+          "cell": "F149",
+          "formula": "=SUM(D138:M138)",
+          "semantic": "=SUM([Present Value]:[Present Value])"
+        },
+        {
+          "cell": "F150",
+          "formula": "=E147/(1+D110)^E43",
+          "semantic": "=[Value at the end of growth phase =]/(1+[Cost of Capital =])^[Enter length of extraordinary growth period =]"
+        },
+        {
+          "cell": "F151",
+          "formula": "=F149+F150",
+          "semantic": "=[Present Value of FCFF in high growth phase =]+[Present Value of Terminal Value of Firm =]"
+        },
+        {
+          "cell": "F152",
+          "formula": "=D28",
+          "semantic": "=[Cash and Marketable Securities]"
+        },
+        {
+          "cell": "F153",
+          "formula": "=F38",
+          "semantic": "=[& Market Value of Debt =]"
+        },
+        {
+          "cell": "F154",
+          "formula": "=F151+F152-F153",
+          "semantic": "=[Value of the firm =]+[Cash and Marketable Securities =]-[Market Value of outstanding debt =]"
+        },
+        {
+          "cell": "F155",
+          "formula": "=D29",
+          "semantic": "=[Value of equity options issued by firm =]"
+        },
+        {
+          "cell": "F156",
+          "formula": "=(F154-F155)/F37",
+          "semantic": "=([Market Value of Equity =]-[Value of Equity options issued by the company =])/[& Number of shares outstanding  =]"
+        }
+      ]
+    }
+  ],
+  "total_formulas": 107,
+  "total_labels": 120
+}

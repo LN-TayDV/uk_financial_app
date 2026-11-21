@@ -1,0 +1,56 @@
+/*
+ * PFL-002b — Modal tạo / sửa danh mục (dùng trong PFL-001 và PFL-002a)
+ * Pattern H — Workflow / Form (KB_UI_UX_REDESIGN §8)
+ *
+ * Base dùng chung: `src/assets/css/pfl-common.css` (marker `.pfl-root`).
+ * File này CHỈ chứa phần đặc thù của màn.
+ */
+
+/* Modal 002b được render BỞI ModalHost (App.vue) — overlay + hộp thoại do
+   ModalHost cung cấp (.modal-host-overlay / .modal-host-dialog).
+   File này chỉ định dạng NỘI DUNG form, không tạo overlay riêng. */
+.pfl-root .pfl002b-modal {
+    font-family: inherit;
+    color: var(--pfl-text);
+}
+
+/* Hộp thoại chính (nằm trong .modal-host-dialog của ModalHost) */
+.pfl-root .pfl002b-modal > .dlg {
+    position: relative;
+    inset: auto;
+    display: block;
+    width: 100%;
+    max-width: 520px;
+    max-height: calc(100vh - 48px);
+    overflow: auto;
+    padding: 0;
+    background: var(--pfl-surface);
+    border: 1px solid var(--pfl-border);
+    border-radius: var(--pfl-radius-lg);
+    box-shadow: var(--pfl-shadow-lg);
+}
+
+/* Hộp thoại lồng (nạp / rút tiền) — nằm trong modal chính */
+.pfl-root .dlg--nested {
+    position: relative;
+    inset: auto;
+    display: block;
+    width: 100%;
+    max-width: 440px;
+    margin: 12px auto 0;
+    padding: 0;
+    background: var(--pfl-surface);
+    border: 1px solid var(--pfl-border);
+    border-radius: var(--pfl-radius-lg);
+    box-shadow: var(--pfl-shadow-md);
+}
+
+/* Hàng nút hành động trong form */
+.pfl-root .form-actions-inline {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--pfl-border);
+}

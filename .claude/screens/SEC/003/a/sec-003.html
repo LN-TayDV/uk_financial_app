@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="SEC003_1">Danh sách theo dõi</title>
+    <style>
+        /*
+         * SEC-003 — Watchlist
+         * Screen Type: Main — List Table with Tabs
+         * Pattern: SDL-A / T2 — List Table with Tabs
+         * Density: D2 (List-focused)
+         * Anchor: watchlistTable (primary)
+         *
+         * Domain trace:
+         *   ALGO-SEC003A-001: getWatchlists -> watchlistTabs
+         *   ALGO-SEC003A-002: getWatchlistItems -> watchlistTable
+         *   ALGO-SEC003A-003: createWatchlist -> createWatchlistBtn
+         *   ALGO-SEC003A-004: deleteWatchlist -> deleteWatchlistBtn
+         *   ALGO-SEC003A-005: addSecurity -> addSecurityBtn
+         *   ALGO-SEC003A-006: removeSecurity -> removeBtn
+         *
+         * §6.1 Screen Item Traceability: 23 items
+         * §36B Canonical Standard: 14/14
+         * §36D Damodaran BC Mapping: 7/7
+         */
+        :root {
+            --uk-app-primary:        #2563eb;
+            --uk-app-primary-hover:  #1d4ed8;
+            --uk-app-success:        #16a34a;
+            --uk-app-success-bg:     #dcfce7;
+            --uk-app-danger:         #dc2626;
+            --uk-app-danger-bg:      #fee2e2;
+            --uk-app-warning:        #d97706;
+            --uk-app-warning-bg:     #fef3c7;
+            --uk-app-info:           #3b82f6;
+            --uk-app-info-bg:        #dbeafe;
+            --uk-app-canvas:         #f8fafc;
+            --uk-app-surface:        #ffffff;
+            --uk-app-surface-sunken: #f8fafc;
+            --uk-app-border:         #e2e8f0;
+            --uk-app-border-hover:   #cbd5e1;
+            --uk-app-text:          #1e293b;
+            --uk-app-text-muted:    #64748b;
+            --uk-app-text-lv3:      #94a3b8;
+            --uk-app-radius-lg:      10px;
+            --uk-app-radius-sm:      6px;
+            --uk-app-shadow-sm:      0 1px 3px rgba(0,0,0,0.1);
+            --uk-app-gap-xs:         8px;
+            --uk-app-gap-sm:        12px;
+            --uk-app-gap:           15px;
+            --uk-app-gap-lg:        24px;
+            --uk-app-action-height:  36px;
+            --uk-app-card-pad:       16px;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Noto Sans', 'Segoe UI', sans-serif;
+            background: var(--uk-app-canvas);
+            color: var(--uk-app-text);
+            font-size: 13px;
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+
+        /* === Container === */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: var(--uk-app-gap-lg);
+        }
+
+        /* === Z-CMD: Page Header === */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--uk-app-gap-sm);
+        }
+
+        .section-header__title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--uk-app-text);
+        }
+
+        /* === Buttons === */
+        .btn {
+            height: var(--uk-app-action-height);
+            padding: 0 16px;
+            border-radius: var(--uk-app-radius-sm);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            border: 1px solid transparent;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+        .btn--outline {
+            background: var(--uk-app-surface);
+            color: var(--uk-app-text);
+            border-color: var(--uk-app-border);
+        }
+        .btn--outline:hover { background: var(--uk-app-surface-sunken); border-color: var(--uk-app-border-hover); }
+        .btn--primary {
+            background: var(--uk-app-primary);
+            color: white;
+        }
+        .btn--primary:hover { background: var(--uk-app-primary-hover); }
+        .btn--danger {
+            background: var(--uk-app-danger);
+            color: white;
+        }
+        .btn--danger:hover { background: #b91c1c; }
+
+        /* === Z-SUB: Watchlist Tabs === */
+        .tabs-bar {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-bottom: var(--uk-app-gap-sm);
+            flex-wrap: wrap;
+        }
+
+        .tab-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            background: var(--uk-app-surface);
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-sm);
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--uk-app-text-muted);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .tab-item:hover { border-color: var(--uk-app-border-hover); color: var(--uk-app-text); }
+        .tab-item--active {
+            background: var(--uk-app-primary);
+            color: white;
+            border-color: var(--uk-app-primary);
+        }
+
+        .tab-count {
+            font-size: 11px;
+            padding: 2px 6px;
+            border-radius: 10px;
+            background: rgba(0,0,0,0.1);
+            color: inherit;
+        }
+        .tab-item--active .tab-count { background: rgba(255,255,255,0.2); }
+
+        .tab-add {
+            width: 36px;
+            height: 36px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: var(--uk-app-radius-sm);
+            border: 1px solid var(--uk-app-border);
+            background: var(--uk-app-surface);
+            color: var(--uk-app-text-muted);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .tab-add:hover { border-color: var(--uk-app-primary); color: var(--uk-app-primary); }
+
+        /* === Z-WORK: Table Section === */
+        .table-section {
+            background: var(--uk-app-surface);
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-lg);
+            overflow: hidden;
+        }
+
+        .data-table-wrap { overflow-x: auto; }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .data-table th {
+            padding: 10px 14px;
+            text-align: left;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: var(--uk-app-text-muted);
+            background: var(--uk-app-surface-sunken);
+            border-bottom: 1px solid var(--uk-app-border);
+            white-space: nowrap;
+        }
+
+        .data-table td {
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--uk-app-border);
+            color: var(--uk-app-text);
+            vertical-align: middle;
+        }
+        .data-table tr:hover { background: var(--uk-app-surface-sunken); }
+        .data-table tr:last-child td { border-bottom: none; }
+
+        /* Symbol link */
+        .symbol-link {
+            color: var(--uk-app-primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .symbol-link:hover { text-decoration: underline; }
+
+        /* Money formatting */
+        .money {
+            font-family: 'JetBrains Mono', 'Consolas', monospace;
+            text-align: right;
+        }
+
+        /* Change formatting */
+        .change--positive { color: var(--uk-app-success); font-weight: 600; }
+        .change--negative { color: var(--uk-app-danger); font-weight: 600; }
+        .change--neutral { color: var(--uk-app-text-muted); }
+
+        /* Row actions */
+        .row-actions {
+            display: flex;
+            gap: 4px;
+        }
+        .btn--xs {
+            height: 28px;
+            padding: 0 10px;
+            font-size: 12px;
+        }
+        .btn--icon {
+            width: 28px;
+            height: 28px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        /* State: Loading */
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: skeleton-shimmer 1.5s infinite;
+            border-radius: 4px;
+        }
+        @keyframes skeleton-shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        .skeleton-row td { padding: 12px 14px; }
+        .skeleton-cell { height: 16px; border-radius: 4px; }
+
+        /* State: Empty */
+        .state-empty {
+            padding: 60px 20px;
+            text-align: center;
+            color: var(--uk-app-text-muted);
+        }
+        .state-empty__icon { font-size: 48px; margin-bottom: 12px; opacity: 0.4; }
+        .state-empty__message { font-size: 14px; margin-bottom: 8px; font-weight: 500; }
+
+        /* State: Error */
+        .state-error {
+            padding: 60px 20px;
+            text-align: center;
+            color: var(--uk-app-text-muted);
+        }
+        .state-error__icon { font-size: 48px; margin-bottom: 12px; color: var(--uk-app-danger); opacity: 0.6; }
+        .state-error__message { font-size: 14px; margin-bottom: 16px; }
+
+        /* Dialogs */
+        .dialog-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .dialog {
+            background: var(--uk-app-surface);
+            border-radius: var(--uk-app-radius-lg);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 400px;
+            padding: var(--uk-app-gap-lg);
+        }
+
+        .dialog__title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--uk-app-text);
+            margin-bottom: var(--uk-app-gap-sm);
+        }
+
+        .dialog__message {
+            font-size: 14px;
+            color: var(--uk-app-text-muted);
+            margin-bottom: var(--uk-app-gap);
+        }
+
+        .dialog__footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: var(--uk-app-gap-xs);
+        }
+
+        .form-input {
+            width: 100%;
+            height: var(--uk-app-action-height);
+            padding: 0 12px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-sm);
+            font-size: 13px;
+            color: var(--uk-app-text);
+            background: var(--uk-app-surface);
+            margin-bottom: var(--uk-app-gap-sm);
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: var(--uk-app-primary);
+        }
+
+        .warning-text {
+            font-size: 12px;
+            color: var(--uk-app-warning);
+            margin-top: var(--uk-app-gap-xs);
+        }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+<div class="container" id="app" role="main">
+    <!-- Z-CMD: Header -->
+    <div class="section-header">
+        <h1 class="section-header__title" id="page-title" data-i18n="SEC003_1">Danh sách theo dõi</h1>
+        <button class="btn btn--primary" id="btn-create" type="button" data-i18n="SEC003_2">Tạo mới</button>
+    </div>
+
+    <!-- Z-SUB: Watchlist Tabs -->
+    <div class="tabs-bar" id="watchlist-tabs">
+        <!-- Populated by JS -->
+    </div>
+
+    <!-- Z-WORK: Table -->
+    <div class="table-section">
+        <div class="data-table-wrap">
+            <table class="data-table" id="watchlist-table" aria-labelledby="page-title">
+                <thead>
+                    <tr>
+                        <th data-i18n="SEC003_7">Mã</th>
+                        <th data-i18n="SEC003_8">Tên</th>
+                        <th data-i18n="SEC003_9">Giá</th>
+                        <th data-i18n="SEC003_10">Thay đổi</th>
+                        <th data-i18n="SEC003_11">% Thay đổi</th>
+                        <th>Hành động</th>
+                    </tr>
+                </thead>
+                <tbody id="table-body">
+                    <!-- Populated by JS -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Create Dialog -->
+<div class="dialog-overlay hidden" id="create-dialog">
+    <div class="dialog">
+        <h3 class="dialog__title" data-i18n="SEC003_2">Tạo mới</h3>
+        <input type="text" class="form-input" id="input-watchlist-name" data-i18n-placeholder="SEC003_18" placeholder="Tên danh sách">
+        <div class="dialog__footer">
+            <button class="btn btn--outline" id="btn-create-cancel" type="button" data-i18n="SEC003_20">Hủy</button>
+            <button class="btn btn--primary" id="btn-create-confirm" type="button" data-i18n="SEC003_2">Tạo mới</button>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Dialog -->
+<div class="dialog-overlay hidden" id="delete-dialog">
+    <div class="dialog">
+        <h3 class="dialog__title" data-i18n="SEC003_16">Xác nhận xóa?</h3>
+        <p class="dialog__message" data-i18n="SEC003_17">Bạn có chắc muốn xóa danh sách này không?</p>
+        <div class="dialog__footer">
+            <button class="btn btn--outline" id="btn-delete-cancel" type="button" data-i18n="SEC003_20">Hủy</button>
+            <button class="btn btn--danger" id="btn-delete-confirm" type="button" data-i18n="SEC003_6">Xóa</button>
+        </div>
+    </div>
+</div>
+
+<!-- Add Security Dialog -->
+<div class="dialog-overlay hidden" id="add-dialog">
+    <div class="dialog">
+        <h3 class="dialog__title" data-i18n="SEC003_5">Thêm chứng khoán</h3>
+        <input type="text" class="form-input" id="input-security-search" data-i18n-placeholder="SEC003_19" placeholder="Tìm mã hoặc tên chứng khoán...">
+        <div id="add-results" class="data-table-wrap" style="max-height:200px;overflow-y:auto;margin-bottom:12px;">
+            <!-- Search results populated by JS -->
+        </div>
+        <div class="warning-text hidden" id="capacity-warning" data-i18n="SEC003_21">Đã đạt giới hạn 50 chứng khoán</div>
+        <div class="dialog__footer">
+            <button class="btn btn--outline" id="btn-add-cancel" type="button" data-i18n="SEC003_20">Hủy</button>
+            <button class="btn btn--primary" id="btn-add-confirm" type="button" data-i18n="SEC003_5">Thêm</button>
+        </div>
+    </div>
+</div>
+
+<script>
+/* ====================================================================
+ *  SEC-003 — Screen Controller
+ *  5-Layer Architecture:
+ *    1. I18N
+ *    2. DomainDataSource
+ *    3. DialogService
+ *    4. MockService
+ *    5. ComponentFactory
+ *    → ScreenController
+ * ==================================================================== */
+
+// ============================================================
+// LAYER 1: I18N
+// ============================================================
+var i18nData = {
+    vi: {
+        "SEC003_1": "Danh sách theo dõi",
+        "SEC003_2": "Tạo mới",
+        "SEC003_3": "Đổi tên",
+        "SEC003_4": "Xóa danh sách",
+        "SEC003_5": "Thêm chứng khoán",
+        "SEC003_6": "Xóa khỏi danh sách",
+        "SEC003_7": "Mã",
+        "SEC003_8": "Tên",
+        "SEC003_9": "Giá",
+        "SEC003_10": "Thay đổi",
+        "SEC003_11": "% Thay đổi",
+        "SEC003_12": "{count} chứng khoán",
+        "SEC003_13": "Bạn chưa có watchlist nào",
+        "SEC003_14": "Danh sách trống. Thêm chứng khoán",
+        "SEC003_15": "Đã xảy ra lỗi. Thử lại",
+        "SEC003_16": "Xác nhận xóa?",
+        "SEC003_17": "Bạn có chắc muốn xóa danh sách này không?",
+        "SEC003_18": "Tên danh sách",
+        "SEC003_19": "Tìm mã hoặc tên chứng khoán...",
+        "SEC003_20": "Hủy",
+        "SEC003_21": "Đã đạt giới hạn 50 chứng khoán",
+        "SEC003_22": "Chứng khoán đã có trong danh sách",
+        "SEC003_23": "Mặc định",
+        "SEC003_24": "Đang tải...",
+        "SEC003_25": "Không có dữ liệu",
+        "SEC003_26": "Đã xảy ra lỗi"
+    },
+    en: {
+        "SEC003_1": "Watchlists",
+        "SEC003_2": "Create New",
+        "SEC003_3": "Rename",
+        "SEC003_4": "Delete Watchlist",
+        "SEC003_5": "Add Security",
+        "SEC003_6": "Remove from List",
+        "SEC003_7": "Symbol",
+        "SEC003_8": "Name",
+        "SEC003_9": "Price",
+        "SEC003_10": "Change",
+        "SEC003_11": "Change %",
+        "SEC003_12": "{count} securities",
+        "SEC003_13": "You have no watchlists",
+        "SEC003_14": "List is empty. Add securities",
+        "SEC003_15": "Error occurred. Retry",
+        "SEC003_16": "Confirm Delete?",
+        "SEC003_17": "Are you sure you want to delete this watchlist?",
+        "SEC003_18": "Watchlist Name",
+        "SEC003_19": "Search symbol or name...",
+        "SEC003_20": "Cancel",
+        "SEC003_21": "Reached limit of 50 securities",
+        "SEC003_22": "Security already in this watchlist",
+        "SEC003_23": "Default",
+        "SEC003_24": "Loading...",
+        "SEC003_25": "No data",
+        "SEC003_26": "Error occurred"
+    }
+};
+
+var currentLang = 'vi';
+
+function i18nGetText(key) {
+    return (i18nData[currentLang] && i18nData[currentLang][key]) ? i18nData[currentLang][key] : key;
+}
+
+function i18nApplyAll() {
+    document.querySelectorAll('[data-i18n]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n');
+        el.textContent = i18nGetText(key);
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n-placeholder');
+        el.setAttribute('placeholder', i18nGetText(key));
+    });
+}
+
+// ============================================================
+// LAYER 2: Domain Data Source
+// ============================================================
+var DomainDataSource = {
+    // Mock: 3 watchlists with 5 securities each
+    getWatchlists: function() {
+        return [
+            { id: 'WL-001', name: 'Mặc định', isDefault: true, securityCount: 5 },
+            { id: 'WL-002', name: 'Danh sách A', isDefault: false, securityCount: 5 },
+            { id: 'WL-003', name: 'Danh sách B', isDefault: false, securityCount: 3 }
+        ];
+    },
+
+    getWatchlistItems: function(watchlistId) {
+        var items = {
+            'WL-001': [
+                { id: 'WI-001', securityId: 'SEC-VNM', symbol: 'VNM', name: 'Vinamilk', currentPrice: 85000, dayChange: 500, dayChangePercent: 0.59 },
+                { id: 'WI-002', securityId: 'SEC-HPG', symbol: 'HPG', name: 'Hòa Phát', currentPrice: 28500, dayChange: -200, dayChangePercent: -0.70 },
+                { id: 'WI-003', securityId: 'SEC-VIC', symbol: 'VIC', name: 'Vingroup', currentPrice: 52000, dayChange: 300, dayChangePercent: 0.58 },
+                { id: 'WI-004', securityId: 'SEC-FPT', symbol: 'FPT', name: 'FPT Software', currentPrice: 92000, dayChange: 800, dayChangePercent: 0.88 },
+                { id: 'WI-005', securityId: 'SEC-MSN', symbol: 'MSN', name: 'Masan Group', currentPrice: 72000, dayChange: -150, dayChangePercent: -0.21 }
+            ],
+            'WL-002': [
+                { id: 'WI-006', securityId: 'SEC-VHM', symbol: 'VHM', name: 'Vinhomes', currentPrice: 42000, dayChange: 200, dayChangePercent: 0.48 },
+                { id: 'WI-007', securityId: 'SEC-TCB', symbol: 'TCB', name: 'Techcombank', currentPrice: 38000, dayChange: -100, dayChangePercent: -0.26 },
+                { id: 'WI-008', securityId: 'SEC-CTD', symbol: 'CTD', name: 'Coteccons', currentPrice: 68000, dayChange: 500, dayChangePercent: 0.74 },
+                { id: 'WI-009', securityId: 'SEC-SSB', symbol: 'SSB', name: 'Sao Ta Foods', currentPrice: 28000, dayChange: 100, dayChangePercent: 0.36 },
+                { id: 'WI-010', securityId: 'SEC-DXG', symbol: 'DXG', name: 'Dat Xanh', currentPrice: 18000, dayChange: -50, dayChangePercent: -0.28 }
+            ],
+            'WL-003': [
+                { id: 'WI-011', securityId: 'SEC-POW', symbol: 'POW', name: 'PV Power', currentPrice: 12500, dayChange: 50, dayChangePercent: 0.40 },
+                { id: 'WI-012', securityId: 'SEC-ASM', symbol: 'ASM', name: 'Saigon Aquatic', currentPrice: 32000, dayChange: -80, dayChangePercent: -0.25 },
+                { id: 'WI-013', securityId: 'SEC-BVH', symbol: 'BVH', name: 'BAVI', currentPrice: 48000, dayChange: 120, dayChangePercent: 0.25 }
+            ]
+        };
+        return items[watchlistId] || [];
+    },
+
+    searchSecurities: function(query) {
+        var all = [
+            { id: 'SEC-VNM', symbol: 'VNM', name: 'Vinamilk' },
+            { id: 'SEC-HPG', symbol: 'HPG', name: 'Hòa Phát' },
+            { id: 'SEC-VIC', symbol: 'VIC', name: 'Vingroup' },
+            { id: 'SEC-FPT', symbol: 'FPT', name: 'FPT Software' },
+            { id: 'SEC-MSN', symbol: 'MSN', name: 'Masan Group' },
+            { id: 'SEC-VHM', symbol: 'VHM', name: 'Vinhomes' },
+            { id: 'SEC-TCB', symbol: 'TCB', name: 'Techcombank' },
+            { id: 'SEC-CTD', symbol: 'CTD', name: 'Coteccons' },
+            { id: 'SEC-SSB', symbol: 'SSB', name: 'Sao Ta Foods' },
+            { id: 'SEC-DXG', symbol: 'DXG', name: 'Dat Xanh' }
+        ];
+        if (!query) return all;
+        var q = query.toLowerCase();
+        return all.filter(function(s) {
+            return s.symbol.toLowerCase().indexOf(q) >= 0 || s.name.toLowerCase().indexOf(q) >= 0;
+        });
+    }
+};
+
+// ============================================================
+// LAYER 3: Dialog Service
+// ============================================================
+var DialogService = {
+    showCreateDialog: function() {
+        document.getElementById('create-dialog').classList.remove('hidden');
+        document.getElementById('input-watchlist-name').value = '';
+        document.getElementById('input-watchlist-name').focus();
+    },
+    hideCreateDialog: function() {
+        document.getElementById('create-dialog').classList.add('hidden');
+    },
+    showDeleteDialog: function(watchlistId, watchlistName) {
+        document.getElementById('delete-dialog').classList.remove('hidden');
+        document.getElementById('delete-dialog').dataset.watchlistId = watchlistId;
+    },
+    hideDeleteDialog: function() {
+        document.getElementById('delete-dialog').classList.add('hidden');
+    },
+    showAddDialog: function() {
+        document.getElementById('add-dialog').classList.remove('hidden');
+        document.getElementById('input-security-search').value = '';
+        document.getElementById('add-results').innerHTML = '';
+        document.getElementById('capacity-warning').classList.add('hidden');
+        document.getElementById('input-security-search').focus();
+    },
+    hideAddDialog: function() {
+        document.getElementById('add-dialog').classList.add('hidden');
+    }
+};
+
+// ============================================================
+// LAYER 4: Mock Service
+// ============================================================
+var MockService = {
+    loadWatchlists: function(callback) {
+        var self = this;
+        setTimeout(function() {
+            callback(DomainDataSource.getWatchlists());
+        }, 300);
+    },
+    loadWatchlistItems: function(watchlistId, callback) {
+        var self = this;
+        setTimeout(function() {
+            callback(DomainDataSource.getWatchlistItems(watchlistId));
+        }, 200);
+    },
+    createWatchlist: function(name, callback) {
+        setTimeout(function() {
+            callback({ success: true, id: 'WL-NEW-' + Date.now(), name: name });
+        }, 400);
+    },
+    deleteWatchlist: function(id, callback) {
+        setTimeout(function() {
+            callback({ success: true });
+        }, 300);
+    },
+    addSecurity: function(watchlistId, securityId, callback) {
+        setTimeout(function() {
+            callback({ success: true });
+        }, 300);
+    },
+    removeSecurity: function(watchlistId, itemId, callback) {
+        setTimeout(function() {
+            callback({ success: true });
+        }, 200);
+    }
+};
+
+// ============================================================
+// LAYER 5: Component Factory
+// ============================================================
+var ComponentFactory = {
+    showLoading: function() {
+        var tbody = document.getElementById('table-body');
+        tbody.innerHTML = '';
+        for (var i = 0; i < 5; i++) {
+            var tr = document.createElement('tr');
+            tr.className = 'skeleton-row';
+            tr.innerHTML = '<td><div class="skeleton skeleton-cell" style="width:60px"></div></td>' +
+                '<td><div class="skeleton skeleton-cell" style="width:120px"></div></td>' +
+                '<td><div class="skeleton skeleton-cell" style="width:80px"></div></td>' +
+                '<td><div class="skeleton skeleton-cell" style="width:60px"></div></td>' +
+                '<td><div class="skeleton skeleton-cell" style="width:60px"></div></td>' +
+                '<td><div class="skeleton skeleton-cell" style="width:80px"></div></td>';
+            tbody.appendChild(tr);
+        }
+    },
+
+    showError: function() {
+        var tbody = document.getElementById('table-body');
+        tbody.innerHTML = '<tr><td colspan="6"><div class="state-error"><div class="state-error__icon">&#x26A0;</div><div class="state-error__message">' + i18nGetText('SEC003_26') + '</div><button class="btn btn--outline" onclick="ScreenController._loadItems()">Thử lại</button></div></td></tr>';
+    },
+
+    showEmpty: function() {
+        var tbody = document.getElementById('table-body');
+        tbody.innerHTML = '<tr><td colspan="6"><div class="state-empty"><div class="state-empty__icon">&#x1F4CB;</div><div class="state-empty__message">' + i18nGetText('SEC003_14') + '</div><button class="btn btn--primary" onclick="DialogService.showAddDialog()">' + i18nGetText('SEC003_5') + '</button></div></td></tr>';
+    },
+
+    renderTabs: function(watchlists, activeId) {
+        var container = document.getElementById('watchlist-tabs');
+        container.innerHTML = '';
+
+        var self = this;
+        watchlists.forEach(function(wl) {
+            var tab = document.createElement('button');
+            tab.className = 'tab-item' + (wl.id === activeId ? ' tab-item--active' : '');
+            tab.dataset.id = wl.id;
+            tab.innerHTML = '<span>' + wl.name + '</span><span class="tab-count">' + wl.securityCount + '</span>';
+            tab.addEventListener('click', function() {
+                self._selectWatchlist(wl.id);
+            });
+            container.appendChild(tab);
+        });
+
+        // Add tab button
+        var addTab = document.createElement('button');
+        addTab.className = 'tab-add';
+        addTab.innerHTML = '+';
+        addTab.title = i18nGetText('SEC003_2');
+        addTab.addEventListener('click', function() {
+            DialogService.showCreateDialog();
+        });
+        container.appendChild(addTab);
+    },
+
+    renderTable: function(items) {
+        var tbody = document.getElementById('table-body');
+        tbody.innerHTML = '';
+
+        if (!items || items.length === 0) {
+            this.showEmpty();
+            return;
+        }
+
+        var self = this;
+        items.forEach(function(item) {
+            var tr = document.createElement('tr');
+
+            // Symbol
+            var td = document.createElement('td');
+            td.innerHTML = '<a href="#" class="symbol-link" onclick="event.preventDefault(); goToSec(\'' + item.symbol + '\')">' + item.symbol + '</a>';
+            tr.appendChild(td);
+
+            // Name
+            td = document.createElement('td');
+            td.textContent = item.name;
+            tr.appendChild(td);
+
+            // Price
+            td = document.createElement('td');
+            td.textContent = self._formatMoney(item.currentPrice);
+            td.className = 'money';
+            tr.appendChild(td);
+
+            // Change
+            td = document.createElement('td');
+            var changeClass = item.dayChange > 0 ? 'change--positive' : item.dayChange < 0 ? 'change--negative' : 'change--neutral';
+            var changeSign = item.dayChange > 0 ? '+' : '';
+            td.innerHTML = '<span class="' + changeClass + '">' + changeSign + self._formatNumber(item.dayChange) + '</span>';
+            td.className = 'money';
+            tr.appendChild(td);
+
+            // Change %
+            td = document.createElement('td');
+            var pctClass = item.dayChangePercent > 0 ? 'change--positive' : item.dayChangePercent < 0 ? 'change--negative' : 'change--neutral';
+            var pctSign = item.dayChangePercent > 0 ? '+' : '';
+            td.innerHTML = '<span class="' + pctClass + '">' + pctSign + item.dayChangePercent.toFixed(2) + '%</span>';
+            td.className = 'money';
+            tr.appendChild(td);
+
+            // Actions
+            td = document.createElement('td');
+            td.innerHTML = '<div class="row-actions"><button class="btn btn--outline btn--xs" onclick="ScreenController._removeItem(\'' + item.id + '\')">&#x2715;</button></div>';
+            tr.appendChild(td);
+
+            tbody.appendChild(tr);
+        });
+    },
+
+    _formatMoney: function(amount) {
+        return amount.toLocaleString('vi-VN') + ' đ';
+    },
+
+    _formatNumber: function(amount) {
+        return amount.toLocaleString('vi-VN');
+    }
+};
+
+// ============================================================
+// SCREEN CONTROLLER
+// ============================================================
+var ScreenController = {
+    state: 'INITIAL',
+    watchlists: [],
+    currentWatchlistId: null,
+    items: [],
+
+    init: function() {
+        i18nApplyAll();
+        this._bindEvents();
+        this._loadData();
+    },
+
+    _loadData: function() {
+        var self = this;
+        this.state = 'LOADING';
+        ComponentFactory.showLoading();
+
+        MockService.loadWatchlists(function(watchlists) {
+            self.watchlists = watchlists;
+            if (watchlists.length > 0) {
+                self.currentWatchlistId = watchlists[0].id;
+                ComponentFactory.renderTabs(watchlists, self.currentWatchlistId);
+                self._loadItems();
+            } else {
+                self.state = 'LOADED';
+                ComponentFactory.showEmpty();
+            }
+        });
+    },
+
+    _loadItems: function() {
+        var self = this;
+        if (!this.currentWatchlistId) return;
+
+        ComponentFactory.showLoading();
+
+        MockService.loadWatchlistItems(this.currentWatchlistId, function(items) {
+            self.items = items;
+            self.state = 'LOADED';
+            ComponentFactory.renderTable(items);
+        });
+    },
+
+    _selectWatchlist: function(watchlistId) {
+        if (watchlistId === this.currentWatchlistId) return;
+        this.currentWatchlistId = watchlistId;
+        ComponentFactory.renderTabs(this.watchlists, watchlistId);
+        this._loadItems();
+    },
+
+    _removeItem: function(itemId) {
+        var self = this;
+        MockService.removeSecurity(this.currentWatchlistId, itemId, function(result) {
+            if (result.success) {
+                self.items = self.items.filter(function(i) { return i.id !== itemId; });
+                ComponentFactory.renderTable(self.items);
+                // Update count
+                var wl = self.watchlists.find(function(w) { return w.id === self.currentWatchlistId; });
+                if (wl) {
+                    wl.securityCount = self.items.length;
+                    ComponentFactory.renderTabs(self.watchlists, self.currentWatchlistId);
+                }
+            }
+        });
+    },
+
+    _bindEvents: function() {
+        var self = this;
+
+        // Create button
+        document.getElementById('btn-create').addEventListener('click', function() {
+            DialogService.showCreateDialog();
+        });
+
+        // Create dialog
+        document.getElementById('btn-create-cancel').addEventListener('click', function() {
+            DialogService.hideCreateDialog();
+        });
+        document.getElementById('btn-create-confirm').addEventListener('click', function() {
+            var name = document.getElementById('input-watchlist-name').value.trim();
+            if (!name) return;
+            MockService.createWatchlist(name, function(result) {
+                if (result.success) {
+                    self.watchlists.push({ id: result.id, name: result.name, isDefault: false, securityCount: 0 });
+                    self.currentWatchlistId = result.id;
+                    ComponentFactory.renderTabs(self.watchlists, self.currentWatchlistId);
+                    ComponentFactory.renderTable([]);
+                    DialogService.hideCreateDialog();
+                }
+            });
+        });
+
+        // Delete dialog
+        document.getElementById('btn-delete-cancel').addEventListener('click', function() {
+            DialogService.hideDeleteDialog();
+        });
+        document.getElementById('btn-delete-confirm').addEventListener('click', function() {
+            var wlId = document.getElementById('delete-dialog').dataset.watchlistId;
+            MockService.deleteWatchlist(wlId, function(result) {
+                if (result.success) {
+                    self.watchlists = self.watchlists.filter(function(w) { return w.id !== wlId; });
+                    if (self.watchlists.length > 0) {
+                        self.currentWatchlistId = self.watchlists[0].id;
+                        ComponentFactory.renderTabs(self.watchlists, self.currentWatchlistId);
+                        self._loadItems();
+                    } else {
+                        self.currentWatchlistId = null;
+                        ComponentFactory.renderTabs([], null);
+                        ComponentFactory.showEmpty();
+                    }
+                    DialogService.hideDeleteDialog();
+                }
+            });
+        });
+
+        // Add dialog
+        document.getElementById('btn-add-cancel').addEventListener('click', function() {
+            DialogService.hideAddDialog();
+        });
+        document.getElementById('btn-add-confirm').addEventListener('click', function() {
+            // Add selected security
+            DialogService.hideAddDialog();
+        });
+
+        // Security search
+        document.getElementById('input-security-search').addEventListener('input', function() {
+            var query = this.value;
+            var results = DomainDataSource.searchSecurities(query);
+            var container = document.getElementById('add-results');
+            container.innerHTML = results.map(function(s) {
+                return '<div class="search-result" style="padding:8px 12px;cursor:pointer;border-bottom:1px solid #e2e8f0;" onclick="ScreenController._selectSecurity(\'' + s.id + '\')">' + s.symbol + ' - ' + s.name + '</div>';
+            }).join('');
+        });
+    },
+
+    _selectSecurity: function(securityId) {
+        var self = this;
+        MockService.addSecurity(this.currentWatchlistId, securityId, function(result) {
+            if (result.success) {
+                DialogService.hideAddDialog();
+                self._loadItems();
+            }
+        });
+    }
+};
+
+// Global helper
+function goToSec(symbol) {
+    alert('Navigate to SEC-002 for symbol: ' + symbol);
+}
+
+// Boot
+document.addEventListener('DOMContentLoaded', function() {
+    ScreenController.init();
+});
+</script>
+</body>
+</html>

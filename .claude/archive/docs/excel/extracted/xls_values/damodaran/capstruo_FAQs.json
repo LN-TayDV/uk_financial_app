@@ -1,0 +1,218 @@
+{
+  "sheet": "FAQs",
+  "nrows": 29,
+  "ncols": 2,
+  "cells_count": 39,
+  "sample": [
+    [
+      "A1",
+      {
+        "v": "Question",
+        "t": "text"
+      }
+    ],
+    [
+      "B1",
+      {
+        "v": "Answer",
+        "t": "text"
+      }
+    ],
+    [
+      "A2",
+      {
+        "v": "Q1: What do I do excel says there are circular references?",
+        "t": "text"
+      }
+    ],
+    [
+      "B2",
+      {
+        "v": "Go into preferences, choose calculation options and make sure the iteration box has a check in it.",
+        "t": "text"
+      }
+    ],
+    [
+      "A3",
+      {
+        "v": "Q2: My spreadsheet has gone crazy. I get errors all over.",
+        "t": "text"
+      }
+    ],
+    [
+      "B3",
+      {
+        "v": "I am sorry to say this, but you probably just made an input error. While you might have",
+        "t": "text"
+      }
+    ],
+    [
+      "A4",
+      {
+        "v": "What did I do wrong?",
+        "t": "text"
+      }
+    ],
+    [
+      "B4",
+      {
+        "v": "fixed it, the iterations in the spreadsheet make it very sensitive and the errors will not",
+        "t": "text"
+      }
+    ],
+    [
+      "B5",
+      {
+        "v": "go away. The only fix (Sorry, sorry…) is to copy the inputs into a fresh version of the spreadsheet.",
+        "t": "text"
+      }
+    ],
+    [
+      "A6",
+      {
+        "v": "Q3: I am entering the inputs for my company but the",
+        "t": "text"
+      }
+    ],
+    [
+      "B6",
+      {
+        "v": "You probably forgot to check the iteration box (see Q1)",
+        "t": "text"
+      }
+    ],
+    [
+      "A7",
+      {
+        "v": "optimal numbers do not seem to change from the",
+        "t": "text"
+      }
+    ],
+    [
+      "A8",
+      {
+        "v": "originals",
+        "t": "text"
+      }
+    ],
+    [
+      "A9",
+      {
+        "v": "Q4: I am getting an optimal debt ratio of 0%. This can't",
+        "t": "text"
+      }
+    ],
+    [
+      "B9",
+      {
+        "v": "Sure. If your operating income is either negative or very low, relative to your firm value,",
+        "t": "text"
+      }
+    ],
+    [
+      "A10",
+      {
+        "v": "be right. Can it?",
+        "t": "text"
+      }
+    ],
+    [
+      "B10",
+      {
+        "v": "you can end up at an optimal debt ratio of 0%. For instance, if you have EBIT of 100 on a",
+        "t": "text"
+      }
+    ],
+    [
+      "B11",
+      {
+        "v": "firm value of 10000, a 10% debt ratio would probably push you into a C rating and give",
+        "t": "text"
+      }
+    ],
+    [
+      "B12",
+      {
+        "v": "you a very high cost of capital.",
+        "t": "text"
+      }
+    ],
+    [
+      "A13",
+      {
+        "v": "Q5: My cost of capital at my optimal debt ratio is higher",
+        "t": "text"
+      }
+    ],
+    [
+      "B13",
+      {
+        "v": "Generally, you are right. However, I would suggest that you look at three factors:",
+        "t": "text"
+      }
+    ],
+    [
+      "A14",
+      {
+        "v": "than the current cost of capital. I thought it was supposed",
+        "t": "text"
+      }
+    ],
+    [
+      "B14",
+      {
+        "v": " - If your optimal is just slightly higher or lower than your current debt ratio, it is possible that you",
+        "t": "text"
+      }
+    ],
+    [
+      "A15",
+      {
+        "v": "to be lower.",
+        "t": "text"
+      }
+    ],
+    [
+      "B15",
+      {
+        "v": "are closer to the optimal than the stated optimal. Let me explain. Assume that you are at a 24% debt ratio",
+        "t": "text"
+      }
+    ],
+    [
+      "B16",
+      {
+        "v": "and the optimal comes out to 30%. The true optimal is really somewhere around 30% since",
+        "t": "text"
+      }
+    ],
+    [
+      "B17",
+      {
+        "v": "I am constrained to work in 10% increments of the debt ratio. If the true optimal were",
+        "t": "text"
+      }
+    ],
+    [
+      "B18",
+      {
+        "v": "26%, your current debt ratio of 24% is closer to the optimal.",
+        "t": "text"
+      }
+    ],
+    [
+      "B19",
+      {
+        "v": " - Rating Differences: One of the costs of rating a company based only on the interest",
+        "t": "text"
+      }
+    ],
+    [
+      "B20",
+      {
+        "v": "coverage ratio is that the rating might be very different from the actual rating. Thus, your",
+        "t": "text"
+      }
+    ]
+  ]
+}

@@ -1,0 +1,616 @@
+{
+  "sheet": "FIN-P&L_CWS",
+  "state": "visible",
+  "sheet_type": "Worksheet",
+  "max_row": 208,
+  "max_column": 65,
+  "cells_count": 4730,
+  "formulas_count": 4494,
+  "constants_count": 236,
+  "merged_count": 5,
+  "tables": [],
+  "sample_formulas": [
+    [
+      "D3",
+      "=STAFF_CWS!G559"
+    ],
+    [
+      "E3",
+      "=STAFF_CWS!S559"
+    ],
+    [
+      "F3",
+      "=STAFF_CWS!AE559"
+    ],
+    [
+      "G3",
+      "=STAFF_CWS!AQ559"
+    ],
+    [
+      "H3",
+      "=STAFF_CWS!BC559"
+    ],
+    [
+      "I3",
+      "=STAFF_CWS!BO559"
+    ],
+    [
+      "D4",
+      "=STAFF_CWS!G560"
+    ],
+    [
+      "E4",
+      "=STAFF_CWS!S560"
+    ],
+    [
+      "F4",
+      "=STAFF_CWS!AE560"
+    ],
+    [
+      "G4",
+      "=STAFF_CWS!AQ560"
+    ],
+    [
+      "H4",
+      "=STAFF_CWS!BC560"
+    ],
+    [
+      "I4",
+      "=STAFF_CWS!BO560"
+    ],
+    [
+      "D5",
+      "=STAFF_CWS!G561"
+    ],
+    [
+      "E5",
+      "=STAFF_CWS!S561"
+    ],
+    [
+      "F5",
+      "=STAFF_CWS!AE561"
+    ],
+    [
+      "G5",
+      "=STAFF_CWS!AQ561"
+    ],
+    [
+      "H5",
+      "=STAFF_CWS!BC561"
+    ],
+    [
+      "I5",
+      "=STAFF_CWS!BO561"
+    ],
+    [
+      "D7",
+      "=D111"
+    ],
+    [
+      "E7",
+      "=SUM(E111:P111)"
+    ],
+    [
+      "F7",
+      "=SUM(Q111:AB111)"
+    ],
+    [
+      "G7",
+      "=SUM(AC111:AN111)"
+    ],
+    [
+      "H7",
+      "=SUM(AO111:AZ111)"
+    ],
+    [
+      "I7",
+      "=SUM(BA111:BL111)"
+    ],
+    [
+      "J7",
+      "=SUM(D7:I7)"
+    ],
+    [
+      "K7",
+      "=J7-BM111"
+    ],
+    [
+      "D10",
+      "=D114"
+    ],
+    [
+      "E10",
+      "=SUM(E114:P114)"
+    ],
+    [
+      "F10",
+      "=SUM(Q114:AB114)"
+    ],
+    [
+      "G10",
+      "=SUM(AC114:AN114)"
+    ],
+    [
+      "H10",
+      "=SUM(AO114:AZ114)"
+    ],
+    [
+      "I10",
+      "=SUM(BA114:BL114)"
+    ],
+    [
+      "J10",
+      "=SUM(D10:I10)"
+    ],
+    [
+      "K10",
+      "=J10-BM114"
+    ],
+    [
+      "D11",
+      "=D115"
+    ],
+    [
+      "E11",
+      "=SUM(E115:P115)"
+    ],
+    [
+      "F11",
+      "=SUM(Q115:AB115)"
+    ],
+    [
+      "G11",
+      "=SUM(AC115:AN115)"
+    ],
+    [
+      "H11",
+      "=SUM(AO115:AZ115)"
+    ],
+    [
+      "I11",
+      "=SUM(BA115:BL115)"
+    ],
+    [
+      "J11",
+      "=SUM(D11:I11)"
+    ],
+    [
+      "K11",
+      "=J11-BM115"
+    ],
+    [
+      "D12",
+      "=D116"
+    ],
+    [
+      "E12",
+      "=SUM(E116:P116)"
+    ],
+    [
+      "F12",
+      "=SUM(Q116:AB116)"
+    ],
+    [
+      "G12",
+      "=SUM(AC116:AN116)"
+    ],
+    [
+      "H12",
+      "=SUM(AO116:AZ116)"
+    ],
+    [
+      "I12",
+      "=SUM(BA116:BL116)"
+    ],
+    [
+      "J12",
+      "=SUM(D12:I12)"
+    ],
+    [
+      "K12",
+      "=J12-BM116"
+    ]
+  ],
+  "sample_constants": [
+    [
+      "B1",
+      "Profit and Loss Statement"
+    ],
+    [
+      "D1",
+      "YR 0"
+    ],
+    [
+      "E1",
+      "YR 1"
+    ],
+    [
+      "F1",
+      "YR 2"
+    ],
+    [
+      "G1",
+      "YR 3"
+    ],
+    [
+      "H1",
+      "YR 4"
+    ],
+    [
+      "I1",
+      "YR 5"
+    ],
+    [
+      "J1",
+      "CheckSum"
+    ],
+    [
+      "B3",
+      "Total Headcount"
+    ],
+    [
+      "B4",
+      "Contract Headcount"
+    ],
+    [
+      "B5",
+      "Total Headcount"
+    ],
+    [
+      "B7",
+      "Unit Sales"
+    ],
+    [
+      "B9",
+      "Product Revenue"
+    ],
+    [
+      "B10",
+      "Product Revenue"
+    ],
+    [
+      "L10",
+      "REV-REVCALC_CWS"
+    ],
+    [
+      "B11",
+      "Cost of Goods Sold"
+    ],
+    [
+      "B12",
+      "Gross Margin $"
+    ],
+    [
+      "B13",
+      "Gross Margin %"
+    ],
+    [
+      "B15",
+      "Software Revenue"
+    ],
+    [
+      "B16",
+      "Software Revenue"
+    ],
+    [
+      "B17",
+      "Software Maintenance Revenue"
+    ],
+    [
+      "B18",
+      "Total Software Revenue"
+    ],
+    [
+      "B20",
+      "Service Revenue"
+    ],
+    [
+      "B21",
+      "Service Set Up Fees"
+    ],
+    [
+      "B22",
+      "Recurring Service Revenue"
+    ],
+    [
+      "B23",
+      "Total Service Revenue"
+    ],
+    [
+      "B25",
+      "Net Revenue"
+    ],
+    [
+      "B27",
+      "Sales & Marketing Costs"
+    ],
+    [
+      "B29",
+      "Total Marketing Expense"
+    ],
+    [
+      "B30",
+      "Total Direct Sales Expense"
+    ],
+    [
+      "B31",
+      "Total CRM & Tech Support"
+    ],
+    [
+      "B32",
+      "Total Trip Costs"
+    ],
+    [
+      "B34",
+      "Total Sales & Marketing Costs"
+    ],
+    [
+      "L34",
+      "COSM_CWS"
+    ],
+    [
+      "B36",
+      "Technical Operations"
+    ],
+    [
+      "B37",
+      "Total IT"
+    ],
+    [
+      "B38",
+      "Total Systems Integration"
+    ],
+    [
+      "B39",
+      "Total Software Development"
+    ],
+    [
+      "B40",
+      "Total Hardware & Manufacturing"
+    ],
+    [
+      "B41",
+      "Total Test Engineering"
+    ],
+    [
+      "B42",
+      "Total Tech Ops Trips/Travel"
+    ],
+    [
+      "B43",
+      "Total Tech Ops"
+    ],
+    [
+      "L43",
+      "DEV_CWS"
+    ],
+    [
+      "B45",
+      "Salaries Wages Bonus & Commission"
+    ],
+    [
+      "B46",
+      "Executive"
+    ],
+    [
+      "B47",
+      "Business Operations"
+    ],
+    [
+      "B48",
+      "Marketing and Sales"
+    ],
+    [
+      "B49",
+      "Technical Operations"
+    ],
+    [
+      "B50",
+      "Total Sal  Wages Bonus & Comm"
+    ],
+    [
+      "B52",
+      "Consulting Fees"
+    ],
+    [
+      "B53",
+      "Executive"
+    ],
+    [
+      "B54",
+      "Business Operations"
+    ],
+    [
+      "B55",
+      "Marketing and Sales"
+    ],
+    [
+      "B56",
+      "Technical Operations"
+    ],
+    [
+      "B57",
+      "Total Consulting Fees"
+    ],
+    [
+      "B59",
+      "Payroll Tax And Benefits"
+    ],
+    [
+      "B60",
+      "Payroll Tax"
+    ],
+    [
+      "B61",
+      "Health Insurance"
+    ],
+    [
+      "B62",
+      "401 K"
+    ],
+    [
+      "B63",
+      "Total Payroll Tax & Benefits"
+    ],
+    [
+      "L63",
+      "STAFF_CWS"
+    ],
+    [
+      "B65",
+      "Total Sal - Wages & Benefits"
+    ],
+    [
+      "B67",
+      "Operating Expenses"
+    ],
+    [
+      "B68",
+      "Rent"
+    ],
+    [
+      "B69",
+      "Phone"
+    ],
+    [
+      "B70",
+      "Local Service"
+    ],
+    [
+      "B71",
+      "Long Distance"
+    ],
+    [
+      "B72",
+      "800 Service"
+    ],
+    [
+      "B73",
+      "Cell Phones"
+    ],
+    [
+      "B74",
+      "Total Phone"
+    ],
+    [
+      "B76",
+      "Office & Admin"
+    ],
+    [
+      "B77",
+      "Postage"
+    ],
+    [
+      "B78",
+      "Office Shipping"
+    ],
+    [
+      "B79",
+      "Banking Fees"
+    ],
+    [
+      "B80",
+      "Miscellaneous"
+    ],
+    [
+      "B81",
+      "Total Office and Admin"
+    ],
+    [
+      "B83",
+      "Accounting & Other"
+    ],
+    [
+      "B84",
+      "Accounting General"
+    ],
+    [
+      "B85",
+      "Accounting Tax Prep"
+    ],
+    [
+      "B86",
+      "Other Consulting Fees"
+    ],
+    [
+      "B87",
+      "Total Accounting & Other"
+    ],
+    [
+      "B89",
+      "Legal "
+    ],
+    [
+      "B90",
+      "Corporate"
+    ],
+    [
+      "B91",
+      "Partnership Agreements"
+    ],
+    [
+      "B92",
+      "Patent Protection"
+    ],
+    [
+      "B93",
+      "Total Legal "
+    ],
+    [
+      "L93",
+      "OPEX-M_DB"
+    ],
+    [
+      "B95",
+      "Licenses and Permits"
+    ],
+    [
+      "B97",
+      "Sales and Use Taxes"
+    ],
+    [
+      "B99",
+      "Depreciation"
+    ],
+    [
+      "B101",
+      "Total Operating Expense"
+    ],
+    [
+      "B103",
+      "Net Income"
+    ],
+    [
+      "B104",
+      "Cumulative Net Income"
+    ],
+    [
+      "E107",
+      "YR 1"
+    ],
+    [
+      "Q107",
+      "YR 2"
+    ],
+    [
+      "AC107",
+      "YR 3"
+    ],
+    [
+      "AO107",
+      "YR 4"
+    ],
+    [
+      "BA107",
+      "YR 5"
+    ],
+    [
+      "D108",
+      "YR 0"
+    ],
+    [
+      "E108",
+      "Jan"
+    ]
+  ]
+}

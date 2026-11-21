@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title data-i18n="APA002_1">APA-002 — Phải trả & Lịch đến hạn</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /*
+         * APA-002 — Phải trả & Lịch đến hạn
+         * Screen Type: S3 — Analytical + Schedule
+         * Pattern: R-fin-L-06 (AP Aging) + R-fin-L-13 (Schedule)
+         * Density: D2 (Analytical)
+         * PRIMARY anchor: KPI strip — AP health signals
+         *
+         * Domain trace:
+         *   ACCOUNTPAYABLE (Entity) → KPI: Tổng phải trả
+         *   APAGING (Entity) → KPI: Đến hạn 7 ngày
+         *   DPO (VO) → KPI: Kỳ trả nợ bình quân
+         *   EARLYPAYMENT (VO) → KPI: Tiết kiệm chiết khấu sớm
+         *   PAYMENTSCHEDULE (VO) → Lịch tuần
+         *   PAYMENTSCHEDULE.earlyPaymentDiscount → Tiết kiệm CK sớm
+         *
+         * ALL TEXT rendered via i18n.getText('APA002_N').
+         *
+         * §A2.1 CANONICAL RATIO COMPLIANCE:
+         *   Token set:       --uk-app-primary/success/danger/warning/general-info + canvas/surface/border/text
+         *   Spacing:         8px base (gap-xs=8, gap-sm=12, gap=15, gap-lg=24)
+         *   Container:       max-w 1400px, padding 24px, gap 15px
+         *   Page header:     border-bottom 1px, padding-bottom 16px
+         *   KPI strip:       grid 4-col (repeat(4,1fr)), gap 12px, border-left 4px status
+         *   KPI value:       22px / 700
+         *   Table cell:      TH 10px 14px, TD 10px 14px (D2 compact density)
+         *   Chart:           height 280px (AP-specific compact)
+         *   Card:            radius 10px, padding 16px, border 1px, shadow-sm
+         *   Button:          height 36px, padding 0 16px, radius 8px
+         *   Chip:            height 30px, padding 0 14px, radius 20px
+         *
+         * Reference: uk-html/05-DASHBOARD-UK.html · uk-html/06-PAIR-UK.html · HOM/001/a/hom-001.html
+         */
+
+        :root {
+            --uk-app-primary: #2563eb;
+            --uk-app-primary-hover: #1d4ed8;
+            --uk-app-success: #16a34a;
+            --uk-app-success-bg: #dcfce7;
+            --uk-app-danger: #dc2626;
+            --uk-app-danger-bg: #fee2e2;
+            --uk-app-warning: #d97706;
+            --uk-app-warning-bg: #fef3c7;
+            --uk-app-info: #3b82f6;
+            --uk-app-info-bg: #dbeafe;
+            --uk-app-canvas: #f8fafc;
+            --uk-app-surface: #ffffff;
+            --uk-app-surface-sunken: #f8fafc;
+            --uk-app-border: #e2e8f0;
+            --uk-app-text: #1e293b;
+            --uk-app-text-muted: #64748b;
+            --uk-app-radius-lg: 10px;
+            --uk-app-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --uk-app-gap: 15px;
+            --uk-app-gap-sm: 12px;
+            --uk-app-gap-xs: 8px;
+            --uk-app-action-height: 30px;
+            --uk-app-card-pad: 16px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Noto Sans', ui-sans-serif, system-ui, sans-serif;
+            background: var(--uk-app-canvas);
+            color: var(--uk-app-text);
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: var(--uk-app-gap);
+        }
+
+        /* ===== L0 CONTEXT ZONE — Page Header ===== */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: var(--uk-app-gap);
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--uk-app-border);
+        }
+
+        .page-header__left {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .page-header__title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--uk-app-text);
+        }
+
+        .page-header__meta {
+            font-size: 13px;
+            color: var(--uk-app-text-muted);
+        }
+
+        /* ===== CRITERIA STRIP ===== */
+        .criteria-strip {
+            display: flex;
+            gap: var(--uk-app-gap-sm);
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .criteria-strip__label {
+            font-size: 13px;
+            color: var(--uk-app-text-muted);
+        }
+
+        .input {
+            height: var(--uk-app-action-height);
+            padding: 0 10px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: 6px;
+            font-size: 13px;
+            background: var(--uk-app-surface);
+            cursor: pointer;
+        }
+
+        .select {
+            height: var(--uk-app-action-height);
+            padding: 0 10px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: 6px;
+            font-size: 13px;
+            background: var(--uk-app-surface);
+            cursor: pointer;
+        }
+
+        /* ===== L+ FUNCTION AREA — TOP (FA-001) ===== */
+        .fn-area {
+            display: flex;
+            gap: var(--uk-app-gap-xs);
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .fn-area__links {
+            margin-left: auto;
+            display: flex;
+            gap: var(--uk-app-gap-sm);
+        }
+
+        .btn {
+            height: var(--uk-app-action-height);
+            padding: 0 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            white-space: nowrap;
+            transition: opacity 0.15s;
+        }
+
+        .btn:hover { opacity: 0.9; }
+
+        .btn--outline {
+            background: transparent;
+            border: 1px solid var(--uk-app-border);
+            color: var(--uk-app-text);
+        }
+
+        .btn--outline:hover {
+            background: var(--uk-app-surface-sunken);
+            border-color: var(--uk-app-primary);
+        }
+
+        .btn--success {
+            background: var(--uk-app-success);
+            color: white;
+        }
+
+        .btn--info {
+            background: transparent;
+            border: none;
+            color: var(--uk-app-primary);
+            font-size: 13px;
+            text-decoration: none;
+            cursor: pointer;
+            padding: 0 4px;
+            border-radius: 4px;
+        }
+
+        .btn--info:hover { text-decoration: underline; }
+
+        /* ===== L1 KPI STRIP ===== */
+        .kpi-strip {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--uk-app-gap-sm);
+        }
+
+        .kpi-card {
+            background: var(--uk-app-surface);
+            border: 1px solid var(--uk-app-border);
+            border-left: 4px solid transparent;
+            border-radius: var(--uk-app-radius-lg);
+            padding: var(--uk-app-card-pad);
+            box-shadow: var(--uk-app-shadow-sm);
+            cursor: help;
+        }
+
+        .kpi-card--ok { border-left-color: var(--uk-app-success); }
+        .kpi-card--warn { border-left-color: var(--uk-app-warning); }
+        .kpi-card--danger { border-left-color: var(--uk-app-danger); }
+
+        .kpi-card__label {
+            font-size: 11px;
+            color: var(--uk-app-text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .kpi-card__value {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--uk-app-text);
+        }
+
+        .kpi-card__unit {
+            font-size: 13px;
+            font-weight: 400;
+            color: var(--uk-app-text-muted);
+        }
+
+        .kpi-card__detail {
+            font-size: 11px;
+            color: var(--uk-app-text-muted);
+            margin-top: 4px;
+        }
+
+        /* ===== CHIP FILTER ===== */
+        .chip-filter {
+            display: flex;
+            gap: var(--uk-app-gap-xs);
+            flex-wrap: wrap;
+        }
+
+        .chip {
+            height: var(--uk-app-action-height);
+            padding: 0 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            cursor: pointer;
+            border: 1px solid var(--uk-app-border);
+            background: var(--uk-app-surface);
+            color: var(--uk-app-text);
+            user-select: none;
+            transition: all 0.15s;
+        }
+
+        .chip:hover { border-color: var(--uk-app-primary); }
+
+        .chip.active {
+            background: var(--uk-app-primary);
+            color: white;
+            border-color: var(--uk-app-primary);
+        }
+
+        .chip--danger { border-color: var(--uk-app-danger); color: var(--uk-app-danger); }
+        .chip--danger.active { background: var(--uk-app-danger); color: white; }
+
+        /* ===== SECTION CARD ===== */
+        .card {
+            background: var(--uk-app-surface);
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-lg);
+            box-shadow: var(--uk-app-shadow-sm);
+            overflow: hidden;
+        }
+
+        .card__header {
+            padding: 12px var(--uk-app-card-pad);
+            border-bottom: 1px solid var(--uk-app-border);
+            background: var(--uk-app-surface-sunken);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card__title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--uk-app-text);
+        }
+
+        .card__subtitle {
+            font-size: 12px;
+            color: var(--uk-app-text-muted);
+        }
+
+        .card__body { padding: var(--uk-app-card-pad); }
+
+        /* ===== DATA TABLE ===== */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .data-table th {
+            text-align: left;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--uk-app-text-muted);
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--uk-app-border);
+            background: var(--uk-app-surface-sunken);
+        }
+
+        .data-table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--uk-app-border);
+        }
+
+        .data-table tr:last-child td { border-bottom: none; }
+        .data-table tr:hover td { background: var(--uk-app-surface-sunken); }
+
+        .data-table .number { text-align: right; }
+        .data-table .positive { color: var(--uk-app-success); font-weight: 600; }
+        .data-table .warning-row td { background: var(--uk-app-warning-bg); }
+        .data-table .warning-row td:first-child { font-weight: 600; color: var(--uk-app-warning); }
+
+        /* ===== 2-COL GRID ===== */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--uk-app-gap);
+        }
+
+        /* ===== CHART ===== */
+        .chart-area {
+            height: 280px;
+            width: 100%;
+        }
+
+        /* ===== BADGE ===== */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .badge--cert {
+            background: var(--uk-app-success-bg);
+            color: var(--uk-app-success);
+        }
+        .badge--fresh   { background: var(--uk-app-success-bg); color: var(--uk-app-success); }
+        .badge--warning { background: var(--uk-app-warning-bg); color: var(--uk-app-warning); }
+        .badge--stale   { background: #fed7aa; color: #9a3412; }
+        .badge--failed  { background: var(--uk-app-danger-bg); color: var(--uk-app-danger); }
+        .badge--nodata  { background: #f1f5f9; color: #475569; }
+
+        /* ===== EMPTY STATE ===== */
+        .empty-state {
+            text-align: center;
+            padding: 48px 24px;
+            color: var(--uk-app-text-muted);
+        }
+
+        .empty-state__icon { font-size: 32px; opacity: 0.3; margin-bottom: 8px; }
+        .empty-state__message { font-size: 14px; margin-bottom: 8px; }
+        .empty-state__link { font-size: 12px; color: var(--uk-app-primary); text-decoration: none; }
+        .empty-state__link:hover { text-decoration: underline; }
+
+        /* ===== ERROR STATE ===== */
+        .error-state {
+            text-align: center;
+            padding: 32px;
+            color: var(--uk-app-danger);
+        }
+
+        .error-state__icon { font-size: 24px; margin-bottom: 8px; }
+        .error-state__message { font-size: 13px; margin-bottom: 12px; }
+
+        /* ===== SKELETON LOADING ===== */
+        .skeleton-line {
+            background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+            background-size: 200% 100%;
+            border-radius: 4px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .skeleton-kpi {
+            height: 80px;
+            border-radius: var(--uk-app-radius-lg);
+        }
+
+        .skeleton-table-row {
+            height: 44px;
+        }
+
+        .skeleton-chart {
+            height: 280px;
+            border-radius: var(--uk-app-radius-lg);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 640px) {
+            .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+            .page-header { flex-direction: column; }
+            .fn-area { flex-direction: column; align-items: flex-start; }
+            .fn-area__links { margin-left: 0; }
+        }
+    </style>
+</head>
+<body>
+<div class="container" id="app" aria-live="polite">
+    <!-- Loading skeleton rendered by JS -->
+</div>
+
+<script>
+    /*
+     * APA-002 — 5-Layer JavaScript Architecture
+     * LAYER 1: i18n service
+     * LAYER 2: Domain data source
+     * LAYER 3: Screen dialog service
+     * LAYER 4: Mock service
+     * LAYER 5: Component factory + Screen controller
+     */
+
+    // ============================================================================
+    // LAYER 1: I18N SERVICE
+    // ============================================================================
+    const i18n = {
+        _messages: {},
+        _currentLang: 'vi',
+        _screenPrefix: 'APA002',
+
+        init() {
+            this._messages['vi'] = {
+                'APA002_1': 'Phải trả & Lịch đến hạn',
+                'APA002_2': 'Tính đến ngày',
+                'APA002_3': 'Dải thời gian',
+                'APA002_4': '24 tháng',
+                'APA002_5': '12 tháng',
+                'APA002_6': 'Tổng phải trả',
+                'APA002_7': 'Số ngày phải trả bình quân',
+                'APA002_8': 'Tiết kiệm chiết khấu sớm',
+                'APA002_9': 'Đến hạn trong 7 ngày',
+                'APA002_10': 'Ngày',
+                'APA002_11': 'Tất cả',
+                'APA002_12': 'Trong hạn',
+                'APA002_13': '1–30 ngày quá hạn',
+                'APA002_14': '31–60 ngày quá hạn',
+                'APA002_15': '61–90 ngày quá hạn',
+                'APA002_16': 'Trên 90 ngày quá hạn',
+                'APA002_17': 'Nhà cung cấp',
+                'APA002_18': 'Hợp đồng',
+                'APA002_19': 'Hạn thanh toán',
+                'APA002_20': 'Số tiền',
+                'APA002_21': '% chiết khấu trả sớm',
+                'APA002_22': 'Tiết kiệm được',
+                'APA002_23': 'Lịch thanh toán tuần này',
+                'APA002_24': 'Kỳ',
+                'APA002_25': 'Số ngày phải trả',
+                'APA002_26': 'Thay đổi',
+                'APA002_27': 'Cùng kỳ năm ngoái',
+                'APA002_28': 'Đã xác minh',
+                'APA002_29': 'Số ngày phải trả bình quân — 24 tháng',
+                'APA002_30': 'Số ngày phải trả bình quân & Nhóm quá hạn',
+                'APA002_31': 'Xuất lịch thanh toán',
+                'APA002_32': 'Đưa vào giả định dòng tiền',
+                'APA002_33': 'Số ngày phải trả bình quân (DPO) là gì?',
+                'APA002_34': 'Xem dữ liệu nguồn',
+                'APA002_35': 'Đang tải dữ liệu…',
+                'APA002_36': 'Không thể tải dữ liệu. Vui lòng thử lại.',
+                'APA002_37': 'Thử lại',
+                'APA002_38': 'Chưa có dữ liệu phải trả.',
+                'APA002_39': 'Không có khoản đến hạn tuần này.',
+                'APA002_40': 'Chọn kỳ khác để kiểm tra.',
+                'APA002_41': 'Cùng kỳ năm ngoái',
+                'APA002_42': 'Dữ liệu mới nhất',
+                'APA002_43': 'Dữ liệu cũ hơn 1 ngày',
+                'APA002_44': 'Dữ liệu lỗi thời',
+                'APA002_45': 'Tạo dữ liệu thất bại',
+                'APA002_46': 'Chưa có dữ liệu',
+                'APA002_47': 'Hóa đơn',
+                'APA002_48': 'Quá hạn (ngày)',
+                'APA002_49': 'Giải thích DPO',
+                'APA002_50': 'Làm mới',
+                'APA002_51': 'Hành động',
+                'APA002_52': 'Lọc theo tuổi nợ',
+                'APA002_53': 'Chiết khấu sớm nếu trả trước',
+                'APA002_54': 'Phải trả trong 7 ngày tới',
+                'APA002_55': 'Snapshot có thể không còn chính xác',
+                'APA002_56': 'CERT: TBD',
+                'APA002_57': 'CERT không phải metric chuẩn AP — đang chờ formal definition',
+                'APA002_58': 'Bộ lọc: ',
+                'APA002_59': 'Tỷ',
+                'APA002_60': 'Triệu'
+            };
+        },
+
+        getText(key) {
+            return this._messages[this._currentLang]?.[key] || key;
+        },
+
+        setLanguage(lang) {
+            this._currentLang = lang;
+            ScreenApp.refresh();
+        }
+    };
+
+    // ============================================================================
+    // LAYER 2: DOMAIN DATA SOURCE (Research-aligned)
+    // research: APA-002-AP-Aging-DPO-Payment-Schedule-Research-and-Domain-Decisions.md
+    // ============================================================================
+    const DomainDataSource = {
+        company: { name: 'ABC', fullName: 'Công ty TNHH Đầu tư và Thương mại ABC' },
+        // Stale indicator per research §7
+        dataFreshness: 'FRESH',
+        periods: [
+            { id: '2026-06', label: '06/2026', isCurrent: true },
+            { id: '2026-05', label: '05/2026', isCurrent: false }
+        ],
+        paymentSchedule: [
+            {
+                id: 'SCH-001',
+                supplier: 'Công ty Cung ứng A',
+                contract: 'PO-001',
+                dueDate: '2026-06-25',
+                amount: 500,
+                earlyDiscountPct: 2,
+                earlyDiscountAvailable: true,
+                savingAmount: 10,
+                daysToEarlyDiscount: 20,
+                isPastDue: false,
+                bucket: 'CURRENT',
+                dataFreshness: 'FRESH'
+            },
+            {
+                id: 'SCH-002',
+                supplier: 'Công ty Logistics B',
+                contract: 'PO-002',
+                dueDate: '2026-06-27',
+                amount: 300,
+                earlyDiscountPct: 1,
+                earlyDiscountAvailable: true,
+                savingAmount: 3,
+                daysToEarlyDiscount: 15,
+                isPastDue: false,
+                bucket: 'CURRENT',
+                dataFreshness: 'FRESH'
+            },
+            {
+                id: 'SCH-003',
+                supplier: 'Công ty Bảo hiểm C',
+                contract: 'PO-003',
+                dueDate: '2026-06-28',
+                amount: 200,
+                earlyDiscountPct: 0,
+                earlyDiscountAvailable: false,
+                savingAmount: 0,
+                daysToEarlyDiscount: null,
+                isPastDue: false,
+                bucket: 'CURRENT',
+                dataFreshness: 'FRESH'
+            }
+        ],
+        // certStatus = TBD per research §5 (not a standard AP metric)
+        dpoSeries: [
+            { period: '2026-06', dpo: 25, delta: 2, yoy: 3, certStatus: 'TBD' },
+            { period: '2026-05', dpo: 23, delta: -1, yoy: 2, certStatus: 'TBD' },
+            { period: '2026-04', dpo: 24, delta: 2, yoy: 1, certStatus: 'TBD' }
+        ],
+        chart24M: {
+            months: ['2024-07','2024-08','2024-09','2024-10','2024-11','2024-12',
+                     '2025-01','2025-02','2025-03','2025-04','2025-05','2025-06',
+                     '2025-07','2025-08','2025-09','2025-10','2025-11','2025-12',
+                     '2026-01','2026-02','2026-03','2026-04','2026-05','2026-06'],
+            dpo: [22,21,23,24,22,25,24,23,22,24,25,24,23,24,25,26,24,23,24,25,24,24,23,25],
+            current: [6.2,5.8,6.0,6.4,5.9,6.5,6.1,5.7,5.9,6.2,6.4,6.0,5.8,6.1,6.3,6.5,6.0,5.7,5.8,6.1,5.9,6.0,5.8,5.9],
+            pd1_30: [0.8,0.6,0.9,1.0,0.7,1.1,0.9,0.5,0.8,1.0,1.2,0.8,0.6,0.9,1.1,1.2,0.9,0.6,0.7,1.0,0.8,0.9,0.7,0.8],
+            pd31_60: [0.5,0.4,0.5,0.6,0.4,0.7,0.5,0.3,0.5,0.6,0.8,0.5,0.4,0.5,0.7,0.8,0.6,0.4,0.4,0.6,0.5,0.5,0.4,0.5],
+            pd61_90: [0.3,0.2,0.3,0.3,0.2,0.4,0.3,0.2,0.3,0.3,0.4,0.3,0.2,0.3,0.4,0.4,0.3,0.2,0.2,0.3,0.3,0.3,0.2,0.3],
+            pd90p: [0.2,0.1,0.2,0.2,0.1,0.3,0.2,0.1,0.2,0.2,0.3,0.2,0.1,0.2,0.3,0.3,0.2,0.1,0.1,0.2,0.2,0.2,0.1,0.2]
+        }
+    };
+
+    // ============================================================================
+    // LAYER 3: SCREEN DIALOG SERVICE
+    // ============================================================================
+    const ScreenDialogService = {
+        navigateTo(screenId) {
+            console.log('[Wireframe] Navigate to:', screenId);
+        },
+        explain(message) {
+            console.log('[Wireframe] Dialog:', message);
+        },
+        showTooltip(content) {
+            console.log('[Wireframe] Tooltip:', content);
+        }
+    };
+
+    // ============================================================================
+    // LAYER 4: MOCK SERVICE
+    // ============================================================================
+    const MockAPAService = {
+        fetchAPAData(asOf, range) {
+            return new Promise((resolve, reject) => {
+                setTimeout(() => {
+                    if (Math.random() < 0.03) {
+                        reject(new Error('Network error'));
+                        return;
+                    }
+                    resolve(this._buildVM(asOf, range));
+                }, 600 + Math.random() * 400);
+            });
+        },
+
+        _buildVM(asOf, range) {
+            const totalAP = 8.2;
+            const currentDPO = 25;
+            const totalSaving = 15;
+            const due7Days = 2.1;
+
+            return {
+                snapshotDate: asOf || '2026-06-30',
+                range: range || '24m',
+                kpis: [
+                    {
+                        id: 'kpi-total-ap',
+                        labelKey: 'APA002_6',
+                        value: totalAP.toFixed(1),
+                        unit: i18n.getText('APA002_59'),
+                        detail: null,
+                        status: 'ok',
+                        navigationTarget: null
+                    },
+                    {
+                        id: 'kpi-dpo',
+                        labelKey: 'APA002_7',
+                        value: currentDPO,
+                        unit: i18n.getText('APA002_10'),
+                        detail: i18n.getText('APA002_41') + ': 22 ' + i18n.getText('APA002_10'),
+                        status: currentDPO > 30 ? 'warn' : 'ok',
+                        navigationTarget: null
+                    },
+                    {
+                        id: 'kpi-saving',
+                        labelKey: 'APA002_8',
+                        value: '+' + totalSaving,
+                        unit: i18n.getText('APA002_60'),
+                        detail: i18n.getText('APA002_53'),
+                        status: 'ok',
+                        navigationTarget: null
+                    },
+                    {
+                        id: 'kpi-due7',
+                        labelKey: 'APA002_9',
+                        value: due7Days.toFixed(1),
+                        unit: i18n.getText('APA002_59'),
+                        detail: i18n.getText('APA002_54'),
+                        status: due7Days > 3 ? 'warn' : 'ok',
+                        navigationTarget: null
+                    }
+                ],
+                paymentSchedule: DomainDataSource.paymentSchedule,
+                dpoSeries: DomainDataSource.dpoSeries,
+                chart24M: DomainDataSource.chart24M,
+                dataFreshness: DomainDataSource.dataFreshness
+            };
+        }
+    };
+
+    // ============================================================================
+    // LAYER 5: COMPONENT FACTORY
+    // ============================================================================
+    const ComponentFactory = {
+
+        // --- Page Header ---
+        createPageHeader() {
+            const header = document.createElement('header');
+            header.className = 'page-header';
+            header.setAttribute('role', 'banner');
+
+            const left = document.createElement('div');
+            left.className = 'page-header__left';
+
+            const title = document.createElement('h1');
+            title.className = 'page-header__title';
+            title.textContent = i18n.getText('APA002_1');
+
+            const meta = document.createElement('div');
+            meta.className = 'page-header__meta';
+            meta.textContent = DomainDataSource.company.fullName;
+
+            left.appendChild(title);
+            left.appendChild(meta);
+
+            header.appendChild(left);
+            return header;
+        },
+
+        // --- Criteria Strip ---
+        createCriteriaStrip() {
+            const strip = document.createElement('div');
+            strip.className = 'criteria-strip';
+            strip.setAttribute('role', 'search');
+            strip.setAttribute('aria-label', i18n.getText('APA002_2'));
+
+            const dateLabel = document.createElement('span');
+            dateLabel.className = 'criteria-strip__label';
+            dateLabel.textContent = i18n.getText('APA002_2') + ':';
+
+            const dateInput = document.createElement('input');
+            dateInput.className = 'input';
+            dateInput.type = 'date';
+            dateInput.value = '2026-06-30';
+            dateInput.setAttribute('aria-label', i18n.getText('APA002_2'));
+
+            const rangeLabel = document.createElement('span');
+            rangeLabel.className = 'criteria-strip__label';
+            rangeLabel.textContent = i18n.getText('APA002_3') + ':';
+
+            const rangeSelect = document.createElement('select');
+            rangeSelect.className = 'select';
+            rangeSelect.setAttribute('aria-label', i18n.getText('APA002_3'));
+
+            const opt24 = document.createElement('option');
+            opt24.value = '24m';
+            opt24.textContent = i18n.getText('APA002_4');
+            opt24.selected = true;
+
+            const opt12 = document.createElement('option');
+            opt12.value = '12m';
+            opt12.textContent = i18n.getText('APA002_5');
+
+            rangeSelect.appendChild(opt24);
+            rangeSelect.appendChild(opt12);
+
+            strip.appendChild(dateLabel);
+            strip.appendChild(dateInput);
+            strip.appendChild(rangeLabel);
+            strip.appendChild(rangeSelect);
+            return strip;
+        },
+
+        // --- Function Area (TOP — FA-001) ---
+        createFnArea() {
+            const area = document.createElement('div');
+            area.className = 'fn-area';
+            area.setAttribute('role', 'toolbar');
+            area.setAttribute('aria-label', i18n.getText('APA002_51'));
+
+            const btnExport = document.createElement('button');
+            btnExport.className = 'btn btn--outline';
+            btnExport.setAttribute('aria-label', i18n.getText('APA002_31'));
+            btnExport.textContent = i18n.getText('APA002_31');
+            btnExport.addEventListener('click', () => {
+                ScreenDialogService.explain(i18n.getText('APA002_31'));
+            });
+
+            const btnFeed = document.createElement('button');
+            btnFeed.className = 'btn btn--success';
+            btnFeed.setAttribute('aria-label', i18n.getText('APA002_32'));
+            btnFeed.textContent = i18n.getText('APA002_32');
+            btnFeed.addEventListener('click', () => {
+                ScreenDialogService.navigateTo('cf-02');
+            });
+
+            const links = document.createElement('div');
+            links.className = 'fn-area__links';
+
+            const linkExplain = document.createElement('button');
+            linkExplain.className = 'btn btn--info';
+            linkExplain.textContent = '? ' + i18n.getText('APA002_33');
+            linkExplain.addEventListener('click', () => {
+                ScreenDialogService.explain(i18n.getText('APA002_33'));
+            });
+
+            const linkSource = document.createElement('button');
+            linkSource.className = 'btn btn--info';
+            linkSource.textContent = i18n.getText('APA002_34');
+            linkSource.addEventListener('click', () => {
+                ScreenDialogService.navigateTo('data-04');
+            });
+
+            links.appendChild(linkExplain);
+            links.appendChild(linkSource);
+
+            area.appendChild(btnExport);
+            area.appendChild(btnFeed);
+            area.appendChild(links);
+            return area;
+        },
+
+        // --- Stale Indicator (research §7) ---
+        createStaleIndicator(dataFreshness) {
+            var wrap = document.createElement('div');
+            wrap.setAttribute('role', 'status');
+            wrap.style.cssText = 'padding:4px 0;display:flex;align-items:center;gap:8px;';
+
+            if (!dataFreshness || dataFreshness === 'FRESH') {
+                return wrap; // empty div, no badge
+            }
+
+            var map = {
+                'WARNING': { cls: 'badge--warning', key: 'APA002_43', icon: '⚠' },
+                'STALE':  { cls: 'badge--stale',  key: 'APA002_44', icon: '⚠' },
+                'FAILED': { cls: 'badge--failed', key: 'APA002_45', icon: '❌' },
+                'NO_DATA':{ cls: 'badge--nodata', key: 'APA002_46', icon: '—' }
+            };
+            var m = map[dataFreshness];
+            if (!m) return wrap;
+
+            var badge = document.createElement('span');
+            badge.className = 'badge ' + m.cls;
+            badge.textContent = m.icon + ' ' + i18n.getText(m.key);
+            badge.title = i18n.getText(m.key);
+            var note = document.createElement('span');
+            note.style.cssText = 'font-size:12px;color:var(--uk-app-text-muted);';
+            note.textContent = i18n.getText('APA002_55');
+            wrap.appendChild(badge); wrap.appendChild(note);
+            return wrap;
+        },
+
+        // --- KPI Strip ---
+        createKPIStrip(kpis) {
+            const strip = document.createElement('section');
+            strip.className = 'kpi-strip';
+            strip.setAttribute('role', 'region');
+            strip.setAttribute('aria-label', i18n.getText('APA002_6'));
+
+            kpis.forEach(kpi => {
+                strip.appendChild(this.createKPICard(kpi));
+            });
+            return strip;
+        },
+
+        createKPICard(kpi) {
+            const card = document.createElement('div');
+            card.classList.add('kpi-card', 'kpi-card--' + (kpi.status || 'ok'));
+            card.setAttribute('aria-label', i18n.getText(kpi.labelKey) + ': ' + kpi.value);
+
+            const label = document.createElement('div');
+            label.className = 'kpi-card__label';
+            label.textContent = i18n.getText(kpi.labelKey);
+
+            const valueWrap = document.createElement('div');
+            valueWrap.className = 'kpi-card__value';
+            valueWrap.textContent = kpi.value + ' ';
+
+            const unit = document.createElement('span');
+            unit.className = 'kpi-card__unit';
+            unit.textContent = kpi.unit;
+            valueWrap.appendChild(unit);
+
+            if (kpi.detail) {
+                const detail = document.createElement('div');
+                detail.className = 'kpi-card__detail';
+                detail.textContent = kpi.detail;
+                card.appendChild(label);
+                card.appendChild(valueWrap);
+                card.appendChild(detail);
+            } else {
+                card.appendChild(label);
+                card.appendChild(valueWrap);
+            }
+
+            return card;
+        },
+
+        // --- Chip Filter ---
+        createChipFilter(activeBucket) {
+            const filter = document.createElement('div');
+            filter.className = 'chip-filter';
+            filter.setAttribute('role', 'group');
+            filter.setAttribute('aria-label', i18n.getText('APA002_52'));
+
+            const buckets = [
+                { key: 'all', labelKey: 'APA002_11', danger: false },
+                { key: 'CURRENT', labelKey: 'APA002_12', danger: false },
+                { key: 'PD1_30', labelKey: 'APA002_13', danger: true },
+                { key: 'PD31_60', labelKey: 'APA002_14', danger: true },
+                { key: 'PD61_90', labelKey: 'APA002_15', danger: true },
+                { key: 'PD90P', labelKey: 'APA002_16', danger: true }
+            ];
+
+            buckets.forEach(b => {
+                const chip = document.createElement('button');
+                chip.classList.add('chip');
+                if (b.danger) chip.classList.add('chip--danger');
+                if (activeBucket === b.key) chip.classList.add('active');
+                chip.setAttribute('aria-pressed', activeBucket === b.key ? 'true' : 'false');
+                chip.textContent = i18n.getText(b.labelKey);
+                chip.addEventListener('click', () => {
+                    filter.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+                    chip.classList.add('active');
+                    chip.setAttribute('aria-pressed', 'true');
+                    ScreenDialogService.explain(i18n.getText('APA002_58') + b.key);
+                });
+                filter.appendChild(chip);
+            });
+
+            return filter;
+        },
+
+        // --- Schedule Table ---
+        createScheduleTable(schedule) {
+            const card = document.createElement('div');
+            card.className = 'card';
+
+            const header = document.createElement('div');
+            header.className = 'card__header';
+
+            const title = document.createElement('span');
+            title.className = 'card__title';
+            title.id = 'schedule-title';
+            title.textContent = i18n.getText('APA002_23');
+
+            header.appendChild(title);
+
+            const body = document.createElement('div');
+            body.className = 'card__body';
+
+            const table = document.createElement('table');
+            table.className = 'data-table';
+            table.setAttribute('aria-labelledby', 'schedule-title');
+
+            const thead = document.createElement('thead');
+            const headerRow = document.createElement('tr');
+
+            const headers = [
+                { key: 'APA002_17', right: false },
+                { key: 'APA002_18', right: false },
+                { key: 'APA002_19', right: false },
+                { key: 'APA002_20', right: true },
+                { key: 'APA002_21', right: true },
+                { key: 'APA002_22', right: true }
+            ];
+
+            headers.forEach(h => {
+                const th = document.createElement('th');
+                th.setAttribute('scope', 'col');
+                th.textContent = i18n.getText(h.key);
+                if (h.right) th.classList.add('number');
+                headerRow.appendChild(th);
+            });
+            thead.appendChild(headerRow);
+            table.appendChild(thead);
+
+            const tbody = document.createElement('tbody');
+            schedule.forEach(item => {
+                const row = document.createElement('tr');
+                if (item.isPastDue) row.classList.add('warning-row');
+
+                const cells = [
+                    { text: item.supplier },
+                    { text: item.contract },
+                    { text: item.dueDate },
+                    { text: item.amount.toFixed(0) + ' ' + i18n.getText('APA002_60'), right: true, className: 'number' },
+                    { text: item.earlyDiscountPct > 0 ? item.earlyDiscountPct + '%' : '—', right: true, className: 'number' },
+                    {
+                        text: item.savingAmount > 0 ? '+' + item.savingAmount + ' ' + i18n.getText('APA002_60') : '—',
+                        right: true,
+                        className: 'positive'
+                    }
+                ];
+
+                cells.forEach(cell => {
+                    const td = document.createElement('td');
+                    td.textContent = cell.text;
+                    if (cell.right) td.classList.add('number');
+                    if (cell.className) {
+                        cell.className.split(' ').forEach(c => td.classList.add(c));
+                    }
+                    row.appendChild(td);
+                });
+                tbody.appendChild(row);
+            });
+            table.appendChild(tbody);
+            body.appendChild(table);
+            card.appendChild(header);
+            card.appendChild(body);
+            return card;
+        },
+
+        // --- DPO Table ---
+        createDPOTable(dpoSeries) {
+            const card = document.createElement('div');
+            card.className = 'card';
+
+            const header = document.createElement('div');
+            header.className = 'card__header';
+
+            const title = document.createElement('span');
+            title.id = 'dpo-title';
+            title.className = 'card__title';
+            title.textContent = i18n.getText('APA002_29');
+
+            // CERT = TBD per research §5
+            const certBadge = document.createElement('span');
+            certBadge.className = 'badge badge--nodata';
+            certBadge.textContent = i18n.getText('APA002_56');
+            certBadge.title = i18n.getText('APA002_57');
+            header.appendChild(title);
+            header.appendChild(certBadge);
+
+            const body = document.createElement('div');
+            body.className = 'card__body';
+
+            const table = document.createElement('table');
+            table.className = 'data-table';
+            table.setAttribute('aria-labelledby', 'dpo-title');
+
+            const thead = document.createElement('thead');
+            const headerRow = document.createElement('tr');
+
+            const headers = [
+                { key: 'APA002_24', right: false },
+                { key: 'APA002_25', right: true },
+                { key: 'APA002_26', right: true },
+                { key: 'APA002_27', right: true },
+                { key: 'APA002_28', right: true }
+            ];
+
+            headers.forEach(h => {
+                const th = document.createElement('th');
+                th.setAttribute('scope', 'col');
+                th.textContent = i18n.getText(h.key);
+                if (h.right) th.classList.add('number');
+                headerRow.appendChild(th);
+            });
+            thead.appendChild(headerRow);
+            table.appendChild(thead);
+
+            const tbody = document.createElement('tbody');
+            dpoSeries.forEach(row => {
+                const tr = document.createElement('tr');
+
+                const periodTd = document.createElement('td');
+                periodTd.textContent = row.period;
+                tr.appendChild(periodTd);
+
+                const dpoTd = document.createElement('td');
+                dpoTd.className = 'number';
+                dpoTd.textContent = row.dpo + ' ' + i18n.getText('APA002_10');
+                tr.appendChild(dpoTd);
+
+                const deltaTd = document.createElement('td');
+                deltaTd.classList.add('number');
+                deltaTd.textContent = (row.delta >= 0 ? '+' : '') + row.delta;
+                if (row.delta >= 0) deltaTd.classList.add('positive');
+                else deltaTd.classList.add('negative');
+                tr.appendChild(deltaTd);
+
+                const yoyTd = document.createElement('td');
+                yoyTd.classList.add('number');
+                yoyTd.textContent = (row.yoy >= 0 ? '+' : '') + row.yoy;
+                if (row.yoy >= 0) yoyTd.classList.add('positive');
+                else yoyTd.classList.add('negative');
+                tr.appendChild(yoyTd);
+
+                const certTd = document.createElement('td');
+                certTd.className = 'number';
+                // CERT = TBD per research §5 (not a standard AP metric)
+                const badge = document.createElement('span');
+                badge.className = 'badge badge--nodata';
+                badge.textContent = i18n.getText('APA002_56');
+                badge.title = i18n.getText('APA002_57');
+                certTd.appendChild(badge);
+                tr.appendChild(certTd);
+
+                tbody.appendChild(tr);
+            });
+            table.appendChild(tbody);
+            body.appendChild(table);
+            card.appendChild(header);
+            card.appendChild(body);
+            return card;
+        },
+
+        // --- Chart ---
+        createChartCard(chartData) {
+            const card = document.createElement('div');
+            card.className = 'card';
+
+            const header = document.createElement('div');
+            header.className = 'card__header';
+
+            const title = document.createElement('span');
+            title.className = 'card__title';
+            title.textContent = i18n.getText('APA002_30');
+
+            header.appendChild(title);
+
+            const body = document.createElement('div');
+            body.className = 'card__body';
+
+            const chartArea = document.createElement('div');
+            chartArea.className = 'chart-area';
+            chartArea.id = 'chart-ap-aging';
+            chartArea.setAttribute('role', 'img');
+            chartArea.setAttribute('aria-label', i18n.getText('APA002_30'));
+
+            body.appendChild(chartArea);
+            card.appendChild(header);
+            card.appendChild(body);
+
+            this._renderChart(chartData, chartArea);
+            return card;
+        },
+
+        _renderChart: function(chartData, container) {
+            var self = this;
+            // Lazy-load ECharts (mirrors HOM-001 _loadEcharts pattern)
+            this._loadEcharts().then(function (echartsLib) {
+                self._renderChartECharts(chartData, container, echartsLib);
+            }).catch(function (err) {
+                console.warn('[APA002] ECharts unavailable, using SVG:', err.message);
+                self._renderChartSVG(chartData, container);
+            });
+        },
+
+        _loadEcharts: function() {
+            return new Promise(function (resolve, reject) {
+                if (typeof echarts !== 'undefined' && echarts.init) {
+                    resolve(echarts);
+                    return;
+                }
+                var scriptId = 'echarts-vendor-apa002';
+                if (document.getElementById(scriptId)) {
+                    var pollCount = 0;
+                    var pollInterval = setInterval(function () {
+                        pollCount++;
+                        if (typeof echarts !== 'undefined' && echarts.init) {
+                            clearInterval(pollInterval);
+                            resolve(echarts);
+                        } else if (pollCount > 100) {
+                            clearInterval(pollInterval);
+                            reject(new Error('ECharts script timed out'));
+                        }
+                    }, 300);
+                    return;
+                }
+                var script = document.createElement('script');
+                script.id = scriptId;
+                script.src = 'https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js';
+                script.onload = function () {
+                    if (typeof echarts !== 'undefined' && echarts.init) {
+                        resolve(echarts);
+                    } else {
+                        reject(new Error('ECharts loaded but init not found'));
+                    }
+                };
+                script.onerror = function () {
+                    var altScript = document.createElement('script');
+                    altScript.src = 'https://unpkg.com/echarts@5.6.0/dist/echarts.min.js';
+                    altScript.onload = function () {
+                        if (typeof echarts !== 'undefined' && echarts.init) {
+                            resolve(echarts);
+                        } else {
+                            reject(new Error('ECharts alt CDN failed'));
+                        }
+                    };
+                    altScript.onerror = function () {
+                        reject(new Error('ECharts CDN unavailable'));
+                    };
+                    document.head.appendChild(altScript);
+                };
+                document.head.appendChild(script);
+            });
+        },
+
+        _renderChartECharts: function(chartData, container, echartsLib) {
+            var chart = echartsLib.init(container, undefined, { renderer: 'svg' });
+            var option = {
+                tooltip: { trigger: 'axis', axisPointer: { type: 'cross' } },
+                legend: { bottom: 0, textStyle: { fontSize: 11, color: '#64748b' } },
+                grid: { top: 8, right: 16, bottom: 40, left: 48, containLabel: false },
+                xAxis: {
+                    type: 'category',
+                    data: chartData.months,
+                    axisLabel: { fontSize: 10, interval: 5, color: '#64748b' }
+                },
+                yAxis: [
+                    { type: 'value', name: i18n.getText('APA002_10'), min: 0, max: 35,
+                      nameTextStyle: { fontSize: 10, color: '#64748b' },
+                      axisLabel: { fontSize: 10, color: '#94a3b8' },
+                      splitLine: { lineStyle: { color: '#f1f5f9' } } },
+                    { type: 'value', name: i18n.getText('APA002_6'),
+                      splitLine: { show: false },
+                      nameTextStyle: { fontSize: 10, color: '#64748b' },
+                      axisLabel: { fontSize: 10, color: '#94a3b8' } }
+                ],
+                series: [
+                    { name: i18n.getText('APA002_12'), type: 'bar', stack: 'AP', data: chartData.current, itemStyle: { color: '#16a34a' }, yAxisIndex: 1 },
+                    { name: i18n.getText('APA002_13'), type: 'bar', stack: 'AP', data: chartData.pd1_30, itemStyle: { color: '#fbbf24' }, yAxisIndex: 1 },
+                    { name: i18n.getText('APA002_14'), type: 'bar', stack: 'AP', data: chartData.pd31_60, itemStyle: { color: '#f97316' }, yAxisIndex: 1 },
+                    { name: i18n.getText('APA002_15'), type: 'bar', stack: 'AP', data: chartData.pd61_90, itemStyle: { color: '#ef4444' }, yAxisIndex: 1 },
+                    { name: i18n.getText('APA002_16'), type: 'bar', stack: 'AP', data: chartData.pd90p, itemStyle: { color: '#7f1d1d' }, yAxisIndex: 1 },
+                    { name: i18n.getText('APA002_7'), type: 'line', data: chartData.dpo,
+                      lineStyle: { color: '#2563eb', width: 2 }, itemStyle: { color: '#2563eb' },
+                      symbol: 'none', yAxisIndex: 0 }
+                ]
+            };
+            chart.setOption(option);
+            window.addEventListener('resize', function () { chart.resize(); });
+        },
+
+        _renderChartSVG: function(chartData, container) {
+            // SVG-based fallback (no external dependency)
+            var months = chartData.months;
+            var maxStack = 0;
+            var stacks = months.map(function(_, i) {
+                var sum = chartData.current[i] + chartData.pd1_30[i] + chartData.pd31_60[i] +
+                          chartData.pd61_90[i] + chartData.pd90p[i];
+                if (sum > maxStack) maxStack = sum;
+                return sum;
+            });
+            var svgNS = 'http://www.w3.org/2000/svg';
+            var svg = document.createElementNS(svgNS, 'svg');
+            svg.setAttribute('width', '100%');
+            svg.setAttribute('height', '280');
+            svg.setAttribute('viewBox', '0 0 800 280');
+            svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+            var chartLeft = 40, chartRight = 780, chartTop = 20, chartBottom = 240;
+            var chartW = chartRight - chartLeft;
+            var chartH = chartBottom - chartTop;
+            var barW = (chartW / months.length) * 0.7;
+            var colors = ['#16a34a', '#fbbf24', '#f97316', '#ef4444', '#7f1d1d'];
+            var seriesKeys = ['current', 'pd1_30', 'pd31_60', 'pd61_90', 'pd90p'];
+            var seriesLabels = ['APA002_12', 'APA002_13', 'APA002_14', 'APA002_15', 'APA002_16'];
+            months.forEach(function(month, i) {
+                var x = chartLeft + (chartW / months.length) * i + (chartW / months.length - barW) / 2;
+                var cumulative = 0;
+                for (var s = 0; s < seriesKeys.length; s++) {
+                    var val = chartData[seriesKeys[s]][i];
+                    var barH = (val / maxStack) * chartH;
+                    var y = chartBottom - cumulative - barH;
+                    var rect = document.createElementNS(svgNS, 'rect');
+                    rect.setAttribute('x', x);
+                    rect.setAttribute('y', y);
+                    rect.setAttribute('width', barW);
+                    rect.setAttribute('height', barH);
+                    rect.setAttribute('fill', colors[s]);
+                    rect.setAttribute('data-month', month);
+                    rect.setAttribute('data-bucket', seriesLabels[s]);
+                    rect.setAttribute('data-value', val);
+                    svg.appendChild(rect);
+                    cumulative += barH;
+                }
+                if (i % 6 === 0) {
+                    var text = document.createElementNS(svgNS, 'text');
+                    text.setAttribute('x', x + barW / 2);
+                    text.setAttribute('y', chartBottom + 14);
+                    text.setAttribute('font-size', '10');
+                    text.setAttribute('fill', '#94a3b8');
+                    text.setAttribute('text-anchor', 'middle');
+                    text.textContent = month;
+                    svg.appendChild(text);
+                }
+            });
+            for (var g = 0; g <= 4; g++) {
+                var gy = chartBottom - (g / 4) * chartH;
+                var line = document.createElementNS(svgNS, 'line');
+                line.setAttribute('x1', chartLeft);
+                line.setAttribute('y1', gy);
+                line.setAttribute('x2', chartRight);
+                line.setAttribute('y2', gy);
+                line.setAttribute('stroke', '#f1f5f9');
+                line.setAttribute('stroke-width', '1');
+                svg.appendChild(line);
+            }
+            var legend = document.createElement('div');
+            legend.style.cssText = 'display:flex;gap:12px;flex-wrap:wrap;padding:8px 12px;font-size:11px;color:#64748b';
+            for (var l = 0; l < seriesLabels.length; l++) {
+                var item = document.createElement('span');
+                item.style.cssText = 'display:inline-flex;align-items:center;gap:4px';
+                var dot = document.createElement('span');
+                dot.style.cssText = 'width:10px;height:10px;background:' + colors[l] + ';border-radius:2px';
+                item.appendChild(dot);
+                item.appendChild(document.createTextNode(i18n.getText(seriesLabels[l])));
+                legend.appendChild(item);
+            }
+            container.innerHTML = '';
+            container.appendChild(svg);
+            container.appendChild(legend);
+        },
+
+        // --- Empty State ---
+        createEmptyState(messageKey) {
+            const state = document.createElement('div');
+            state.className = 'empty-state';
+            state.setAttribute('role', 'status');
+
+            const icon = document.createElement('div');
+            icon.className = 'empty-state__icon';
+            icon.setAttribute('aria-hidden', 'true');
+            icon.textContent = '📋';
+
+            const msg = document.createElement('p');
+            msg.className = 'empty-state__message';
+            msg.textContent = i18n.getText(messageKey);
+
+            const link = document.createElement('a');
+            link.className = 'empty-state__link';
+            link.textContent = i18n.getText('APA002_40');
+            link.href = '#';
+
+            state.appendChild(icon);
+            state.appendChild(msg);
+            state.appendChild(link);
+            return state;
+        },
+
+        // --- Error State ---
+        createErrorState(message) {
+            const state = document.createElement('div');
+            state.className = 'error-state';
+            state.setAttribute('role', 'alert');
+
+            const icon = document.createElement('div');
+            icon.className = 'error-state__icon';
+            icon.textContent = '⚠';
+
+            const msg = document.createElement('p');
+            msg.className = 'error-state__message';
+            msg.textContent = message || i18n.getText('APA002_36');
+
+            const retry = document.createElement('button');
+            retry.className = 'btn btn--outline';
+            retry.textContent = i18n.getText('APA002_37');
+            retry.addEventListener('click', () => ScreenApp.refresh());
+
+            state.appendChild(icon);
+            state.appendChild(msg);
+            state.appendChild(retry);
+            return state;
+        },
+
+        // --- Loading Skeleton ---
+        createLoadingSkeleton() {
+            const frag = document.createDocumentFragment();
+
+            const kpiStrip = document.createElement('section');
+            kpiStrip.className = 'kpi-strip';
+            for (let i = 0; i < 4; i++) {
+                const card = document.createElement('div');
+                card.className = 'skeleton-kpi skeleton-line';
+                kpiStrip.appendChild(card);
+            }
+            frag.appendChild(kpiStrip);
+
+            const tableSkeleton = document.createElement('div');
+            tableSkeleton.className = 'card';
+            const tableBody = document.createElement('div');
+            tableBody.className = 'card__body';
+            for (let i = 0; i < 3; i++) {
+                const row = document.createElement('div');
+                row.className = 'skeleton-table-row skeleton-line';
+                row.style.marginBottom = '8px';
+                tableBody.appendChild(row);
+            }
+            tableSkeleton.appendChild(tableBody);
+            frag.appendChild(tableSkeleton);
+
+            const chartSkeleton = document.createElement('div');
+            chartSkeleton.className = 'skeleton-chart skeleton-line';
+            frag.appendChild(chartSkeleton);
+
+            return frag;
+        }
+    };
+
+    // ============================================================================
+    // LAYER 6: SCREEN CONTROLLER
+    // ============================================================================
+    const ScreenApp = {
+        state: 'INITIAL',
+
+        init() {
+            this.state = 'INITIAL';
+            this.renderLoading();
+            this.loadData();
+        },
+
+        loadData() {
+            MockAPAService.fetchAPAData('2026-06-30', '24m')
+                .then(vm => {
+                    this.state = 'LOADED';
+                    this.renderScreen(vm);
+                })
+                .catch(error => {
+                    this.state = 'ERROR';
+                    this.renderError(error.message);
+                });
+        },
+
+        renderLoading() {
+            const app = document.getElementById('app');
+            app.innerHTML = '';
+            app.setAttribute('aria-busy', 'true');
+            app.appendChild(ComponentFactory.createPageHeader());
+            app.appendChild(ComponentFactory.createFnArea());
+            app.appendChild(ComponentFactory.createCriteriaStrip());
+            app.appendChild(ComponentFactory.createLoadingSkeleton());
+        },
+
+        renderError(message) {
+            const app = document.getElementById('app');
+            app.innerHTML = '';
+            app.setAttribute('aria-busy', 'false');
+            app.appendChild(ComponentFactory.createPageHeader());
+            app.appendChild(ComponentFactory.createCriteriaStrip());
+            app.appendChild(ComponentFactory.createFnArea());
+            app.appendChild(ComponentFactory.createErrorState(message));
+        },
+
+        renderScreen(vm) {
+            const app = document.getElementById('app');
+            app.innerHTML = '';
+            app.setAttribute('aria-busy', 'false');
+
+            // L0: Page header
+            app.appendChild(ComponentFactory.createPageHeader());
+
+            // Function area — DIRECTLY UNDER page header (FA-001)
+            app.appendChild(ComponentFactory.createFnArea());
+
+            // Criteria strip
+            app.appendChild(ComponentFactory.createCriteriaStrip());
+
+            // Stale indicator (research §7)
+            app.appendChild(ComponentFactory.createStaleIndicator(vm.dataFreshness));
+
+            // L1: KPI strip
+            app.appendChild(ComponentFactory.createKPIStrip(vm.kpis));
+
+            // L2: Chip filter
+            app.appendChild(ComponentFactory.createChipFilter('all'));
+
+            // L3: Schedule table
+            app.appendChild(ComponentFactory.createScheduleTable(vm.paymentSchedule));
+
+            // L4: DPO table + Chart
+            const grid2 = document.createElement('div');
+            grid2.className = 'grid-2';
+            grid2.appendChild(ComponentFactory.createDPOTable(vm.dpoSeries));
+            grid2.appendChild(ComponentFactory.createChartCard(vm.chart24M));
+            app.appendChild(grid2);
+        },
+
+        refresh() {
+            this.loadData();
+        }
+    };
+
+    // Init
+    i18n.init();
+    document.addEventListener('DOMContentLoaded', () => ScreenApp.init());
+</script>
+</body>
+</html>

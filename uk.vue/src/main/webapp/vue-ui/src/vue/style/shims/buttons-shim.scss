@@ -1,0 +1,534 @@
+/**
+ * Buttons — base.css hỗ trợ + style bắt buộc trong bundle (_button.scss v.v. 1:1)
+ * màu theo theme HR chuẩn (hr-tokens)
+ */
+@use '../theme/hr-tokens' as hr;
+@use '../theme/hr-mixins' as hr-mixins;
+@use '../theme/hr-button-states' as btn;
+
+/* _button.scss — editor 横並び（searchbox · datepicker 共通ベース） */
+button.fit-to-left,
+span.button.fit-to-left {
+    border-radius: 0 hr.$hr-radius-sm hr.$hr-radius-sm 0;
+}
+
+button.fit-to-left.fit-to-editor,
+span.button.fit-to-left.fit-to-editor {
+    height: 32px;
+    min-height: 32px;
+}
+
+/* btn-link — _button.scss button.link（枠・余白・レイアウト — L2 は hr-theme） */
+$btn-link-radius: var(--uk-app-radius-lg, hr.$hr-radius-lg);
+
+button.link,
+span.button.link {
+    box-sizing: border-box;
+    border-radius: $btn-link-radius;
+    text-align: left;
+    position: relative;
+
+    /* UK _button.scss — link は %btn-default グレー（白面・アクセント押下は icon のみ） */
+    &:not(.large):not(.icon) {
+        @include btn.hr-btn-variant-link-text;
+        border-width: 0;
+    }
+
+    &:not(.large).icon {
+        @include btn.hr-btn-variant-neutral;
+        border-width: 0;
+    }
+
+    > span {
+        display: block;
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 1.4;
+    }
+
+    /* 横長テキスト — UK standardSize 393×36 */
+    &:not(.icon):not(.large) {
+        display: inline-flex;
+        align-items: center;
+        min-width: 393px;
+        min-height: 36px;
+        height: 36px;
+        padding: 0 18px;
+
+        > span + svg {
+            position: absolute;
+            top: 50%;
+            right: 18px;
+            transform: translateY(-50%);
+        }
+    }
+
+    &:not(.large) {
+        .svg {
+            display: none;
+        }
+    }
+
+    /* アイコンタイル — 194×105 */
+    &.icon {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        min-width: 194px;
+        min-height: 105px;
+        height: 105px;
+        padding: 14px 16px;
+
+        &:not(.large) {
+            &:not(:disabled) {
+                &:active,
+                &.selected {
+                    color: hr.$hr-text-on-accent;
+                    background-color: hr.$hr-accent;
+                    border-color: hr.$hr-accent;
+                }
+            }
+        }
+
+        > .svg:first-of-type {
+            display: block;
+            flex-shrink: 0;
+            width: 40px;
+            height: 32px;
+        }
+
+        > span {
+            margin-top: 10px;
+            flex: 1 1 auto;
+        }
+
+        > span + svg {
+            display: block;
+            position: absolute;
+            right: 14px;
+            bottom: 14px;
+            top: auto;
+            width: 10px;
+            height: 10px;
+        }
+    }
+
+    /* ラージ — 555×110 */
+    &.large {
+        display: block;
+        padding: 0;
+        min-width: 555px;
+        min-height: 110px;
+        overflow: hidden;
+
+        &:active {
+            > .svg {
+                background-color: transparent;
+            }
+        }
+
+        > span {
+            display: flex;
+            align-items: center;
+            min-height: 110px;
+            margin-left: 108px;
+            padding: 0 24px 0 20px;
+            font-size: 18px;
+            font-weight: 500;
+            color: hr.$hr-accent;
+        }
+
+        /* 矢印 1 つ — 左パネル内中央 */
+        > .svg {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 108px;
+            height: 100%;
+            border-right: 1px solid hr.$hr-border-subtle;
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: hr.$hr-bg-link-large-icon;
+            border-top-left-radius: $btn-link-radius;
+            border-bottom-left-radius: $btn-link-radius;
+        }
+    }
+}
+
+/* btn-functional — _functionpanel.scss body > .functional-dropdown */
+body > .functional-dropdown {
+    display: none;
+    z-index: 90020;
+    position: fixed;
+    background-color: hr.$hr-bg-surface;
+    border: 1px solid hr.$hr-border-subtle;
+    border-radius: 2px;
+
+    &.show {
+        display: block;
+
+        > div {
+            position: relative;
+
+            &::after {
+                content: '';
+                z-index: 0;
+                display: block;
+                width: 8px;
+                height: 8px;
+                background-color: hr.$hr-bg-hover-subtle;
+                border: 1px solid hr.$hr-border-dropdown-caret;
+                transform: rotate(45deg);
+                position: absolute;
+                border-right: 0;
+                border-bottom: 0;
+                top: -5px;
+                right: 15px;
+            }
+        }
+
+        ul {
+            z-index: 5;
+            background-color: hr.$hr-bg-surface;
+            position: relative;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+
+            li {
+                cursor: pointer;
+                box-sizing: border-box;
+                padding: 8px 20px;
+                background-color: hr.$hr-bg-surface;
+
+                &:hover,
+                &.selected {
+                    color: hr.$hr-accent;
+                    background-color: hr.$hr-bg-hover-subtle;
+                }
+
+                &:not(:last-child) {
+                    border-bottom: 1px solid hr.$hr-border-subtle;
+                }
+
+                &:first-child {
+                    border-top-left-radius: 2px;
+                    border-top-right-radius: 2px;
+                }
+
+                &:last-child {
+                    border-bottom-left-radius: 2px;
+                    border-bottom-right-radius: 2px;
+                }
+            }
+        }
+    }
+}
+
+/* btn-functional trigger — triệt hover transparent (_button.scss %btn-default) */
+button.functional.transparent {
+    min-width: auto;
+    width: auto;
+    height: 30px;
+    padding: 0 7px;
+    border-width: 0;
+    border-color: transparent;
+    background-color: transparent;
+    vertical-align: middle;
+
+    @include hr-mixins.hr-button-ghost;
+}
+
+/* btn-schedule — _button.scss .proceed.schedule 1:1（base_jb.css giá trị biến） */
+button.proceed.schedule {
+    min-width: 120px;
+    height: 60px;
+    padding: 0 15px;
+    text-align: left;
+    background-color: hr.$hr-bg-surface;
+
+    > span {
+        margin-top: 5px;
+        display: block;
+        font-size: 10px;
+        font-weight: 500;
+    }
+
+    &.icon {
+        min-width: 50px;
+        height: 50px;
+        padding: 0;
+        text-align: center;
+
+        > span {
+            display: none;
+        }
+    }
+}
+
+/* ntsSwitchButton — _switchbutton.scss（base.css dự phòng trước khi tải） */
+.switchbox-wrappers.radio-wrappers {
+    label {
+        padding: 0;
+        overflow: initial;
+        vertical-align: top;
+
+        input {
+            + span {
+                &::before,
+                &::after {
+                    content: none;
+                }
+
+                z-index: 1;
+                font-size: 13px;
+                padding: 2px 7px;
+                line-height: 26px;
+                box-sizing: border-box;
+                border: none;
+                border-radius: 3px;
+                text-align: center;
+                @include btn.hr-btn-variant-switch-off;
+            }
+
+            &:checked + span {
+                z-index: 2;
+                @include btn.hr-btn-variant-switch-on;
+            }
+        }
+    }
+}
+
+/* ntsButtonTable — %btn-default triệt + _buttontable.scss (đảm bảo độ đặc hiệu bằng phần tử button) */
+table.ntsButtonTable.ntsTable {
+    border-collapse: collapse;
+
+    td {
+        border: 0;
+        padding: 2px;
+        vertical-align: middle;
+    }
+
+    button.ntsButtonTableButton {
+        cursor: pointer;
+        border-radius: 4px;
+        margin: 0;
+        height: auto;
+        min-height: 28px;
+        min-width: 0;
+        padding: 4px 6px;
+        font-size: 13px;
+        font-weight: normal;
+        line-height: 1.2;
+        vertical-align: middle;
+        box-sizing: border-box;
+        border-width: 1px;
+        border-style: solid;
+
+        &:active {
+            position: static;
+        }
+    }
+}
+
+/* ntsLegendButton trigger — %btn-default giống KO (chú giải) */
+button.nts-legend-button-trigger {
+    cursor: pointer;
+    font-weight: normal;
+    border-width: 0;
+    border-radius: 5px;
+    box-sizing: border-box;
+    height: 30px;
+    min-width: 0;
+    padding: 0 7px;
+    margin: 0;
+    font-size: 13px;
+    line-height: 30px;
+    vertical-align: middle;
+
+    &:disabled {
+        color: hr.$hr-text-disabled-light;
+        background-color: hr.$hr-bg-surface;
+        cursor: not-allowed;
+    }
+}
+
+/* ntsUpDown — _updown.scss 1:1 + %btn-default triệt + mũi tên _icons.scss */
+.ntsComponent.ntsUpDown {
+    width: 30px;
+    height: 100%;
+    display: inline-table;
+    table-layout: fixed;
+    margin-left: 20px;
+    vertical-align: middle;
+    border-collapse: collapse;
+    box-sizing: border-box;
+
+    .upDown-container {
+        display: table-cell;
+        vertical-align: middle;
+        width: 30px;
+        height: 100%;
+        box-sizing: border-box;
+    }
+
+    button.ntsUpDownButton {
+        display: block;
+        cursor: pointer;
+        width: 30px;
+        min-width: 30px;
+        max-width: 30px;
+        height: auto;
+        padding: 3px 0;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+        color: inherit;
+        font-weight: normal;
+        line-height: normal;
+        box-sizing: border-box;
+
+        &:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+    }
+
+    .ntsUpButton {
+        margin-bottom: 10px;
+    }
+}
+
+/* _icons.scss — mũi tên (cùng kiểu base.css, trong ntsUpDown) */
+.ntsComponent.ntsUpDown .icon {
+    position: relative;
+    display: inline-block;
+
+    &::before,
+    &::after {
+        content: '';
+        position: absolute;
+        display: block;
+    }
+}
+
+.ntsComponent.ntsUpDown button.ntsUpDownButton .icon.icon-button-arrow-top {
+    margin: 8px 5px 0 5px;
+    width: 4px;
+    height: 30px;
+    background-color: hr.$hr-accent;
+
+    &::before,
+    &::after {
+        width: 16px;
+        border-top: solid 4px hr.$hr-accent;
+        border-radius: 0 2px 2px 0;
+    }
+
+    &::before {
+        transform: rotate(50deg);
+        left: -2px;
+        top: 2px;
+    }
+
+    &::after {
+        transform: rotate(130deg);
+        left: -10px;
+        top: 2px;
+    }
+}
+
+.ntsComponent.ntsUpDown button.ntsUpDownButton .icon.icon-button-arrow-bottom {
+    margin: 5px 5px 3px 5px;
+    width: 4px;
+    height: 30px;
+    background-color: hr.$hr-accent;
+
+    &::before,
+    &::after {
+        width: 16px;
+        border-top: solid 4px hr.$hr-accent;
+        border-radius: 0 2px 2px 0;
+    }
+
+    &::before {
+        transform: rotate(-50deg);
+        left: -2px;
+        bottom: 2px;
+    }
+
+    &::after {
+        transform: rotate(-130deg);
+        left: -10px;
+        bottom: 2px;
+    }
+}
+
+/* ntsLegendButton — _legendbutton.scss */
+.nts-legendbutton-panel {
+    position: absolute;
+    z-index: 100000;
+    padding: 10px;
+    background-color: hr.$hr-bg-surface;
+    border: solid 2px hr.$hr-checkbox-border;
+    box-sizing: border-box;
+
+    .legend-item {
+        margin-bottom: 8px;
+        white-space: nowrap;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+
+        .legend-item-symbol {
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        .legend-item-label {
+            display: inline-block;
+            margin-left: 6px;
+            vertical-align: middle;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+    }
+}
+
+/* ntsLinkButton — _linkbutton.scss */
+.nts-link-button-host {
+    display: inline-block;
+    vertical-align: middle;
+
+    .link-button {
+        position: relative;
+        display: inline-block;
+        padding: 4px 6px;
+        line-height: 1.5;
+        font-size: 13px;
+        color: hr.$hr-accent;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+        cursor: pointer;
+        user-select: none;
+        white-space: nowrap;
+        box-sizing: border-box;
+        border-radius: hr.$hr-radius-sm;
+        transition: color 0.15s ease, background-color 0.15s ease;
+
+        &:hover {
+            color: hr.$hr-primary-hover;
+            background-color: hr.$hr-primary-tint-hover;
+        }
+
+        &:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 2px hr.$hr-focus-input-ring;
+        }
+    }
+}

@@ -1,0 +1,465 @@
+/**
+ * HR Design System — quy tắc component (tầng theme L2)
+ * nguyên tắc: chỉ mixin + token. Cấm hardcode hex.
+ */
+@use '../../static-path.scss' as static;
+@use '../shared/embedded-icons' as emb;
+@use 'hr-tokens' as t;
+@use 'hr-mixins' as hr;
+
+@use 'hr-css-vars';
+@use 'hr-button-states' as btn;
+
+/* ══ Dialog / Modal ════════════════════════════════════════════ */
+.nts-dialog-layer > .ui-dialog:not(.ui-dialog-error),
+.nts-modal-layer > .ui-dialog:not(.ui-dialog-error),
+.ui-dialog:not(.ui-dialog-error) {
+    @include hr.hr-dialog-chrome;
+}
+
+.nts-dialog-layer > .ui-dialog.ui-dialog-error,
+.ui-dialog.ui-dialog-error {
+    @include hr.hr-dialog-chrome;
+    @include hr.hr-dialog-error-chrome;
+}
+
+.uk-popup-panel {
+    border-radius: t.$hr-radius-lg;
+}
+
+/* Popup header — chrome tại popup-shim.scss (không dùng dialog-header-bg nặng) */
+
+/* L0 base.css thống nhất widget shadow sang token dùng chung */
+.widget-container {
+    box-shadow: t.$hr-shadow-panel !important;
+}
+
+div.popup-panel {
+    border-radius: t.$hr-radius-md;
+    border-color: t.$hr-border-pale;
+    box-shadow: t.$hr-shadow-popup;
+}
+
+/* ══ Buttons — chung mọi variant: normal / hover / focus / active / selected ══ */
+/* Exclusions: style-stack.ts THEME_NEUTRAL_BUTTON_EXCLUDE_CLASSES */
+button:not(.proceed):not(.green):not(.red):not(.danger):not(.link):not(.functional):not(.transparent):not(.yes):not(.no):not(.ntsButtonTableButton):not(.ntsUpDownButton):not(.nts-legend-button-trigger):not(.nts-switch-button):not(.tree-expander):not(.ui-igtree-expander):not(.move-button):not(.app-master-detail__list-btn):not(.btn-clear-current):not(.filter-apply-btn),
+span.button:not(.proceed):not(.link):not(.yes):not(.no) {
+    border-radius: t.$hr-radius-button;
+    @include hr.hr-button-neutral;
+}
+
+/* Dialog footer — legacy .yes / .no（nts-dialog / nts-error-dialog） */
+.ui-dialog > .ui-dialog-buttonpane button.yes,
+.ui-dialog > .ui-dialog-buttonpane span.button.yes {
+    min-width: 80px;
+    border-radius: t.$hr-radius-button;
+    @include hr.hr-button-proceed;
+}
+
+.ui-dialog > .ui-dialog-buttonpane button.no,
+.ui-dialog > .ui-dialog-buttonpane span.button.no {
+    min-width: 80px;
+    border-radius: t.$hr-radius-button;
+    @include hr.hr-button-neutral;
+}
+
+/* モーダル footer — class なし / normal も含め角丸を統一 */
+.ui-dialog > .ui-dialog-buttonpane button,
+.ui-dialog > .ui-dialog-buttonpane span.button {
+    border-radius: t.$hr-radius-button;
+}
+
+/* Footer action — dialog + grid filter popup（layout; màu: proceed / normal / yes / no） */
+.ui-dialog > .ui-dialog-buttonpane .ui-dialog-buttonset,
+.mgrid-col-filter-content .mgrid-filter-container .filter-buttons {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: t.$hr-space-4;
+    float: none;
+}
+
+.mgrid-col-filter-content .mgrid-filter-container .filter-buttons {
+    display: flex;
+    padding: t.$hr-space-2 t.$hr-space-5 t.$hr-space-3;
+    box-sizing: border-box;
+}
+
+.ui-dialog > .ui-dialog-buttonpane button,
+.ui-dialog > .ui-dialog-buttonpane span.button,
+.mgrid-col-filter-content .mgrid-filter-container .filter-buttons button {
+    min-width: 80px;
+    margin: 0;
+}
+
+button.proceed,
+span.button.proceed,
+button.green,
+span.button.green {
+    @include hr.hr-button-proceed;
+}
+
+button.proceed.schedule {
+    @include btn.hr-btn-variant-schedule;
+}
+
+.mgrid button:not(.not-wrapped):not(.proceed):not(.link):not(.functional):not(.transparent):not(.nts-switch-button):not(.mbutton),
+.ntsgrid button:not(.not-wrapped):not(.proceed):not(.link):not(.functional):not(.transparent),
+.ui-iggrid button:not(.not-wrapped):not(.proceed):not(.link):not(.functional):not(.transparent),
+table.ntsButtonTable button.ntsButtonTableButton:not(.ntsButtonCellData):not(.ntsButtonCellSelected):not(:disabled) {
+    @include hr.hr-button-table-empty;
+}
+
+table.ntsButtonTable button.ntsButtonTableButton.ntsButtonCellData:not(:disabled):not(.ntsButtonCellSelected) {
+    @include hr.hr-button-outline;
+}
+
+table.ntsButtonTable button.ntsButtonTableButton.ntsButtonCellSelected:not(:disabled) {
+    @include hr.hr-button-table-selected;
+}
+
+button.nts-legend-button-trigger:not(:disabled) {
+    @include hr.hr-button-neutral;
+}
+
+button.ntsUpDownButton:not(:disabled) {
+    @include hr.hr-button-ghost;
+}
+
+.add-option,
+.add-section {
+    @include hr.hr-button-dashed-add;
+    font-size: t.$hr-font-size-md;
+    padding: t.$hr-space-2 t.$hr-space-4;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.add-section {
+    border-width: 2px;
+    border-color: t.$hr-border-dashed-add;
+    border-radius: t.$hr-radius-2xl;
+    padding: t.$hr-space-8;
+    color: t.$hr-text-muted;
+    text-align: center;
+    width: 100%;
+    box-sizing: border-box;
+
+    &:hover {
+        color: t.$hr-primary-active;
+        background: rgba(255, 255, 255, 0.9);
+    }
+}
+
+.icon-btn {
+    @include hr.hr-icon-btn-base;
+
+    &.setting-icon {
+        @include hr.hr-icon-mask(emb.$icon-setting);
+        background-color: t.$hr-text-secondary;
+
+        &:hover {
+            background-color: t.$hr-text-primary;
+        }
+    }
+
+    &.delete-icon {
+        @include hr.hr-icon-mask(emb.$icon-delete);
+        background-color: t.$hr-text-secondary;
+
+        &:hover {
+            background-color: t.$hr-danger-hover;
+        }
+    }
+}
+
+/* disabled — onclick vô hiệu */
+button:disabled,
+span.button:disabled,
+button:disabled:hover,
+span.button:disabled:hover {
+    @include hr.hr-button-disabled;
+}
+
+/* link テキスト — 押下・selected もグレー（UK %btn-default）。アクセントは .icon タイルのみ */
+button.link.icon:not(.large):not(:disabled):active,
+button.link.icon:not(.large).selected {
+    color: t.$hr-bg-surface;
+    background-color: t.$hr-accent;
+    border-color: t.$hr-accent;
+}
+
+button.link.large > span {
+    color: t.$hr-accent;
+}
+
+body > .functional-dropdown ul li {
+    &:hover,
+    &.selected {
+        color: t.$hr-primary;
+        background-color: t.$hr-primary-tint;
+    }
+}
+
+/* ══ Switch / Pill ═════════════════════════════════════════════ */
+.switchbox-wrappers.radio-wrappers {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: t.$hr-space-4;
+    align-items: center;
+
+    label {
+        padding: 0;
+
+        input + span {
+            @include hr.hr-pill-switch-item;
+            line-height: t.$hr-line-height-control - 2px;
+        }
+
+        input:checked + span {
+            @include hr.hr-pill-switch-active;
+        }
+    }
+}
+
+.custom-switch-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: t.$hr-space-4;
+    align-items: center;
+}
+
+.custom-switch-item {
+    @include hr.hr-pill-switch-item;
+
+    &.active {
+        @include hr.hr-pill-switch-active;
+    }
+}
+
+/* ══ Checkbox / Radio ════════════════════════════════════════ */
+label.checkbox-wrapper,
+label.radio-wrapper,
+.checkbox-wrapper,
+.radio-wrapper {
+    @include hr.hr-choice-control-wrapper;
+}
+
+.checkbox-wrappers,
+.radio-wrappers {
+    @include hr.hr-choice-wrappers-group;
+}
+
+label.ntsCheckBox span.box.checked,
+.ntsCheckBox span.box.checked {
+    background-color: t.$hr-checkbox-checked;
+    border-color: t.$hr-checkbox-checked;
+}
+
+.ui-iggrid-filtercell .checkbox-wrapper,
+.mgrid-filter .checkbox-wrapper {
+    border-color: transparent;
+    display: inline-flex;
+    padding: t.$hr-space-2 t.$hr-space-4 t.$hr-space-2 30px;
+    color: t.$hr-primary-outline;
+}
+
+/* ══ Forms / Inputs（trừ checkbox/radio） ═══════════════════ */
+.nts-input:not(.checkbox-wrapper):not(.radio-wrapper):not(.checkbox-wrappers):not(.radio-wrappers),
+.nts-editor,
+input.nts-input:not([type='checkbox']):not([type='radio']),
+textarea.nts-input,
+.option-input,
+.ntsControl input.nts-input:not([type='checkbox']):not([type='radio']),
+.ntsControl input.nts-editor,
+.ntsControl textarea.nts-input {
+    @include hr.hr-editor-field;
+}
+
+/* viền đỏ validate form — common một nguồn (cùng mixin cuối forms-shim · sau editor-field) */
+@include hr.hr-editor-error-chrome(false);
+
+.option-input {
+    padding: t.$hr-space-3 t.$hr-space-4;
+    border-color: t.$hr-border-light;
+    border-radius: t.$hr-radius-md;
+}
+
+.component-required::after {
+    /* 必須表示は nts-form-label の (Bắt buộc) に統一 */
+    content: none;
+    display: none;
+}
+
+/* ══ Layout / Shell ════════════════════════════════════════════ */
+@include hr.hr-header-shell(false);
+@include hr.hr-header-pg-chrome(false);
+@include hr.hr-header-menu-chrome(false);
+@include hr.hr-functions-bottom-bar(false);
+@include hr.hr-tab-panel-chrome(false);
+@include hr.hr-listbox-chrome(false);
+@include hr.hr-listbox-hiring-chrome(false);
+@include hr.hr-tree-row-disabled(false);
+
+.functions-area .pg-name,
+div[id^='functions-area'] .pg-name {
+    color: t.$hr-text-primary;
+    border-bottom-color: t.$hr-border-frame;
+
+    &.navigator {
+        color: var(--hr-selected-color, #{t.$hr-selected-color});
+    }
+}
+
+.session_card {
+    @include hr.hr-card-surface;
+}
+
+.nts_pallet {
+    border-radius: t.$hr-radius-lg;
+    border: 1px solid t.$hr-border-pale;
+    background: t.$hr-bg-palette;
+
+    .nts_pallet_header {
+        background: t.$hr-bg-palette-header;
+        border-bottom: 1px solid t.$hr-border-pale;
+    }
+}
+
+.component_layout_wrapper {
+    background-color: t.$hr-bg-canvas;
+}
+
+/* ══ Grid ══════════════════════════════════════════════════════ */
+.mgrid,
+.ntsgrid,
+.hr-ntsgrid {
+    .ui-iggrid div.ui-widget-header,
+    .mgrid-header {
+        border-top-left-radius: t.$hr-radius-lg;
+        border-top-right-radius: t.$hr-radius-lg;
+        background-color: t.$hr-bg-muted;
+        border-color: t.$hr-border-grid;
+    }
+
+    .mgrid-free.mgrid-header .mgrid-free-table {
+        background-color: t.$hr-bg-muted;
+        color: t.$hr-text-primary;
+    }
+
+    .ui-iggrid-record td,
+    .mgrid table tr td {
+        color: t.$hr-text-secondary;
+    }
+
+    .ui-iggrid-pagecurrent,
+    .mgrid-paging .ui-state-active {
+        background-color: t.$hr-primary-outline;
+        color: t.$hr-bg-surface;
+    }
+}
+
+.mgrid table tr td.cell-selected:not(.nts-control),
+.ui-iggrid-selectedcell,
+td.ui-iggrid-selectedcell.ui-state-active {
+    @include hr.hr-grid-selected-cell;
+}
+
+.mgrid .mgrid-paging .ui-state-active {
+    @include hr.hr-grid-selected-cell;
+}
+
+.mgrid-filter-detail-header {
+    background-color: t.$hr-proceed-bg;
+    color: t.$hr-bg-surface;
+}
+
+/* ══ Accordion / Status ════════════════════════════════════════ */
+.ui-accordion .ui-accordion-header:focus,
+.ntsAccordion .ui-accordion-header:focus {
+    box-shadow: 0 0 1px 1px t.$hr-focus-input;
+}
+
+.ui-accordion .status,
+.ntsAccordion .status {
+    background: t.$hr-bg-muted;
+    color: t.$hr-text-secondary;
+    border: 1px solid t.$hr-border-pale;
+    border-radius: t.$hr-radius-xl;
+
+    &:hover {
+        background: t.$hr-bg-hover-subtle;
+        color: t.$hr-text-primary;
+        box-shadow: t.$hr-shadow-panel;
+    }
+}
+
+/* ══ Constraint tooltip ════════════════════════════════════════ */
+.constraint {
+    background: t.$hr-bg-surface;
+    border: 1px solid t.$hr-border-pale;
+    font-size: t.$hr-font-size-sm;
+}
+
+/* ══ Accordion — màu (L1 accordion-shim chỉ cấu trúc) ═════════════ */
+.ui-accordion .ui-accordion-header,
+.ntsAccordion .ui-accordion-header {
+    border-color: t.$hr-border-strong;
+    background: t.$hr-bg-surface;
+    color: t.$hr-text-accordion;
+}
+
+.ui-accordion .ui-accordion-content,
+.ntsAccordion .ui-accordion-content {
+    border-color: t.$hr-border-strong;
+}
+
+/* ══ Tab rounded — onclick .active ═════════════════════════════ */
+.nts-tab-rounded .tab-list li {
+    background: t.$hr-tab-inactive-bg;
+    color: t.$hr-text-primary;
+}
+
+.nts-tab-rounded .tab-list li.active {
+    background: t.$hr-tab-active-bg;
+    color: t.$hr-bg-surface;
+}
+
+@include hr.hr-tab-panel-active-underline(false);
+@include hr.hr-wizard-chrome(false);
+@include hr.hr-sidebar-chrome(false);
+@include hr.hr-swaplist-search-icon(false);
+@include hr.hr-swaplist-move-icons(false);
+@include hr.hr-tree-node-selection(false);
+@include hr.hr-combo-wrapper-focus(false);
+
+/* ══ Operation notification strip ══════════════════════════════ */
+div#operation-info.ui-notification,
+.ui-notification.operation-info {
+    @include hr.hr-notification-strip;
+}
+
+/* Tree chọn — hr-tree-node-selection đã áp dụng bằng mixin */
+
+/* ══ Combobox chọn — ui-state-active (UK #FFB74D thay thế) ═════════ */
+.ui-igcombo-dropdown .ui-igcombo-listitem.ui-state-active,
+.ui-igcombo-listitemholder .ui-igcombo-listitem.ui-state-active,
+.ui-igcombo-listitemholder li.ui-state-active {
+    @include hr.hr-combo-listitem-active;
+}
+
+.ui-igcombo-dropdown .ui-igcombo-listitem.ui-state-hover,
+.ui-igcombo-listitemholder .ui-igcombo-listitem.ui-state-hover,
+.ui-igcombo-listitemholder li.ui-state-hover {
+    @include hr.hr-combo-listitem-hover;
+}
+
+.mcombo-listitemholder .mcombo-listitem.selecteditem {
+    @include hr.hr-combo-listitem-active;
+    box-shadow: t.$hr-selected-shadow;
+}
+
+.mcombo-listitemholder .mcombo-listitem:not(.selecteditem):hover {
+    @include hr.hr-combo-listitem-hover;
+}

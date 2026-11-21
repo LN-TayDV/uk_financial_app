@@ -1,0 +1,142 @@
+/* DAT003-A — bộ lọc ngân hàng + bảng giao dịch; bảng dùng .app-fin-table. */
+.dat003-a-page {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.dat003-a-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.dat003-cmd {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.dat003-kpis {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.dat003-kpi {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px 12px;
+    border: 1px solid var(--uk-app-border, #c8ced6);
+    border-radius: 4px;
+}
+
+.dat003-kpi__label {
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+.dat003-kpi__value {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.dat003-state {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+}
+
+.dat003-state__text {
+    margin: 0;
+    font-size: 13px;
+    opacity: 0.75;
+}
+
+.dat003-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.dat003-panel__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.dat003-panel__title {
+    margin: 0;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--uk-app-border, #c8ced6);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.dat003-txns {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.dat003-txns th,
+.dat003-txns td {
+    padding: 6px 8px;
+    text-align: left;
+    border-bottom: 1px solid var(--uk-app-border, #c8ced6);
+}
+
+.dat003-badge {
+    padding: 1px 8px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 11px;
+}
+
+.dat003-badge--ok {
+    color: #0a6b2d;
+    border-color: #0a6b2d;
+}
+
+.dat003-badge--missing {
+    color: #b00020;
+    border-color: #b00020;
+}
+
+.dat003-amount--negative {
+    color: #b00020;
+}
+
+.cert-badge {
+    padding: 1px 8px;
+    border-radius: 10px;
+    font-size: 12px;
+}
+
+.cert--draft {
+    color: #8a5a00;
+    border: 1px solid #8a5a00;
+}
+
+.cert--certified {
+    color: #0a6b2d;
+    border: 1px solid #0a6b2d;
+}
+
+@media (max-width: 960px) {
+    .dat003-kpis {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

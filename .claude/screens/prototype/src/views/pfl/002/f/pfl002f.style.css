@@ -1,0 +1,74 @@
+/*
+ * PFL-002f — Chi tiết giao dịch (Transaction Detail)
+ * Pattern B — Table–Detail (KB_UI_UX_REDESIGN §2)
+ *
+ * Base dùng chung: `src/assets/css/pfl-common.css` (marker `.pfl-root`).
+ * File này CHỈ chứa phần đặc thù của màn.
+ */
+
+.pfl-root .pfl002f__header {
+    display: flex;
+    align-items: center;
+    gap: var(--pfl-gap);
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+.pfl-root .pfl002f__title {
+    margin: 0;
+    font-size: clamp(18px, 1.6vw, 22px);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--pfl-text);
+}
+
+/* Grid: card chính + card hành động */
+.pfl-root .pfl002f__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 0.6fr);
+    gap: var(--pfl-gap-md);
+    align-items: start;
+}
+
+.pfl-root .pfl002f__card--main { min-width: 0; }
+.pfl-root .pfl002f__card--actions { align-self: start; }
+
+/* Dòng label / value */
+.pfl-root .pfl002f__detail-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--pfl-border);
+}
+
+.pfl-root .pfl002f__detail-row:last-child { border-bottom: 0; }
+
+.pfl-root .pfl002f__label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--pfl-text-secondary);
+}
+
+.pfl-root .pfl002f__value {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--pfl-text);
+    text-align: right;
+}
+
+.pfl-root .pfl002f__detail-row--gain .pfl002f__value {
+    font-family: var(--pfl-font-mono);
+    font-variant-numeric: tabular-nums;
+}
+
+.pfl-root .pfl002f__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+@media (max-width: 860px) {
+    .pfl-root .pfl002f__grid { grid-template-columns: 1fr; }
+}

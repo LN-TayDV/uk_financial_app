@@ -1,0 +1,60 @@
+/**
+ * L1 — .img-icon PNG icons từ legacy _icons.scss (bundle mode, không base.css)
+ */
+@use '../shared/embedded-icons' as emb;
+
+.img-icon {
+    display: inline-block;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    vertical-align: middle;
+
+    &.icon-arrow-up {
+        background-image: emb.$icon-arrow-up;
+        width: 24px;
+        height: 24px;
+    }
+
+    &.icon-arrow-down {
+        background-image: emb.$icon-arrow-down;
+        width: 24px;
+        height: 24px;
+    }
+
+    &.icon-download {
+        background-image: emb.$icon-download;
+        width: 17px;
+        height: 16px;
+    }
+
+    &.icon-filter {
+        background-image: emb.$icon-filter-normal;
+        width: 30px;
+        height: 28px;
+    }
+
+    &.icon-next {
+        background-image: emb.$icon-arrow-next;
+        width: 26px;
+        height: 22px;
+    }
+
+    &.icon-next-all {
+        background-image: emb.$icon-arrow-next-all;
+        width: 44px;
+        height: 22px;
+    }
+
+    &.icon-prev {
+        background-image: emb.$icon-arrow-prev;
+        width: 26px;
+        height: 22px;
+    }
+
+    &.icon-prev-all {
+        background-image: emb.$icon-arrow-prev-all;
+        width: 44px;
+        height: 22px;
+    }
+}

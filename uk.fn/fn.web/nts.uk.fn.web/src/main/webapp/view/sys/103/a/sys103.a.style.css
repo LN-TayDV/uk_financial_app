@@ -1,0 +1,42 @@
+/* SYS103-A — chỉ giữ layout riêng; bảng dùng .app-fin-table + .uk-app-grid-host chuẩn. */
+.sys103-a-page {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.sys103-a-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.sys103-section,
+.sys103-empty {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.sys103-section__title,
+.sys103-empty__title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.sys103-section__hint,
+.sys103-empty__hint {
+    margin: 0;
+    font-size: 12px;
+    opacity: 0.75;
+}
+
+.sys103-field-error {
+    margin: 0;
+    font-size: 12px;
+    color: #b00020;
+}

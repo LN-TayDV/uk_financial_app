@@ -1,0 +1,410 @@
+{
+  "file": "synergyvaluation",
+  "type": "xlsx",
+  "sheets": [
+    {
+      "sheet": "Sheet1",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {
+          "1": "Inputs",
+          "2": "Current riskfree rate =",
+          "3": "Risk Premium =",
+          "4": "I will assume that there are zero excess returns beyond your high growth phase and that stable growth rate = riskfree rate.",
+          "7": "Beta",
+          "8": "Pre-tax cost of debt",
+          "9": "Tax rate",
+          "10": "Debt to Capital Ratio",
+          "12": "Revenues",
+          "13": "Operating Income (EBIT)",
+          "15": "Pre-tax return on capital",
+          "16": "Reinvestment Rate =",
+          "18": "Length of growth period =",
+          "21": "Computed Values",
+          "22": "Cost of Equity =",
+          "23": "After-tax cost of debt =",
+          "24": "Cost of capital =",
+          "26": "After-tax return on capital =",
+          "27": "Reinvestment Rate =",
+          "28": "Expected growth rate=",
+          "30": "Value of firm",
+          "31": "PV of FCFF in high growth =",
+          "32": "Terminal value =",
+          "33": "Value of firm today =",
+          "35": "Value of Synergy",
+          "36": "Value of independent firms",
+          "37": "Value of combined firm",
+          "38": "Value of synergy"
+        },
+        "col_labels": {
+          "1": "Inputs"
+        },
+        "row_label_count": 28,
+        "col_label_count": 1
+      },
+      "formulas": [
+        {
+          "cell": "D7",
+          "formula": "=((B7/(1+(1-B9)*(B10/(1-B10))))*(B33/(B33+C33))+(C7/(1+(1-C9)*(C10/(1-C10))))*(C33/(B33+C33)))*(1+(1-D9)*(D10/(1-D10)))",
+          "semantic": "=(([Beta]/(1+(1-[Tax rate])*([Debt to Capital Ratio]/(1-[Debt to Capital Ratio]))))*([Value of firm today =]/([Value of firm today =]+[Value of firm today =]))+([Beta]/(1+(1-[Tax rate])*([Debt to Capital Ratio]/(1-[Debt to Capital Ratio]))))*([Value of firm today =]/([Value of firm today =]+[Value of firm today =])))*(1+(1-[Tax rate])*([Debt to Capital Ratio]/(1-[Debt to Capital Ratio])))"
+        },
+        {
+          "cell": "E7",
+          "formula": "=((B7/(1+(1-B9)*(B10/(1-B10))))*(B32/(B32+C32))+(C7/(1+(1-C9)*(C10/(1-C10))))*(C32/(B32+C32)))*(1+(1-D9)*(D10/(1-D10)))",
+          "semantic": "=(([Beta]/(1+(1-[Tax rate])*([Debt to Capital Ratio]/(1-[Debt to Capital Ratio]))))*([Terminal value =]/([Terminal value =]+[Terminal value =]))+([Beta]/(1+(1-[Tax rate])*([Debt to Capital Ratio]/(1-[Debt to Capital Ratio]))))*([Terminal value =]/([Terminal value =]+[Terminal value =])))*(1+(1-[Tax rate])*([Debt to Capital Ratio]/(1-[Debt to Capital Ratio])))"
+        },
+        {
+          "cell": "D12",
+          "formula": "=B12+C12",
+          "semantic": "=[Revenues]+[Revenues]"
+        },
+        {
+          "cell": "B22",
+          "formula": "=B2+B7*B3",
+          "semantic": "=[Current riskfree rate =]+[Beta]*[Risk Premium =]"
+        },
+        {
+          "cell": "C22",
+          "formula": "=B2+C7*B3",
+          "semantic": "=[Current riskfree rate =]+[Beta]*[Risk Premium =]"
+        },
+        {
+          "cell": "D22",
+          "formula": "=B2+D7*B3",
+          "semantic": "=[Current riskfree rate =]+[Beta]*[Risk Premium =]"
+        },
+        {
+          "cell": "E22",
+          "formula": "=B2+E7*B3",
+          "semantic": "=[Current riskfree rate =]+[Beta]*[Risk Premium =]"
+        },
+        {
+          "cell": "B23",
+          "formula": "=B8*(1-B9)",
+          "semantic": "=[Pre-tax cost of debt]*(1-[Tax rate])"
+        },
+        {
+          "cell": "C23",
+          "formula": "=C8*(1-C9)",
+          "semantic": "=[Pre-tax cost of debt]*(1-[Tax rate])"
+        },
+        {
+          "cell": "D23",
+          "formula": "=D8*(1-D9)",
+          "semantic": "=[Pre-tax cost of debt]*(1-[Tax rate])"
+        },
+        {
+          "cell": "E23",
+          "formula": "=D23",
+          "semantic": "=[After-tax cost of debt =]"
+        },
+        {
+          "cell": "B24",
+          "formula": "=B22*(1-B10)+B23*B10",
+          "semantic": "=[Cost of Equity =]*(1-[Debt to Capital Ratio])+[After-tax cost of debt =]*[Debt to Capital Ratio]"
+        },
+        {
+          "cell": "C24",
+          "formula": "=C22*(1-C10)+C23*C10",
+          "semantic": "=[Cost of Equity =]*(1-[Debt to Capital Ratio])+[After-tax cost of debt =]*[Debt to Capital Ratio]"
+        },
+        {
+          "cell": "D24",
+          "formula": "=D22*(1-D10)+D23*D10",
+          "semantic": "=[Cost of Equity =]*(1-[Debt to Capital Ratio])+[After-tax cost of debt =]*[Debt to Capital Ratio]"
+        },
+        {
+          "cell": "E24",
+          "formula": "=E22*(1-D10)+E23*D10",
+          "semantic": "=[Cost of Equity =]*(1-[Debt to Capital Ratio])+[After-tax cost of debt =]*[Debt to Capital Ratio]"
+        },
+        {
+          "cell": "B26",
+          "formula": "=B15*(1-B9)",
+          "semantic": "=[Pre-tax return on capital]*(1-[Tax rate])"
+        },
+        {
+          "cell": "C26",
+          "formula": "=C15*(1-C9)",
+          "semantic": "=[Pre-tax return on capital]*(1-[Tax rate])"
+        },
+        {
+          "cell": "D26",
+          "formula": "=D15*(1-D9)",
+          "semantic": "=[Pre-tax return on capital]*(1-[Tax rate])"
+        },
+        {
+          "cell": "B27",
+          "formula": "=B16",
+          "semantic": "=[Reinvestment Rate =]"
+        },
+        {
+          "cell": "C27",
+          "formula": "=C16",
+          "semantic": "=[Reinvestment Rate =]"
+        },
+        {
+          "cell": "D27",
+          "formula": "=D16",
+          "semantic": "=[Reinvestment Rate =]"
+        },
+        {
+          "cell": "B28",
+          "formula": "=B26*B27",
+          "semantic": "=[After-tax return on capital =]*[Reinvestment Rate =]"
+        },
+        {
+          "cell": "C28",
+          "formula": "=C26*C27",
+          "semantic": "=[After-tax return on capital =]*[Reinvestment Rate =]"
+        },
+        {
+          "cell": "D28",
+          "formula": "=D26*D27",
+          "semantic": "=[After-tax return on capital =]*[Reinvestment Rate =]"
+        },
+        {
+          "cell": "B31",
+          "formula": "=(B13*(1-B9)*(1-B16))*(1+B28)*(1-(1+B28)^B18/(1+B24)^B18)/(B24-B28)",
+          "semantic": "=([Operating Income (EBIT)]*(1-[Tax rate])*(1-[Reinvestment Rate =]))*(1+[Expected growth rate=])*(1-(1+[Expected growth rate=])^[Length of growth period =]/(1+[Cost of capital =])^[Length of growth period =])/([Cost of capital =]-[Expected growth rate=])"
+        },
+        {
+          "cell": "C31",
+          "formula": "=(C13*(1-C9)*(1-C16))*(1+C28)*(1-(1+C28)^C18/(1+C24)^C18)/(C24-C28)",
+          "semantic": "=([Operating Income (EBIT)]*(1-[Tax rate])*(1-[Reinvestment Rate =]))*(1+[Expected growth rate=])*(1-(1+[Expected growth rate=])^[Length of growth period =]/(1+[Cost of capital =])^[Length of growth period =])/([Cost of capital =]-[Expected growth rate=])"
+        },
+        {
+          "cell": "D31",
+          "formula": "=(D13*(1-D9)*(1-D16))*(1+D28)*(1-(1+D28)^D18/(1+D24)^D18)/(D24-D28)",
+          "semantic": "=([Operating Income (EBIT)]*(1-[Tax rate])*(1-[Reinvestment Rate =]))*(1+[Expected growth rate=])*(1-(1+[Expected growth rate=])^[Length of growth period =]/(1+[Cost of capital =])^[Length of growth period =])/([Cost of capital =]-[Expected growth rate=])"
+        },
+        {
+          "cell": "B32",
+          "formula": "=B13*(1-B9)*(1+B28)^B18*(1+B2)*(1-B2/B24)/(B24-B2)",
+          "semantic": "=[Operating Income (EBIT)]*(1-[Tax rate])*(1+[Expected growth rate=])^[Length of growth period =]*(1+[Current riskfree rate =])*(1-[Current riskfree rate =]/[Cost of capital =])/([Cost of capital =]-[Current riskfree rate =])"
+        },
+        {
+          "cell": "C32",
+          "formula": "=C13*(1-C9)*(1+C28)^C18*(1+B2)*(1-B2/C24)/(C24-B2)",
+          "semantic": "=[Operating Income (EBIT)]*(1-[Tax rate])*(1+[Expected growth rate=])^[Length of growth period =]*(1+[Current riskfree rate =])*(1-[Current riskfree rate =]/[Cost of capital =])/([Cost of capital =]-[Current riskfree rate =])"
+        },
+        {
+          "cell": "D32",
+          "formula": "=D13*(1-D9)*(1+D28)^D18*(1+B2)*(1-B2/E24)/(E24-B2)",
+          "semantic": "=[Operating Income (EBIT)]*(1-[Tax rate])*(1+[Expected growth rate=])^[Length of growth period =]*(1+[Current riskfree rate =])*(1-[Current riskfree rate =]/[Cost of capital =])/([Cost of capital =]-[Current riskfree rate =])"
+        },
+        {
+          "cell": "B33",
+          "formula": "=B31+B32/(1+B24)^B18",
+          "semantic": "=[PV of FCFF in high growth =]+[Terminal value =]/(1+[Cost of capital =])^[Length of growth period =]"
+        },
+        {
+          "cell": "C33",
+          "formula": "=C31+C32/(1+C24)^C18",
+          "semantic": "=[PV of FCFF in high growth =]+[Terminal value =]/(1+[Cost of capital =])^[Length of growth period =]"
+        },
+        {
+          "cell": "D33",
+          "formula": "=D31+D32/(1+D24)^D18",
+          "semantic": "=[PV of FCFF in high growth =]+[Terminal value =]/(1+[Cost of capital =])^[Length of growth period =]"
+        },
+        {
+          "cell": "B36",
+          "formula": "=B33+C33",
+          "semantic": "=[Value of firm today =]+[Value of firm today =]"
+        },
+        {
+          "cell": "B37",
+          "formula": "=D33",
+          "semantic": "=[Value of firm today =]"
+        },
+        {
+          "cell": "B38",
+          "formula": "=B37-B36",
+          "semantic": "=[Value of combined firm]-[Value of independent firms]"
+        }
+      ],
+      "semantic_formulas": [
+        {
+          "cell": "D7",
+          "semantic": "=(([Beta]/(1+(1-[Tax rate])*([Debt to Capital Ratio]/(1-[Debt to Capital Ratio]))))*([Value of firm today =]/([Value of firm today =]+[Value of firm today =]))+([Beta]/(1+(1-[Tax rate])*([Debt to Capital Ratio]/(1-[Debt to Capital Ratio]))))*([Value of firm today =]/([Value of firm today =]+[Value of firm today =])))*(1+(1-[Tax rate])*([Debt to Capital Ratio]/(1-[Debt to Capital Ratio])))"
+        },
+        {
+          "cell": "E7",
+          "semantic": "=(([Beta]/(1+(1-[Tax rate])*([Debt to Capital Ratio]/(1-[Debt to Capital Ratio]))))*([Terminal value =]/([Terminal value =]+[Terminal value =]))+([Beta]/(1+(1-[Tax rate])*([Debt to Capital Ratio]/(1-[Debt to Capital Ratio]))))*([Terminal value =]/([Terminal value =]+[Terminal value =])))*(1+(1-[Tax rate])*([Debt to Capital Ratio]/(1-[Debt to Capital Ratio])))"
+        },
+        {
+          "cell": "D12",
+          "semantic": "=[Revenues]+[Revenues]"
+        },
+        {
+          "cell": "B22",
+          "semantic": "=[Current riskfree rate =]+[Beta]*[Risk Premium =]"
+        },
+        {
+          "cell": "C22",
+          "semantic": "=[Current riskfree rate =]+[Beta]*[Risk Premium =]"
+        },
+        {
+          "cell": "D22",
+          "semantic": "=[Current riskfree rate =]+[Beta]*[Risk Premium =]"
+        },
+        {
+          "cell": "E22",
+          "semantic": "=[Current riskfree rate =]+[Beta]*[Risk Premium =]"
+        },
+        {
+          "cell": "B23",
+          "semantic": "=[Pre-tax cost of debt]*(1-[Tax rate])"
+        },
+        {
+          "cell": "C23",
+          "semantic": "=[Pre-tax cost of debt]*(1-[Tax rate])"
+        },
+        {
+          "cell": "D23",
+          "semantic": "=[Pre-tax cost of debt]*(1-[Tax rate])"
+        },
+        {
+          "cell": "E23",
+          "semantic": "=[After-tax cost of debt =]"
+        },
+        {
+          "cell": "B24",
+          "semantic": "=[Cost of Equity =]*(1-[Debt to Capital Ratio])+[After-tax cost of debt =]*[Debt to Capital Ratio]"
+        },
+        {
+          "cell": "C24",
+          "semantic": "=[Cost of Equity =]*(1-[Debt to Capital Ratio])+[After-tax cost of debt =]*[Debt to Capital Ratio]"
+        },
+        {
+          "cell": "D24",
+          "semantic": "=[Cost of Equity =]*(1-[Debt to Capital Ratio])+[After-tax cost of debt =]*[Debt to Capital Ratio]"
+        },
+        {
+          "cell": "E24",
+          "semantic": "=[Cost of Equity =]*(1-[Debt to Capital Ratio])+[After-tax cost of debt =]*[Debt to Capital Ratio]"
+        },
+        {
+          "cell": "B26",
+          "semantic": "=[Pre-tax return on capital]*(1-[Tax rate])"
+        },
+        {
+          "cell": "C26",
+          "semantic": "=[Pre-tax return on capital]*(1-[Tax rate])"
+        },
+        {
+          "cell": "D26",
+          "semantic": "=[Pre-tax return on capital]*(1-[Tax rate])"
+        },
+        {
+          "cell": "B27",
+          "semantic": "=[Reinvestment Rate =]"
+        },
+        {
+          "cell": "C27",
+          "semantic": "=[Reinvestment Rate =]"
+        },
+        {
+          "cell": "D27",
+          "semantic": "=[Reinvestment Rate =]"
+        },
+        {
+          "cell": "B28",
+          "semantic": "=[After-tax return on capital =]*[Reinvestment Rate =]"
+        },
+        {
+          "cell": "C28",
+          "semantic": "=[After-tax return on capital =]*[Reinvestment Rate =]"
+        },
+        {
+          "cell": "D28",
+          "semantic": "=[After-tax return on capital =]*[Reinvestment Rate =]"
+        },
+        {
+          "cell": "B31",
+          "semantic": "=([Operating Income (EBIT)]*(1-[Tax rate])*(1-[Reinvestment Rate =]))*(1+[Expected growth rate=])*(1-(1+[Expected growth rate=])^[Length of growth period =]/(1+[Cost of capital =])^[Length of growth period =])/([Cost of capital =]-[Expected growth rate=])"
+        },
+        {
+          "cell": "C31",
+          "semantic": "=([Operating Income (EBIT)]*(1-[Tax rate])*(1-[Reinvestment Rate =]))*(1+[Expected growth rate=])*(1-(1+[Expected growth rate=])^[Length of growth period =]/(1+[Cost of capital =])^[Length of growth period =])/([Cost of capital =]-[Expected growth rate=])"
+        },
+        {
+          "cell": "D31",
+          "semantic": "=([Operating Income (EBIT)]*(1-[Tax rate])*(1-[Reinvestment Rate =]))*(1+[Expected growth rate=])*(1-(1+[Expected growth rate=])^[Length of growth period =]/(1+[Cost of capital =])^[Length of growth period =])/([Cost of capital =]-[Expected growth rate=])"
+        },
+        {
+          "cell": "B32",
+          "semantic": "=[Operating Income (EBIT)]*(1-[Tax rate])*(1+[Expected growth rate=])^[Length of growth period =]*(1+[Current riskfree rate =])*(1-[Current riskfree rate =]/[Cost of capital =])/([Cost of capital =]-[Current riskfree rate =])"
+        },
+        {
+          "cell": "C32",
+          "semantic": "=[Operating Income (EBIT)]*(1-[Tax rate])*(1+[Expected growth rate=])^[Length of growth period =]*(1+[Current riskfree rate =])*(1-[Current riskfree rate =]/[Cost of capital =])/([Cost of capital =]-[Current riskfree rate =])"
+        },
+        {
+          "cell": "D32",
+          "semantic": "=[Operating Income (EBIT)]*(1-[Tax rate])*(1+[Expected growth rate=])^[Length of growth period =]*(1+[Current riskfree rate =])*(1-[Current riskfree rate =]/[Cost of capital =])/([Cost of capital =]-[Current riskfree rate =])"
+        },
+        {
+          "cell": "B33",
+          "semantic": "=[PV of FCFF in high growth =]+[Terminal value =]/(1+[Cost of capital =])^[Length of growth period =]"
+        },
+        {
+          "cell": "C33",
+          "semantic": "=[PV of FCFF in high growth =]+[Terminal value =]/(1+[Cost of capital =])^[Length of growth period =]"
+        },
+        {
+          "cell": "D33",
+          "semantic": "=[PV of FCFF in high growth =]+[Terminal value =]/(1+[Cost of capital =])^[Length of growth period =]"
+        },
+        {
+          "cell": "B36",
+          "semantic": "=[Value of firm today =]+[Value of firm today =]"
+        },
+        {
+          "cell": "B37",
+          "semantic": "=[Value of firm today =]"
+        },
+        {
+          "cell": "B38",
+          "semantic": "=[Value of combined firm]-[Value of independent firms]"
+        }
+      ],
+      "formula_count": 36,
+      "semantic_count": 36
+    },
+    {
+      "sheet": "Sheet2",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet3",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    }
+  ],
+  "total_formulas": 36,
+  "total_semantic": 36
+}

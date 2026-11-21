@@ -1,0 +1,67 @@
+/**
+ * operation-general-info / ui-notification — layout SoT (UI-MSG-002)
+ * Flex strip: icon | message | close — works in master chrome AND in-content.
+ * Màu: L2 hr-notification-strip (frame-shim / component scoped).
+ */
+@use '../theme/hr-tokens' as hr;
+
+/** Shared flex strip — in-page banners + master #operation-general-info */
+@mixin ui-notification-strip-layout {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 48px;
+    height: auto;
+    padding: 10px 16px;
+    margin: 0 0 12px;
+    overflow: hidden;
+    position: relative;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.35;
+
+    > svg,
+    .ui-notification__icon {
+        flex: 0 0 auto;
+        position: static;
+        width: 35px;
+        height: 30px;
+    }
+
+    > span.close,
+    .ui-notification__close {
+        flex: 0 0 auto;
+        position: static;
+        cursor: pointer;
+        font-size: 20px;
+        line-height: 1;
+        margin-left: auto;
+        padding: 0 4px;
+    }
+
+    > div.text,
+    .ui-notification__text {
+        flex: 1 1 auto;
+        min-width: 0;
+        color: hr.$hr-text-primary;
+        word-break: break-word;
+        white-space: pre-wrap;
+        margin: 0;
+        padding: 0;
+        width: auto;
+        line-height: 1.35;
+
+        &.more-line {
+            margin: 0;
+        }
+    }
+}
+
+/** Alias — master frame still imports this name */
+@mixin operation-info-layout {
+    @include ui-notification-strip-layout;
+    margin-bottom: 0;
+}

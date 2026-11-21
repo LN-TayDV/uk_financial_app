@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="SEC001_1">SEC-001 — Tìm kiếm chứng khoán</title>
+    <style>
+        /*
+         * SEC-001 — Tim kiem chung khoan
+         * Screen Type: S1 — Search/List
+         * Pattern: R-sec-S-01 (Securities Search)
+         * Density: D2
+         * Anchor: searchTable (primary)
+         *
+         * Domain trace:
+         *   ALGO-SEC001: SecuritySearch -> searchTable
+         *   ALGO-SEC002: WatchlistToggle -> watchlistBtn
+         */
+        :root {
+            --uk-app-primary:        #2563eb;
+            --uk-app-primary-hover:  #1d4ed8;
+            --uk-app-success:        #16a34a;
+            --uk-app-success-bg:     #dcfce7;
+            --uk-app-danger:         #dc2626;
+            --uk-app-danger-bg:      #fee2e2;
+            --uk-app-warning:        #d97706;
+            --uk-app-warning-bg:     #fef3c7;
+            --uk-app-info:           #3b82f6;
+            --uk-app-info-bg:        #dbeafe;
+            --uk-app-canvas:         #f8fafc;
+            --uk-app-surface:        #ffffff;
+            --uk-app-surface-sunken: #f8fafc;
+            --uk-app-border:         #e2e8f0;
+            --uk-app-border-hover:   #cbd5e1;
+            --uk-app-text:          #1e293b;
+            --uk-app-text-muted:    #64748b;
+            --uk-app-text-lv3:      #94a3b8;
+            --uk-app-radius-lg:      10px;
+            --uk-app-radius-sm:      6px;
+            --uk-app-shadow-sm:      0 1px 3px rgba(0,0,0,0.1);
+            --uk-app-gap-xs:         8px;
+            --uk-app-gap-sm:        12px;
+            --uk-app-gap:           15px;
+            --uk-app-gap-lg:        24px;
+            --uk-app-action-height:  36px;
+            --uk-app-card-pad:       16px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--uk-app-canvas);
+            color: var(--uk-app-text);
+            font-size: 14px;
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: var(--uk-app-gap-lg);
+        }
+
+        .header {
+            margin-bottom: var(--uk-app-gap-lg);
+        }
+
+        .header__title {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .search-box {
+            background: var(--uk-app-surface);
+            border-radius: var(--uk-app-radius-lg);
+            padding: var(--uk-app-card-pad);
+            margin-bottom: var(--uk-app-gap-lg);
+            box-shadow: var(--uk-app-shadow-sm);
+        }
+
+        .search-form {
+            display: flex;
+            gap: var(--uk-app-gap-sm);
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-sm);
+            font-size: 14px;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--uk-app-primary);
+        }
+
+        .btn {
+            height: var(--uk-app-action-height);
+            padding: 0 24px;
+            border-radius: var(--uk-app-radius-sm);
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .btn--primary {
+            background: var(--uk-app-primary);
+            color: white;
+        }
+
+        .btn--primary:hover {
+            background: var(--uk-app-primary-hover);
+        }
+
+        .filters {
+            display: flex;
+            gap: var(--uk-app-gap-sm);
+            margin-top: var(--uk-app-gap-sm);
+            flex-wrap: wrap;
+        }
+
+        .filter-select {
+            padding: 8px 12px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-sm);
+            font-size: 13px;
+            background: var(--uk-app-surface);
+            min-width: 150px;
+        }
+
+        .results-table {
+            background: var(--uk-app-surface);
+            border-radius: var(--uk-app-radius-lg);
+            box-shadow: var(--uk-app-shadow-sm);
+            overflow: hidden;
+        }
+
+        .table-header {
+            padding: var(--uk-app-card-pad);
+            border-bottom: 1px solid var(--uk-app-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .table-title {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .result-count {
+            font-size: 14px;
+            color: var(--uk-app-text-muted);
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th, .data-table td {
+            text-align: left;
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--uk-app-border);
+        }
+
+        .data-table th {
+            font-size: 13px;
+            color: var(--uk-app-text-muted);
+            font-weight: 500;
+            background: var(--uk-app-surface-sunken);
+        }
+
+        .data-table td {
+            font-size: 14px;
+        }
+
+        .data-table tr:hover {
+            background: var(--uk-app-surface-sunken);
+            cursor: pointer;
+        }
+
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .symbol {
+            font-weight: 600;
+            color: var(--uk-app-primary);
+        }
+
+        .price {
+            font-weight: 600;
+        }
+
+        .change--positive {
+            color: var(--uk-app-success);
+        }
+
+        .change--negative {
+            color: var(--uk-app-danger);
+        }
+
+        .watchlist-btn {
+            padding: 6px 12px;
+            border-radius: var(--uk-app-radius-sm);
+            font-size: 13px;
+            cursor: pointer;
+            border: 1px solid var(--uk-app-border);
+            background: var(--uk-app-surface);
+        }
+
+        .watchlist-btn:hover {
+            background: var(--uk-app-surface-sunken);
+        }
+
+        .watchlist-btn.active {
+            background: var(--uk-app-warning);
+            border-color: var(--uk-app-warning);
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .filters { flex-wrap: wrap; }
+            .data-table { font-size: 13px; }
+            .search-form { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+<div class="container" id="app" role="main" data-i18n-aria="SEC001_ARIA_APP">
+    <header class="header" role="banner">
+        <h1 class="header__title" data-i18n="SEC001_2">Tim kiem chung khoan</h1>
+    </header>
+
+    <section class="search-box" role="search" data-i18n-aria="SEC001_ARIA_SEARCH">
+        <div class="search-form">
+            <input class="search-input" type="text" data-i18n-placeholder="SEC001_3" placeholder="Nhap ma hoac ten chung khoan...">
+            <button class="btn btn--primary" id="btn-search" type="button" data-i18n="SEC001_4">Tim kiem</button>
+        </div>
+        <div class="filters">
+            <select class="filter-select" id="filter-exchange" data-i18n-aria="SEC001_ARIA_EXCHANGE">
+                <option value="" data-i18n="SEC001_5">Tat ca san</option>
+                <option value="HOSE" data-i18n="SEC001_6">HOSE</option>
+                <option value="HNX" data-i18n="SEC001_7">HNX</option>
+                <option value="UPCOM" data-i18n="SEC001_8">UPCOM</option>
+            </select>
+            <select class="filter-select" id="filter-industry" data-i18n-aria="SEC001_ARIA_INDUSTRY">
+                <option value="" data-i18n="SEC001_9">Tat ca nganh</option>
+                <option value="TECH" data-i18n="SEC001_10">Cong nghe</option>
+                <option value="FIN" data-i18n="SEC001_11">Tai chinh</option>
+                <option value="REAL" data-i18n="SEC001_12">Bat dong san</option>
+            </select>
+            <select class="filter-select" id="filter-type" data-i18n-aria="SEC001_ARIA_TYPE">
+                <option value="" data-i18n="SEC001_13">Tat ca loai</option>
+                <option value="STOCK" data-i18n="SEC001_14">Co phieu</option>
+                <option value="ETF" data-i18n="SEC001_15">ETF</option>
+                <option value="BOND" data-i18n="SEC001_16">Trai phieu</option>
+            </select>
+        </div>
+    </section>
+
+    <section class="results-table" role="region" data-i18n-aria="SEC001_ARIA_RESULTS">
+        <div class="table-header">
+            <h2 class="table-title" data-i18n="SEC001_17">Ket qua</h2>
+            <span class="result-count" id="result-count" data-i18n="SEC001_18">150 chung khoan</span>
+        </div>
+        <table class="data-table" id="search-table" role="grid">
+            <thead>
+                <tr role="row">
+                    <th scope="col" role="columnheader" data-i18n="SEC001_19">Ma</th>
+                    <th scope="col" role="columnheader" data-i18n="SEC001_20">Ten</th>
+                    <th scope="col" role="columnheader" data-i18n="SEC001_21">San</th>
+                    <th scope="col" role="columnheader" data-i18n="SEC001_22">Gia</th>
+                    <th scope="col" role="columnheader" data-i18n="SEC001_23">Thay doi</th>
+                    <th scope="col" role="columnheader" data-i18n="SEC001_24">KLGD</th>
+                    <th scope="col" role="columnheader"><span class="sr-only" data-i18n="SEC001_25">Thao tac</span></th>
+                </tr>
+            </thead>
+            <tbody id="table-body">
+                <!-- Populated by JS -->
+            </tbody>
+        </table>
+    </section>
+</div>
+
+<script>
+// ====================================================================
+// SEC-001 — Screen Controller
+// 5-Layer Architecture
+// ====================================================================
+
+// LAYER 1: I18N
+var i18nData = {
+    vi: {
+        "SEC001_1": "SEC-001 — Tim kiem chung khoan",
+        "SEC001_2": "Tim kiem chung khoan",
+        "SEC001_3": "Nhap ma hoac ten chung khoan...",
+        "SEC001_4": "Tim kiem",
+        "SEC001_5": "Tat ca san",
+        "SEC001_6": "HOSE",
+        "SEC001_7": "HNX",
+        "SEC001_8": "UPCOM",
+        "SEC001_9": "Tat ca nganh",
+        "SEC001_10": "Cong nghe",
+        "SEC001_11": "Tai chinh",
+        "SEC001_12": "Bat dong san",
+        "SEC001_13": "Tat ca loai",
+        "SEC001_14": "Co phieu",
+        "SEC001_15": "ETF",
+        "SEC001_16": "Trai phieu",
+        "SEC001_17": "Ket qua",
+        "SEC001_18": "150 chung khoan",
+        "SEC001_19": "Ma",
+        "SEC001_20": "Ten",
+        "SEC001_21": "San",
+        "SEC001_22": "Gia",
+        "SEC001_23": "Thay doi",
+        "SEC001_24": "KLGD",
+        "SEC001_25": "Thao tac",
+        "SEC001_26": "Dang tai...",
+        "SEC001_27": "Khong co ket qua",
+        "SEC001_ARIA_APP": "Man hinh SEC-001 — Tim kiem chung khoan",
+        "SEC001_ARIA_SEARCH": "Tim kiem chung khoan",
+        "SEC001_ARIA_RESULTS": "Bang ket qua",
+        "SEC001_ARIA_EXCHANGE": "Loc theo san",
+        "SEC001_ARIA_INDUSTRY": "Loc theo nganh",
+        "SEC001_ARIA_TYPE": "Loc theo loai"
+    },
+    en: {
+        "SEC001_1": "SEC-001 — Securities Search",
+        "SEC001_2": "Securities Search",
+        "SEC001_3": "Enter symbol or name...",
+        "SEC001_4": "Search",
+        "SEC001_5": "All exchanges",
+        "SEC001_6": "HOSE",
+        "SEC001_7": "HNX",
+        "SEC001_8": "UPCOM",
+        "SEC001_9": "All industries",
+        "SEC001_10": "Technology",
+        "SEC001_11": "Finance",
+        "SEC001_12": "Real Estate",
+        "SEC001_13": "All types",
+        "SEC001_14": "Stock",
+        "SEC001_15": "ETF",
+        "SEC001_16": "Bond",
+        "SEC001_17": "Results",
+        "SEC001_18": "150 securities",
+        "SEC001_19": "Symbol",
+        "SEC001_20": "Name",
+        "SEC001_21": "Exchange",
+        "SEC001_22": "Price",
+        "SEC001_23": "Change",
+        "SEC001_24": "Volume",
+        "SEC001_25": "Actions",
+        "SEC001_26": "Loading...",
+        "SEC001_27": "No results",
+        "SEC001_ARIA_APP": "SEC-001 screen — Securities Search",
+        "SEC001_ARIA_SEARCH": "Search securities",
+        "SEC001_ARIA_RESULTS": "Results table",
+        "SEC001_ARIA_EXCHANGE": "Filter by exchange",
+        "SEC001_ARIA_INDUSTRY": "Filter by industry",
+        "SEC001_ARIA_TYPE": "Filter by type"
+    }
+};
+
+var currentLang = 'vi';
+
+function i18nGetText(key) {
+    return (i18nData[currentLang] && i18nData[currentLang][key]) ? i18nData[currentLang][key] : key;
+}
+
+function i18nApplyAll() {
+    document.querySelectorAll('[data-i18n]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n');
+        el.textContent = i18nGetText(key);
+    });
+    document.querySelectorAll('[data-i18n-title]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n-title');
+        el.setAttribute('title', i18nGetText(key));
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n-aria');
+        el.setAttribute('aria-label', i18nGetText(key));
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n-placeholder');
+        el.setAttribute('placeholder', i18nGetText(key));
+    });
+}
+
+// LAYER 2: Domain Data Source
+var DomainDataSource = {
+    securities: [
+        { symbol: 'VNM', name: 'Vinamilk', exchange: 'HNX', price: 85000, change: 0.59, volume: 2500000, inWatchlist: false },
+        { symbol: 'FPT', name: 'FPT Corporation', exchange: 'HNX', price: 125000, change: 1.20, volume: 3200000, inWatchlist: true },
+        { symbol: 'VPB', name: 'VPBank', exchange: 'HNX', price: 45000, change: -0.50, volume: 1800000, inWatchlist: false },
+        { symbol: 'SSI', name: 'SSI Securities', exchange: 'HNX', price: 38500, change: 0.26, volume: 4100000, inWatchlist: false }
+    ],
+    getSecurities: function(query) {
+        var results = this.securities;
+        if (query && query.search) {
+            var search = query.search.toLowerCase();
+            results = results.filter(function(s) {
+                return s.symbol.toLowerCase().indexOf(search) >= 0 ||
+                       s.name.toLowerCase().indexOf(search) >= 0;
+            });
+        }
+        if (query && query.exchange) {
+            results = results.filter(function(s) { return s.exchange === query.exchange; });
+        }
+        return {
+            securities: results,
+            total: results.length
+        };
+    }
+};
+
+// LAYER 3: Dialog Service
+var DialogService = {
+    showToast: function(message) {
+        alert(message);
+    },
+    navigateTo: function(path) {
+        console.log('Navigate to:', path);
+    }
+};
+
+// LAYER 4: Mock Service
+var MockService = {
+    loadData: function(query, callback) {
+        var self = this;
+        setTimeout(function() {
+            var data = DomainDataSource.getSecurities(query);
+            callback(data);
+        }, 500);
+    },
+    toggleWatchlist: function(symbol, callback) {
+        var sec = DomainDataSource.securities.find(function(s) { return s.symbol === symbol; });
+        if (sec) {
+            sec.inWatchlist = !sec.inWatchlist;
+            callback(sec.inWatchlist);
+        }
+    }
+};
+
+// LAYER 5: Component Factory
+var ComponentFactory = {
+    showLoading: function(containerId) {
+        var el = document.getElementById(containerId);
+        if (el) el.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:40px;">' + i18nGetText('SEC001_26') + '</td></tr>';
+    },
+    renderTable: function(securities) {
+        var tbody = document.getElementById('table-body');
+        if (!tbody) return;
+        tbody.innerHTML = '';
+
+        if (!securities || securities.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:40px;">' + i18nGetText('SEC001_27') + '</td></tr>';
+            return;
+        }
+
+        var self = this;
+        securities.forEach(function(sec) {
+            var tr = document.createElement('tr');
+            tr.setAttribute('tabindex', '0');
+            tr.setAttribute('role', 'row');
+            tr.innerHTML =
+                '<td class="symbol">' + sec.symbol + '</td>' +
+                '<td>' + sec.name + '</td>' +
+                '<td>' + sec.exchange + '</td>' +
+                '<td class="price">' + sec.price.toLocaleString() + '</td>' +
+                '<td class="' + (sec.change >= 0 ? 'change--positive' : 'change--negative') + '">' +
+                    (sec.change >= 0 ? '+' : '') + sec.change.toFixed(2) + '%</td>' +
+                '<td>' + (sec.volume / 1000000).toFixed(1) + 'M</td>' +
+                '<td><button class="watchlist-btn' + (sec.inWatchlist ? ' active' : '') + '" ' +
+                    'onclick="ScreenController.toggleWatchlist(\'' + sec.symbol + '\')">' +
+                    (sec.inWatchlist ? '★' : '☆') + '</button></td>';
+            tbody.appendChild(tr);
+        });
+
+        // Update count
+        var countEl = document.getElementById('result-count');
+        if (countEl) countEl.textContent = securities.length + ' ' + i18nGetText('SEC001_18').split(' ').slice(1).join(' ');
+    }
+};
+
+// SCREEN CONTROLLER
+var ScreenController = {
+    state: 'INITIAL',
+    currentQuery: {},
+    init: function() {
+        i18nApplyAll();
+        this._bindEvents();
+        this._loadData();
+    },
+    _loadData: function() {
+        var self = this;
+        this.state = 'LOADING';
+        ComponentFactory.showLoading('table-body');
+        MockService.loadData(this.currentQuery, function(data) {
+            self.state = 'LOADED';
+            ComponentFactory.renderTable(data.securities);
+        });
+    },
+    _bindEvents: function() {
+        var self = this;
+        document.getElementById('btn-search').addEventListener('click', function() {
+            var input = document.querySelector('.search-input');
+            self.currentQuery.search = input.value;
+            self._loadData();
+        });
+        document.querySelectorAll('.filter-select').forEach(function(sel) {
+            sel.addEventListener('change', function() {
+                var id = this.id;
+                var val = this.value;
+                if (id === 'filter-exchange') self.currentQuery.exchange = val;
+                if (id === 'filter-type') self.currentQuery.type = val;
+                self._loadData();
+            });
+        });
+    },
+    toggleWatchlist: function(symbol) {
+        MockService.toggleWatchlist(symbol, function(inList) {
+            var btn = document.querySelector('.watchlist-btn[onclick*="' + symbol + '"]');
+            if (btn) {
+                btn.classList.toggle('active', inList);
+                btn.textContent = inList ? '★' : '☆';
+            }
+            DialogService.showToast((inList ? 'Da them' : 'Da xoa') + ' ' + symbol + ' khoi danh sach theo doi');
+        });
+    }
+};
+
+document.addEventListener('DOMContentLoaded', function() {
+    ScreenController.init();
+});
+</script>
+
+<style>
+.sr-only {
+    position: absolute; width: 1px; height: 1px;
+    padding: 0; margin: -1px; overflow: hidden;
+    clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+</style>
+</body>
+</html>

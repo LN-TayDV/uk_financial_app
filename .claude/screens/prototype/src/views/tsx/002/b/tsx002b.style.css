@@ -1,0 +1,11 @@
+/**
+ * TSX002B Styles — Biến động theo kỳ (Period-over-period variance)
+ * R-fin-L-12 Variance matrix
+ * Base dùng chung: `../../../tsx.shared.css` (class `tsx-shared-*`)
+ * Không hardcode màu — tất cả dùng biến CSS từ shared.
+ */
+
+/* Không cần class bổ sung — tất cả style đã có trong tsx.shared.css:
+   .tsx-shared-delta (màu is-up/is-down/is-flat/is-missing)
+   .tsx-shared-metric-code, .tsx-shared-code-link, .tsx-shared-metric-label
+ */

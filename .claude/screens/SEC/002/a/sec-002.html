@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="SEC002A_1">SEC-002 — Chi tiet chung khoan</title>
+    <style>
+        /*
+         * SEC-002 — Chi tiet chung khoan
+         * Screen Type: S2 — Detail
+         * Pattern: R-sec-D-01 (Security Detail)
+         * Density: D2
+         * Anchor: priceHeader (primary)
+         *
+         * Domain trace:
+         *   ALGO-SEC002: SecurityDetail -> priceHeader + tabs
+         *   ALGO-SEC003: WatchlistToggle -> watchlistBtn
+         */
+        :root {
+            --uk-app-primary:        #2563eb;
+            --uk-app-primary-hover:  #1d4ed8;
+            --uk-app-success:        #16a34a;
+            --uk-app-success-bg:     #dcfce7;
+            --uk-app-danger:         #dc2626;
+            --uk-app-danger-bg:      #fee2e2;
+            --uk-app-warning:        #d97706;
+            --uk-app-warning-bg:     #fef3c7;
+            --uk-app-info:           #3b82f6;
+            --uk-app-info-bg:        #dbeafe;
+            --uk-app-canvas:         #f8fafc;
+            --uk-app-surface:        #ffffff;
+            --uk-app-surface-sunken: #f8fafc;
+            --uk-app-border:         #e2e8f0;
+            --uk-app-border-hover:   #cbd5e1;
+            --uk-app-text:          #1e293b;
+            --uk-app-text-muted:    #64748b;
+            --uk-app-text-lv3:      #94a3b8;
+            --uk-app-radius-lg:      10px;
+            --uk-app-radius-sm:      6px;
+            --uk-app-shadow-sm:      0 1px 3px rgba(0,0,0,0.1);
+            --uk-app-gap-xs:         8px;
+            --uk-app-gap-sm:        12px;
+            --uk-app-gap:           15px;
+            --uk-app-gap-lg:        24px;
+            --uk-app-action-height:  36px;
+            --uk-app-card-pad:       16px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--uk-app-canvas);
+            color: var(--uk-app-text);
+            font-size: 14px;
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: var(--uk-app-gap-lg);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--uk-app-gap-lg);
+        }
+
+        .header__left {
+            display: flex;
+            align-items: center;
+            gap: var(--uk-app-gap-sm);
+        }
+
+        .back-btn {
+            padding: 8px 16px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-sm);
+            background: var(--uk-app-surface);
+            cursor: pointer;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .back-btn:hover { background: var(--uk-app-surface-sunken); }
+
+        .header__info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header__symbol {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--uk-app-primary);
+        }
+
+        .header__name {
+            font-size: 14px;
+            color: var(--uk-app-text-muted);
+        }
+
+        .header__actions {
+            display: flex;
+            gap: var(--uk-app-gap-sm);
+            align-items: center;
+        }
+
+        .btn {
+            height: var(--uk-app-action-height);
+            padding: 0 20px;
+            border-radius: var(--uk-app-radius-sm);
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .btn--primary { background: var(--uk-app-primary); color: white; }
+        .btn--primary:hover { background: var(--uk-app-primary-hover); }
+        .btn--success { background: var(--uk-app-success); color: white; }
+        .btn--danger { background: var(--uk-app-danger); color: white; }
+        .btn--outline { background: transparent; border: 1px solid var(--uk-app-border); color: var(--uk-app-text); }
+
+        .watchlist-btn {
+            padding: 10px 16px;
+            border-radius: var(--uk-app-radius-sm);
+            font-size: 20px;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+        }
+
+        .watchlist-btn:hover { background: var(--uk-app-surface-sunken); }
+        .watchlist-btn.active { color: var(--uk-app-warning); }
+
+        .price-header {
+            background: var(--uk-app-surface);
+            border-radius: var(--uk-app-radius-lg);
+            padding: var(--uk-app-gap-lg);
+            margin-bottom: var(--uk-app-gap-lg);
+            box-shadow: var(--uk-app-shadow-sm);
+        }
+
+        .price-header__main {
+            display: flex;
+            align-items: baseline;
+            gap: var(--uk-app-gap-sm);
+            margin-bottom: 12px;
+        }
+
+        .price-header__price { font-size: 42px; font-weight: 700; }
+        .price-header__change { font-size: 20px; font-weight: 600; }
+        .price-header__change--positive { color: var(--uk-app-success); }
+        .price-header__change--negative { color: var(--uk-app-danger); }
+
+        .price-header__meta {
+            display: flex;
+            gap: var(--uk-app-gap-lg);
+            color: var(--uk-app-text-muted);
+            font-size: 14px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 4px;
+            margin-bottom: var(--uk-app-gap-lg);
+            background: var(--uk-app-surface);
+            padding: 4px;
+            border-radius: var(--uk-app-radius-lg);
+            width: fit-content;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            border-radius: var(--uk-app-radius-sm);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            color: var(--uk-app-text-muted);
+            transition: all 0.2s;
+        }
+
+        .tab:hover { background: var(--uk-app-surface-sunken); }
+        .tab.active { background: var(--uk-app-primary); color: white; }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        .card {
+            background: var(--uk-app-surface);
+            border-radius: var(--uk-app-radius-lg);
+            box-shadow: var(--uk-app-shadow-sm);
+            overflow: hidden;
+            margin-bottom: var(--uk-app-gap-lg);
+        }
+
+        .card__header {
+            padding: var(--uk-app-card-pad);
+            border-bottom: 1px solid var(--uk-app-border);
+        }
+
+        .card__title {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .card__body { padding: var(--uk-app-card-pad); }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--uk-app-gap-lg);
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-item__label {
+            font-size: 13px;
+            color: var(--uk-app-text-muted);
+            margin-bottom: 4px;
+        }
+
+        .stat-item__value { font-size: 18px; font-weight: 600; }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--uk-app-gap-sm);
+        }
+
+        .metric-card {
+            background: var(--uk-app-surface-sunken);
+            border-radius: var(--uk-app-radius-sm);
+            padding: var(--uk-app-card-pad);
+        }
+
+        .metric-card__title {
+            font-size: 12px;
+            color: var(--uk-app-text-muted);
+            margin-bottom: var(--uk-app-gap-xs);
+            text-transform: uppercase;
+        }
+
+        .metric-card__row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 4px;
+            font-size: 14px;
+        }
+
+        .metric-card__row:last-child { margin-bottom: 0; }
+        .metric-card__label { color: var(--uk-app-text-muted); }
+        .metric-card__value { font-weight: 500; }
+
+        .chart-placeholder {
+            height: 400px;
+            background: linear-gradient(135deg, var(--uk-app-canvas) 0%, var(--uk-app-border) 100%);
+            border-radius: var(--uk-app-radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--uk-app-text-muted);
+            flex-direction: column;
+            gap: var(--uk-app-gap-xs);
+        }
+
+        .period-selector {
+            display: flex;
+            gap: var(--uk-app-gap-xs);
+            margin-bottom: var(--uk-app-gap-sm);
+        }
+
+        .period-btn {
+            padding: 6px 12px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-sm);
+            background: var(--uk-app-surface);
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .period-btn:hover { background: var(--uk-app-surface-sunken); }
+        .period-btn.active { background: var(--uk-app-primary); color: white; border-color: var(--uk-app-primary); }
+
+        @media (max-width: 1024px) {
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 640px) {
+            .header { flex-direction: column; gap: var(--uk-app-gap-sm); align-items: flex-start; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .metrics-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="container" id="app" role="main" data-i18n-aria="SEC002A_ARIA_APP">
+    <header class="header" role="banner">
+        <div class="header__left">
+            <button class="back-btn" id="btn-back" type="button" data-i18n="SEC002A_2">Quay lai</button>
+            <div class="header__info">
+                <span class="header__symbol" id="symbol">VNM</span>
+                <span class="header__name" id="company-name">Vinamilk</span>
+            </div>
+        </div>
+        <div class="header__actions">
+            <button class="watchlist-btn" id="watchlistBtn" type="button" data-i18n-aria="SEC002A_ARIA_WATCHLIST" title="Theo doi">&#x2606;</button>
+            <button class="btn btn--success" id="btn-buy" type="button" data-i18n="SEC002A_3">Mua</button>
+            <button class="btn btn--danger" id="btn-sell" type="button" data-i18n="SEC002A_4">Ban</button>
+        </div>
+    </header>
+
+    <section class="price-header" role="region" aria-labelledby="price-value" data-i18n-aria="SEC002A_ARIA_PRICE">
+        <div class="price-header__main">
+            <span class="price-header__price" id="price-value">85.000 d</span>
+            <span class="price-header__change price-header__change--positive" id="price-change">+500 (+0.59%)</span>
+        </div>
+        <div class="price-header__meta" id="price-meta">
+            <span data-i18n="SEC002A_5">Open: 84.500</span>
+            <span data-i18n="SEC002A_6">High: 85.500</span>
+            <span data-i18n="SEC002A_7">Low: 84.200</span>
+            <span data-i18n="SEC002A_8">Volume: 2.500.000</span>
+            <span data-i18n="SEC002A_9">Market Cap: 150B</span>
+        </div>
+    </section>
+
+    <div class="tabs" role="tablist" data-i18n-aria="SEC002A_ARIA_TABS">
+        <button class="tab active" role="tab" data-tab="overview" type="button" data-i18n="SEC002A_10">Overview</button>
+        <button class="tab" role="tab" data-tab="chart" type="button" data-i18n="SEC002A_11">Chart</button>
+        <button class="tab" role="tab" data-tab="statistics" type="button" data-i18n="SEC002A_12">Statistics</button>
+        <button class="tab" role="tab" data-tab="corporate" type="button" data-i18n="SEC002A_13">Corporate Actions</button>
+    </div>
+
+    <div class="tab-content active" id="tab-overview" role="tabpanel" data-i18n-aria="SEC002A_ARIA_OVERVIEW">
+        <div class="card">
+            <div class="card__header">
+                <h2 class="card__title" data-i18n="SEC002A_14">Key Statistics</h2>
+            </div>
+            <div class="card__body">
+                <div class="stats-grid">
+                    <div class="stat-item"><span class="stat-item__label" data-i18n="SEC002A_5">Open</span><span class="stat-item__value">84.500</span></div>
+                    <div class="stat-item"><span class="stat-item__label" data-i18n="SEC002A_6">High</span><span class="stat-item__value">85.500</span></div>
+                    <div class="stat-item"><span class="stat-item__label" data-i18n="SEC002A_7">Low</span><span class="stat-item__value">84.200</span></div>
+                    <div class="stat-item"><span class="stat-item__label" data-i18n="SEC002A_15">Close</span><span class="stat-item__value">85.000</span></div>
+                    <div class="stat-item"><span class="stat-item__label" data-i18n="SEC002A_8">Volume</span><span class="stat-item__value">2.500.000</span></div>
+                    <div class="stat-item"><span class="stat-item__label" data-i18n="SEC002A_9">Market Cap</span><span class="stat-item__value">150B</span></div>
+                    <div class="stat-item"><span class="stat-item__label">P/E</span><span class="stat-item__value">18.5</span></div>
+                    <div class="stat-item"><span class="stat-item__label">P/B</span><span class="stat-item__value">4.2</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card__header"><h2 class="card__title" data-i18n="SEC002A_16">About Company</h2></div>
+            <div class="card__body">
+                <p style="line-height: 1.6;" data-i18n="SEC002A_17">Vinamilk (Vietnam Dairy Products JSC) la cong ty sua lon nhat Viet Nam, duoc thanh lap nam 1976. Cong ty san xuat va phan phoi cac san pham sua, nuoc giai khat va cac san pham tu sua tren toan quoc va xuat khau.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="tab-content" id="tab-chart" role="tabpanel" data-i18n-aria="SEC002A_ARIA_CHART">
+        <div class="card">
+            <div class="card__header">
+                <h2 class="card__title" data-i18n="SEC002A_18">Price Chart</h2>
+                <div class="period-selector">
+                    <button class="period-btn" data-period="1D">1D</button>
+                    <button class="period-btn" data-period="1W">1W</button>
+                    <button class="period-btn active" data-period="1M">1M</button>
+                    <button class="period-btn" data-period="3M">3M</button>
+                    <button class="period-btn" data-period="6M">6M</button>
+                    <button class="period-btn" data-period="1Y">1Y</button>
+                    <button class="period-btn" data-period="ALL">ALL</button>
+                </div>
+            </div>
+            <div class="card__body">
+                <div class="chart-placeholder">
+                    <span style="font-size: 48px;">&#x1F4C8;</span>
+                    <span data-i18n="SEC002A_19">Price Chart - VNM</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="tab-content" id="tab-statistics" role="tabpanel" data-i18n-aria="SEC002A_ARIA_STATS">
+        <div class="card">
+            <div class="card__header"><h2 class="card__title" data-i18n="SEC002A_20">Valuation</h2></div>
+            <div class="card__body">
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-card__title" data-i18n="SEC002A_20">Valuation</div>
+                        <div class="metric-card__row"><span class="metric-card__label">P/E</span><span class="metric-card__value">18.5</span></div>
+                        <div class="metric-card__row"><span class="metric-card__label">P/B</span><span class="metric-card__value">4.2</span></div>
+                        <div class="metric-card__row"><span class="metric-card__label">P/S</span><span class="metric-card__value">2.1</span></div>
+                        <div class="metric-card__row"><span class="metric-card__label">EPS</span><span class="metric-card__value">4.595</span></div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-card__title" data-i18n="SEC002A_21">Profitability</div>
+                        <div class="metric-card__row"><span class="metric-card__label">Profit Margin</span><span class="metric-card__value">15.2%</span></div>
+                        <div class="metric-card__row"><span class="metric-card__label">ROE</span><span class="metric-card__value">22.5%</span></div>
+                        <div class="metric-card__row"><span class="metric-card__label">ROA</span><span class="metric-card__value">8.5%</span></div>
+                        <div class="metric-card__row"><span class="metric-card__label">ROIC</span><span class="metric-card__value">12.3%</span></div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-card__title" data-i18n="SEC002A_22">Dividends</div>
+                        <div class="metric-card__row"><span class="metric-card__label">Div Yield</span><span class="metric-card__value">3.5%</span></div>
+                        <div class="metric-card__row"><span class="metric-card__label">Annual Div</span><span class="metric-card__value">2.975</span></div>
+                        <div class="metric-card__row"><span class="metric-card__label">Payout</span><span class="metric-card__value">45%</span></div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-card__title" data-i18n="SEC002A_23">Financial Health</div>
+                        <div class="metric-card__row"><span class="metric-card__label">D/E</span><span class="metric-card__value">0.5</span></div>
+                        <div class="metric-card__row"><span class="metric-card__label">Current</span><span class="metric-card__value">1.8</span></div>
+                        <div class="metric-card__row"><span class="metric-card__label">Quick</span><span class="metric-card__value">1.5</span></div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-card__title" data-i18n="SEC002A_24">Trading</div>
+                        <div class="metric-card__row"><span class="metric-card__label">52W High</span><span class="metric-card__value">95.000</span></div>
+                        <div class="metric-card__row"><span class="metric-card__label">52W Low</span><span class="metric-card__value">65.000</span></div>
+                        <div class="metric-card__row"><span class="metric-card__label">Beta</span><span class="metric-card__value">0.85</span></div>
+                        <div class="metric-card__row"><span class="metric-card__label">Avg Vol</span><span class="metric-card__value">2.5M</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="tab-content" id="tab-corporate" role="tabpanel" data-i18n-aria="SEC002A_ARIA_CORP">
+        <div class="card">
+            <div class="card__header"><h2 class="card__title" data-i18n="SEC002A_25">Corporate Actions</h2></div>
+            <div class="card__body" style="padding: 0;">
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background: var(--uk-app-surface-sunken);">
+                            <th style="padding: 14px 20px; text-align: left; font-size: 13px; color: var(--uk-app-text-muted); font-weight: 500;" data-i18n="SEC002A_26">Date</th>
+                            <th style="padding: 14px 20px; text-align: left; font-size: 13px; color: var(--uk-app-text-muted); font-weight: 500;" data-i18n="SEC002A_27">Type</th>
+                            <th style="padding: 14px 20px; text-align: right; font-size: 13px; color: var(--uk-app-text-muted); font-weight: 500;" data-i18n="SEC002A_28">Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody id="corporate-table">
+                        <tr style="border-bottom: 1px solid var(--uk-app-border);">
+                            <td style="padding: 14px 20px;">15/08/2026</td>
+                            <td style="padding: 14px 20px;" data-i18n="SEC002A_29">Cash Dividend</td>
+                            <td style="padding: 14px 20px; text-align: right; font-weight: 500;">+750 d</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid var(--uk-app-border);">
+                            <td style="padding: 14px 20px;">15/05/2026</td>
+                            <td style="padding: 14px 20px;" data-i18n="SEC002A_29">Cash Dividend</td>
+                            <td style="padding: 14px 20px; text-align: right; font-weight: 500;">+700 d</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 14px 20px;">15/02/2026</td>
+                            <td style="padding: 14px 20px;" data-i18n="SEC002A_29">Cash Dividend</td>
+                            <td style="padding: 14px 20px; text-align: right; font-weight: 500;">+750 d</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// ====================================================================
+// SEC-002 — Screen Controller
+// 5-Layer Architecture
+// ====================================================================
+
+// LAYER 1: I18N
+var i18nData = {
+    vi: {
+        "SEC002A_1": "SEC-002 — Chi tiet chung khoan",
+        "SEC002A_2": "Quay lai",
+        "SEC002A_3": "Mua",
+        "SEC002A_4": "Ban",
+        "SEC002A_5": "Open",
+        "SEC002A_6": "High",
+        "SEC002A_7": "Low",
+        "SEC002A_8": "Volume",
+        "SEC002A_9": "Market Cap",
+        "SEC002A_10": "Overview",
+        "SEC002A_11": "Chart",
+        "SEC002A_12": "Statistics",
+        "SEC002A_13": "Corporate Actions",
+        "SEC002A_14": "Key Statistics",
+        "SEC002A_15": "Close",
+        "SEC002A_16": "About Company",
+        "SEC002A_17": "Vinamilk (Vietnam Dairy Products JSC) la cong ty sua lon nhat Viet Nam, duoc thanh lap nam 1976. Cong ty san xuat va phan phoi cac san pham sua, nuoc giai khat va cac san pham tu sua tren toan quoc va xuat khau.",
+        "SEC002A_18": "Price Chart",
+        "SEC002A_19": "Price Chart - VNM",
+        "SEC002A_20": "Valuation",
+        "SEC002A_21": "Profitability",
+        "SEC002A_22": "Dividends",
+        "SEC002A_23": "Financial Health",
+        "SEC002A_24": "Trading",
+        "SEC002A_25": "Corporate Actions",
+        "SEC002A_26": "Date",
+        "SEC002A_27": "Type",
+        "SEC002A_28": "Amount",
+        "SEC002A_29": "Cash Dividend",
+        "SEC002A_ARIA_APP": "Man hinh SEC-002 — Chi tiet chung khoan",
+        "SEC002A_ARIA_WATCHLIST": "Theo doi chung khoan",
+        "SEC002A_ARIA_PRICE": "Gia chung khoan",
+        "SEC002A_ARIA_TABS": "Cac tab xem",
+        "SEC002A_ARIA_OVERVIEW": "Tong quan",
+        "SEC002A_ARIA_CHART": "Bieu do gia",
+        "SEC002A_ARIA_STATS": "Thong ke",
+        "SEC002A_ARIA_CORP": "Hanh dong cong ty"
+    },
+    en: {
+        "SEC002A_1": "SEC-002 — Security Detail",
+        "SEC002A_2": "Back",
+        "SEC002A_3": "Buy",
+        "SEC002A_4": "Sell",
+        "SEC002A_5": "Open",
+        "SEC002A_6": "High",
+        "SEC002A_7": "Low",
+        "SEC002A_8": "Volume",
+        "SEC002A_9": "Market Cap",
+        "SEC002A_10": "Overview",
+        "SEC002A_11": "Chart",
+        "SEC002A_12": "Statistics",
+        "SEC002A_13": "Corporate Actions",
+        "SEC002A_14": "Key Statistics",
+        "SEC002A_15": "Close",
+        "SEC002A_16": "About Company",
+        "SEC002A_17": "Vinamilk (Vietnam Dairy Products JSC) is the largest dairy company in Vietnam, established in 1976.",
+        "SEC002A_18": "Price Chart",
+        "SEC002A_19": "Price Chart - VNM",
+        "SEC002A_20": "Valuation",
+        "SEC002A_21": "Profitability",
+        "SEC002A_22": "Dividends",
+        "SEC002A_23": "Financial Health",
+        "SEC002A_24": "Trading",
+        "SEC002A_25": "Corporate Actions",
+        "SEC002A_26": "Date",
+        "SEC002A_27": "Type",
+        "SEC002A_28": "Amount",
+        "SEC002A_29": "Cash Dividend",
+        "SEC002A_ARIA_APP": "SEC-002 screen — Security Detail",
+        "SEC002A_ARIA_WATCHLIST": "Watch security",
+        "SEC002A_ARIA_PRICE": "Security price",
+        "SEC002A_ARIA_TABS": "View tabs",
+        "SEC002A_ARIA_OVERVIEW": "Overview",
+        "SEC002A_ARIA_CHART": "Price chart",
+        "SEC002A_ARIA_STATS": "Statistics",
+        "SEC002A_ARIA_CORP": "Corporate actions"
+    }
+};
+
+var currentLang = 'vi';
+
+function i18nGetText(key) {
+    return (i18nData[currentLang] && i18nData[currentLang][key]) ? i18nData[currentLang][key] : key;
+}
+
+function i18nApplyAll() {
+    document.querySelectorAll('[data-i18n]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n');
+        el.textContent = i18nGetText(key);
+    });
+    document.querySelectorAll('[data-i18n-title]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n-title');
+        el.setAttribute('title', i18nGetText(key));
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n-aria');
+        el.setAttribute('aria-label', i18nGetText(key));
+    });
+}
+
+// LAYER 2: Domain Data Source
+var DomainDataSource = {
+    security: {
+        symbol: 'VNM',
+        name: 'Vinamilk',
+        price: 85000,
+        change: 500,
+        changePercent: 0.59,
+        open: 84500,
+        high: 85500,
+        low: 84200,
+        volume: 2500000,
+        marketCap: '150B',
+        pe: 18.5,
+        pb: 4.2,
+        inWatchlist: false
+    }
+};
+
+// LAYER 3: Dialog Service
+var DialogService = {
+    showToast: function(message) { alert(message); },
+    navigateTo: function(path) { console.log('Navigate to:', path); }
+};
+
+// LAYER 4: Mock Service
+var MockService = {
+    loadData: function(callback) {
+        var self = this;
+        setTimeout(function() { callback(DomainDataSource.security); }, 500);
+    },
+    toggleWatchlist: function(callback) {
+        DomainDataSource.security.inWatchlist = !DomainDataSource.security.inWatchlist;
+        callback(DomainDataSource.security.inWatchlist);
+    }
+};
+
+// SCREEN CONTROLLER
+var ScreenController = {
+    state: 'INITIAL',
+    currentData: null,
+    init: function() {
+        i18nApplyAll();
+        this._bindEvents();
+        this._loadData();
+    },
+    _loadData: function() {
+        var self = this;
+        this.state = 'LOADING';
+        MockService.loadData(function(data) {
+            self.currentData = data;
+            self.state = 'LOADED';
+            self._renderPrice(data);
+        });
+    },
+    _renderPrice: function(data) {
+        var priceEl = document.getElementById('price-value');
+        var changeEl = document.getElementById('price-change');
+        if (priceEl) priceEl.textContent = data.price.toLocaleString() + ' d';
+        if (changeEl) {
+            var sign = data.change >= 0 ? '+' : '';
+            changeEl.textContent = sign + data.change + ' (' + sign + data.changePercent.toFixed(2) + '%)';
+            changeEl.className = 'price-header__change ' + (data.change >= 0 ? 'price-header__change--positive' : 'price-header__change--negative');
+        }
+        var watchlistBtn = document.getElementById('watchlistBtn');
+        if (watchlistBtn) {
+            watchlistBtn.textContent = data.inWatchlist ? '★' : '☆';
+            watchlistBtn.classList.toggle('active', data.inWatchlist);
+        }
+    },
+    _bindEvents: function() {
+        var self = this;
+        // Tab switching
+        document.querySelectorAll('.tab').forEach(function(tab) {
+            tab.addEventListener('click', function() {
+                var tabName = this.getAttribute('data-tab');
+                self._switchTab(tabName);
+            });
+        });
+        // Period buttons
+        document.querySelectorAll('.period-btn').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.period-btn').forEach(function(b) { b.classList.remove('active'); });
+                this.classList.add('active');
+            });
+        });
+        // Watchlist toggle
+        document.getElementById('watchlistBtn').addEventListener('click', function() {
+            MockService.toggleWatchlist(function(inList) {
+                self.currentData.inWatchlist = inList;
+                self._renderPrice(self.currentData);
+                DialogService.showToast((inList ? 'Da them' : 'Da xoa') + ' khoi danh sach theo doi');
+            });
+        });
+    },
+    _switchTab: function(tabName) {
+        var self = this;
+        document.querySelectorAll('.tab').forEach(function(t) { t.classList.remove('active'); });
+        document.querySelectorAll('.tab-content').forEach(function(c) { c.classList.remove('active'); });
+        var tab = document.querySelector('.tab[data-tab="' + tabName + '"]');
+        if (tab) tab.classList.add('active');
+        var content = document.getElementById('tab-' + tabName);
+        if (content) content.classList.add('active');
+    }
+};
+
+document.addEventListener('DOMContentLoaded', function() {
+    ScreenController.init();
+});
+</script>
+</body>
+</html>

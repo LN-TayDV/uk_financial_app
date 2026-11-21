@@ -1,0 +1,50 @@
+{
+  "environments": {
+    "local": {
+      "label": "Local static + gateway (Django BE uk.core :8082)",
+      "gatewayPort": 8085,
+      "springPort": 8085,
+      "viteBasePort": null,
+      "browserUrl": "http://localhost:8085",
+      "entry": [
+        "cd uk.core && .\\.venv\\Scripts\\python manage.py runserver 8082",
+        "cd uk.vue/src/main/webapp && npm run dev"
+      ],
+      "webapps": {
+        "fn": { "springPort": 8082, "$comment": "legacy key springPort = Django uk.core :8082" }
+      }
+    },
+    "dev": {
+      "label": "Dev HMR + gateway — Django uk.core :8082",
+      "springPort": 8082,
+      "gatewayPort": 8085,
+      "viteBasePort": 5200,
+      "vitePortRange": [5200, 5999],
+      "reservedListenPorts": [5432],
+      "browserUrl": "http://localhost:8085",
+      "entry": [
+        "cd uk.core && .\\.venv\\Scripts\\python manage.py runserver 8082",
+        "cd uk.vue/src/main/webapp && npm run dev"
+      ],
+      "webapps": {
+        "fn": { "springPort": 8082, "$comment": "Django /healthz — key springPort = BE port for proxy" }
+      }
+    },
+    "prod": {
+      "label": "Production — Django ASGI (uk.core)",
+      "springPort": 8080,
+      "gatewayPort": null,
+      "viteBasePort": null,
+      "browserUrl": "http://localhost:8080",
+      "entry": ["cd uk.core && uvicorn config.asgi:application --host 0.0.0.0 --port 8080"],
+      "webapps": {
+        "fn": { "springPort": 8080 }
+      }
+    }
+  },
+  "overrides": {
+    "SERVER_PORT": "prod BE port (Django / ASGI in uk.core)",
+    "DEV_PROXY_PORT": "dev gatewayPort",
+    "SPRING_DEV_PORT": "legacy env name — Django BE :8082 (uk.core); no JVM"
+  }
+}

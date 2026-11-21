@@ -1,0 +1,265 @@
+### PDFPAGE 8
+
+Contents
+Preface xxi
+Before All Else 1
+0.1 Data Tables 1
+0.2 What Is Getformula? 1
+0.3 How to Put Getformula into Your Excel Notebook 1
+0.4 Saving the Excel Workbook: Windows 4
+0.5 Saving the Excel Workbook: Mac 5
+0.6 Do You Have to Put Getformula into Each Excel Workbook? 6
+0.7 A Shortcut to Use Getformula 6
+0.8 Recording Getformula: The Windows Case 7
+0.9 Recording Getformula: The Mac Case 10
+I CORPORATE FINANCE AND V ALUATION 11
+1 Basic Financial Calculations 13
+1.1 Overview 13
+1.2 Present Value and Net Present Value 14
+1.3 The Internal Rate of Return (IRR) and Loan Tables 20
+1.4 Multiple Internal Rates of Return 27
+1.5 Flat Payment Schedules 29
+1.6 Future Values and Applications 30
+1.7 A Pension Problem—Complicating the Future Value Problem 33
+1.8 Continuous Compounding 38
+1.9 Discounting Using Dated Cash Flows 42
+Exercises 45
+2 Corporate Valuation Overview 53
+2.1 Overview 53
+2.2 Four Methods to Compute Enterprise Value (EV) 53
+2.3 Using Accounting Book Values to Value a Company: 
+The Firm’s Accounting Enterprise Value 54
+2.4 The Efficient Markets Approach to Corporate Valuation 58
+2.5 Enterprise Value (EV) as the Present Value of the Free 
+Cash Flows: DCF “Top Down” Valuation 60
+
+### PDFPAGE 9
+
+viii Contents
+2.6 Free Cash Flows Based on Consolidated Statement of 
+Cash Flows (CSCF) 63
+2.7 ABC Corp., Consolidated Statement of Cash Flows (CSCF) 64
+2.8 Free Cash Flows Based on Pro Forma Financial Statements 67
+2.9 Summary 69
+Exercises 70
+3 Calculating the Weighted Average Cost of Capital (W ACC) 71
+3.1 Overview 71
+3.2 Computing the Value of the Firm’s Equity, E 73
+3.3 Computing the Value of the Firm’s Debt, D 74
+3.4 Computing the Firm’s Tax Rate, T C 75
+3.5 Computing the Firm’s Cost of Debt, r D 76
+3.6 Two Approaches to Computing the Firm’s Cost of Equity, r E 82
+3.7 Implementing the Gordon Model for r E 82
+3.8 The CAPM: Computing the Beta, β 89
+3.9 Using the Security Market Line (SML) to Calculate Merck’s 
+Cost of Equity, rE 96
+3.10 Three Approaches to Computing the Expected Return on the 
+Market, E(rM) 98
+3.11 What’s the Risk-Free Rate r f in the CAPM? 102
+3.12 Computing the W ACC, Three Cases 102
+3.13 Computing the W ACC for Merck (MRK) 103
+3.14 Computing the W ACC for Whole Foods (WFM) 104
+3.15 Computing the W ACC for Caterpillar (CAT) 106
+3.16 When Don’t the Models Work? 109
+3.17 Summary 113
+Exercises 113
+4 Valuation Based on the Consolidated Statement of Cash Flows 117
+4.1 Overview 117
+4.2 Free Cash Flow (FCF): Measuring the Cash Produced 
+by the Business 119
+4.3 A Simple Example 121
+4.4 Merck: Reverse Engineering the Market Value 124
+4.5 Summary 126
+Exercise 126
+
+### PDFPAGE 10
+
+ix Contents
+5 Pro Forma Financial Statement Modeling 127
+5.1 Overview 127
+5.2 How Financial Models Work: Theory and an Initial Example 127
+5.3 Free Cash Flow (FCF): Measuring the Cash Produced 
+by the Business 136
+5.4 Using the Free Cash Flow (FCF) to Value the Firm and Its 
+Equity 138
+5.5 Some Notes on the Valuation Procedure 140
+5.6 Alternative Modeling of Fixed Assets 142
+5.7 Sensitivity Analysis 144
+5.8 Debt as a Plug 145
+5.9 Incorporating a Target Debt/Equity Ratio into a Pro Forma 148
+5.10 Project Finance: Debt Repayment Schedules 150
+5.11 Calculating the Return on Equity 153
+5.12 Tax Loss Carryforwards 155
+5.13 Summary 157
+Exercises 157
+6 Building a Pro Forma Model: The Case of Caterpillar 161
+6.1 Overview 161
+6.2 Caterpillar’s Financial Statements, 2007–2011 162
+6.3 Analyzing the Financial Statements 166
+6.4 A Model for Caterpillar 176
+6.5 Using the Model to Value Caterpillar 177
+6.6 Summary 178
+7 Financial Analysis of Leasing 179
+7.1 Overview 179
+7.2 A Simple but Misleading Example 179
+7.3 Leasing and Firm Financing—The Equivalent-Loan Method 181
+7.4 The Lessor’s Problem: Calculating the Highest Acceptable 
+Lease Rental 184
+7.5 Asset Residual Value and Other Considerations 187
+7.6 Leveraged Leasing 189
+7.7 A Leveraged Lease Example 190
+7.8 Summary 193
+Exercises 193
+
+### PDFPAGE 11
+
+x Contents
+II PORTFOLIO MODELS 195
+8 Portfolio Models—Introduction 197
+8.1 Overview 197
+8.2 Computing Returns for Apple (AAPL) and Google (GOOG) 197
+8.3 Calculating Portfolio Means and Variances 202
+8.4 Portfolio Mean and Variance—Case of N Assets 205
+8.5 Envelope Portfolios 210
+8.6 Summary 213
+Exercises 213
+Appendix 8.1: Adjusting for Dividends 215
+Appendix 8.2: Continuously Compounded Versus Geometric 
+Returns 218
+9 Calculating Efficient Portfolios 221
+9.1 Overview 221
+9.2 Some Preliminary Definitions and Notation 221
+9.3 Five Propositions on Efficient Portfolios and the CAPM 223
+9.4 Calculating the Efficient Frontier: An Example 227
+9.5 Finding Efficient Portfolios in One Step 234
+9.6 Three Notes on the Optimization Procedure 236
+9.7 Finding the Market Portfolio: The Capital Market Line (CML) 239
+9.8 Testing the SML—Implementing Propositions 3–5 242
+9.9 Summary 245
+Exercises 246
+Mathematical Appendix 248
+10 Calculating the Variance-Covariance Matrix 251
+10.1 Overview 251
+10.2 Computing the Sample Variance-Covariance Matrix 251
+10.3 The Correlation Matrix 256
+10.4 Computing the Global Minimum Variance Portfolio (GMVP) 259
+10.5 Four Alternatives to the Sample Variance-Covariance Matrix 261
+10.6 Alternatives to the Sample Variance-Covariance: 
+The Single-Index Model (SIM) 262
+10.7 Alternatives to the Sample Variance-Covariance: 
+Constant Correlation 264
+
+### PDFPAGE 12
+
+xi Contents
+10.8 Alternatives to the Sample Variance-Covariance: 
+Shrinkage Methods 266
+10.9 Using Option Information to Compute the Variance Matrix 268
+10.10 Which Method to Compute the Variance-Covariance Matrix? 271
+10.11 Summary 272
+Exercises 272
+11 Estimating Betas and the Security Market Line 273
+11.1 Overview 273
+11.2 Testing the SML 276
+11.3 Did We Learn Something? 280
+11.4 The Non-Efficiency of the “Market Portfolio” 283
+11.5 So What’s the Real Market Portfolio? How Can We Test 
+the CAPM? 285
+11.6 Using Excess Returns 286
+11.7 Summary: Does the CAPM Have Any Uses? 288
+Exercises 288
+12 Efficient Portfolios Without Short Sales 291
+12.1 Overview 291
+12.2 A Numerical Example 292
+12.3 The Efficient Frontier with Short-Sale Restrictions 298
+12.4 A VBA Program for the Efficient Frontier Without Short 
+Sales 299
+12.5 Other Position Restrictions 302
+12.6 Summary 303
+Exercise 303
+13 The Black-Litterman Approach to Portfolio Optimization 305
+13.1 Overview 305
+13.2 A Naive Problem 307
+13.3 Black and Litterman’s Solution to the Optimization Problem 313
+13.4 BL Step 1: What Does the Market Think? 313
+13.5 BL Step 2: Introducing Opinions—What Does Joanna 
+Think? 316
+13.6 Using Black-Litterman for International Asset Allocation 324
+13.7  Summary 328
+Exercises 329
+
+### PDFPAGE 13
+
+xii Contents
+14 Event Studies 331
+14.1 Overview 331
+14.2 Outline of an Event Study 331
+14.3 An Initial Event Study: Procter & Gamble Buys Gillette 335
+14.4 A Fuller Event Study: Impact of Earnings Announcements 
+on Stock Prices 342
+14.5 Using a Two-Factor Model of Returns for an Event Study 350
+14.6 Using Excel’s Offset Function to Locate a Regression 
+in a Data Set 355
+14.7 Summary 357
+III V ALUATION OF OPTIONS 359
+15 Introduction to Options 361
+15.1 Overview 361
+15.2 Basic Option Definitions and Terminology 361
+15.3 Some Examples 364
+15.4 Option Payoff and Profit Patterns 365
+15.5 Option Strategies: Payoffs from Portfolios of Options and 
+Stocks 370
+15.6 Option Arbitrage Propositions 372
+15.7 Summary 379
+Exercises 380
+16 The Binomial Option Pricing Model 383
+16.1 Overview 383
+16.2 Two-Date Binomial Pricing 383
+16.3 State Prices 385
+16.4 The Multi-Period Binomial Model 389
+16.5 Pricing American Options Using the Binomial Pricing Model 395
+16.6 Programming the Binomial Option Pricing Model in VBA 398
+16.7 Convergence of Binomial Pricing to the Black-Scholes Price 404
+16.8 Using the Binomial Model to Price Employee Stock Options 408
+16.9 Using the Binomial Model to Price Non-Standard Options: 
+An Example 417
+16.10 Summary 419
+Exercises 419
+
+### PDFPAGE 14
+
+xiii Contents
+17 The Black-Scholes Model 425
+17.1 Overview 425
+17.2 The Black-Scholes Model 425
+17.3 Using VBA to Define a Black-Scholes Pricing Function 427
+17.4 Calculating the V olatility 430
+17.5 A VBA Function to Find the Implied V olatility 434
+17.6 Dividend Adjustments to the Black-Scholes 437
+17.7 Using the Black-Scholes Formula to Price Structured 
+Securities 441
+17.8 Bang for the Buck with Options 457
+17.9 The Black (1976) Model for Bond Option Valuation 459
+17.10 Summary 462
+Exercises 462
+18 Option Greeks 467
+18.1 Overview 467
+18.2 Defining and Computing the Greeks 468
+18.3 Delta Hedging a Call 474
+18.4 Hedging a Collar 476
+18.5 Summary 485
+Exercises 486
+Appendix: VBA for Greeks 486
+19 Real Options 493
+19.1 Overview 493
+19.2 A Simple Example of the Option to Expand 494
+19.3 The Abandonment Option 497
+19.4 Valuing the Abandonment Option as a Series of Puts 503
+19.5 Valuing a Biotechnology Project 505
+19.6 Summary 511
+Exercises 512
+IV V ALUING BONDS 515
+20 Duration 517
+20.1 Overview 517
+20.2 Two Examples 517
+

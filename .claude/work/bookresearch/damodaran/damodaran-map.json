@@ -1,0 +1,293 @@
+{
+  "generated": "2026-11-12",
+  "wp": "WP3 — Damodaran inventory, input for FIN-PROG-2026-11-10 (4-domain restructure ANL/TSX/DAT/CFN)",
+  "source": "damodaran-inventory.json (same folder) — structural read of 41 canonical workbooks, 262 sheets, 0 unreadable",
+  "domainKey": {
+    "DAT": "UNVERIFIED — assumed: data infrastructure / reference & historical datasets",
+    "CFN": "UNVERIFIED — assumed: corporate finance (valuation, cost of capital, capital structure, M&A, projects)",
+    "ANL": "UNVERIFIED — assumed: financial analysis & risk (returns, betas, duration, multiples analytics)",
+    "TSX": "UNVERIFIED — assumed: trading / transactions; no strong Damodaran dataset match found so far"
+  },
+  "assumptions": [
+    "Domain meanings not confirmed against the program docs in this session; key + each entry's 'confidence' flag the uncertainty.",
+    "DAM-REF-* datasets are reference tables embedded in larger workbooks; they are the primary DAT/ANL feed candidates (cross-sectional, many entities).",
+    "Single-firm model templates (e.g. wacccalc, fcff*) are CFN structure references, not datasets — they tell each domain HOW a computation should be shaped.",
+    "No new numbers created; all fields describe structure only.",
+    "converted/*.xlsx are duplicate exports of root .xls; 37 twins recorded as pointers in damodaran-inventory.json (convertedTwin), not mapped separately."
+  ],
+  "mappings": [
+    {
+      "dataset": "DAM-WACC-TEMPLATE",
+      "file": "wacccalc.xls",
+      "sheets": ["Cost of Capital worksheet", "Operating lease converter", "Synthetic rating", "Country risk and taxes", "Answer keys"],
+      "suggestedDomain": "CFN",
+      "suggestedMetric": "WACC / cost of capital computation template; operating-lease-to-debt conversion; synthetic rating → implied cost of debt",
+      "notes": "Facebook example inputs. Model template, not a dataset. UNVERIFIED."
+    },
+    {
+      "dataset": "DAM-REF-COUNTRY-ERP",
+      "file": "wacccalc.xls",
+      "sheets": ["Country equity risk premiums"],
+      "suggestedDomain": "ANL",
+      "suggestedMetric": "Country equity risk premium by country (158 rows: Angola, Argentina, Armenia …)",
+      "notes": "Cross-sectional country dataset. Strong ANL (risk) or DAT (reference) candidate. UNVERIFIED."
+    },
+    {
+      "dataset": "DAM-REF-COUNTRY-TAX",
+      "file": "wacccalc.xls",
+      "sheets": ["Country risk and taxes"],
+      "suggestedDomain": "DAT",
+      "suggestedMetric": "Country tax rates + risk parameters (175 rows)",
+      "notes": "Cross-sectional reference table. UNVERIFIED."
+    },
+    {
+      "dataset": "DAM-REF-INDUSTRY-AVG",
+      "file": "wacccalc.xls",
+      "sheets": ["Industry Averages(US)", "Global industry averages"],
+      "suggestedDomain": "ANL",
+      "suggestedMetric": "US & global industry averages: beta, margins, multiples by ~95 industries (Apparel, Auto & Truck, Banks …)",
+      "notes": "Repeats across wacccalc / fcfeginzu / fcffginzu / fcffsimpleginzu / optlt — one logical dataset, multiple embedded copies. UNVERIFIED."
+    },
+    {
+      "dataset": "DAM-RISK-RETURNS",
+      "file": "risk.xls",
+      "sheets": ["Risk&RetWS"],
+      "suggestedDomain": "ANL",
+      "suggestedMetric": "Historical stock & T-bill index data, periodic returns over ~53 periods; riskfree rate during period",
+      "notes": "94 rows. Genuine historical time-series sample. UNVERIFIED."
+    },
+    {
+      "dataset": "DAM-DIV-HIST-STOCK-TBILLS",
+      "file": "dividends.xls",
+      "sheets": ["Historical Stock and T.Bills"],
+      "suggestedDomain": "DAT",
+      "suggestedMetric": "Annual historical stock + T-bill series, detected row range 1928–2025 (~98 years)",
+      "notes": "Best real time-series dataset in the collection. Year range UNVERIFIED (heuristic scan). 2025 upper bound may be a template cell — confirm before ingestion."
+    },
+    {
+      "dataset": "DAM-MACRODUR",
+      "file": "macrodur.xls",
+      "sheets": ["Duration Calculator", "Bottom up Estimator"],
+      "suggestedDomain": "ANL",
+      "suggestedMetric": "Macro/duration estimation: top-down inputs (Operating Income 3-yr), duration calculator, bottom-up via SIC codes (4-digit SIC → duration/cyclicality)",
+      "notes": "UNVERIFIED."
+    },
+    {
+      "dataset": "DAM-REF-ANNUAL-TREASURY",
+      "file": "macrodur.xls",
+      "sheets": ["Annual Data"],
+      "suggestedDomain": "DAT",
+      "suggestedMetric": "Annual macro rates data, detected row range 1984–2025 (~43 rows)",
+      "notes": "Heuristic range; likely US Treasury rates. UNVERIFIED."
+    },
+    {
+      "dataset": "DAM-REF-QUARTERLY-RATES",
+      "file": "macrodur.xls",
+      "sheets": ["Quarterly Data"],
+      "suggestedDomain": "DAT",
+      "suggestedMetric": "Quarterly macro rates, 166 rows, latest detected label 2025.03",
+      "notes": "UNVERIFIED."
+    },
+    {
+      "dataset": "DAM-REF-SIC-SECTOR",
+      "file": "macrodur.xls",
+      "sheets": ["Sector Averages by SIC"],
+      "suggestedDomain": "ANL",
+      "suggestedMetric": "SIC sector averages for duration & cyclicality, 404 rows",
+      "notes": "Detected 'TR [2000, 2100]' is unreliable here — 2100 is outside plausible range, likely misread numeric cell; treat as UNVERIFIED / no time axis."
+    },
+    {
+      "dataset": "DAM-CAPEVAL",
+      "file": "capbudg.xls",
+      "sheets": ["CapBudgWS"],
+      "suggestedDomain": "CFN",
+      "suggestedMetric": "Capital investment valuation: opportunity cost, lifetime, salvage — real-options style NPV template",
+      "notes": "UNVERIFIED."
+    },
+    {
+      "dataset": "DAM-CAPSTRU-TEMPLATE",
+      "file": "capstru.xlsx",
+      "sheets": ["READ ME 1ST", "FAQs", "Inputs", "Optimal CS Worksheet", "Operating leases", "ERP Calculator", "Repurchase price Worksheet", "Summary Table", "Input choices page"],
+      "suggestedDomain": "CFN",
+      "suggestedMetric": "Optimal capital structure model (Disney example); inputs, optimal-CS sweep over D/E grid, repurchase price worksheet",
+      "notes": "UNVERIFIED."
+    },
+    {
+      "dataset": "DAM-REF-COUNTRY-TAX-CAPSTRU",
+      "file": "capstru.xlsx",
+      "sheets": ["Marginal tax rate by country"],
+      "suggestedDomain": "DAT",
+      "suggestedMetric": "Marginal tax rate by country, 252 rows (Anguilla, Albania, Andorra …)",
+      "notes": "Reference table. UNVERIFIED."
+    },
+    {
+      "dataset": "DAM-REF-COUNTRY-ERP-CAPSTRU",
+      "file": "capstru.xlsx",
+      "sheets": ["Country ERP", "ERP Calculator"],
+      "suggestedDomain": "ANL",
+      "suggestedMetric": "Country ERP (228 rows) + revenue-weighted ERP calculator across regions (Africa, Asia, Australia & New Zealand …)",
+      "notes": "UNVERIFIED."
+    },
+    {
+      "dataset": "DAM-REF-DEFAULT-SPREADS",
+      "file": "capstru.xlsx",
+      "sheets": ["Default Spreads and Ratios"],
+      "suggestedDomain": "CFN",
+      "suggestedMetric": "Default spreads by rating + interest-coverage ratios (66 rows)",
+      "notes": "UNVERIFIED."
+    },
+    {
+      "dataset": "DAM-LEVBETA",
+      "file": "levbeta.xls",
+      "sheets": ["Sheet1"],
+      "suggestedDomain": "ANL",
+      "suggestedMetric": "Beta releveraging / unleveraging by market D/E (35 rows)",
+      "notes": "UNVERIFIED."
+    },
+    {
+      "dataset": "DAM-RATINGS",
+      "file": "ratings.xls",
+      "sheets": ["Start here Ratings sheet", "Operating Leases"],
+      "suggestedDomain": "CFN",
+      "suggestedMetric": "Synthetic credit rating estimator + operating lease commitments (52 rows + 40 rows)",
+      "notes": "UNVERIFIED."
+    },
+    {
+      "dataset": "DAM-DDM",
+      "file": "ddmst.xls / ddm2st.xls / ddm3st.xls",
+      "sheets": ["ddmst.xls (56 rows)", "ddm2st.xls (132 rows)", "ddm3st.xls (121 rows)"],
+      "suggestedDomain": "CFN",
+      "suggestedMetric": "Dividend-discount models: 1-stage, 2-stage, 3-stage",
+      "notes": "Model templates. UNVERIFIED."
+    },
+    {
+      "dataset": "DAM-DIVIDENDS",
+      "file": "dividends.xls",
+      "sheets": ["Read me first", "Inputs", "Analysis of past dividends", "Forecasted Dividends & FCFE", "Sheet1"],
+      "suggestedDomain": "CFN",
+      "suggestedMetric": "Dividend vs FCFE payout analysis: historical returns to stockholders, forecast dividends",
+      "notes": "UNVERIFIED."
+    },
+    {
+      "dataset": "DAM-FCFE",
+      "file": "fcfest.xls / fcfe2st.xls / fcfe3st.xls / fcfeginzu.xls",
+      "sheets": ["NewFCFEStableGrowth (73 rows)", "NewFCFE2Stage (139 rows)", "NewFCFE3Stage (163 rows)", "fcfeginzu: 12 sheets incl R&D converter, Beta calculator, ERP calculator, US/Global industry averages, Country ERP (228 rows)"],
+      "suggestedDomain": "CFN",
+      "suggestedMetric": "FCFE valuation: stable-growth, 2-stage, 3-stage; generalization model (Levi's example) with embedded reference tables",
+      "notes": "fcfeginzu carries the same DAM-REF-* tables as wacccalc. UNVERIFIED."
+    },
+    {
+      "dataset": "DAM-FCFF",
+      "file": "fcffst.xls / fcff2st.xls / fcff3st.xls / fcffgen.xls / fcffginzu.xlsx / fcffginzulambda.xls / fcffneg.xls / fcffsimpleginzu.xlsx / fcffeva.xls",
+      "sheets": ["NewFCFFStableGrowth (71 rows)", "NewFCFF2Stage (156 rows)", "fcff3st Sheet1 (73 rows)", "fcffgen: Option Valuation + Amazon example (136 rows)", "fcffginzu.xlsx: 16 sheets incl R&D converter (142 rows), Operating lease converter, Cost of capital worksheet, US/Global industry averages, Country ERP, TTM numbers, Amazon (market price 804.14, date 2024-05-01)", "fcffginzulambda: 14 sheets incl Historical Numbers 2003–2007 (ROIC, capex, IC), Cross Holdings (Hyundai example), Industry averages (101 rows), Ratings estimator", "fcffneg: 140-row negative-FCFF valuation + option value", "fcffsimpleginzu.xlsx: 17 sheets incl Input Stat Distributions (96 rows), Failure Rate worksheet (default rates AAA→BBB), Saudi Arabia food-processing example, Amazon TTM", "fcffeva: FCFF + EVA (22 rows)"],
+      "suggestedDomain": "CFN",
+      "suggestedMetric": "FCFF valuation family: stable-growth → multi-stage → generalized (Amazon) → negative FCF → EVA; rich in embedded reference tables + TTM input structure",
+      "notes": "Largest template family in the collection. fcffginzulambda 'Historical Numbers' 2003–2007 is the only true multi-year firm time series detected (UNVERIFIED range). UNVERIFIED."
+    },
+    {
+      "dataset": "DAM-MULTIPLES",
+      "file": "firmmult.xls / eqmult.xls / implprem.xls",
+      "sheets": ["firmmult: Sheet1 (47 rows) + growth/rate table (9 rows)", "eqmult: Sheet1 (35 rows) + 3 rate tables (9 rows each)", "implprem: Sheet1 (26 rows)"],
+      "suggestedDomain": "CFN",
+      "suggestedMetric": "Multiple-based valuation: firm & equity multiples by growth/reinvestment; implied premium (M&A)",
+      "notes": "UNVERIFIED."
+    },
+    {
+      "dataset": "DAM-EVA",
+      "file": "evavaln.xls",
+      "sheets": ["FCFF Valuation (66 rows)", "EVA Valuation (22 rows)"],
+      "suggestedDomain": "CFN",
+      "suggestedMetric": "EVA (economic value added) valuation: terminal EVA + PV + capital",
+      "notes": "UNVERIFIED."
+    },
+    {
+      "dataset": "DAM-EQUITY-OPTION",
+      "file": "equity.xls",
+      "sheets": ["Equity as an Option", "Industry average standard dev", "Inputs"],
+      "suggestedDomain": "ANL",
+      "suggestedMetric": "Equity-as-call-option (Black-Scholes on firm value); industry average standard deviations (~95 industries)",
+      "notes": "Industry std-dev table repeats DAM-REF-INDUSTRY-AVG family. UNVERIFIED."
+    },
+    {
+      "dataset": "DAM-PROJECT",
+      "file": "project.xls",
+      "sheets": ["project.xls (47 rows)"],
+      "suggestedDomain": "CFN",
+      "suggestedMetric": "Real-projects valuation: project cash flows, NPV",
+      "notes": "UNVERIFIED."
+    },
+    {
+      "dataset": "DAM-DELAY",
+      "file": "delay.xls",
+      "sheets": ["delay.xls (25 rows)"],
+      "suggestedDomain": "ANL",
+      "suggestedMetric": "Real option: value of delayed investment (project rights period)",
+      "notes": "UNVERIFIED."
+    },
+    {
+      "dataset": "DAM-ABANDON",
+      "file": "abandon.xls",
+      "sheets": ["ProjectDelay (25 rows)"],
+      "suggestedDomain": "ANL",
+      "suggestedMetric": "Real option: abandonment value by remaining project life",
+      "notes": "UNVERIFIED."
+    },
+    {
+      "dataset": "DAM-EXPAND",
+      "file": "expand.xls",
+      "sheets": ["ProjectDelay (26 rows)"],
+      "suggestedDomain": "ANL",
+      "suggestedMetric": "Real option: expansion option on underlying asset",
+      "notes": "UNVERIFIED."
+    },
+    {
+      "dataset": "DAM-FLEXVAL",
+      "file": "flexval.xls",
+      "sheets": ["Reinvestment Needs", "Value of Flexibility"],
+      "suggestedDomain": "ANL",
+      "suggestedMetric": "Excess-debt-capacity / reinvestment flexibility valuation (14 + 47 rows)",
+      "notes": "UNVERIFIED."
+    },
+    {
+      "dataset": "DAM-OPTIONS",
+      "file": "optst.xls / optlt.xls / warrant.xls",
+      "sheets": ["NewShTermOptions (54 rows)", "LT Option (14 rows) + Variance by Industry Grouping (~95 industries)", "Warrant Valuation (32 rows)"],
+      "suggestedDomain": "ANL",
+      "suggestedMetric": "Short-term & long-term option pricing; warrant valuation; industry variance table",
+      "notes": "UNVERIFIED."
+    },
+    {
+      "dataset": "DAM-NATRES",
+      "file": "natres.xls",
+      "sheets": ["NewNatResOption (43 rows)"],
+      "suggestedDomain": "ANL",
+      "suggestedMetric": "Natural-resource option: reserve-based valuation",
+      "notes": "UNVERIFIED."
+    },
+    {
+      "dataset": "DAM-LBO",
+      "file": "lboval.xls",
+      "sheets": ["Sheet 1 (122 rows)"],
+      "suggestedDomain": "CFN",
+      "suggestedMetric": "Leveraged buyout valuation: deal cost, structure, returns (122 rows)",
+      "notes": "UNVERIFIED."
+    },
+    {
+      "dataset": "DAM-SYNERGY",
+      "file": "synergyvaluation.xls",
+      "sheets": ["Sheet1 (38 rows)"],
+      "suggestedDomain": "CFN",
+      "suggestedMetric": "M&A synergy valuation: pre-tax cost of debt, target analysis",
+      "notes": "UNVERIFIED."
+    },
+    {
+      "dataset": "DAM-CAPSTRUO",
+      "file": "capstruo.xls",
+      "sheets": ["READ ME 1ST", "FAQs", "Inputs", "Default Spreads and Ratios", "Optimal Capital Structure (92 rows)", "Summary Table"],
+      "suggestedDomain": "CFN",
+      "suggestedMetric": "Optimal capital structure (older version of capstru.xlsx)",
+      "notes": "UNVERIFIED."
+    }
+  ],
+  "tsxNote": "No workbook maps cleanly to TSX (trading/transactions). The closest candidates (risk.xls returns, dividends.xls historical stock prices) are candidate DAT feeds that TSX could later consume. Confirm TSX scope definition with the main session before re-mapping."
+}

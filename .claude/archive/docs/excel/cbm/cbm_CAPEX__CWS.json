@@ -1,0 +1,616 @@
+{
+  "sheet": "CAPEX _CWS ",
+  "state": "visible",
+  "sheet_type": "Worksheet",
+  "max_row": 104,
+  "max_column": 67,
+  "cells_count": 1278,
+  "formulas_count": 1174,
+  "constants_count": 104,
+  "merged_count": 6,
+  "tables": [],
+  "sample_formulas": [
+    [
+      "E7",
+      "='OPEX _CWS '!C47"
+    ],
+    [
+      "F7",
+      "='OPEX _CWS '!D47"
+    ],
+    [
+      "G7",
+      "='OPEX _CWS '!E47"
+    ],
+    [
+      "H7",
+      "='OPEX _CWS '!F47"
+    ],
+    [
+      "I7",
+      "='OPEX _CWS '!G47"
+    ],
+    [
+      "J7",
+      "='OPEX _CWS '!H47"
+    ],
+    [
+      "K7",
+      "='OPEX _CWS '!I47"
+    ],
+    [
+      "L7",
+      "='OPEX _CWS '!J47"
+    ],
+    [
+      "M7",
+      "='OPEX _CWS '!K47"
+    ],
+    [
+      "N7",
+      "='OPEX _CWS '!L47"
+    ],
+    [
+      "O7",
+      "='OPEX _CWS '!M47"
+    ],
+    [
+      "P7",
+      "='OPEX _CWS '!N47"
+    ],
+    [
+      "Q7",
+      "='OPEX _CWS '!O47"
+    ],
+    [
+      "R7",
+      "='OPEX _CWS '!P47"
+    ],
+    [
+      "S7",
+      "='OPEX _CWS '!Q47"
+    ],
+    [
+      "T7",
+      "='OPEX _CWS '!R47"
+    ],
+    [
+      "U7",
+      "='OPEX _CWS '!S47"
+    ],
+    [
+      "V7",
+      "='OPEX _CWS '!T47"
+    ],
+    [
+      "W7",
+      "='OPEX _CWS '!U47"
+    ],
+    [
+      "X7",
+      "='OPEX _CWS '!V47"
+    ],
+    [
+      "Y7",
+      "='OPEX _CWS '!W47"
+    ],
+    [
+      "Z7",
+      "='OPEX _CWS '!X47"
+    ],
+    [
+      "AA7",
+      "='OPEX _CWS '!Y47"
+    ],
+    [
+      "AB7",
+      "='OPEX _CWS '!Z47"
+    ],
+    [
+      "AC7",
+      "='OPEX _CWS '!AA47"
+    ],
+    [
+      "AD7",
+      "='OPEX _CWS '!AB47"
+    ],
+    [
+      "AE7",
+      "='OPEX _CWS '!AC47"
+    ],
+    [
+      "AF7",
+      "='OPEX _CWS '!AD47"
+    ],
+    [
+      "AG7",
+      "='OPEX _CWS '!AE47"
+    ],
+    [
+      "AH7",
+      "='OPEX _CWS '!AF47"
+    ],
+    [
+      "AI7",
+      "='OPEX _CWS '!AG47"
+    ],
+    [
+      "AJ7",
+      "='OPEX _CWS '!AH47"
+    ],
+    [
+      "AK7",
+      "='OPEX _CWS '!AI47"
+    ],
+    [
+      "AL7",
+      "='OPEX _CWS '!AJ47"
+    ],
+    [
+      "AM7",
+      "='OPEX _CWS '!AK47"
+    ],
+    [
+      "AN7",
+      "='OPEX _CWS '!AL47"
+    ],
+    [
+      "AO7",
+      "='OPEX _CWS '!AM47"
+    ],
+    [
+      "AP7",
+      "='OPEX _CWS '!AN47"
+    ],
+    [
+      "AQ7",
+      "='OPEX _CWS '!AO47"
+    ],
+    [
+      "AR7",
+      "='OPEX _CWS '!AP47"
+    ],
+    [
+      "AS7",
+      "='OPEX _CWS '!AQ47"
+    ],
+    [
+      "AT7",
+      "='OPEX _CWS '!AR47"
+    ],
+    [
+      "AU7",
+      "='OPEX _CWS '!AS47"
+    ],
+    [
+      "AV7",
+      "='OPEX _CWS '!AT47"
+    ],
+    [
+      "AW7",
+      "='OPEX _CWS '!AU47"
+    ],
+    [
+      "AX7",
+      "='OPEX _CWS '!AV47"
+    ],
+    [
+      "AY7",
+      "='OPEX _CWS '!AW47"
+    ],
+    [
+      "AZ7",
+      "='OPEX _CWS '!AX47"
+    ],
+    [
+      "BA7",
+      "='OPEX _CWS '!AY47"
+    ],
+    [
+      "BB7",
+      "='OPEX _CWS '!AZ47"
+    ]
+  ],
+  "sample_constants": [
+    [
+      "F1",
+      "YR 1"
+    ],
+    [
+      "R1",
+      "YR 2"
+    ],
+    [
+      "AD1",
+      "YR 3"
+    ],
+    [
+      "AP1",
+      "YR 4"
+    ],
+    [
+      "BB1",
+      "YR 5"
+    ],
+    [
+      "B2",
+      "Capital  Plan"
+    ],
+    [
+      "E2",
+      "YR 0"
+    ],
+    [
+      "F2",
+      "Jan"
+    ],
+    [
+      "G2",
+      "Feb"
+    ],
+    [
+      "H2",
+      "Mar"
+    ],
+    [
+      "I2",
+      "Apr"
+    ],
+    [
+      "J2",
+      "May"
+    ],
+    [
+      "K2",
+      "Jun"
+    ],
+    [
+      "L2",
+      "Jul"
+    ],
+    [
+      "M2",
+      "Aug"
+    ],
+    [
+      "N2",
+      "Sep"
+    ],
+    [
+      "O2",
+      "Oct"
+    ],
+    [
+      "P2",
+      "Nov"
+    ],
+    [
+      "Q2",
+      "Dec"
+    ],
+    [
+      "R2",
+      "Jan"
+    ],
+    [
+      "S2",
+      "Feb"
+    ],
+    [
+      "T2",
+      "Mar"
+    ],
+    [
+      "U2",
+      "Apr"
+    ],
+    [
+      "V2",
+      "May"
+    ],
+    [
+      "W2",
+      "Jun"
+    ],
+    [
+      "X2",
+      "Jul"
+    ],
+    [
+      "Y2",
+      "Aug"
+    ],
+    [
+      "Z2",
+      "Sep"
+    ],
+    [
+      "AA2",
+      "Oct"
+    ],
+    [
+      "AB2",
+      "Nov"
+    ],
+    [
+      "AC2",
+      "Dec"
+    ],
+    [
+      "AD2",
+      "Jan"
+    ],
+    [
+      "AE2",
+      "Feb"
+    ],
+    [
+      "AF2",
+      "Mar"
+    ],
+    [
+      "AG2",
+      "Apr"
+    ],
+    [
+      "AH2",
+      "May"
+    ],
+    [
+      "AI2",
+      "Jun"
+    ],
+    [
+      "AJ2",
+      "Jul"
+    ],
+    [
+      "AK2",
+      "Aug"
+    ],
+    [
+      "AL2",
+      "Sep"
+    ],
+    [
+      "AM2",
+      "Oct"
+    ],
+    [
+      "AN2",
+      "Nov"
+    ],
+    [
+      "AO2",
+      "Dec"
+    ],
+    [
+      "AP2",
+      "Jan"
+    ],
+    [
+      "AQ2",
+      "Feb"
+    ],
+    [
+      "AR2",
+      "Mar"
+    ],
+    [
+      "AS2",
+      "Apr"
+    ],
+    [
+      "AT2",
+      "May"
+    ],
+    [
+      "AU2",
+      "Jun"
+    ],
+    [
+      "AV2",
+      "Jul"
+    ],
+    [
+      "AW2",
+      "Aug"
+    ],
+    [
+      "AX2",
+      "Sep"
+    ],
+    [
+      "AY2",
+      "Oct"
+    ],
+    [
+      "AZ2",
+      "Nov"
+    ],
+    [
+      "BA2",
+      "Dec"
+    ],
+    [
+      "BB2",
+      "Jan"
+    ],
+    [
+      "BC2",
+      "Feb"
+    ],
+    [
+      "BD2",
+      "Mar"
+    ],
+    [
+      "BE2",
+      "Apr"
+    ],
+    [
+      "BF2",
+      "May"
+    ],
+    [
+      "BG2",
+      "Jun"
+    ],
+    [
+      "BH2",
+      "Jul"
+    ],
+    [
+      "BI2",
+      "Aug"
+    ],
+    [
+      "BJ2",
+      "Sep"
+    ],
+    [
+      "BK2",
+      "Oct"
+    ],
+    [
+      "BL2",
+      "Nov"
+    ],
+    [
+      "BM2",
+      "Dec"
+    ],
+    [
+      "BN2",
+      "  Math Check"
+    ],
+    [
+      "C3",
+      "Basis of "
+    ],
+    [
+      "C4",
+      "Estimate"
+    ],
+    [
+      "D4",
+      "Units"
+    ],
+    [
+      "B6",
+      "Facilites"
+    ],
+    [
+      "B7",
+      "Furniture and Fixtures"
+    ],
+    [
+      "C7",
+      "FAC_CWS"
+    ],
+    [
+      "B8",
+      "Office Computers"
+    ],
+    [
+      "C8",
+      "FAC_CWS"
+    ],
+    [
+      "B9",
+      "Total Facilities"
+    ],
+    [
+      "B11",
+      "Marketing and Sales"
+    ],
+    [
+      "B12",
+      "VOIP Phone System"
+    ],
+    [
+      "C12",
+      "10000"
+    ],
+    [
+      "D12",
+      "ea"
+    ],
+    [
+      "B13",
+      "Marketing Web Server"
+    ],
+    [
+      "C13",
+      "3500"
+    ],
+    [
+      "D13",
+      "ea"
+    ],
+    [
+      "B14",
+      "Total Marketing and Sales"
+    ],
+    [
+      "B16",
+      "Technical Operations"
+    ],
+    [
+      "B18",
+      "Information Technology"
+    ],
+    [
+      "B19",
+      "LAN Server"
+    ],
+    [
+      "B20",
+      "Internet - Connectivity Equipment"
+    ],
+    [
+      "B21",
+      "Biz Ops Application Server"
+    ],
+    [
+      "B23",
+      "Systems Integration"
+    ],
+    [
+      "B24",
+      "Database Server"
+    ],
+    [
+      "B25",
+      "Application Server"
+    ],
+    [
+      "B26",
+      "Web Server"
+    ],
+    [
+      "B28",
+      "Software Development"
+    ],
+    [
+      "B29",
+      "Development Server"
+    ],
+    [
+      "B30",
+      "Development DB Server"
+    ],
+    [
+      "B32",
+      "Hardware Development"
+    ],
+    [
+      "B33",
+      "Test Hardware Products"
+    ],
+    [
+      "B34",
+      "Test Equipment"
+    ]
+  ]
+}

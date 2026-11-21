@@ -1,0 +1,193 @@
+/**
+ * ntsHelpButton — helpbutton-ko-ext + _helpbutton.scss / _caret.scss cấu trúc
+ * sticky note #E0F59E (legacy base-lite)
+ */
+@use '../theme/hr-tokens' as hr;
+
+$help-popup-bg: #e0f59e;
+$help-popup-border: rgba(0, 0, 0, 0.12);
+$help-popup-shadow: 1px 1px 1px 2px rgba(0, 0, 0, 0.12);
+$help-caret-fill: $help-popup-bg;
+$help-caret-stroke: rgba(0, 0, 0, 0.12);
+
+/* Vue host — inline cạnh label (line-height 0 siết box nút tròn) */
+nts-help-button {
+    display: inline-block;
+    vertical-align: middle;
+    max-width: 100%;
+    line-height: 0;
+}
+
+.ntsHelpButton {
+    display: inline-block;
+    position: relative;
+    vertical-align: middle;
+    width: auto;
+    max-width: 100%;
+    line-height: 0;
+    overflow: visible;
+
+    .nts-help-button-trigger {
+        display: inline-block;
+        vertical-align: middle;
+        cursor: pointer;
+        line-height: 0;
+    }
+
+    .img-icon.icon-help {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: var(--uk-app-primary, #007c58);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 700;
+        font-style: normal;
+        line-height: 1;
+        cursor: pointer;
+        vertical-align: top;
+        flex-shrink: 0;
+        box-sizing: border-box;
+        box-shadow: none;
+        transition: background-color 0.15s ease;
+
+        &:hover {
+            background: var(--uk-app-primary-hover, #006648);
+        }
+
+        &::before {
+            content: '?';
+        }
+    }
+
+    /* C5: popup rộng hơn, thấp hơn — wrap ngang, không cột hẹp */
+    .nts-help-button-image {
+        --hr-help-popup-bg: #{$help-popup-bg};
+        background: var(--hr-help-popup-bg);
+        border: 1px solid $help-popup-border;
+        padding: 10px 14px;
+        position: absolute;
+        box-shadow: $help-popup-shadow;
+        border-radius: var(--uk-app-radius-lg, hr.$hr-radius-lg);
+        z-index: 990;
+        box-sizing: border-box;
+        font-size: 13px;
+        line-height: 1.45;
+        color: var(--uk-app-text, var(--hr-text-primary, #1f2937));
+        min-width: 280px;
+        width: max-content;
+        max-width: min(420px, 92vw);
+    }
+
+    .nts-help-button-text {
+        white-space: normal;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    /* legacy .caret-helpbutton — font-size 10px → CARET_WIDTH 20px */
+    .nts-help-button-image .caret-helpbutton {
+        position: absolute;
+        font-size: 10px;
+        pointer-events: none;
+
+        &::before {
+            content: '';
+            position: absolute;
+            border-width: 1.1em;
+            color: $help-caret-stroke;
+            z-index: 0;
+        }
+
+        &::after {
+            content: '';
+            position: absolute;
+            border-width: 2em;
+            color: var(--hr-help-popup-bg, $help-caret-fill);
+            z-index: 1;
+        }
+
+        &.caret-right {
+            right: 0;
+
+            &::before {
+                top: 0.5em;
+                border-left: 2.1em solid;
+                border-top: 1.1em solid transparent;
+                border-bottom: 1.1em solid transparent;
+                margin-right: -0.1em;
+                margin-top: -0.1em;
+            }
+
+            &::after {
+                top: 0.5em;
+                border-left: 2em solid;
+                border-top: 1em solid transparent;
+                border-bottom: 1em solid transparent;
+            }
+        }
+
+        &.caret-left {
+            left: -2em;
+
+            &::before {
+                top: 0.5em;
+                border-right: 2.1em solid;
+                border-top: 1.1em solid transparent;
+                border-bottom: 1.1em solid transparent;
+                margin-left: -0.1em;
+                margin-top: -0.1em;
+            }
+
+            &::after {
+                top: 0.5em;
+                border-right: 2em solid;
+                border-top: 1em solid transparent;
+                border-bottom: 1em solid transparent;
+            }
+        }
+
+        &.caret-top {
+            top: -2em;
+
+            &::before {
+                left: 0.5em;
+                border-bottom: 2.1em solid;
+                border-right: 1.1em solid transparent;
+                border-left: 1.1em solid transparent;
+                margin-left: -0.1em;
+                margin-top: -0.1em;
+            }
+
+            &::after {
+                left: 0.5em;
+                border-bottom: 2em solid;
+                border-right: 1em solid transparent;
+                border-left: 1em solid transparent;
+            }
+        }
+
+        &.caret-bottom {
+            bottom: 0;
+
+            &::before {
+                left: 0.5em;
+                border-top: 2.1em solid;
+                border-right: 1.1em solid transparent;
+                border-left: 1.1em solid transparent;
+                margin-left: -0.1em;
+                margin-bottom: -0.1em;
+            }
+
+            &::after {
+                left: 0.5em;
+                border-top: 2em solid;
+                border-right: 1em solid transparent;
+                border-left: 1em solid transparent;
+            }
+        }
+    }
+}

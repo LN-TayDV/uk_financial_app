@@ -1,0 +1,115 @@
+/**
+ * Phát biến CSS --uk-app-* / --cat-* từ map theme MSN
+ */
+@use 'sass:map';
+
+@mixin uk-app-emit-preset($preset) {
+    --uk-app-primary: #{map.get($preset, primary)};
+    --uk-app-primary-hover: #{map.get($preset, primary-hover)};
+    --uk-app-header-bg: #{map.get($preset, header-bg)};
+    --uk-app-primary-soft: #{map.get($preset, primary-soft)};
+    --uk-app-primary-muted: #{map.get($preset, primary-muted)};
+    --uk-app-accent: #{map.get($preset, accent)};
+    --uk-app-accent-soft: #{map.get($preset, accent-soft)};
+
+    --uk-app-text: #{map.get($preset, text)};
+    --uk-app-text-muted: #{map.get($preset, text-muted)};
+    --uk-app-text-subtle: #{map.get($preset, text-muted)};
+    --uk-app-font-sans: 'Segoe UI', ui-sans-serif, system-ui, -apple-system, Roboto, 'Noto Sans JP', sans-serif;
+    --uk-app-font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace;
+
+    --uk-app-surface: #{map.get($preset, surface)};
+    --uk-app-surface-raised: #{map.get($preset, surface-raised)};
+    --uk-app-surface-sunken: #{map.get($preset, surface-sunken)};
+    --uk-app-surface-glass: #{map.get($preset, surface-glass)};
+
+    --uk-app-border: #{map.get($preset, border)};
+    --uk-app-border-strong: #{map.get($preset, border-strong)};
+    --uk-app-border-subtle: #{map.get($preset, border-subtle)};
+
+    --uk-app-canvas: #{map.get($preset, canvas)};
+    --uk-app-canvas-gradient: var(--uk-app-canvas);
+
+    --uk-app-shadow-sm: #{map.get($preset, shadow-sm)};
+    --uk-app-shadow-md: #{map.get($preset, shadow-md)};
+    --uk-app-shadow-lg: #{map.get($preset, shadow-lg)};
+    --uk-app-shadow-card: #{map.get($preset, shadow-card)};
+
+    --uk-app-radius-sm: #{map.get($preset, radius-sm)};
+    --uk-app-radius: #{map.get($preset, radius)};
+    --uk-app-radius-md: #{map.get($preset, radius-md)};
+    --uk-app-radius-lg: #{map.get($preset, radius-lg)};
+    --uk-app-radius-xl: #{map.get($preset, radius-xl)};
+    --uk-app-radius-pill: 999px;
+
+    --uk-app-gap-xs: 8px;
+    --uk-app-gap-sm: 12px;
+    --uk-app-gap: 16px;
+    --uk-app-gap-lg: 24px;
+    --uk-app-gap-table-inset: 12px;
+    /* Function Area / form density — BTN-HEIGHT-001 · UK desk ~30px */
+    --uk-app-action-height: 30px;
+    --uk-app-action-gap: 12px;
+    --uk-app-form-label-width: 28ch;
+    --uk-app-pad-card: 16px 16px;
+    --uk-app-pad-shell: 15px;
+    --uk-app-content-inset: 15px;
+    --uk-app-content-max-width: none;
+
+    --uk-app-guide-accent: var(--uk-app-primary);
+    --uk-app-guide-accent-hover: var(--uk-app-primary-hover);
+    --uk-app-guide-accent-text: #{map.get($preset, primary-hover)};
+    --uk-app-guide-accent-soft: var(--uk-app-primary-soft);
+    --uk-app-guide-accent-muted: var(--uk-app-primary-muted);
+    --uk-app-guide-accent-border: var(--uk-app-primary-muted);
+    --uk-app-guide-code-bg: var(--uk-app-surface-raised);
+    --uk-app-guide-code-toolbar: var(--uk-app-surface-sunken);
+    --uk-app-guide-code-border: var(--uk-app-border);
+    --uk-app-guide-code-text: var(--uk-app-text);
+    --uk-app-guide-code-muted: var(--uk-app-text-muted);
+
+    @include uk-app-emit-catalog-aliases;
+}
+
+@mixin uk-app-emit-catalog-aliases {
+    --cat-primary: var(--uk-app-primary);
+    --cat-primary-hover: var(--uk-app-primary-hover);
+    --cat-primary-soft: var(--uk-app-primary-soft);
+    --cat-primary-muted: var(--uk-app-primary-muted);
+    --cat-text: var(--uk-app-text);
+    --cat-text-muted: var(--uk-app-text-muted);
+    --cat-border: var(--uk-app-border);
+    --cat-border-strong: var(--uk-app-border-strong);
+    --cat-border-subtle: var(--uk-app-border-subtle);
+    --cat-canvas: var(--uk-app-canvas);
+    --cat-canvas-gradient: var(--uk-app-canvas);
+    --cat-surface: var(--uk-app-surface);
+    --cat-surface-raised: var(--uk-app-surface-raised);
+    --cat-surface-sunken: var(--uk-app-surface-sunken);
+    --cat-shadow-sm: var(--uk-app-shadow-sm);
+    --cat-shadow-md: var(--uk-app-shadow-md);
+    --cat-shadow-lg: var(--uk-app-shadow-lg);
+    --cat-shadow-card: var(--uk-app-shadow-card);
+    --cat-radius-sm: var(--uk-app-radius-sm);
+    --cat-radius: var(--uk-app-radius);
+    --cat-radius-md: var(--uk-app-radius-md);
+    --cat-radius-lg: var(--uk-app-radius-lg);
+    --cat-radius-xl: var(--uk-app-radius-xl);
+    --cat-radius-pill: var(--uk-app-radius-pill);
+    --cat-font-sans: var(--uk-app-font-sans);
+    --cat-font-mono: var(--uk-app-font-mono);
+    --cat-guide-accent: var(--uk-app-guide-accent);
+    --cat-guide-accent-hover: var(--uk-app-guide-accent-hover);
+    --cat-guide-accent-text: var(--uk-app-guide-accent-text);
+    --cat-guide-accent-soft: var(--uk-app-guide-accent-soft);
+    --cat-guide-accent-muted: var(--uk-app-guide-accent-muted);
+    --cat-guide-accent-border: var(--uk-app-guide-accent-border);
+    --cat-guide-code-bg: var(--uk-app-guide-code-bg);
+    --cat-guide-code-toolbar: var(--uk-app-guide-code-toolbar);
+    --cat-guide-code-border: var(--uk-app-guide-code-border);
+    --cat-guide-code-text: var(--uk-app-guide-code-text);
+    --cat-guide-code-muted: var(--uk-app-guide-code-muted);
+    --cat-nav-group-size: 11px;
+    --cat-nav-link-size: 13.5px;
+    --cat-nav-search-size: 13px;
+}

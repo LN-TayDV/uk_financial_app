@@ -1,0 +1,188 @@
+/*
+ * PFL-002d — Lịch sử giao dịch danh mục
+ * Pattern B — Table–Detail (KB_UI_UX_REDESIGN §2)
+ *
+ * Base dùng chung: `src/assets/css/pfl-common.css` (marker `.pfl-root`).
+ * File này CHỈ chứa phần đặc thù của màn.
+ */
+
+.pfl-root .pfl002d {
+    gap: 16px;
+}
+
+/* KPI strip dạng tile nhỏ */
+.pfl-root .pfl002d__kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+}
+
+/* Detail panel (bên phải) — Pattern B */
+.pfl-root .pfl002d__detail {
+    flex: 0 0 320px;
+    align-self: flex-start;
+    position: sticky;
+    top: 12px;
+    background: var(--pfl-surface);
+    border: 1px solid var(--pfl-border);
+    border-radius: var(--pfl-radius-lg);
+    box-shadow: var(--pfl-shadow-sm);
+    overflow: hidden;
+}
+
+.pfl-root .pfl002d__detail-header {
+    padding: 12px var(--pfl-card-pad);
+    border-bottom: 1px solid var(--pfl-border);
+}
+
+.pfl-root .pfl002d__detail-title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--pfl-text);
+}
+
+.pfl-root .pfl002d__detail-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: var(--pfl-card-pad);
+    max-height: calc(100vh - 240px);
+    overflow: auto;
+}
+
+.pfl-root .pfl002d__detail-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--pfl-text-muted);
+    margin-bottom: 2px;
+}
+
+.pfl-root .pfl002d__detail-value {
+    font-size: 13px;
+    color: var(--pfl-text);
+}
+
+.pfl-root .pfl002d__detail-value.num {
+    font-family: var(--pfl-font-mono);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+/* Symbol / date cell */
+.pfl-root .symbol-cell {
+    font-family: var(--pfl-font-mono);
+    font-weight: 700;
+    color: var(--pfl-primary);
+}
+
+.pfl-root .date-cell {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    color: var(--pfl-text-secondary);
+}
+
+.pfl-root .skeleton-table {
+    overflow: hidden;
+    background: var(--pfl-surface);
+    border: 1px solid var(--pfl-border);
+    border-radius: var(--pfl-radius-lg);
+}
+
+/* Date input filter — specific width for date picker */
+.pfl-root .filter-input--date {
+    min-width: 150px;
+    max-width: 200px;
+}
+
+/* Search input filter — full width within its container */
+.pfl-root .filter-input--search {
+    width: 100%;
+    min-width: 200px;
+}
+
+/* Provenance icon — PFL-002d */
+.pfl-root .pfl002d__provenance-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    margin-right: 4px;
+    font-size: 12px;
+    color: var(--pfl-text-secondary);
+}
+
+/* Empty state — PFL-002d (keo voi empty-state trong pfl-common.css) */
+.pfl-root .pfl002d__empty {
+    min-height: 200px;
+}
+
+/* Modal detail giao dịch — mở khi click row (thay thế detail panel split) */
+.pfl-root .pfl002d__modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 32, 55, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: var(--space-lg, 24px);
+}
+
+.pfl-root .pfl002d__modal {
+    background: var(--pfl-surface);
+    border: 1px solid var(--pfl-border);
+    border-radius: var(--pfl-radius-lg);
+    width: 100%;
+    max-width: 560px;
+    max-height: 85vh;
+    overflow: auto;
+    box-shadow: var(--pfl-shadow-xl);
+    animation: modal-slide-up 0.2s ease-out;
+}
+
+.pfl-root .pfl002d__modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px var(--pfl-card-pad);
+    border-bottom: 1px solid var(--pfl-border);
+}
+
+.pfl-root .pfl002d__modal-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--pfl-text);
+}
+
+.pfl-root .pfl002d__modal-close {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--pfl-text-secondary);
+    font-size: 20px;
+    line-height: 1;
+    padding: 4px;
+}
+
+.pfl-root .pfl002d__modal-close:hover {
+    color: var(--pfl-text);
+}
+
+.pfl-root .pfl002d__modal-body {
+    padding: var(--pfl-card-pad);
+    max-height: 60vh;
+    overflow: auto;
+}
+
+@media (max-width: 1100px) {
+    .pfl-root .pfl002d__detail {
+        flex: 1 1 auto;
+        position: static;
+    }
+}

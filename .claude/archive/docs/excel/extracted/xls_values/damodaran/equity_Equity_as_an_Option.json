@@ -1,0 +1,218 @@
+{
+  "sheet": "Equity as an Option",
+  "nrows": 59,
+  "ncols": 7,
+  "cells_count": 90,
+  "sample": [
+    [
+      "A1",
+      {
+        "v": "VALUING EQUITY AS AN OPTION",
+        "t": "text"
+      }
+    ],
+    [
+      "A2",
+      {
+        "v": "This spreadsheet calculates the value of equity as a call option",
+        "t": "text"
+      }
+    ],
+    [
+      "A3",
+      {
+        "v": "on the value of the underlying firm.",
+        "t": "text"
+      }
+    ],
+    [
+      "B4",
+      {
+        "v": "Assumptions",
+        "t": "text"
+      }
+    ],
+    [
+      "B5",
+      {
+        "v": "1. All the assumptions underlying the Black-Scholes model apply",
+        "t": "text"
+      }
+    ],
+    [
+      "B6",
+      {
+        "v": "2. The value of the firm can be estimated.",
+        "t": "text"
+      }
+    ],
+    [
+      "B7",
+      {
+        "v": "The user has to input the following variables",
+        "t": "text"
+      }
+    ],
+    [
+      "B8",
+      {
+        "v": "1. Current value of the underlying firm (or its assets).",
+        "t": "text"
+      }
+    ],
+    [
+      "B9",
+      {
+        "v": "2. Variance in the ln(value) of the underlying firm.",
+        "t": "text"
+      }
+    ],
+    [
+      "B10",
+      {
+        "v": "3. Face Value of the outstanding debt.",
+        "t": "text"
+      }
+    ],
+    [
+      "B11",
+      {
+        "v": "4. Riskless interest rate that corresponds to average duration of debt.",
+        "t": "text"
+      }
+    ],
+    [
+      "B12",
+      {
+        "v": "5. Face-value weighted duration of the debt outstanding of the firm.",
+        "t": "text"
+      }
+    ],
+    [
+      "B13",
+      {
+        "v": "6. Expected dividend yield on the stock of the firm.",
+        "t": "text"
+      }
+    ],
+    [
+      "B14",
+      {
+        "v": "Inputs relating the underlying asset",
+        "t": "text"
+      }
+    ],
+    [
+      "B15",
+      {
+        "v": "Enter the value of the firm in liquidation =",
+        "t": "text"
+      }
+    ],
+    [
+      "F15",
+      {
+        "v": "238511.0",
+        "t": "number"
+      }
+    ],
+    [
+      "G15",
+      {
+        "v": "(in currency)",
+        "t": "text"
+      }
+    ],
+    [
+      "B17",
+      {
+        "v": "There are two ways of estimating standard deviation. One is to use the firm's own stock and bond prices to estimate it. The other is to use the variance of the industry to which your firm belongs.",
+        "t": "text"
+      }
+    ],
+    [
+      "B18",
+      {
+        "v": "Which approach would you like to use to estimate variance?",
+        "t": "text"
+      }
+    ],
+    [
+      "F18",
+      {
+        "v": "Industry",
+        "t": "text"
+      }
+    ],
+    [
+      "B19",
+      {
+        "v": "If you entered F in cell F22, then enter the following numbers",
+        "t": "text"
+      }
+    ],
+    [
+      "B20",
+      {
+        "v": "Are the stocks and bonds of this firm traded?",
+        "t": "text"
+      }
+    ],
+    [
+      "F20",
+      {
+        "v": "Yes",
+        "t": "text"
+      }
+    ],
+    [
+      "B21",
+      {
+        "v": "Enter the standard deviation in the firm's stock price (ln) =",
+        "t": "text"
+      }
+    ],
+    [
+      "F21",
+      {
+        "v": "0.25",
+        "t": "number"
+      }
+    ],
+    [
+      "B22",
+      {
+        "v": "Enter the standard deviation in the firm's bond price (ln) =",
+        "t": "text"
+      }
+    ],
+    [
+      "F22",
+      {
+        "v": "0.1",
+        "t": "number"
+      }
+    ],
+    [
+      "B23",
+      {
+        "v": "Enter the correlation between the stock and bond prices =",
+        "t": "text"
+      }
+    ],
+    [
+      "F23",
+      {
+        "v": "0.3",
+        "t": "number"
+      }
+    ],
+    [
+      "B24",
+      {
+        "v": "Enter the average D/(D+E) ratio during the variance estimation period =",
+        "t": "text"
+      }
+    ]
+  ]
+}

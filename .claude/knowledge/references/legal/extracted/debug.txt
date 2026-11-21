@@ -1,0 +1,6 @@
+Total lines: 813
+Điều 10 found at line 344: 'Điều 10. Thuế suất16'
+Regex match: None
+Điều 11 found at line 358
+Điều 10 extracted: 12892 chars, 202 lines
+Điều 11 extracted: 12876 chars

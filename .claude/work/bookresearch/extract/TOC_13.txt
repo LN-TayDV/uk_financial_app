@@ -1,0 +1,536 @@
+Financial Analysis
+with Microsoft® Excel®
+SEVENTH EDITION
+
+Timothy R. Mayes
+Metropolitan State College of Denver
+
+Todd M. Shank
+University of South Florida – St. Petersburg
+
+Australia • Brazil • Mexico • Singapore • United Kingdom • United States
+
+Copyright 2015 Cengage Learning. All Rights Reserved. May not be copied, scanned, or duplicated, in whole or in part. Due to electronic rights, some third party content may be suppressed from the eBook and/or eChapter(s).
+Editorial review has deemed that any suppressed content does not materially affect the overall learning experience. Cengage Learning reserves the right to remove additional content at any time if subsequent rights restrictions require it.
+
+This is an electronic version of the print textbook. Due to electronic rights restrictions,
+some third party content may be suppressed. Editorial review has deemed that any suppressed
+content does not materially affect the overall learning experience. The publisher reserves the right
+to remove content from this title at any time if subsequent rights restrictions require it. For
+valuable information on pricing, previous editions, changes to current editions, and alternate
+formats, please visit www.cengage.com/highered to search by ISBN#, author, title, or keyword for
+materials in your areas of interest.
+
+Copyright 2015 Cengage Learning. All Rights Reserved. May not be copied, scanned, or duplicated, in whole or in part. Due to electronic rights, some third party content may be suppressed from the eBook and/or eChapter(s).
+Editorial review has deemed that any suppressed content does not materially affect the overall learning experience. Cengage Learning reserves the right to remove additional content at any time if subsequent rights restrictions require it.
+
+Financial Analysis with Microsoft® Excel®,
+Seventh Edition
+Timothy R. Mayes
+
+© 2015, 2012 Cengage Learning
+
+VP, GM Science, Math & Quantitative Business:
+Balraj S. Kalsi
+
+ALL RIGHTS RESERVED. No part of this work covered by the copyright herein
+may be reproduced, transmitted, stored, or used in any form or by any means
+graphic, electronic, or mechanical, including but not limited to photocopying,
+recording, scanning, digitizing, taping, Web distribution, information networks,
+or information storage and retrieval systems, except as permitted under Section
+107 or 108 of the 1976 United States Copyright Act, without the prior written
+permission of the publisher.
+
+Product Director: Joe Sabatino
+Sr. Product Manager: Mike Reynolds
+Content Developer: Adele Tait Scholtz
+
+WCN: 02-200-203
+
+Marketing Director: Natalie King
+Marketing Manager: Heather Mooney
+Content Project Manager: Jennifer Ziegler
+Associate Media Developer: Mark Hopkinson
+Manufacturing Planner: Kevin Kluck
+Art and Cover Direction, Production Management, and
+Composition: Lumina Datamatics Inc.
+Cover Image: Cover Screenshots are used with permission
+
+For product information and technology assistance, contact us at
+Cengage Learning Customer & Sales Support, 1-800-354-9706
+For permission to use material from this text or product,
+submit all requests online at www.cengage.com/permissions
+Further permissions questions can be emailed to
+permissionrequest@cengage.com
+Library of Congress Control Number: 2014945654
+ISBN: 978-1-285-43227-4
+
+from Microsoft Corporation, Microsoft Excel® is a
+registered trademark of Microsoft Corporation.
+© 2014 Microsoft.
+
+Cengage Learning
+20 Channel Center Street
+Boston, MA 02210
+USA
+
+Intellectual Property
+
+Cengage Learning is a leading provider of customized learning solutions with
+office locations around the globe, including Singapore, the United Kingdom,
+Australia, Mexico, Brazil, and Japan. Locate your local office at:
+www.cengage.com/global
+
+Analyst: Christina Ciaramella
+Project Manager: Betsy Hathaway
+
+Cengage Learning products are represented in Canada by
+Nelson Education, Ltd.
+To learn more about Cengage Learning Solutions, visit www.cengage.com
+Purchase any of our products at your local college store or at our
+preferred online store www.cengagebrain.com
+
+Printed in the United States of America
+Print Number: 01
+Print Year: 2014
+
+Copyright 2015 Cengage Learning. All Rights Reserved. May not be copied, scanned, or duplicated, in whole or in part. Due to electronic rights, some third party content may be suppressed from the eBook and/or eChapter(s).
+Editorial review has deemed that any suppressed content does not materially affect the overall learning experience. Cengage Learning reserves the right to remove additional content at any time if subsequent rights restrictions require it.
+
+iii
+
+Copyright 2015 Cengage Learning. All Rights Reserved. May not be copied, scanned, or duplicated, in whole or in part. Due to electronic rights, some third party content may be suppressed from the eBook and/or eChapter(s).
+Editorial review has deemed that any suppressed content does not materially affect the overall learning experience. Cengage Learning reserves the right to remove additional content at any time if subsequent rights restrictions require it.
+
+Copyright 2015 Cengage Learning. All Rights Reserved. May not be copied, scanned, or duplicated, in whole or in part. Due to electronic rights, some third party content may be suppressed from the eBook and/or eChapter(s).
+Editorial review has deemed that any suppressed content does not materially affect the overall learning experience. Cengage Learning reserves the right to remove additional content at any time if subsequent rights restrictions require it.
+
+Contents
+
+Preface xv
+Purpose of the Book
+
+xvi
+
+Target Audience xvii
+A Note to Students xvii
+
+Organization of the Book xvii
+Outstanding Features xviii
+Pedagogical Features xix
+Supplements xx
+
+Typography Conventions xx
+Changes from the 6th Edition xxi
+A Note on the Internet xxii
+Acknowledgments xxii
+CHAPTER 1
+
+Introduction to Excel 2013 1
+Spreadsheet Uses 2
+
+Starting Microsoft Excel 2
+Parts of the Excel Screen 3
+The File Tab and Quick Access Toolbar
+The Home Tab 4
+The Formula Bar 6
+The Worksheet Area 6
+
+3
+
+v
+
+Copyright 2015 Cengage Learning. All Rights Reserved. May not be copied, scanned, or duplicated, in whole or in part. Due to electronic rights, some third party content may be suppressed from the eBook and/or eChapter(s).
+Editorial review has deemed that any suppressed content does not materially affect the overall learning experience. Cengage Learning reserves the right to remove additional content at any time if subsequent rights restrictions require it.
+
+Contents
+
+Sheet Tabs 7
+Status Bar 7
+
+Navigating the Worksheet
+
+8
+
+Selecting a Range of Cells 9
+Using Defined Names 9
+Entering Text and Numbers 11
+Formatting and Alignment Options 11
+Formatting Numbers 13
+Adding Borders and Shading 14
+
+Entering Formulas
+
+15
+
+Copying and Moving Formulas 17
+Mathematical Operators 19
+Parentheses and the Order of Operations 19
+
+Using Excel’s Built-In Functions
+
+20
+
+Using the Insert Function Dialog Box 22
+“Dot Functions” in Excel 2013 24
+Using User-Defined Functions 25
+
+Creating Graphics
+
+26
+
+Creating Charts in a Chart Sheet 27
+Creating Embedded Charts 28
+Formatting Charts 29
+Changing the Chart Type 30
+Creating Sparkline Charts 32
+
+Printing 33
+Using Excel with Other Applications 35
+Quitting Excel 36
+Best Practices for Spreadsheet Models 36
+Summary 37
+Problems 38
+Internet Exercise 41
+CHAPTER 2
+
+The Basic Financial Statements 43
+The Income Statement
+
+44
+
+Building an Income Statement in Excel 44
+
+The Balance Sheet
+
+49
+
+Building a Balance Sheet in Excel 49
+
+Improving Readability: Custom Number Formats
+
+51
+
+vi
+
+Copyright 2015 Cengage Learning. All Rights Reserved. May not be copied, scanned, or duplicated, in whole or in part. Due to electronic rights, some third party content may be suppressed from the eBook and/or eChapter(s).
+Editorial review has deemed that any suppressed content does not materially affect the overall learning experience. Cengage Learning reserves the right to remove additional content at any time if subsequent rights restrictions require it.
+
+Contents
+
+Common-Size Financial Statements
+
+54
+
+Creating Common-Size Income Statements 54
+Creating a Common-Size Balance Sheet 56
+
+Building a Statement of Cash Flows
+
+57
+
+Using Excel’s Outliner 62
+Common-Size Statement of Cash Flows 64
+
+Summary 67
+Problems 68
+Internet Exercise
+CHAPTER 3
+
+70
+
+The Cash Budget 71
+The Worksheet Area
+
+73
+
+Using Date Functions 73
+Calculating Text Strings 74
+Sales and Collections 75
+Purchases and Payments 76
+
+Collections and Disbursements 78
+Calculating the Ending Cash Balance
+
+80
+
+Repaying Short-Term Borrowing 82
+Using the Cash Budget for What-If Analysis
+The Scenario Manager 85
+
+83
+
+Adding Interest and Investment of Excess Cash
+Calculating Current Borrowing 91
+Using the Formula Auditing Tools to Avoid Errors
+Calculating Current Investing 96
+Working Through the Example 97
+
+89
+92
+
+Summary 99
+Problems 101
+CHAPTER 4
+
+Financial Statement Analysis Tools 107
+Liquidity Ratios
+
+108
+
+The Current Ratio 109
+The Quick Ratio 110
+
+Efficiency Ratios
+
+111
+
+Inventory Turnover Ratio 111
+Accounts Receivable Turnover Ratio 112
+Average Collection Period 112
+Fixed Asset Turnover Ratio 114
+Total Asset Turnover Ratio 114
+
+vii
+
+Copyright 2015 Cengage Learning. All Rights Reserved. May not be copied, scanned, or duplicated, in whole or in part. Due to electronic rights, some third party content may be suppressed from the eBook and/or eChapter(s).
+Editorial review has deemed that any suppressed content does not materially affect the overall learning experience. Cengage Learning reserves the right to remove additional content at any time if subsequent rights restrictions require it.
+
+Contents
+
+Leverage Ratios
+
+115
+
+The Total Debt Ratio 116
+The Long-Term Debt Ratio 116
+The Long-Term Debt to Total Capitalization Ratio 117
+The Debt to Equity Ratio 117
+The Long-Term Debt to Equity Ratio 118
+
+Coverage Ratios
+
+118
+
+The Times Interest Earned Ratio 119
+The Cash Coverage Ratio 119
+
+Profitability Ratios
+
+120
+
+The Gross Profit Margin 121
+The Operating Profit Margin 121
+The Net Profit Margin 121
+Return on Total Assets 122
+Return on Equity 123
+Return on Common Equity 123
+DuPont Analysis 124
+Analysis of EPI’s Profitability Ratios 126
+
+Financial Distress Prediction
+
+127
+
+The Original Z-Score Model 127
+The Z-Score Model for Private Firms
+
+Using Financial Ratios
+
+128
+
+129
+
+Trend Analysis 129
+Comparing to Industry Averages 130
+Company Goals and Debt Covenants 131
+Automating Ratio Analysis 132
+
+Economic Profit Measures of Performance
+Summary 137
+Problems 140
+Internet Exercise 141
+CHAPTER 5
+
+Financial Forecasting
+
+134
+
+143
+
+The Percent of Sales Method
+
+144
+
+Forecasting the Income Statement 144
+Forecasting Assets on the Balance Sheet 148
+Forecasting Liabilities on the Balance Sheet 150
+Discretionary Financing Needed 151
+
+Using Iteration to Eliminate DFN
+Other Forecasting Methods 156
+
+153
+
+Linear Trend Extrapolation 156
+
+viii
+
+Copyright 2015 Cengage Learning. All Rights Reserved. May not be copied, scanned, or duplicated, in whole or in part. Due to electronic rights, some third party content may be suppressed from the eBook and/or eChapter(s).
+Editorial review has deemed that any suppressed content does not materially affect the overall learning experience. Cengage Learning reserves the right to remove additional content at any time if subsequent rights restrictions require it.
+
+Contents
+
+Regression Analysis 160
+Statistical Significance 165
+
+Summary 168
+Problems 169
+Internet Exercises
+CHAPTER 6
+
+170
+
+Break-Even and Leverage Analysis
+Break-Even Points
+
+173
+
+174
+
+Calculating Break-Even Points in Excel 176
+Other Break-Even Points 177
+
+Using Goal Seek to Calculate Break-Even Points
+Leverage Analysis 180
+
+179
+
+The Degree of Operating Leverage 181
+The Degree of Financial Leverage 184
+The Degree of Combined Leverage 186
+Extending the Example 187
+
+Linking Break-Even Points and Leverage Measures
+Summary 189
+Problems 191
+Internet Exercise 193
+CHAPTER 7
+
+The Time Value of Money
+Future Value
+
+188
+
+195
+
+196
+
+Using Excel to Find Future Values 197
+
+Present Value 198
+Annuities 200
+Present Value of an Annuity 200
+Future Value of an Annuity 202
+Solving for the Annuity Payment 204
+Solving for the Number of Periods in an Annuity 205
+Solving for the Interest Rate in an Annuity 207
+Deferred Annuities 208
+
+Graduated Annuities
+
+210
+
+Present Value of a Graduated Annuity 211
+Future Value of a Graduated Annuity 214
+
+Uneven Cash Flow Streams
+
+215
+
+Solving for the Yield in an Uneven Cash Flow Stream 216
+
+ix
+
+Copyright 2015 Cengage Learning. All Rights Reserved. May not be copied, scanned, or duplicated, in whole or in part. Due to electronic rights, some third party content may be suppressed from the eBook and/or eChapter(s).
+Editorial review has deemed that any suppressed content does not materially affect the overall learning experience. Cengage Learning reserves the right to remove additional content at any time if subsequent rights restrictions require it.
+
+Contents
+
+Nonannual Compounding Periods
+
+218
+
+Continuous Compounding 221
+
+Summary 223
+Problems 224
+CHAPTER 8
+
+Common Stock Valuation
+
+227
+
+What Is Value? 228
+Fundamentals of Valuation 229
+Determining the Required Rate of Return
+
+230
+
+A Simple Risk Premium Model 231
+CAPM: A More Scientific Model 231
+
+Valuing Common Stocks
+
+234
+
+The Constant-Growth Dividend Discount Model 235
+The Two-Stage Growth Model 240
+Three-Stage Growth Models 242
+
+Alternative Discounted Cash Flow Models 246
+The Earnings Model 246
+The Free Cash Flow Model
+
+250
+
+Relative Value Models 254
+Preferred Stock Valuation 255
+Summary 257
+Problems 259
+Internet Exercise 261
+CHAPTER 9
+
+Bond Valuation 263
+Bond Valuation
+
+264
+
+Valuing Bonds Between Coupon Dates 266
+Using Excel’s Advanced Bond Functions 268
+
+Bond Return Measures
+
+271
+
+Current Yield 271
+Yield to Maturity 272
+Yield to Call 274
+Returns on Discounted Debt Securities 276
+
+The U.S. Treasury Yield Curve
+Bond Price Sensitivities 280
+
+278
+
+Changes in the Required Return 281
+Changes in Term to Maturity 283
+Comparing Two Bonds with Different Maturities 285
+Comparing Two Bonds with Different Coupon Rates 287
+
+x
+
+Copyright 2015 Cengage Learning. All Rights Reserved. May not be copied, scanned, or duplicated, in whole or in part. Due to electronic rights, some third party content may be suppressed from the eBook and/or eChapter(s).
+Editorial review has deemed that any suppressed content does not materially affect the overall learning experience. Cengage Learning reserves the right to remove additional content at any time if subsequent rights restrictions require it.
+
+

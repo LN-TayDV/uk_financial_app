@@ -1,0 +1,218 @@
+{
+  "sheet": "Cost of Capital worksheet",
+  "nrows": 68,
+  "ncols": 12,
+  "cells_count": 211,
+  "sample": [
+    [
+      "A1",
+      {
+        "v": "Estimation of Current Cost of Capital",
+        "t": "text"
+      }
+    ],
+    [
+      "H1",
+      {
+        "v": "Operating Countries ERP calculator",
+        "t": "text"
+      }
+    ],
+    [
+      "A2",
+      {
+        "v": "Inputs",
+        "t": "text"
+      }
+    ],
+    [
+      "H2",
+      {
+        "v": "Country",
+        "t": "text"
+      }
+    ],
+    [
+      "I2",
+      {
+        "v": "Revenues",
+        "t": "text"
+      }
+    ],
+    [
+      "J2",
+      {
+        "v": "ERP",
+        "t": "text"
+      }
+    ],
+    [
+      "K2",
+      {
+        "v": "Weight",
+        "t": "text"
+      }
+    ],
+    [
+      "L2",
+      {
+        "v": "Weighted ERP",
+        "t": "text"
+      }
+    ],
+    [
+      "A3",
+      {
+        "v": "Company",
+        "t": "text"
+      }
+    ],
+    [
+      "B3",
+      {
+        "v": "Facebook",
+        "t": "text"
+      }
+    ],
+    [
+      "H3",
+      {
+        "v": "Argentina",
+        "t": "text"
+      }
+    ],
+    [
+      "I3",
+      {
+        "v": "19.0",
+        "t": "number"
+      }
+    ],
+    [
+      "J3",
+      {
+        "v": "0.17",
+        "t": "number"
+      }
+    ],
+    [
+      "K3",
+      {
+        "v": "0.19",
+        "t": "number"
+      }
+    ],
+    [
+      "L3",
+      {
+        "v": "0.0323",
+        "t": "number"
+      }
+    ],
+    [
+      "A4",
+      {
+        "v": "Country of incorporation",
+        "t": "text"
+      }
+    ],
+    [
+      "B4",
+      {
+        "v": "United States",
+        "t": "text"
+      }
+    ],
+    [
+      "H4",
+      {
+        "v": "France",
+        "t": "text"
+      }
+    ],
+    [
+      "I4",
+      {
+        "v": "81.0",
+        "t": "number"
+      }
+    ],
+    [
+      "J4",
+      {
+        "v": "0.0635",
+        "t": "number"
+      }
+    ],
+    [
+      "K4",
+      {
+        "v": "0.81",
+        "t": "number"
+      }
+    ],
+    [
+      "L4",
+      {
+        "v": "0.051435",
+        "t": "number"
+      }
+    ],
+    [
+      "A5",
+      {
+        "v": "Industry (US)",
+        "t": "text"
+      }
+    ],
+    [
+      "B5",
+      {
+        "v": "Advertising",
+        "t": "text"
+      }
+    ],
+    [
+      "A6",
+      {
+        "v": "Industry (Global)",
+        "t": "text"
+      }
+    ],
+    [
+      "B6",
+      {
+        "v": "Advertising",
+        "t": "text"
+      }
+    ],
+    [
+      "A7",
+      {
+        "v": "Do you have operating leases?",
+        "t": "text"
+      }
+    ],
+    [
+      "B7",
+      {
+        "v": "Yes",
+        "t": "text"
+      }
+    ],
+    [
+      "A8",
+      {
+        "v": "If yes, please enter your commitments below:",
+        "t": "text"
+      }
+    ],
+    [
+      "A9",
+      {
+        "v": "Current year's lease expense =",
+        "t": "text"
+      }
+    ]
+  ]
+}

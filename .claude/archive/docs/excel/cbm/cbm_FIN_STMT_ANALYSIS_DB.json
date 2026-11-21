@@ -1,0 +1,616 @@
+{
+  "sheet": "FIN-STMT-ANALYSIS_DB",
+  "state": "visible",
+  "sheet_type": "Worksheet",
+  "max_row": 182,
+  "max_column": 55,
+  "cells_count": 763,
+  "formulas_count": 599,
+  "constants_count": 164,
+  "merged_count": 0,
+  "tables": [],
+  "sample_formulas": [
+    [
+      "D5",
+      "=D153/D168"
+    ],
+    [
+      "E5",
+      "=E153/E168"
+    ],
+    [
+      "F5",
+      "=F153/F168"
+    ],
+    [
+      "G5",
+      "=G153/G168"
+    ],
+    [
+      "H5",
+      "=H153/H168"
+    ],
+    [
+      "D6",
+      "=(D150+D151)/D168"
+    ],
+    [
+      "E6",
+      "=(E150+E151)/E168"
+    ],
+    [
+      "F6",
+      "=(F150+F151)/F168"
+    ],
+    [
+      "G6",
+      "=(G150+G151)/G168"
+    ],
+    [
+      "H6",
+      "=(H150+H151)/H168"
+    ],
+    [
+      "D9",
+      "=(D20+D28+D33)/D151"
+    ],
+    [
+      "E9",
+      "=(E20+E28+E33)/E151"
+    ],
+    [
+      "F9",
+      "=(F20+F28+F33)/F151"
+    ],
+    [
+      "G9",
+      "=(G20+G28+G33)/G151"
+    ],
+    [
+      "H9",
+      "=(H20+H28+H33)/H151"
+    ],
+    [
+      "D10",
+      "=D21/(D152/2)"
+    ],
+    [
+      "E10",
+      "=E21/((D152+E152)/2)"
+    ],
+    [
+      "F10",
+      "=F21/((E152+F152)/2)"
+    ],
+    [
+      "G10",
+      "=G21/((F152+G152)/2)"
+    ],
+    [
+      "H10",
+      "=H21/((G152+H152)/2)"
+    ],
+    [
+      "D11",
+      "=D21/(D166/2)"
+    ],
+    [
+      "E11",
+      "=E21/((D166+E166)/2)"
+    ],
+    [
+      "F11",
+      "=F21/((E166+F166)/2)"
+    ],
+    [
+      "G11",
+      "=G21/((F166+G166)/2)"
+    ],
+    [
+      "H11",
+      "=H21/((G166+H166)/2)"
+    ],
+    [
+      "D14",
+      "=D113/(D20+D28+D33)"
+    ],
+    [
+      "E14",
+      "=E113/(E20+E28+E33)"
+    ],
+    [
+      "F14",
+      "=F113/(F20+F28+F33)"
+    ],
+    [
+      "G14",
+      "=G113/(G20+G28+G33)"
+    ],
+    [
+      "H14",
+      "=H113/(H20+H28+H33)"
+    ],
+    [
+      "D15",
+      "=D113/(+D180/2)"
+    ],
+    [
+      "E15",
+      "=E113/((D180+E180)/2)"
+    ],
+    [
+      "F15",
+      "=F113/((E180+F180)/2)"
+    ],
+    [
+      "G15",
+      "=G113/((F180+G180)/2)"
+    ],
+    [
+      "H15",
+      "=H113/((G180+H180)/2)"
+    ],
+    [
+      "C20",
+      "='FIN-P&L_CWS'!D10"
+    ],
+    [
+      "D20",
+      "='FIN-P&L_CWS'!E10"
+    ],
+    [
+      "E20",
+      "='FIN-P&L_CWS'!F10"
+    ],
+    [
+      "F20",
+      "='FIN-P&L_CWS'!G10"
+    ],
+    [
+      "G20",
+      "='FIN-P&L_CWS'!H10"
+    ],
+    [
+      "H20",
+      "='FIN-P&L_CWS'!I10"
+    ],
+    [
+      "C21",
+      "='FIN-P&L_CWS'!D11"
+    ],
+    [
+      "D21",
+      "='FIN-P&L_CWS'!E11"
+    ],
+    [
+      "E21",
+      "='FIN-P&L_CWS'!F11"
+    ],
+    [
+      "F21",
+      "='FIN-P&L_CWS'!G11"
+    ],
+    [
+      "G21",
+      "='FIN-P&L_CWS'!H11"
+    ],
+    [
+      "H21",
+      "='FIN-P&L_CWS'!I11"
+    ],
+    [
+      "C22",
+      "='FIN-P&L_CWS'!D12"
+    ],
+    [
+      "D22",
+      "='FIN-P&L_CWS'!E12"
+    ],
+    [
+      "E22",
+      "='FIN-P&L_CWS'!F12"
+    ]
+  ],
+  "sample_constants": [
+    [
+      "C1",
+      "YR 0"
+    ],
+    [
+      "D1",
+      "YR 1"
+    ],
+    [
+      "E1",
+      "YR 2"
+    ],
+    [
+      "F1",
+      "YR 3"
+    ],
+    [
+      "G1",
+      "YR 4"
+    ],
+    [
+      "H1",
+      "YR 5"
+    ],
+    [
+      "B2",
+      "Ratio Analysis"
+    ],
+    [
+      "J2",
+      "Ratio Computation Formula"
+    ],
+    [
+      "B4",
+      "Liquidity Ratios"
+    ],
+    [
+      "B5",
+      "Current Ratio"
+    ],
+    [
+      "C5",
+      "na"
+    ],
+    [
+      "J5",
+      "Current assets / current liabilities"
+    ],
+    [
+      "B6",
+      "Quick (ACID TEST) Ratio"
+    ],
+    [
+      "C6",
+      "na"
+    ],
+    [
+      "J6",
+      "Cash + AR / Current liabilities"
+    ],
+    [
+      "B8",
+      "Cash Management Ratios"
+    ],
+    [
+      "B9",
+      "Accounts Receivable Turnover"
+    ],
+    [
+      "C9",
+      "na"
+    ],
+    [
+      "J9",
+      "Sales / AR"
+    ],
+    [
+      "B10",
+      "Inventory turnover"
+    ],
+    [
+      "C10",
+      "na"
+    ],
+    [
+      "J10",
+      "Cost of Goods Sold / Average Inventory"
+    ],
+    [
+      "B11",
+      "Accounts Payable turnover"
+    ],
+    [
+      "J11",
+      "Cost of Goods Sold / Average AP"
+    ],
+    [
+      "B13",
+      "Profitability Ratios"
+    ],
+    [
+      "B14",
+      "Profit Margin"
+    ],
+    [
+      "C14",
+      "na"
+    ],
+    [
+      "J14",
+      "Net income / Net revenue"
+    ],
+    [
+      "B15",
+      "Return on Equity"
+    ],
+    [
+      "C15",
+      "na"
+    ],
+    [
+      "J15",
+      "Net income / average equity"
+    ],
+    [
+      "B17",
+      "STATEMENT OF PROFIT & LOSS"
+    ],
+    [
+      "B19",
+      "Product Revenue"
+    ],
+    [
+      "B20",
+      "Product Revenue"
+    ],
+    [
+      "B21",
+      "Cost of Goods Sold"
+    ],
+    [
+      "B22",
+      "Gross Margin $"
+    ],
+    [
+      "B23",
+      "Gross Margin %"
+    ],
+    [
+      "B25",
+      "Software Revenue"
+    ],
+    [
+      "B26",
+      "Software Revenue"
+    ],
+    [
+      "B27",
+      "Software Maintenance Revenue"
+    ],
+    [
+      "B28",
+      "Total Software Revenue"
+    ],
+    [
+      "B30",
+      "Service Revenue"
+    ],
+    [
+      "B31",
+      "Service Set Up Fees"
+    ],
+    [
+      "B32",
+      "Recurring Service Revenue"
+    ],
+    [
+      "B33",
+      "Total Service Revenue"
+    ],
+    [
+      "B35",
+      "Net Revenue"
+    ],
+    [
+      "B37",
+      "Sales & Marketing Costs"
+    ],
+    [
+      "B39",
+      "Total Marketing Expense"
+    ],
+    [
+      "B40",
+      "Total Direct Sales Expense"
+    ],
+    [
+      "B41",
+      "Total CRM & Tech Support"
+    ],
+    [
+      "B42",
+      "Total Trip Costs"
+    ],
+    [
+      "B44",
+      "Total Sales & Marketing Costs"
+    ],
+    [
+      "B46",
+      "Technical Operations"
+    ],
+    [
+      "B47",
+      "Total IT"
+    ],
+    [
+      "B48",
+      "Total Systems Integration"
+    ],
+    [
+      "B49",
+      "Total Software Development"
+    ],
+    [
+      "B50",
+      "Total Hardware & Manufacturing"
+    ],
+    [
+      "B51",
+      "Total Test Engineering"
+    ],
+    [
+      "B52",
+      "Total Tech Ops Trips/Travel"
+    ],
+    [
+      "B53",
+      "Total Tech Ops"
+    ],
+    [
+      "B55",
+      "Salaries Wages Bonus & Commission"
+    ],
+    [
+      "B56",
+      "Executive"
+    ],
+    [
+      "B57",
+      "Business Operations"
+    ],
+    [
+      "B58",
+      "Marketing and Sales"
+    ],
+    [
+      "B59",
+      "Technical Operations"
+    ],
+    [
+      "B60",
+      "Total Sal  Wages Bonus & Comm"
+    ],
+    [
+      "B62",
+      "Consulting Fees"
+    ],
+    [
+      "B63",
+      "Executive"
+    ],
+    [
+      "B64",
+      "Business Operations"
+    ],
+    [
+      "B65",
+      "Marketing and Sales"
+    ],
+    [
+      "B66",
+      "Technical Operations"
+    ],
+    [
+      "B67",
+      "Total Consulting Fees"
+    ],
+    [
+      "B69",
+      "Payroll Tax And Benefits"
+    ],
+    [
+      "B70",
+      "Payroll Tax"
+    ],
+    [
+      "B71",
+      "Health Insurance"
+    ],
+    [
+      "B72",
+      "401 K"
+    ],
+    [
+      "B73",
+      "Total Payroll Tax & Benefits"
+    ],
+    [
+      "B75",
+      "Total Sal - Wages & Benefits"
+    ],
+    [
+      "B77",
+      "Operating Expenses"
+    ],
+    [
+      "B78",
+      "Rent"
+    ],
+    [
+      "B79",
+      "Phone"
+    ],
+    [
+      "B80",
+      "Local Service"
+    ],
+    [
+      "B81",
+      "Long Distance"
+    ],
+    [
+      "B82",
+      "800 Service"
+    ],
+    [
+      "B83",
+      "Cell Phones"
+    ],
+    [
+      "B84",
+      "Total Phone"
+    ],
+    [
+      "B86",
+      "Office & Admin"
+    ],
+    [
+      "B87",
+      "Postage"
+    ],
+    [
+      "B88",
+      "Office Shipping"
+    ],
+    [
+      "B89",
+      "Banking Fees"
+    ],
+    [
+      "B90",
+      "Miscellaneous"
+    ],
+    [
+      "B91",
+      "Total Office and Admin"
+    ],
+    [
+      "B93",
+      "Accounting & Other"
+    ],
+    [
+      "B94",
+      "Accounting General"
+    ],
+    [
+      "B95",
+      "Accounting Tax Prep"
+    ],
+    [
+      "B96",
+      "Other Consulting Fees"
+    ],
+    [
+      "B97",
+      "Total Accounting & Other"
+    ],
+    [
+      "B99",
+      "Legal "
+    ],
+    [
+      "B100",
+      "Corporate"
+    ],
+    [
+      "B101",
+      "Partnership Agreements"
+    ]
+  ]
+}

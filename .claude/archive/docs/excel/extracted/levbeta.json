@@ -1,0 +1,837 @@
+{
+  "file": "levbeta.xls",
+  "type": "xls",
+  "sheets": [
+    {
+      "name": "Sheet1",
+      "max_row": 35,
+      "max_col": 10,
+      "cells": [
+        {
+          "addr": "A1",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Betas and Leverage"
+        },
+        {
+          "addr": "B1",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C1",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D1",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E1",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F1",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G1",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "H1",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "I1",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "J1",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A2",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "These inputs are absolutely essential to the calculation."
+        },
+        {
+          "addr": "B2",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C2",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D2",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E2",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F2",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G2",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "H2",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "I2",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "J2",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A3",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Enter the current beta of the company ="
+        },
+        {
+          "addr": "E3",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 1.4
+        },
+        {
+          "addr": "A4",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Enter the marginal tax rate for the company ="
+        },
+        {
+          "addr": "E4",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.36
+        },
+        {
+          "addr": "A5",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Enter the average debt/equity ratio over the period of the regression ="
+        },
+        {
+          "addr": "E5",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.14
+        },
+        {
+          "addr": "A6",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "The following inputs are useful for the re-estimation of the beta, if the current D/E ratio is different from the average."
+        },
+        {
+          "addr": "B6",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C6",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D6",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E6",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F6",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G6",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "H6",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "I6",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A7",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Enter the current market value of equity in the company ="
+        },
+        {
+          "addr": "E7",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 50889.038
+        },
+        {
+          "addr": "A8",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Enter the current book value of debt in the company ="
+        },
+        {
+          "addr": "E8",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 12342.0
+        },
+        {
+          "addr": "A9",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Enter the average maturity of the debt in the company ="
+        },
+        {
+          "addr": "E9",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 5.0
+        },
+        {
+          "addr": "A10",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Enter the interest expenses from the most recent 12 months ="
+        },
+        {
+          "addr": "E10",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 876.2819999999999
+        },
+        {
+          "addr": "A11",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Enter the current market interest rate on this company's debt ="
+        },
+        {
+          "addr": "E11",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.075
+        },
+        {
+          "addr": "A12",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Market Value of Debt ="
+        },
+        {
+          "addr": "E12",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 12142.262754158139
+        },
+        {
+          "addr": "A13",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Enter the estimated debt value of the firm's operating leases"
+        },
+        {
+          "addr": "E13",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A14",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E14",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F15",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A16",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Output from the Analysis"
+        },
+        {
+          "addr": "B16",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C16",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D16",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E16",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F16",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G16",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "H16",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "I16",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "J16",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A17",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Unlevered Beta for the firm (based upon average debt/equity ratio) ="
+        },
+        {
+          "addr": "B17",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C17",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D17",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E17",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 1.2848751835535976
+        },
+        {
+          "addr": "A18",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Current Beta for the firm (based upon current debt/equity ratio) ="
+        },
+        {
+          "addr": "B18",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C18",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D18",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E18",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 1.4810829981796703
+        },
+        {
+          "addr": "F18",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "(only if you enter the current value inputs)"
+        },
+        {
+          "addr": "A20",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Debt to Capital"
+        },
+        {
+          "addr": "B20",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Debt/Equity Ratio"
+        },
+        {
+          "addr": "C20",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Beta"
+        },
+        {
+          "addr": "D20",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Effect of Leverage"
+        },
+        {
+          "addr": "A21",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.0
+        },
+        {
+          "addr": "B21",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.0
+        },
+        {
+          "addr": "C21",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 1.2848751835535976
+        },
+        {
+          "addr": "D21",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.0
+        },
+        {
+          "addr": "A22",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.1
+        },
+        {
+          "addr": "B22",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.11111111111111112
+        },
+        {
+          "addr": "C22",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 1.3762440854951867
+        },
+        {
+          "addr": "D22",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.09136890194158909
+        },
+        {
+          "addr": "A23",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.2
+        },
+        {
+          "addr": "B23",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.25
+        },
+        {
+          "addr": "C23",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 1.490455212922173
+        },
+        {
+          "addr": "D23",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.20558002936857545
+        },
+        {
+          "addr": "A24",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.3
+        },
+        {
+          "addr": "B24",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.4285714285714286
+        },
+        {
+          "addr": "C24",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 1.6372980910425843
+        },
+        {
+          "addr": "D24",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.35242290748898664
+        },
+        {
+          "addr": "A25",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.4
+        },
+        {
+          "addr": "B25",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.6666666666666667
+        },
+        {
+          "addr": "C25",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 1.8330885952031328
+        },
+        {
+          "addr": "D25",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.5482134116495352
+        },
+        {
+          "addr": "A26",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.5
+        },
+        {
+          "addr": "B26",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 1.0
+        },
+        {
+          "addr": "C26",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 2.1071953010279003
+        },
+        {
+          "addr": "D26",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.8223201174743027
+        },
+        {
+          "addr": "A27",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.6
+        },
+        {
+          "addr": "B27",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 1.4999999999999998
+        },
+        {
+          "addr": "C27",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 2.518355359765051
+        },
+        {
+          "addr": "D27",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 1.2334801762114536
+        },
+        {
+          "addr": "A28",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.7
+        },
+        {
+          "addr": "B28",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 2.333333333333333
+        },
+        {
+          "addr": "C28",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 3.20362212432697
+        },
+        {
+          "addr": "D28",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 1.9187469407733722
+        },
+        {
+          "addr": "A29",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.8
+        },
+        {
+          "addr": "B29",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 4.000000000000001
+        },
+        {
+          "addr": "C29",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 4.574155653450808
+        },
+        {
+          "addr": "D29",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 3.2892804698972107
+        },
+        {
+          "addr": "A30",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.9
+        },
+        {
+          "addr": "B30",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 9.000000000000002
+        },
+        {
+          "addr": "C30",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 8.685756240822322
+        },
+        {
+          "addr": "D30",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 7.400881057268724
+        },
+        {
+          "addr": "A32",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Customized Inputs"
+        },
+        {
+          "addr": "A33",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Enter the debt/equity ratio that you think the firm will have ="
+        },
+        {
+          "addr": "E33",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.35
+        },
+        {
+          "addr": "A35",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Levered Beta based upon this debt/equity ratio ="
+        },
+        {
+          "addr": "E35",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 1.5726872246696035
+        }
+      ]
+    },
+    {
+      "name": "Sheet2",
+      "max_row": 0,
+      "max_col": 0,
+      "cells": []
+    },
+    {
+      "name": "Sheet3",
+      "max_row": 0,
+      "max_col": 0,
+      "cells": []
+    },
+    {
+      "name": "Sheet4",
+      "max_row": 0,
+      "max_col": 0,
+      "cells": []
+    },
+    {
+      "name": "Sheet5",
+      "max_row": 0,
+      "max_col": 0,
+      "cells": []
+    },
+    {
+      "name": "Sheet6",
+      "max_row": 0,
+      "max_col": 0,
+      "cells": []
+    },
+    {
+      "name": "Sheet7",
+      "max_row": 0,
+      "max_col": 0,
+      "cells": []
+    },
+    {
+      "name": "Sheet8",
+      "max_row": 0,
+      "max_col": 0,
+      "cells": []
+    },
+    {
+      "name": "Sheet9",
+      "max_row": 0,
+      "max_col": 0,
+      "cells": []
+    },
+    {
+      "name": "Sheet10",
+      "max_row": 0,
+      "max_col": 0,
+      "cells": []
+    },
+    {
+      "name": "Sheet11",
+      "max_row": 0,
+      "max_col": 0,
+      "cells": []
+    },
+    {
+      "name": "Sheet12",
+      "max_row": 0,
+      "max_col": 0,
+      "cells": []
+    },
+    {
+      "name": "Sheet13",
+      "max_row": 0,
+      "max_col": 0,
+      "cells": []
+    },
+    {
+      "name": "Sheet14",
+      "max_row": 0,
+      "max_col": 0,
+      "cells": []
+    },
+    {
+      "name": "Sheet15",
+      "max_row": 0,
+      "max_col": 0,
+      "cells": []
+    },
+    {
+      "name": "Sheet16",
+      "max_row": 0,
+      "max_col": 0,
+      "cells": []
+    }
+  ],
+  "note": "xlrd does not preserve formulas in .xls files. Only values extracted. For formulas, convert .xls to .xlsx.",
+  "formula_note": "To get formulas, open .xls in Excel and Save As .xlsx, or use xlcalc/xlwindll."
+}

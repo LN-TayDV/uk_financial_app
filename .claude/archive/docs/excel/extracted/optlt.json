@@ -1,0 +1,3778 @@
+{
+  "file": "optlt.xls",
+  "type": "xls",
+  "sheets": [
+    {
+      "name": "LT Option ",
+      "max_row": 14,
+      "max_col": 7,
+      "cells": [
+        {
+          "addr": "A1",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "VALUING A LONG TERM OPTION - WITH DIVIDEND ADJUSTMENT"
+        },
+        {
+          "addr": "B1",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C1",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D1",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E1",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F1",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G1",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A2",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "VALUING A LONG TERM OPTION/WARRANT"
+        },
+        {
+          "addr": "A3",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Stock Price="
+        },
+        {
+          "addr": "C3",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 500.0
+        },
+        {
+          "addr": "E3",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Annualized continuous riskfree rate="
+        },
+        {
+          "addr": "G3",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.05
+        },
+        {
+          "addr": "A4",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Strike Price="
+        },
+        {
+          "addr": "C4",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 600.0
+        },
+        {
+          "addr": "E4",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Variance="
+        },
+        {
+          "addr": "G4",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.25
+        },
+        {
+          "addr": "A5",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Expiration (in years) ="
+        },
+        {
+          "addr": "C5",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 15.0
+        },
+        {
+          "addr": "E5",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Annualized dividend yield="
+        },
+        {
+          "addr": "G5",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.0
+        },
+        {
+          "addr": "C6",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G6",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G7",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B8",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "d1 ="
+        },
+        {
+          "addr": "C8",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 1.2613937240902497
+        },
+        {
+          "addr": "D8",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E8",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B9",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "N(d1) ="
+        },
+        {
+          "addr": "C9",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.896416485831996
+        },
+        {
+          "addr": "B10",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C10",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D10",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E10",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B11",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "d2 ="
+        },
+        {
+          "addr": "C11",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": -0.6750979490134588
+        },
+        {
+          "addr": "D11",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E11",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B12",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "N(d2) ="
+        },
+        {
+          "addr": "C12",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.24980676831305237
+        },
+        {
+          "addr": "A14",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Value of the call = "
+        },
+        {
+          "addr": "B14",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C14",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 377.40802571635203
+        },
+        {
+          "addr": "E14",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Value of the put ="
+        },
+        {
+          "addr": "G14",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 160.82795736096085
+        }
+      ]
+    },
+    {
+      "name": "Variance by Industry Grouping",
+      "max_row": 97,
+      "max_col": 6,
+      "cells": [
+        {
+          "addr": "A1",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Industry Name"
+        },
+        {
+          "addr": "B1",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Number of Firms"
+        },
+        {
+          "addr": "C1",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Std Deviation in Equity"
+        },
+        {
+          "addr": "D1",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Std Deviation in Firm Value"
+        },
+        {
+          "addr": "E1",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "E/(D+E)"
+        },
+        {
+          "addr": "F1",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "D/(D+E)"
+        },
+        {
+          "addr": "A2",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Advertising"
+        },
+        {
+          "addr": "B2",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 54.0
+        },
+        {
+          "addr": "C2",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.671856667
+        },
+        {
+          "addr": "D2",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.5623610435643763
+        },
+        {
+          "addr": "E2",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.7924133078624646
+        },
+        {
+          "addr": "F2",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.20758669213753542
+        },
+        {
+          "addr": "A3",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Aerospace/Defense"
+        },
+        {
+          "addr": "B3",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 67.0
+        },
+        {
+          "addr": "C3",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.427424009
+        },
+        {
+          "addr": "D3",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.36498797976183184
+        },
+        {
+          "addr": "E3",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.8143754481130665
+        },
+        {
+          "addr": "F3",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.18562455188693347
+        },
+        {
+          "addr": "A4",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Air Transport"
+        },
+        {
+          "addr": "B4",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 24.0
+        },
+        {
+          "addr": "C4",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.652716386
+        },
+        {
+          "addr": "D4",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.4004217241935083
+        },
+        {
+          "addr": "E4",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.4834977425389988
+        },
+        {
+          "addr": "F4",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.5165022574610012
+        },
+        {
+          "addr": "A5",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Apparel"
+        },
+        {
+          "addr": "B5",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 37.0
+        },
+        {
+          "addr": "C5",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.509263882
+        },
+        {
+          "addr": "D5",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.38513347459821734
+        },
+        {
+          "addr": "E5",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.6854555978370405
+        },
+        {
+          "addr": "F5",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.3145444021629596
+        },
+        {
+          "addr": "A6",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Auto & Truck"
+        },
+        {
+          "addr": "B6",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 34.0
+        },
+        {
+          "addr": "C6",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.775911123
+        },
+        {
+          "addr": "D6",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.6641538454109016
+        },
+        {
+          "addr": "E6",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.8170202944404072
+        },
+        {
+          "addr": "F6",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.1829797055595927
+        },
+        {
+          "addr": "A7",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Auto Parts"
+        },
+        {
+          "addr": "B7",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 33.0
+        },
+        {
+          "addr": "C7",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.526237487
+        },
+        {
+          "addr": "D7",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.3944560367926041
+        },
+        {
+          "addr": "E7",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.6764381450586587
+        },
+        {
+          "addr": "F7",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.3235618549413413
+        },
+        {
+          "addr": "A8",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Bank (Money Center)"
+        },
+        {
+          "addr": "B8",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 15.0
+        },
+        {
+          "addr": "C8",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.304694013
+        },
+        {
+          "addr": "D8",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.16209566168091896
+        },
+        {
+          "addr": "E8",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.3531228179280109
+        },
+        {
+          "addr": "F8",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.6468771820719891
+        },
+        {
+          "addr": "A9",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Banks (Regional)"
+        },
+        {
+          "addr": "B9",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 591.0
+        },
+        {
+          "addr": "C9",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.299599934
+        },
+        {
+          "addr": "D9",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.2130328053455025
+        },
+        {
+          "addr": "E9",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.623763812504476
+        },
+        {
+          "addr": "F9",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.37623618749552407
+        },
+        {
+          "addr": "A10",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Beverage (Alcoholic)"
+        },
+        {
+          "addr": "B10",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 18.0
+        },
+        {
+          "addr": "C10",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.630763756
+        },
+        {
+          "addr": "D10",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.5154630000874069
+        },
+        {
+          "addr": "E10",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.7664890265627228
+        },
+        {
+          "addr": "F10",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.23351097343727722
+        },
+        {
+          "addr": "A11",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Beverage (Soft)"
+        },
+        {
+          "addr": "B11",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 29.0
+        },
+        {
+          "addr": "C11",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.476702678
+        },
+        {
+          "addr": "D11",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.41474980013124096
+        },
+        {
+          "addr": "E11",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.8352048528483144
+        },
+        {
+          "addr": "F11",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.16479514715168567
+        },
+        {
+          "addr": "A12",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Broadcasting"
+        },
+        {
+          "addr": "B12",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 22.0
+        },
+        {
+          "addr": "C12",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.52595168
+        },
+        {
+          "addr": "D12",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.29475935778352486
+        },
+        {
+          "addr": "E12",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.40070052508461895
+        },
+        {
+          "addr": "F12",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.599299474915381
+        },
+        {
+          "addr": "A13",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Brokerage & Investment Banking"
+        },
+        {
+          "addr": "B13",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 30.0
+        },
+        {
+          "addr": "C13",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.404908912
+        },
+        {
+          "addr": "D13",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.21442937347531843
+        },
+        {
+          "addr": "E13",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.34893485108346645
+        },
+        {
+          "addr": "F13",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.6510651489165336
+        },
+        {
+          "addr": "A14",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Building Materials"
+        },
+        {
+          "addr": "B14",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 39.0
+        },
+        {
+          "addr": "C14",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.347474928
+        },
+        {
+          "addr": "D14",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.3037517499354349
+        },
+        {
+          "addr": "E14",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.840526920436351
+        },
+        {
+          "addr": "F14",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.159473079563649
+        },
+        {
+          "addr": "A15",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Business & Consumer Services"
+        },
+        {
+          "addr": "B15",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 152.0
+        },
+        {
+          "addr": "C15",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.453932055
+        },
+        {
+          "addr": "D15",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.4023847032240101
+        },
+        {
+          "addr": "E15",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.8563048409078929
+        },
+        {
+          "addr": "F15",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.1436951590921071
+        },
+        {
+          "addr": "A16",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Cable TV"
+        },
+        {
+          "addr": "B16",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 9.0
+        },
+        {
+          "addr": "C16",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.497327842
+        },
+        {
+          "addr": "D16",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.29155251441089347
+        },
+        {
+          "addr": "E16",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.44178506062763234
+        },
+        {
+          "addr": "F16",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.5582149393723677
+        },
+        {
+          "addr": "A17",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Chemical (Basic)"
+        },
+        {
+          "addr": "B17",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 31.0
+        },
+        {
+          "addr": "C17",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.500216196
+        },
+        {
+          "addr": "D17",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.35862999112999533
+        },
+        {
+          "addr": "E17",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.6318991240035651
+        },
+        {
+          "addr": "F17",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.36810087599643493
+        },
+        {
+          "addr": "A18",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Chemical (Diversified)"
+        },
+        {
+          "addr": "B18",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 4.0
+        },
+        {
+          "addr": "C18",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.469704194
+        },
+        {
+          "addr": "D18",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.28371877871188816
+        },
+        {
+          "addr": "E18",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.4692150050751863
+        },
+        {
+          "addr": "F18",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.5307849949248137
+        },
+        {
+          "addr": "A19",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Chemical (Specialty)"
+        },
+        {
+          "addr": "B19",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 60.0
+        },
+        {
+          "addr": "C19",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.481493551
+        },
+        {
+          "addr": "D19",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.40088751728495414
+        },
+        {
+          "addr": "E19",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.7866304274460822
+        },
+        {
+          "addr": "F19",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.2133695725539178
+        },
+        {
+          "addr": "A20",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Coal & Related Energy"
+        },
+        {
+          "addr": "B20",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 16.0
+        },
+        {
+          "addr": "C20",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.537782229
+        },
+        {
+          "addr": "D20",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.5008269470942509
+        },
+        {
+          "addr": "E20",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.9134998520500541
+        },
+        {
+          "addr": "F20",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.08650014794994586
+        },
+        {
+          "addr": "A21",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Computer Services"
+        },
+        {
+          "addr": "B21",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 63.0
+        },
+        {
+          "addr": "C21",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.443962787
+        },
+        {
+          "addr": "D21",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.3713233406034008
+        },
+        {
+          "addr": "E21",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.7915772858809077
+        },
+        {
+          "addr": "F21",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.20842271411909233
+        },
+        {
+          "addr": "A22",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Computers/Peripherals"
+        },
+        {
+          "addr": "B22",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 35.0
+        },
+        {
+          "addr": "C22",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.526219681
+        },
+        {
+          "addr": "D22",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.5069416248553917
+        },
+        {
+          "addr": "E22",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.9540418074474866
+        },
+        {
+          "addr": "F22",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.045958192552513426
+        },
+        {
+          "addr": "A23",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Construction Supplies"
+        },
+        {
+          "addr": "B23",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 46.0
+        },
+        {
+          "addr": "C23",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.475248388
+        },
+        {
+          "addr": "D23",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.408847901547275
+        },
+        {
+          "addr": "E23",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.8226062475966316
+        },
+        {
+          "addr": "F23",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.17739375240336838
+        },
+        {
+          "addr": "A24",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Diversified"
+        },
+        {
+          "addr": "B24",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 21.0
+        },
+        {
+          "addr": "C24",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.593496607
+        },
+        {
+          "addr": "D24",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.5284591929083364
+        },
+        {
+          "addr": "E24",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.8614014668296609
+        },
+        {
+          "addr": "F24",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.13859853317033913
+        },
+        {
+          "addr": "A25",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Drugs (Biotechnology)"
+        },
+        {
+          "addr": "B25",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 535.0
+        },
+        {
+          "addr": "C25",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.868278117
+        },
+        {
+          "addr": "D25",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.7681326729818015
+        },
+        {
+          "addr": "E25",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.8540193961866887
+        },
+        {
+          "addr": "F25",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.1459806038133114
+        },
+        {
+          "addr": "A26",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Drugs (Pharmaceutical)"
+        },
+        {
+          "addr": "B26",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 231.0
+        },
+        {
+          "addr": "C26",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.800484536
+        },
+        {
+          "addr": "D26",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.7090815784979438
+        },
+        {
+          "addr": "E26",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.8555000300128426
+        },
+        {
+          "addr": "F26",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.14449996998715745
+        },
+        {
+          "addr": "A27",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Education"
+        },
+        {
+          "addr": "B27",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 29.0
+        },
+        {
+          "addr": "C27",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.558226871
+        },
+        {
+          "addr": "D27",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.48654683487774875
+        },
+        {
+          "addr": "E27",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.8372089232203727
+        },
+        {
+          "addr": "F27",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.16279107677962734
+        },
+        {
+          "addr": "A28",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Electrical Equipment"
+        },
+        {
+          "addr": "B28",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 101.0
+        },
+        {
+          "addr": "C28",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.721156702
+        },
+        {
+          "addr": "D28",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.6473928793487144
+        },
+        {
+          "addr": "E28",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.8707465967835255
+        },
+        {
+          "addr": "F28",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.1292534032164745
+        },
+        {
+          "addr": "A29",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Electronics (Consumer & Office)"
+        },
+        {
+          "addr": "B29",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 11.0
+        },
+        {
+          "addr": "C29",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.731989771
+        },
+        {
+          "addr": "D29",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.6638782023266641
+        },
+        {
+          "addr": "E29",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.8825462557501357
+        },
+        {
+          "addr": "F29",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.11745374424986435
+        },
+        {
+          "addr": "A30",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Electronics (General)"
+        },
+        {
+          "addr": "B30",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 122.0
+        },
+        {
+          "addr": "C30",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.616085598
+        },
+        {
+          "addr": "D30",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.5546210243858827
+        },
+        {
+          "addr": "E30",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.8739680323769975
+        },
+        {
+          "addr": "F30",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.1260319676230025
+        },
+        {
+          "addr": "A31",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Engineering/Construction"
+        },
+        {
+          "addr": "B31",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 42.0
+        },
+        {
+          "addr": "C31",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.47331966
+        },
+        {
+          "addr": "D31",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.4165135783777254
+        },
+        {
+          "addr": "E31",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.8480089447587966
+        },
+        {
+          "addr": "F31",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.15199105524120338
+        },
+        {
+          "addr": "A32",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Entertainment"
+        },
+        {
+          "addr": "B32",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 96.0
+        },
+        {
+          "addr": "C32",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.626979123
+        },
+        {
+          "addr": "D32",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.5434545821808192
+        },
+        {
+          "addr": "E32",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.8310042303889371
+        },
+        {
+          "addr": "F32",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.16899576961106283
+        },
+        {
+          "addr": "A33",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Environmental & Waste Services"
+        },
+        {
+          "addr": "B33",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 50.0
+        },
+        {
+          "addr": "C33",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.544758219
+        },
+        {
+          "addr": "D33",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.475166489465875
+        },
+        {
+          "addr": "E33",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.8380578005201628
+        },
+        {
+          "addr": "F33",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.16194219947983726
+        },
+        {
+          "addr": "A34",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Farming/Agriculture"
+        },
+        {
+          "addr": "B34",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 35.0
+        },
+        {
+          "addr": "C34",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.695913261
+        },
+        {
+          "addr": "D34",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.5092273852975222
+        },
+        {
+          "addr": "E34",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.6521904433502398
+        },
+        {
+          "addr": "F34",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.3478095566497602
+        },
+        {
+          "addr": "A35",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Financial Svcs. (Non-bank & Insurance)"
+        },
+        {
+          "addr": "B35",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 166.0
+        },
+        {
+          "addr": "C35",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.4195847
+        },
+        {
+          "addr": "D35",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.20189167418926246
+        },
+        {
+          "addr": "E35",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.2586266291341144
+        },
+        {
+          "addr": "F35",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.7413733708658856
+        },
+        {
+          "addr": "A36",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Food Processing"
+        },
+        {
+          "addr": "B36",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 77.0
+        },
+        {
+          "addr": "C36",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.462695731
+        },
+        {
+          "addr": "D36",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.36619175938338877
+        },
+        {
+          "addr": "E36",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.7324835147327823
+        },
+        {
+          "addr": "F36",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.2675164852672177
+        },
+        {
+          "addr": "A37",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Food Wholesalers"
+        },
+        {
+          "addr": "B37",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 14.0
+        },
+        {
+          "addr": "C37",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.391670258
+        },
+        {
+          "addr": "D37",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.29983556492707164
+        },
+        {
+          "addr": "E37",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.6979316763998692
+        },
+        {
+          "addr": "F37",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.3020683236001308
+        },
+        {
+          "addr": "A38",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Furn/Home Furnishings"
+        },
+        {
+          "addr": "B38",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 28.0
+        },
+        {
+          "addr": "C38",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.54801472
+        },
+        {
+          "addr": "D38",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.422232337197875
+        },
+        {
+          "addr": "E38",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.7045610765285402
+        },
+        {
+          "addr": "F38",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.2954389234714598
+        },
+        {
+          "addr": "A39",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Green & Renewable Energy"
+        },
+        {
+          "addr": "B39",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 18.0
+        },
+        {
+          "addr": "C39",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.719302568
+        },
+        {
+          "addr": "D39",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.38642331836533744
+        },
+        {
+          "addr": "E39",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.3620813580568554
+        },
+        {
+          "addr": "F39",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.6379186419431446
+        },
+        {
+          "addr": "A40",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Healthcare Products"
+        },
+        {
+          "addr": "B40",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 218.0
+        },
+        {
+          "addr": "C40",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.674052859
+        },
+        {
+          "addr": "D40",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.6134697159724573
+        },
+        {
+          "addr": "E40",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.8865909742122746
+        },
+        {
+          "addr": "F40",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.11340902578772541
+        },
+        {
+          "addr": "A41",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Healthcare Support Services"
+        },
+        {
+          "addr": "B41",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 113.0
+        },
+        {
+          "addr": "C41",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.539967819
+        },
+        {
+          "addr": "D41",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.4371297281755778
+        },
+        {
+          "addr": "E41",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.7564231069200444
+        },
+        {
+          "addr": "F41",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.2435768930799556
+        },
+        {
+          "addr": "A42",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Heathcare Information and Technology"
+        },
+        {
+          "addr": "B42",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 116.0
+        },
+        {
+          "addr": "C42",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.645438121
+        },
+        {
+          "addr": "D42",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.5743150769950625
+        },
+        {
+          "addr": "E42",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.8606195432365229
+        },
+        {
+          "addr": "F42",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.1393804567634771
+        },
+        {
+          "addr": "A43",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Homebuilding"
+        },
+        {
+          "addr": "B43",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 30.0
+        },
+        {
+          "addr": "C43",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.414320248
+        },
+        {
+          "addr": "D43",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.36557677191962057
+        },
+        {
+          "addr": "E43",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.8510540960472399
+        },
+        {
+          "addr": "F43",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.14894590395276014
+        },
+        {
+          "addr": "A44",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Hospitals/Healthcare Facilities"
+        },
+        {
+          "addr": "B44",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 33.0
+        },
+        {
+          "addr": "C44",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.508099059
+        },
+        {
+          "addr": "D44",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.3398295276895273
+        },
+        {
+          "addr": "E44",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.5644845955236512
+        },
+        {
+          "addr": "F44",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.43551540447634884
+        },
+        {
+          "addr": "A45",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Hotel/Gaming"
+        },
+        {
+          "addr": "B45",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 65.0
+        },
+        {
+          "addr": "C45",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.450953288
+        },
+        {
+          "addr": "D45",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.34533210439302053
+        },
+        {
+          "addr": "E45",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.6982696271553677
+        },
+        {
+          "addr": "F45",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.3017303728446324
+        },
+        {
+          "addr": "A46",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Household Products"
+        },
+        {
+          "addr": "B46",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 101.0
+        },
+        {
+          "addr": "C46",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.566703537
+        },
+        {
+          "addr": "D46",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.5074683976745518
+        },
+        {
+          "addr": "E46",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.8678797992018024
+        },
+        {
+          "addr": "F46",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.1321202007981977
+        },
+        {
+          "addr": "A47",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Information Services"
+        },
+        {
+          "addr": "B47",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 16.0
+        },
+        {
+          "addr": "C47",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.396580654
+        },
+        {
+          "addr": "D47",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.31573594649885783
+        },
+        {
+          "addr": "E47",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.7387305833869331
+        },
+        {
+          "addr": "F47",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.2612694166130669
+        },
+        {
+          "addr": "A48",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Insurance (General)"
+        },
+        {
+          "addr": "B48",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 22.0
+        },
+        {
+          "addr": "C48",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.510071782
+        },
+        {
+          "addr": "D48",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.4504869649625705
+        },
+        {
+          "addr": "E48",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.8521207133702315
+        },
+        {
+          "addr": "F48",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.14787928662976846
+        },
+        {
+          "addr": "A49",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Insurance (Life)"
+        },
+        {
+          "addr": "B49",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 19.0
+        },
+        {
+          "addr": "C49",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.343126708
+        },
+        {
+          "addr": "D49",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.2416954268281474
+        },
+        {
+          "addr": "E49",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.6145228239886977
+        },
+        {
+          "addr": "F49",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.38547717601130227
+        },
+        {
+          "addr": "A50",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Insurance (Prop/Cas.)"
+        },
+        {
+          "addr": "B50",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 53.0
+        },
+        {
+          "addr": "C50",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.336883546
+        },
+        {
+          "addr": "D50",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.301198499230966
+        },
+        {
+          "addr": "E50",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.86608597732989
+        },
+        {
+          "addr": "F50",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.13391402267011
+        },
+        {
+          "addr": "A51",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Investments & Asset Management"
+        },
+        {
+          "addr": "B51",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 231.0
+        },
+        {
+          "addr": "C51",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.229410333
+        },
+        {
+          "addr": "D51",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.18295048880112832
+        },
+        {
+          "addr": "E51",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.7404984235366714
+        },
+        {
+          "addr": "F51",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.25950157646332855
+        },
+        {
+          "addr": "A52",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Machinery"
+        },
+        {
+          "addr": "B52",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 109.0
+        },
+        {
+          "addr": "C52",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.460733301
+        },
+        {
+          "addr": "D52",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.41129113342236306
+        },
+        {
+          "addr": "E52",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.8643122153396477
+        },
+        {
+          "addr": "F52",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.13568778466035222
+        },
+        {
+          "addr": "A53",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Metals & Mining"
+        },
+        {
+          "addr": "B53",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 64.0
+        },
+        {
+          "addr": "C53",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.723723464
+        },
+        {
+          "addr": "D53",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.6416250753274023
+        },
+        {
+          "addr": "E53",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.8564569317476884
+        },
+        {
+          "addr": "F53",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.1435430682523116
+        },
+        {
+          "addr": "A54",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Office Equipment & Services"
+        },
+        {
+          "addr": "B54",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 14.0
+        },
+        {
+          "addr": "C54",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.498920038
+        },
+        {
+          "addr": "D54",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.37624093125528085
+        },
+        {
+          "addr": "E54",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.6825627985880742
+        },
+        {
+          "addr": "F54",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.31743720141192583
+        },
+        {
+          "addr": "A55",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Oil/Gas (Integrated)"
+        },
+        {
+          "addr": "B55",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 4.0
+        },
+        {
+          "addr": "C55",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.255595298
+        },
+        {
+          "addr": "D55",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.23118473645628826
+        },
+        {
+          "addr": "E55",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.8794126832950421
+        },
+        {
+          "addr": "F55",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.12058731670495794
+        },
+        {
+          "addr": "A56",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Oil/Gas (Production and Exploration)"
+        },
+        {
+          "addr": "B56",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 147.0
+        },
+        {
+          "addr": "C56",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.476588509
+        },
+        {
+          "addr": "D56",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.39788745443297513
+        },
+        {
+          "addr": "E56",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.7895977573817472
+        },
+        {
+          "addr": "F56",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.21040224261825277
+        },
+        {
+          "addr": "A57",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Oil/Gas Distribution"
+        },
+        {
+          "addr": "B57",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 24.0
+        },
+        {
+          "addr": "C57",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.381741501
+        },
+        {
+          "addr": "D57",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.2814931033339998
+        },
+        {
+          "addr": "E57",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.659899238513405
+        },
+        {
+          "addr": "F57",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.3401007614865949
+        },
+        {
+          "addr": "A58",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Oilfield Svcs/Equip."
+        },
+        {
+          "addr": "B58",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 97.0
+        },
+        {
+          "addr": "C58",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.494883871
+        },
+        {
+          "addr": "D58",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.3877242134171282
+        },
+        {
+          "addr": "E58",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.7218994652617319
+        },
+        {
+          "addr": "F58",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.27810053473826807
+        },
+        {
+          "addr": "A59",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Packaging & Container"
+        },
+        {
+          "addr": "B59",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 22.0
+        },
+        {
+          "addr": "C59",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.339754281
+        },
+        {
+          "addr": "D59",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.24905302701837942
+        },
+        {
+          "addr": "E59",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.6539641869929986
+        },
+        {
+          "addr": "F59",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.3460358130070013
+        },
+        {
+          "addr": "A60",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Paper/Forest Products"
+        },
+        {
+          "addr": "B60",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 6.0
+        },
+        {
+          "addr": "C60",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.606574576
+        },
+        {
+          "addr": "D60",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.5186765888688533
+        },
+        {
+          "addr": "E60",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.8158867014802972
+        },
+        {
+          "addr": "F60",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.18411329851970282
+        },
+        {
+          "addr": "A61",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Power"
+        },
+        {
+          "addr": "B61",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 48.0
+        },
+        {
+          "addr": "C61",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.273142734
+        },
+        {
+          "addr": "D61",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.1807817423630199
+        },
+        {
+          "addr": "E61",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.5545203822011945
+        },
+        {
+          "addr": "F61",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.4454796177988055
+        },
+        {
+          "addr": "A62",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Precious Metals"
+        },
+        {
+          "addr": "B62",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 60.0
+        },
+        {
+          "addr": "C62",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.709719516
+        },
+        {
+          "addr": "D62",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.6207029945573845
+        },
+        {
+          "addr": "E62",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.8410500538305197
+        },
+        {
+          "addr": "F62",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.15894994616948027
+        },
+        {
+          "addr": "A63",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Publishing & Newspapers"
+        },
+        {
+          "addr": "B63",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 19.0
+        },
+        {
+          "addr": "C63",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.410004918
+        },
+        {
+          "addr": "D63",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.3383556199290744
+        },
+        {
+          "addr": "E63",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.7770315161734525
+        },
+        {
+          "addr": "F63",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.22296848382654758
+        },
+        {
+          "addr": "A64",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "R.E.I.T."
+        },
+        {
+          "addr": "B64",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 192.0
+        },
+        {
+          "addr": "C64",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.320770821
+        },
+        {
+          "addr": "D64",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.21018127019803562
+        },
+        {
+          "addr": "E64",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.544997793835618
+        },
+        {
+          "addr": "F64",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.45500220616438203
+        },
+        {
+          "addr": "A65",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Real Estate (Development)"
+        },
+        {
+          "addr": "B65",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 15.0
+        },
+        {
+          "addr": "C65",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.49682192
+        },
+        {
+          "addr": "D65",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.3033479667941523
+        },
+        {
+          "addr": "E65",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.4791347953891757
+        },
+        {
+          "addr": "F65",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.5208652046108243
+        },
+        {
+          "addr": "A66",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Real Estate (General/Diversified)"
+        },
+        {
+          "addr": "B66",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 11.0
+        },
+        {
+          "addr": "C66",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.26527845
+        },
+        {
+          "addr": "D66",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.20438415308436564
+        },
+        {
+          "addr": "E66",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.7045277784473841
+        },
+        {
+          "addr": "F66",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.2954722215526159
+        },
+        {
+          "addr": "A67",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Real Estate (Operations & Services)"
+        },
+        {
+          "addr": "B67",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 60.0
+        },
+        {
+          "addr": "C67",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.565339353
+        },
+        {
+          "addr": "D67",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.46630831441418075
+        },
+        {
+          "addr": "E67",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.776483520289322
+        },
+        {
+          "addr": "F67",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.223516479710678
+        },
+        {
+          "addr": "A68",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Recreation"
+        },
+        {
+          "addr": "B68",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 50.0
+        },
+        {
+          "addr": "C68",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.53062303
+        },
+        {
+          "addr": "D68",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.37040223609498346
+        },
+        {
+          "addr": "E68",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.6056968959435727
+        },
+        {
+          "addr": "F68",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.3943031040564273
+        },
+        {
+          "addr": "A69",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Reinsurance"
+        },
+        {
+          "addr": "B69",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 1.0
+        },
+        {
+          "addr": "C69",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.198658127
+        },
+        {
+          "addr": "D69",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.15718120031616803
+        },
+        {
+          "addr": "E69",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.7321963651220421
+        },
+        {
+          "addr": "F69",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.2678036348779579
+        },
+        {
+          "addr": "A70",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Restaurant/Dining"
+        },
+        {
+          "addr": "B70",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 62.0
+        },
+        {
+          "addr": "C70",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.415043245
+        },
+        {
+          "addr": "D70",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.35368920630222417
+        },
+        {
+          "addr": "E70",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.8121062737198551
+        },
+        {
+          "addr": "F70",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.18789372628014492
+        },
+        {
+          "addr": "A71",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Retail (Automotive)"
+        },
+        {
+          "addr": "B71",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 29.0
+        },
+        {
+          "addr": "C71",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.473945116
+        },
+        {
+          "addr": "D71",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.3512248256532571
+        },
+        {
+          "addr": "E71",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.6648977618604286
+        },
+        {
+          "addr": "F71",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.33510223813957135
+        },
+        {
+          "addr": "A72",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Retail (Building Supply)"
+        },
+        {
+          "addr": "B72",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 13.0
+        },
+        {
+          "addr": "C72",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.521259821
+        },
+        {
+          "addr": "D72",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.45223006565320706
+        },
+        {
+          "addr": "E72",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.8320221153791705
+        },
+        {
+          "addr": "F72",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.16797788462082947
+        },
+        {
+          "addr": "A73",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Retail (Distributors)"
+        },
+        {
+          "addr": "B73",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 66.0
+        },
+        {
+          "addr": "C73",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.438886042
+        },
+        {
+          "addr": "D73",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.35709056828260144
+        },
+        {
+          "addr": "E73",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.7617926560238821
+        },
+        {
+          "addr": "F73",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.23820734397611792
+        },
+        {
+          "addr": "A74",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Retail (General)"
+        },
+        {
+          "addr": "B74",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 24.0
+        },
+        {
+          "addr": "C74",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.466898824
+        },
+        {
+          "addr": "D74",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.43710732119181295
+        },
+        {
+          "addr": "E74",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.9197246459187389
+        },
+        {
+          "addr": "F74",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.08027535408126109
+        },
+        {
+          "addr": "A75",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Retail (Grocery and Food)"
+        },
+        {
+          "addr": "B75",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 17.0
+        },
+        {
+          "addr": "C75",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.271282461
+        },
+        {
+          "addr": "D75",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.19942135923529422
+        },
+        {
+          "addr": "E75",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.656784474807254
+        },
+        {
+          "addr": "F75",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.343215525192746
+        },
+        {
+          "addr": "A76",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Retail (REITs)"
+        },
+        {
+          "addr": "B76",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 28.0
+        },
+        {
+          "addr": "C76",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.235572061
+        },
+        {
+          "addr": "D76",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.17132836912244778
+        },
+        {
+          "addr": "E76",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.6460992730313777
+        },
+        {
+          "addr": "F76",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.35390072696862224
+        },
+        {
+          "addr": "A77",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Retail (Special Lines)"
+        },
+        {
+          "addr": "B77",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 98.0
+        },
+        {
+          "addr": "C77",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.569960812
+        },
+        {
+          "addr": "D77",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.4697343889790075
+        },
+        {
+          "addr": "E77",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.7755972818495489
+        },
+        {
+          "addr": "F77",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.22440271815045107
+        },
+        {
+          "addr": "A78",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Rubber& Tires"
+        },
+        {
+          "addr": "B78",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 3.0
+        },
+        {
+          "addr": "C78",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.720368676
+        },
+        {
+          "addr": "D78",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.32889407319229236
+        },
+        {
+          "addr": "E78",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.20528397661183162
+        },
+        {
+          "addr": "F78",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.7947160233881684
+        },
+        {
+          "addr": "A79",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Semiconductor"
+        },
+        {
+          "addr": "B79",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 63.0
+        },
+        {
+          "addr": "C79",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.560486072
+        },
+        {
+          "addr": "D79",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.5437297715956319
+        },
+        {
+          "addr": "E79",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.9625213804409521
+        },
+        {
+          "addr": "F79",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.03747861955904781
+        },
+        {
+          "addr": "A80",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Semiconductor Equip"
+        },
+        {
+          "addr": "B80",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 30.0
+        },
+        {
+          "addr": "C80",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.510930714
+        },
+        {
+          "addr": "D80",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.4802249521827532
+        },
+        {
+          "addr": "E80",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.9244219890858967
+        },
+        {
+          "addr": "F80",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.07557801091410334
+        },
+        {
+          "addr": "A81",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Shipbuilding & Marine"
+        },
+        {
+          "addr": "B81",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 8.0
+        },
+        {
+          "addr": "C81",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.451893002
+        },
+        {
+          "addr": "D81",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.39468324916296693
+        },
+        {
+          "addr": "E81",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.8395364201213802
+        },
+        {
+          "addr": "F81",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.1604635798786198
+        },
+        {
+          "addr": "A82",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Shoe"
+        },
+        {
+          "addr": "B82",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 12.0
+        },
+        {
+          "addr": "C82",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.517524117
+        },
+        {
+          "addr": "D82",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.4793340720733906
+        },
+        {
+          "addr": "E82",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.9070581201256448
+        },
+        {
+          "addr": "F82",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.09294187987435525
+        },
+        {
+          "addr": "A83",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Software (Entertainment)"
+        },
+        {
+          "addr": "B83",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 81.0
+        },
+        {
+          "addr": "C83",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.66628958
+        },
+        {
+          "addr": "D83",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.653363083340101
+        },
+        {
+          "addr": "E83",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.9757039526432647
+        },
+        {
+          "addr": "F83",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.024296047356735302
+        },
+        {
+          "addr": "A84",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Software (Internet)"
+        },
+        {
+          "addr": "B84",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 29.0
+        },
+        {
+          "addr": "C84",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.556166978
+        },
+        {
+          "addr": "D84",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.5105137337344978
+        },
+        {
+          "addr": "E84",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.8965178277596995
+        },
+        {
+          "addr": "F84",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.10348217224030058
+        },
+        {
+          "addr": "A85",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Software (System & Application)"
+        },
+        {
+          "addr": "B85",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 333.0
+        },
+        {
+          "addr": "C85",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.636284864
+        },
+        {
+          "addr": "D85",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.6126143497838881
+        },
+        {
+          "addr": "E85",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.9533289024206402
+        },
+        {
+          "addr": "F85",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.04667109757935985
+        },
+        {
+          "addr": "A86",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Steel"
+        },
+        {
+          "addr": "B86",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 27.0
+        },
+        {
+          "addr": "C86",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.467902736
+        },
+        {
+          "addr": "D86",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.3923246012021349
+        },
+        {
+          "addr": "E86",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.7943017961410095
+        },
+        {
+          "addr": "F86",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.2056982038589905
+        },
+        {
+          "addr": "A87",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Telecom (Wireless)"
+        },
+        {
+          "addr": "B87",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 11.0
+        },
+        {
+          "addr": "C87",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.667326915
+        },
+        {
+          "addr": "D87",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.5007173067377121
+        },
+        {
+          "addr": "E87",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.6774591242994503
+        },
+        {
+          "addr": "F87",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.32254087570054973
+        },
+        {
+          "addr": "A88",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Telecom. Equipment"
+        },
+        {
+          "addr": "B88",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 61.0
+        },
+        {
+          "addr": "C88",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.560934426
+        },
+        {
+          "addr": "D88",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.510474700019655
+        },
+        {
+          "addr": "E88",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.8864919929222769
+        },
+        {
+          "addr": "F88",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.11350800707772311
+        },
+        {
+          "addr": "A89",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Telecom. Services"
+        },
+        {
+          "addr": "B89",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 32.0
+        },
+        {
+          "addr": "C89",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.637091179
+        },
+        {
+          "addr": "D89",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.3976846797032936
+        },
+        {
+          "addr": "E89",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.4995830230356276
+        },
+        {
+          "addr": "F89",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.5004169769643724
+        },
+        {
+          "addr": "A90",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Tobacco"
+        },
+        {
+          "addr": "B90",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 12.0
+        },
+        {
+          "addr": "C90",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.683432507
+        },
+        {
+          "addr": "D90",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.5663323738730429
+        },
+        {
+          "addr": "E90",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.7814931599833879
+        },
+        {
+          "addr": "F90",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.21850684001661214
+        },
+        {
+          "addr": "A91",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Transportation"
+        },
+        {
+          "addr": "B91",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 21.0
+        },
+        {
+          "addr": "C91",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.516753402
+        },
+        {
+          "addr": "D91",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.4044894103921358
+        },
+        {
+          "addr": "E91",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.7209493806425935
+        },
+        {
+          "addr": "F91",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.27905061935740655
+        },
+        {
+          "addr": "A92",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Transportation (Railroads)"
+        },
+        {
+          "addr": "B92",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 4.0
+        },
+        {
+          "addr": "C92",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.265599529
+        },
+        {
+          "addr": "D92",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.21955691215968728
+        },
+        {
+          "addr": "E92",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.7788617224333901
+        },
+        {
+          "addr": "F92",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.2211382775666099
+        },
+        {
+          "addr": "A93",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Trucking"
+        },
+        {
+          "addr": "B93",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 24.0
+        },
+        {
+          "addr": "C93",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.321800942
+        },
+        {
+          "addr": "D93",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.274593143646775
+        },
+        {
+          "addr": "E93",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.8135672204148786
+        },
+        {
+          "addr": "F93",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.18643277958512136
+        },
+        {
+          "addr": "A94",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Utility (General)"
+        },
+        {
+          "addr": "B94",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 14.0
+        },
+        {
+          "addr": "C94",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.182144764
+        },
+        {
+          "addr": "D94",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.12145768093050782
+        },
+        {
+          "addr": "E94",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.5616218320247439
+        },
+        {
+          "addr": "F94",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.43837816797525603
+        },
+        {
+          "addr": "A95",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Utility (Water)"
+        },
+        {
+          "addr": "B95",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 15.0
+        },
+        {
+          "addr": "C95",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.291677801
+        },
+        {
+          "addr": "D95",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.2087930511969715
+        },
+        {
+          "addr": "E95",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.6303614323558635
+        },
+        {
+          "addr": "F95",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.36963856764413655
+        },
+        {
+          "addr": "A96",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Total Market"
+        },
+        {
+          "addr": "B96",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 6062.0
+        },
+        {
+          "addr": "C96",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.525326392
+        },
+        {
+          "addr": "D96",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.4102288284775439
+        },
+        {
+          "addr": "E96",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.7184872092176918
+        },
+        {
+          "addr": "F96",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.2815127907823082
+        },
+        {
+          "addr": "A97",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Total Market (without financials)"
+        },
+        {
+          "addr": "B97",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 4935.0
+        },
+        {
+          "addr": "C97",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.5739628547189463
+        },
+        {
+          "addr": "D97",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.5007441488025577
+        },
+        {
+          "addr": "E97",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.8382909499553195
+        },
+        {
+          "addr": "F97",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.16170905004468053
+        }
+      ]
+    }
+  ],
+  "note": "xlrd does not preserve formulas in .xls files. Only values extracted. For formulas, convert .xls to .xlsx.",
+  "formula_note": "To get formulas, open .xls in Excel and Save As .xlsx, or use xlcalc/xlwindll."
+}

@@ -1,0 +1,72 @@
+/* DAT101-A — chỉ giữ layout riêng; bảng dùng .app-fin-table + .uk-app-grid-host chuẩn. */
+.dat101-a-page {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.dat101-a-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.dat101-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.dat101-section__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.dat101-section__title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.dat101-row--error {
+    background: #fff9f0;
+}
+
+.dat101-empty {
+    text-align: center;
+    opacity: 0.75;
+}
+
+.dat101-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.dat101-badge.badge--ok {
+    border-color: #b7e4c7;
+    background: #f4fbf9;
+    color: #16a34a;
+}
+
+.dat101-badge.badge--error {
+    border-color: #f3c2c2;
+    background: #fff5f5;
+    color: #b00020;
+}
+
+.dat101-badge.badge--outline {
+    border-color: #c8ced6;
+    background: #fafafa;
+    color: #5a6570;
+}

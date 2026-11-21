@@ -1,0 +1,822 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>UK Monorepo â€” LÆ°u Ä‘á»“ kiáº¿n trÃºc (Spring Boot + Vue)</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        :root { color-scheme: light; }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            margin: 0; padding: 2rem;
+            background: #f8f9fa; color: #202124; line-height: 1.55;
+        }
+        header { max-width: 1100px; margin: 0 auto 2rem; }
+        h1 { font-size: 1.65rem; margin: 0 0 0.5rem; }
+        nav { margin: 1rem 0; line-height: 1.95; }
+        nav a {
+            display: inline-block; margin: 0.15rem 0.45rem 0.15rem 0;
+            color: #1a73e8; text-decoration: none; font-size: 0.86rem;
+        }
+        nav a:hover { text-decoration: underline; }
+        section { max-width: 1100px; margin: 0 auto 2.5rem; }
+        h2 {
+            font-size: 1.15rem; margin: 0 0 0.75rem;
+            padding-bottom: 0.4rem; border-bottom: 1px solid #dadce0;
+        }
+        h3 { font-size: 0.95rem; margin: 1rem 0 0.5rem; color: #3c4043; }
+        p.desc { color: #5f6368; font-size: 0.9rem; margin: 0 0 1rem; }
+        table {
+            width: 100%; border-collapse: collapse; font-size: 0.86rem;
+            margin: 0.75rem 0 1rem; background: #fff;
+        }
+        th, td {
+            border: 1px solid #dadce0; padding: 0.45rem 0.6rem;
+            text-align: left; vertical-align: top;
+        }
+        th { background: #f1f3f4; }
+        code, pre { font-size: 0.85em; background: #f1f3f4; border-radius: 4px; }
+        code { padding: 0.1em 0.35em; }
+        pre { padding: 0.75rem 1rem; overflow-x: auto; line-height: 1.45; }
+        .diagram {
+            background: #fff; border: 1px solid #dadce0;
+            border-radius: 8px; padding: 1.25rem; overflow-x: auto; margin: 0.75rem 0;
+        }
+        .badge {
+            display: inline-block; font-size: 0.72rem; font-weight: 600;
+            padding: 0.12rem 0.4rem; border-radius: 4px;
+            background: #e8f0fe; color: #1967d2; margin-right: 0.3rem;
+        }
+        footer { max-width: 1100px; margin: 2rem auto 0; color: #5f6368; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+<header>
+    <h1>UK Monorepo â€” LÆ°u Ä‘á»“ kiáº¿n trÃºc</h1>
+    <p class="desc">
+        <strong>TÃ i liá»‡u SSOT</strong> â€” kiáº¿n trÃºc sau refactor: má»™t JVM platform dev (<code>uk.core</code>),
+        FE hub táº­p trung (<code>uk.vue</code>), bounded context tÃ¡ch layer, WAR product khi deploy.
+        Double-click má»Ÿ báº±ng trÃ¬nh duyá»‡t. Cáº­p nháº­t: 2026-06.
+    </p>
+    <nav>
+        <span class="badge">Backend</span>
+        <a href="#m00">M0 Monorepo</a>
+        <a href="#m01">M1 Dev runtime</a>
+        <a href="#m02">M2 WAR runtime</a>
+        <a href="#m03">M3 BE layers</a>
+        <a href="#m04">M4 FE hub</a>
+        <a href="#m05">M5 API flow</a>
+        <a href="#m06">M6 Leader â€” thÃªm webapp</a>
+        <a href="#m07">M7 Báº£o trÃ¬</a>
+        <a href="#m08">M8 Lá»‡nh</a>
+        <a href="#m09">M9 Gradle</a>
+        <span class="badge">Frontend</span>
+        <a href="#m10">M10 MVVM</a>
+        <a href="#m11">M11 Build 3 táº§ng</a>
+        <a href="#m12">M12 Dev HMR</a>
+        <a href="#m13">M13 mountScreen</a>
+        <a href="#m14">M14 vue-ui / locale</a>
+        <a href="#m15">M15 Modal</a>
+        <a href="#m16">M16 Checklist</a>
+        <a href="#m17">M17 Ports</a>
+        <a href="#m18">M18 CSS stack</a>
+        <a href="#m19">M19 Multi-webapp</a>
+    </nav>
+</header>
+
+<!-- M0 -->
+<section id="m00">
+    <h2>M0 â€” Tá»•ng quan monorepo</h2>
+    <p class="desc">Repo gá»“m platform dÃ¹ng chung + nhiá»u product WAR. Cáº¥u hÃ¬nh SSOT: <code>uk.vue/webapps.manifest.json</code>, <code>build/config/ports.json</code>, <code>gradle/uk-*.gradle</code>.</p>
+    <div class="diagram mermaid">
+flowchart TB
+    subgraph SSOT["Nguá»“n cáº¥u hÃ¬nh SSOT"]
+        M["webapps.manifest.json"]
+        P["build/config/ports.json"]
+        G["gradle/uk-*.gradle"]
+    end
+
+    subgraph Platform["Platform â€” dÃ¹ng chung"]
+        CORE["uk.core<br/>Spring Boot + nts.arc"]
+        VUE["uk.vue<br/>FE hub + runtime"]
+    end
+
+    subgraph Products["Product WAR"]
+        FN["nts.uk.fn.web<br/>contexts: ffr"]
+        COM["nts.uk.com.web<br/>contexts: basic, sys.auth"]
+        AT["nts.uk.at.web"]
+    end
+
+    subgraph Ctx["Bounded context auto-discover"]
+        DOM["*.dom"]
+        APP["*.app"]
+        INF["*.infra"]
+        WS["*.ws"]
+        PUB["*.pub / pubimp / ac"]
+    end
+
+    subgraph Shr["Public API jar"]
+        SHR_FN["nts.shr.fn"]
+        SHR_COM["nts.shr.com"]
+        SHR_AT["nts.shr.at"]
+    end
+
+    M --> Products
+    M --> Platform
+    CORE --> Products
+    VUE --> Products
+    Ctx --> Products
+    Shr --> Products
+
+    REPO[("uk.repo<br/>JAR publish")]
+    BUILD[("uk.build<br/>*.war")]
+    CORE --> REPO
+    VUE --> REPO
+    Shr --> REPO
+    Products --> BUILD
+    </div>
+    <table>
+        <tr><th>ThÆ° má»¥c</th><th>Vai trÃ²</th></tr>
+        <tr><td><code>uk.core</code></td><td>Backend platform: <code>PlatformApplication</code>, <code>application.*</code>, framework <code>nts.arc.*</code> (class khÃ´ng cÃ²n prefix <code>Arc*</code>)</td></tr>
+        <tr><td><code>uk.vue</code></td><td>FE hub: <code>vue-ui</code>, <code>runtime</code>, Vite build, dev-proxy</td></tr>
+        <tr><td><code>uk.{fn,com,at}/</code></td><td>Product: <code>*.web</code> (WAR) + <code>fn.ctx/</code> / <code>com.ctx/</code> (Java ctx) + <code>shr/</code></td></tr>
+        <tr><td><code>uk.repo</code></td><td>Maven local â€” JAR arc/hub/shr (tÃ¹y chá»n <code>-PukUseRepoArtifacts=true</code>)</td></tr>
+        <tr><td><code>uk.build</code></td><td>Output WAR (generated, khÃ´ng commit)</td></tr>
+        <tr><td><code>gradle/</code></td><td>Convention wiring â€” sá»­a build á»Ÿ Ä‘Ã¢y, khÃ´ng ráº£i logic</td></tr>
+    </table>
+    <h3>CÃ¢y thÆ° má»¥c rÃºt gá»n</h3>
+    <pre><code>financial-app/
+â”œâ”€â”€ uk.core/                    â† nts.arc + PlatformApplication
+â”œâ”€â”€ uk.vue/
+â”‚   â”œâ”€â”€ webapps.manifest.json   â† SSOT webapps
+â”‚   â””â”€â”€ src/main/webapp/        â† FE hub (vue-ui, runtime, build)
+â”œâ”€â”€ uk.fn/fn.web/nts.uk.fn.web/ â† WAR + view/ffr/**
+â”œâ”€â”€ uk.fn/fn.ctx/ffr/           â† nts.uk.ctx.ffr.*
+â”œâ”€â”€ uk.com/com.web/...          â† WAR + view/demo/**
+â”œâ”€â”€ uk.com/com.ctx/basic/...    â† bounded context
+â””â”€â”€ uk.at/at.web/...            â† WAR + view/hbm/**</code></pre>
+</section>
+
+<!-- M1 -->
+<section id="m01">
+    <h2>M1 â€” Luá»“ng runtime dev (khuyáº¿n nghá»‹)</h2>
+    <p class="desc"><strong>Má»™t Spring JVM</strong> (<code>uk.core</code>) load má»i <code>nts.uk.ctx.*</code> theo <code>-PukSpringModules</code> (máº·c Ä‘á»‹nh <code>all</code>).</p>
+    <div class="diagram mermaid">
+sequenceDiagram
+    participant B as Browser :8085
+    participant GP as dev-proxy uk.vue
+    participant SP as Spring Boot uk.core :8082
+    participant VT as Vite HMR per screen
+
+    B->>GP: GET /nts.uk.fn.web/view/...
+    GP->>SP: proxy API + static fallback
+    GP->>VT: proxy FE assets dev
+    SP->>SP: nts.arc filters + ctx ws
+    SP-->>B: JSON / HTML shell
+    </div>
+    <pre><code>.\gradlew ukPlatformDev
+# = compile backend + npm build hub + bootRun uk.core + Vite stack + gateway :8085</code></pre>
+</section>
+
+<!-- M2 -->
+<section id="m02">
+    <h2>M2 â€” WAR / multi-JVM (giá»‘ng prod gáº§n hÆ¡n)</h2>
+    <div class="diagram mermaid">
+flowchart LR
+    B[Browser :8085]
+    GP[dev-proxy]
+
+    B --> GP
+    GP --> W1["fn.war :8082"]
+    GP --> W2["com.war :8089"]
+    GP --> W3["at.war :8083"]
+
+    W1 --> C1[uk.core classes]
+    W1 --> R1[runtimeOnly ctx ffr.*]
+    W2 --> C2[uk.core classes]
+    W2 --> R2[runtimeOnly ctx basic.* sys.auth.*]
+    </div>
+    <pre><code>.\gradlew buildUkWars
+cd uk.vue/src/main/webapp && npm run uk -- module proxy</code></pre>
+    <p class="desc">Port SSOT: <code>uk.vue/src/main/webapp/build/config/ports.json</code>.</p>
+</section>
+
+<!-- M3 -->
+<section id="m03">
+    <h2>M3 â€” Backend: phÃ¢n táº§ng logic</h2>
+    <div class="diagram mermaid">
+flowchart TB
+    subgraph Boot["Spring Boot entry"]
+        PA["PlatformApplication<br/>scan: application, nts.arc, nts.uk.ctx"]
+    end
+
+    subgraph AppCfg["application.* platform config"]
+        DEV["config/dev â€” Vite, gateway, profile"]
+        WEB["web/advice â€” WebExceptionHandler"]
+        NAV["web/navigation â€” ProgramsManager com"]
+    end
+
+    subgraph Arc["nts.arc â€” common library"]
+        CTX["context â€” AppContext, filter"]
+        SPR["spring/boot â€” WebConfiguration, Security"]
+        LINF["layer/infra/data â€” JpaRepository, CommandProxy"]
+        LWS["layer/ws â€” JSON, exception"]
+        PRIM["primitive + validate"]
+    end
+
+    subgraph CtxLayer["nts.uk.ctx.* â€” nghiá»‡p vá»¥"]
+        direction TB
+        D["dom â€” entity, repository interface"]
+        A["app â€” @Service command/query"]
+        I["infra â€” JPA impl"]
+        W["ws â€” @RestController WebService"]
+        PU["pub / pubimp / ac"]
+    end
+
+    PA --> AppCfg
+    PA --> Arc
+    PA --> CtxLayer
+    W --> A
+    A --> D
+    I --> D
+    </div>
+    <table>
+        <tr><th>Layer</th><th>Phá»¥ thuá»™c</th><th>Ghi chÃº</th></tr>
+        <tr><td><code>dom</code></td><td><code>uk.core</code></td><td>KhÃ´ng Spring web, khÃ´ng JPA impl</td></tr>
+        <tr><td><code>app</code></td><td><code>dom</code></td><td><code>@Service</code>, <code>@Transactional</code></td></tr>
+        <tr><td><code>infra</code></td><td><code>dom</code></td><td>Entity JPA, <code>*RepositoryImpl</code></td></tr>
+        <tr><td><code>ws</code></td><td><code>app</code>, <code>dom</code></td><td>REST endpoint má»ng â†’ gá»i app</td></tr>
+        <tr><td><code>pub</code></td><td><code>dom</code></td><td>Interface public</td></tr>
+        <tr><td><code>pubimp</code></td><td><code>pub</code>, <code>app</code></td><td>Implement pub</td></tr>
+        <tr><td><code>ac</code></td><td>adapter cross-module</td><td>Hiáº¿m dÃ¹ng</td></tr>
+    </table>
+    <h3>Profile ctx trÃªn WAR (<code>-PukCtxProfile=</code>)</h3>
+    <table>
+        <tr><th>Profile</th><th>Layers load</th><th>Khi nÃ o</th></tr>
+        <tr><td><code>dev</code></td><td>dom, app, infra, ws, pub, pubimp</td><td><code>bootRun</code>, dev</td></tr>
+        <tr><td><code>minimal</code></td><td>dom, app, ws</td><td>Test nhanh, in-memory repo</td></tr>
+        <tr><td><code>full</code></td><td>+ ac</td><td><code>bootWar</code>, publish</td></tr>
+    </table>
+</section>
+
+<!-- M4 -->
+<section id="m04">
+    <h2>M4 â€” Frontend: uk.vue hub</h2>
+    <p class="desc">Má»i product dÃ¹ng chung FE hub táº¡i <code>uk.vue/src/main/webapp</code>. View náº±m ráº£i theo tá»«ng WAR (<code>viewRelativePath</code> trong manifest).</p>
+    <div class="diagram mermaid">
+flowchart TB
+    subgraph Hub["uk.vue/src/main/webapp"]
+        VUI["vue-ui/<br/>Nts*, TGrid, datepicker, locale/vi.ts"]
+        SR["runtime/<br/>boot screen, router, navigation"]
+        BL["build/<br/>vite, uk CLI, ports.json"]
+    end
+
+    subgraph Out["Build output"]
+        CB["common.bundle.js/css"]
+        DS["dist-runtime/"]
+        SCR["dist/ per screen"]
+    end
+
+    subgraph Views["Product views"]
+        VFN["uk.fn/.../view/ffr/**"]
+        VCOM["uk.com/.../view/demo/**"]
+        VAT["uk.at/.../view/hbm/**"]
+    end
+
+    VUI --> CB
+    SR --> DS
+    BL --> SCR
+    Views --> SCR
+    CB --> WAR["WAR fe-common sync"]
+    DS --> WAR
+    </div>
+    <table>
+        <tr><th>Package</th><th>Maintain</th></tr>
+        <tr><td><code>vue-ui/src/vue/controls</code></td><td>Component KO â†’ Vue (<code>NtsDatePicker</code>, â€¦)</td></tr>
+        <tr><td><code>vue-ui/src/vue/tgrid</code></td><td>Grid inline edit, filter</td></tr>
+        <tr><td><code>vue-ui/src/locale/vi.ts</code></td><td><strong>Chuá»—i UI tiáº¿ng Viá»‡t</strong> (datepicker, lá»—i, â€¦)</td></tr>
+        <tr><td><code>vue-ui/src/vue/style</code></td><td><code>common.bundle.css</code> â€” L1 shims + theme</td></tr>
+        <tr><td><code>runtime</code></td><td>Khá»Ÿi Ä‘á»™ng mÃ n hÃ¬nh, <code>__viewContext</code>, AJAX</td></tr>
+    </table>
+    <p class="desc">Locale datepicker: <code>build/vendor/datepicker.vi-VN.js</code> + <code>datepicker-vi-labels.ts</code> (header <strong>ThÃ¡ng M nÄƒm YYYY</strong>).</p>
+</section>
+
+<!-- M5 -->
+<section id="m05">
+    <h2>M5 â€” Luá»“ng request API</h2>
+    <div class="diagram mermaid">
+sequenceDiagram
+    participant FE as Vue screen
+    participant F as AppContextFilter
+    participant WS as WebService
+    participant APP as CommandHandler / Finder
+    participant DOM as Domain + Repository
+    participant JPA as CommandProxy / JpaRepository
+
+    FE->>WS: POST /ctx/.../register
+    F->>F: AppContext session/header
+    WS->>APP: handle command
+    APP->>DOM: domain logic
+    APP->>JPA: repository.save / query
+    JPA-->>FE: JSON hoáº·c WebExceptionHandler
+    </div>
+    <ul>
+        <li><strong>Command</strong>: class <code>@Service</code> trong <code>*.app</code> (khÃ´ng cÃ²n skeleton <code>CommandHandler</code> arc)</li>
+        <li><strong>Query</strong>: <code>*Finder</code> trong <code>*.app.find</code></li>
+        <li><strong>Audit tenant</strong>: <code>TenantJpaEntity</code> + <code>CommandProxy.makeDirty()</code></li>
+    </ul>
+</section>
+
+<!-- M6 -->
+<section id="m06">
+    <h2>M6 â€” HÆ°á»›ng dáº«n Leader: thÃªm product webapp má»›i (fn / com / at)</h2>
+    <p class="desc">
+        ThÃªm product má»›i (vÃ­ dá»¥ <code>hr</code>) <strong>khÃ´ng sá»­a</strong> <code>settings.gradle</code> hay <code>uk-webapp.gradle</code>.
+        SSOT: <code>uk.vue/webapps.manifest.json</code>. Chi tiáº¿t Ä‘áº§y Ä‘á»§: <code>docs/ARCHITECTURE.md</code> Â§6.
+    </p>
+
+    <h3>6.0 LÆ°u Ä‘á»“ tÃ­ch há»£p build + dev</h3>
+    <div class="diagram mermaid">
+flowchart TB
+    subgraph Leader["Leader chá»‰nh tay"]
+        L1["â‘  webapps.manifest.json"]
+        L2["â‘¡ uk.hr/hr.web/nts.uk.hr.web"]
+        L3["â‘¢ hr.ctx + shr optional"]
+        L4["â‘£ locator.ts WEB_APP_NAME"]
+        L5["â‘¤ application-hr.properties"]
+        L6["â‘¥ ports.json webapps.hr"]
+        L7["â‘¦ ProgramsManager náº¿u menu"]
+    end
+    subgraph Auto["Tá»± Ä‘á»™ng"]
+        A1["Gradle include module"]
+        A2["npm run uk -- sync"]
+        A3["screenBuildForWebApp_hr"]
+        A4["ukPlatformDev -PukSpringModules=hr"]
+    end
+    subgraph Verify["XÃ¡c nháº­n"]
+        V1["gradlew listModules"]
+        V2["npm run uk -- platform"]
+    end
+    L1 --> A1
+    L2 --> A2
+    L7 --> A2
+    A2 --> A3
+    A3 --> A4
+    A1 --> V1
+    A4 --> V2
+    </div>
+
+    <h3>6.1 Checklist nhanh</h3>
+    <table>
+        <tr><th>#</th><th>Viá»‡c</th><th>File</th></tr>
+        <tr><td>1</td><td>Khai bÃ¡o webapp</td><td><code>uk.vue/webapps.manifest.json</code></td></tr>
+        <tr><td>2</td><td>WAR module + view/</td><td><code>uk.{id}/{id}.web/nts.uk.{id}.web/</code></td></tr>
+        <tr><td>3</td><td>Bounded context (optional)</td><td><code>uk.{id}/{id}.ctx/.../nts.uk.ctx.*.{dom,app,infra,ws}/</code></td></tr>
+        <tr><td>4</td><td>Shr pub API (optional)</td><td><code>uk.{id}/shr/nts.shr.{id}/</code></td></tr>
+        <tr><td>5</td><td>URL routing FE</td><td><code>vue-ui/src/request/locator.ts</code></td></tr>
+        <tr><td>6</td><td>Spring profile</td><td><code>uk.core/.../application-{id}.properties</code></td></tr>
+        <tr><td>7</td><td>Port dev/prod</td><td><code>build/config/ports.json</code></td></tr>
+        <tr><td>8</td><td>Menu / program</td><td><code>ProgramsManager.java</code> (owner COM)</td></tr>
+        <tr><td>9</td><td>Codegen</td><td><code>npm run uk -- sync</code></td></tr>
+        <tr><td>10</td><td>Smoke test</td><td><code>./gradlew ukPlatformDev -PukSpringModules={id}</code></td></tr>
+    </table>
+
+    <h3>6.2 Manifest â€” vÃ­ dá»¥ hr</h3>
+    <pre><code>{
+  "id": "hr",
+  "module": "uk.hr/hr.web/nts.uk.hr.web",
+  "gradleModule": "nts.uk.hr.web",
+  "appName": "nts.uk.hr.web",
+  "viewRelativePath": "src/main/webapp/view",
+  "javaRelativePath": "src/main/java",
+  "vuePipeline": true,
+  "contexts": ["payroll"],
+  "description": "HR â€” payroll/*"
+}</code></pre>
+
+    <h3>6.3 CÃ¢y thÆ° má»¥c</h3>
+    <pre><code>uk.hr/
+â”œâ”€â”€ hr.web/nts.uk.hr.web/
+â”‚   â”œâ”€â”€ build.gradle.kts    â† auto uk-webapp.gradle
+â”‚   â””â”€â”€ src/main/webapp/view/payroll/001/a/...
+â”œâ”€â”€ hr.ctx/payroll/nts.uk.ctx.payroll.{dom,app,infra,ws}/
+â””â”€â”€ shr/nts.shr.hr/         â† optional</code></pre>
+    <p class="desc"><strong>KhÃ´ng sá»­a</strong> <code>settings.gradle.kts</code> â€” <code>uk-settings-modules.gradle</code> quÃ©t filesystem.</p>
+
+    <h3>6.4 FE + Spring metadata</h3>
+    <pre><code>// locator.ts
+hr: 'nts.uk.hr.web'
+
+// application-hr.properties
+arc.application.name=nts.uk.hr.web
+arc.web-app.default-id=hr
+
+// ports.json â€” má»—i environment
+"hr": { "springPort": 8082 }</code></pre>
+
+    <h3>6.5 Sync, build, cháº¡y</h3>
+    <pre><code>cd uk.vue/src/main/webapp
+npm run uk -- sync
+./gradlew :uk.vue:screenBuildForWebApp_hr
+./gradlew ukPlatformDev -PukSpringModules=hr
+./gradlew buildModule -PukWebApp=hr</code></pre>
+
+    <h3>6.6 ThÃªm ctx vÃ o webapp cÃ³ sáºµn</h3>
+    <div class="diagram mermaid">
+flowchart LR
+    A["Táº¡o nts.uk.ctx.* layers"] --> B["contexts[] trong manifest"]
+    B --> C["Gradle auto-include"]
+    </div>
+
+    <h3>6.7 ThÃªm mÃ n hÃ¬nh Vue</h3>
+    <div class="diagram mermaid">
+flowchart LR
+    P["ProgramsManager"] --> S["npm run uk -- sync"]
+    S --> V["view/{module}/{screen}/"]
+    V --> B["screenBuildAll / ukPlatformDev"]
+    </div>
+    <pre><code>view/payroll/001/a/
+  index.vue
+  payroll001.a.vm.ts   â† @Bean ScreenModel</code></pre>
+
+    <h3>6.8 Tham chiáº¿u fn / com / at</h3>
+    <table>
+        <tr><th></th><th>fn</th><th>com</th><th>at</th></tr>
+        <tr><td>contexts</td><td>ffr</td><td>basic, sys.auth</td><td>(none)</td></tr>
+        <tr><td>view</td><td>ffr/**</td><td>demo/**</td><td>hbm/**</td></tr>
+        <tr><td>Product má»›i Ä‘Æ¡n giáº£n nháº¥t</td><td colspan="3">copy cáº¥u trÃºc <strong>at</strong>, thÃªm ctx sau</td></tr>
+    </table>
+</section>
+
+<!-- M7 -->
+<section id="m07">
+    <h2>M7 â€” Sá»­a &amp; báº£o trÃ¬</h2>
+    <table>
+        <tr><th>Viá»‡c cáº§n lÃ m</th><th>Cháº¡m vÃ o</th></tr>
+        <tr><td>Sá»­a framework dÃ¹ng chung</td><td><code>uk.core/.../nts/arc/**</code>, <code>application/config/**</code></td></tr>
+        <tr><td>Sá»­a nghiá»‡p vá»¥ má»™t ctx</td><td><code>uk.{x}/{x}.ctx/{ctx}/**</code> â€” khÃ´ng sá»­a arc náº¿u khÃ´ng cáº§n</td></tr>
+        <tr><td>Sá»­a UI component / locale VN</td><td><code>uk.vue/.../vue-ui/**</code>, <code>locale/vi.ts</code></td></tr>
+        <tr><td>Sá»­a port / gateway</td><td><code>ports.json</code>, <code>gradle/uk-fe-tasks.gradle</code>, <code>dev-proxy.cjs</code></td></tr>
+        <tr><td>Sá»­a dependency ctx</td><td><code>gradle/uk-module.gradle</code>, <code>uk-webapp.gradle</code></td></tr>
+        <tr><td>Publish JAR cho CI</td><td><code>./gradlew publishUkRepo</code></td></tr>
+    </table>
+    <h3>KhÃ´ng cÃ²n trong kiáº¿n trÃºc má»›i (bá» qua code cÅ©)</h3>
+    <ul>
+        <li>Multi-datasource JDBC shim, <code>ParameterizedQuery</code>, export framework arc</li>
+        <li>CQRS skeleton <code>CommandHandler</code> / <code>LazyValue</code> trong arc</li>
+        <li>Tiá»n tá»‘ class <code>Arc*</code> â†’ Ä‘Ã£ rename <code>AppContext</code>, <code>WebConfiguration</code>, â€¦</li>
+        <li>FE <code>base.css</code> L0 báº¯t buá»™c â€” thay báº±ng <code>common.bundle.css</code> + shims</li>
+        <li><code>uk.platform</code> â€” Ä‘Ã£ thay báº±ng <code>uk.core</code></li>
+        <li>FE hub trong <code>uk.fn/common</code> â€” Ä‘Ã£ chuyá»ƒn <code>uk.vue/src/main/webapp</code></li>
+    </ul>
+</section>
+
+<!-- M8 -->
+<section id="m08">
+    <h2>M8 â€” Lá»‡nh thÆ°á»ng dÃ¹ng</h2>
+    <table>
+        <tr><th>Má»¥c Ä‘Ã­ch</th><th>Lá»‡nh</th></tr>
+        <tr><td>Dev full stack</td><td><code>.\gradlew ukPlatformDev</code></td></tr>
+        <tr><td>Chá»‰ backend</td><td><code>.\gradlew devRunSpringOnly -PukSpringModules=fn</code></td></tr>
+        <tr><td>Compile all Java</td><td><code>.\gradlew compileJava</code></td></tr>
+        <tr><td>Build 1 WAR</td><td><code>.\gradlew buildModule -PukWebApp=fn</code></td></tr>
+        <tr><td>Build FE hub</td><td><code>cd uk.vue/src/main/webapp && npm run vite:common</code></td></tr>
+        <tr><td>UK CLI</td><td><code>npm run uk -- &lt;cmd&gt;</code> (module / screen / sync)</td></tr>
+        <tr><td>Dev HMR</td><td><code>npm run dev</code> (trong webapp hub)</td></tr>
+        <tr><td>Typecheck FE</td><td><code>npm run check</code></td></tr>
+    </table>
+</section>
+
+<!-- M9 -->
+<section id="m09">
+    <h2>M9 â€” SÆ¡ Ä‘á»“ phá»¥ thuá»™c Gradle</h2>
+    <div class="diagram mermaid">
+flowchart BT
+    subgraph War["nts.uk.*.web"]
+        WAR_MOD[WAR module]
+    end
+
+    UKC[uk.core]
+    UKV[uk.vue vueWebOut]
+    CTX[nts.uk.ctx.* layers]
+    SHR[nts.shr.* compileOnly]
+
+    WAR_MOD --> UKC
+    WAR_MOD --> UKV
+    WAR_MOD --> CTX
+    WAR_MOD -.-> SHR
+
+    UKC --> ARC[nts.arc + application]
+    CTX --> UKC
+    </div>
+</section>
+
+<!-- M10 MVVM -->
+<section id="m10">
+    <h2>M10 â€” MVVM: @Bean, getModel, tÃ¡ch trÃ¡ch nhiá»‡m</h2>
+    <p class="desc">View chá»‰ binding; logic náº±m trÃªn <code>ScreenModel</code>. KhÃ´ng SPA â€” má»—i URL = má»™t <code>index.html</code>.</p>
+    <table>
+        <tr><th>Layer</th><th>File</th><th>Vai trÃ²</th></tr>
+        <tr><td><strong>View</strong></td><td><code>view/{ctx}/{screen}/index.vue</code></td><td>Template + <code>getModel()</code></td></tr>
+        <tr><td><strong>ViewModel</strong></td><td><code>*.vm.ts</code></td><td><code>@Bean</code> + <code>ScreenModel</code> / <code>ScreenModal</code></td></tr>
+        <tr><td><strong>Model</strong></td><td><code>ref()</code> trÃªn VM + constraint BE</td><td>State form, rule tá»« <code>viewContext</code></td></tr>
+    </table>
+    <div class="diagram mermaid">
+flowchart LR
+    BE["Backend constraints"] --> CTX["viewContext"]
+    VM["ScreenModel *.vm.ts"] --> PROXY["createVmView proxy"]
+    PROXY --> VIEW["index.vue"]
+    CTX -->|"vm.cst.*"| VIEW
+    VIEW -->|"v-model / @click"| VM
+    </div>
+    <pre><code>@Bean({ screenId: 'FFR001_A', path: 'ffr/001/a', layout: { screenTitle: '...' } })
+export class Ffr001A extends ScreenModel {
+    init() {} mount() {} destroy() {}
+}</code></pre>
+    <p class="desc"><code>ProgramsManager.java</code> + <code>ProgramIdConsts.java</code> (com) â†’ <code>npm run uk -- sync</code> â†’ <code>PROGRAM_REGISTRY</code>.</p>
+</section>
+
+<!-- M11 Build -->
+<section id="m11">
+    <h2>M11 â€” Pipeline build: Phase 0 + 3 táº§ng</h2>
+    <p class="desc">Pattern: <strong>Library â†’ Runtime bundle â†’ Application chunks</strong>. Orchestrator: <code>build/cli/build-layers.cjs</code>.</p>
+    <div class="diagram mermaid">
+flowchart TB
+    START["npm run build / gradlew screenBuildAll"]
+
+    subgraph P0["Phase 0 sync"]
+        S0["uk.cjs syncTypes"]
+        D0["screen-bean-ids.d.ts"]
+        M0["screen-asset-manifest.json"]
+        S0 --> D0
+        S0 --> M0
+    end
+
+    subgraph T1["Táº§ng 1 UI"]
+        O1["vue-ui/dist/ nts.uk.vue.web.js"]
+    end
+
+    subgraph T2["Táº§ng 2 Runtime"]
+        O2["dist-runtime/ common.bundle.js + .css"]
+    end
+
+    subgraph T3["Táº§ng 3 Screens"]
+        O3["dist/{module}/{screen}/"]
+    end
+
+    START --> P0 --> T1 --> T2 --> T3
+    </div>
+    <table>
+        <tr><th>Lá»‡nh</th><th>Cháº¡y</th></tr>
+        <tr><td><code>npm run build</code></td><td>0 + â‘  + â‘¡ + â‘¢</td></tr>
+        <tr><td><code>npm run uk -- build --layer ui</code></td><td>Chá»‰ táº§ng â‘ </td></tr>
+        <tr><td><code>npm run uk -- build --bundle</code></td><td>Táº§ng â‘¡</td></tr>
+        <tr><td><code>npm run uk -- build ffr/001 -- --force</code></td><td>1 module screen</td></tr>
+    </table>
+</section>
+
+<!-- M12 Dev HMR -->
+<section id="m12">
+    <h2>M12 â€” Luá»“ng Dev (HMR)</h2>
+    <div class="diagram mermaid">
+flowchart TB
+    BR["Browser :8085"]
+    PRX["dev-proxy.cjs"]
+    VIT["Vite :5200+ per module"]
+    SPR["Spring uk.core :8082"]
+
+    subgraph ALIAS["Vite alias dev"]
+        A1["nts.uk.vue.web â†’ vue-ui/src/index.ts"]
+        A2["@common/screen â†’ runtime/index.ts"]
+    end
+
+    BR --> PRX
+    PRX -->|"/view/** /@vite /common"| VIT
+    PRX -->|"/webapi/** /i18n/** /ctx/**"| SPR
+    VIT --> ALIAS
+    </div>
+    <table>
+        <tr><th>ThÃ nh pháº§n</th><th>Port</th><th>File</th></tr>
+        <tr><td>Gateway dev</td><td>8085</td><td><code>build/cli/dev-proxy.cjs</code></td></tr>
+        <tr><td>Spring API</td><td>8082</td><td><code>uk.core</code> bootRun</td></tr>
+        <tr><td>Vite HMR</td><td>5200 + hash</td><td><code>build/vite-config/screen-vite-base.ts</code></td></tr>
+    </table>
+</section>
+
+<!-- M13 mountScreen -->
+<section id="m13">
+    <h2>M13 â€” Sequence <code>mountScreen()</code></h2>
+    <div class="diagram mermaid">
+sequenceDiagram
+    autonumber
+    participant ENT as entry *.vm.ts
+    participant MS as mount-screen.ts
+    participant IC as init-common.ts
+    participant VP as VuePlugin
+    participant SL as ScreenLayout
+    participant DOM as #app
+
+    ENT->>MS: mountScreen lifecycle layout screenPath
+    MS->>IC: await initCommon
+    Note over IC: applyThemeVariant loadI18nResources
+    MS->>VP: app.use VuePlugin
+    MS->>SL: wrap layout tá»« @Bean
+    MS->>DOM: createApp mount #app
+    MS->>ENT: lifecycle.mount
+    </div>
+</section>
+
+<!-- M14 vue-ui -->
+<section id="m14">
+    <h2>M14 â€” vue-ui &amp; locale tiáº¿ng Viá»‡t</h2>
+    <div class="diagram mermaid">
+flowchart TB
+    ENTRY["index.ts nts.uk.vue.web"]
+    subgraph CORE["Core logic"]
+        REQ["request/ ajax"]
+        RES["resource/ i18n"]
+        TIM["time/ datepicker"]
+    end
+    subgraph VUE["vue/ UI layer"]
+        CTL["controls/ Nts*"]
+        TGR["tgrid/"]
+        STY["style/ common.bundle.css"]
+        LOC["locale/vi.ts SSOT"]
+    end
+    ENTRY --> CORE
+    ENTRY --> VUE
+    LOC --> CTL
+    STY --> CTL
+    </div>
+    <table>
+        <tr><th>File</th><th>Vai trÃ²</th></tr>
+        <tr><td><code>vue-ui/src/locale/vi.ts</code></td><td>Chuá»—i UI VN (datepicker, lá»—i, nÃºtâ€¦)</td></tr>
+        <tr><td><code>vue-ui/src/vue/controls/datepicker-vi-labels.ts</code></td><td>Header <strong>ThÃ¡ng M nÄƒm YYYY</strong></td></tr>
+        <tr><td><code>build/vendor/datepicker.vi-VN.js</code></td><td>Vendor datepicker locale</td></tr>
+        <tr><td><code>vue-ui/src/vue/tgrid/</code></td><td>Grid â€” <code>localeCompare(..., 'vi')</code></td></tr>
+    </table>
+</section>
+
+<!-- M15 Modal -->
+<section id="m15">
+    <h2>M15 â€” Modal (<code>registerOnly</code> + <code>ScreenModal</code>)</h2>
+    <div class="diagram mermaid">
+sequenceDiagram
+    participant Parent as MÃ n cha
+    participant Modal as ntsModal ffr/001/b
+    participant Loader as loadScreenVm
+    participant BeanB as FFR001_B Bean
+    Parent->>Modal: open
+    Modal->>Loader: dynamic import
+    Loader->>BeanB: ensure vm.ts loaded
+    Note over BeanB: setupView má»—i láº§n má»Ÿ
+    Note over BeanB: init reset ref state
+    </div>
+    <table>
+        <tr><th>Rule</th><th>LÃ½ do</th></tr>
+        <tr><td><code>@Bean({ registerOnly: true })</code></td><td>KhÃ´ng mountBean â€” chá»‰ registry + chunk</td></tr>
+        <tr><td><code>setupView()</code> má»—i láº§n má»Ÿ</td><td>Singleton Bean â€” inject stale láº§n 2</td></tr>
+        <tr><td><code>init()</code> reset ref</td><td>Ref sá»‘ng trÃªn singleton</td></tr>
+    </table>
+    <p class="desc">Máº«u: <code>uk.fn/.../view/ffr/001/b</code>. Test: má»Ÿ â†’ nháº­p â†’ Ä‘Ã³ng â†’ má»Ÿ láº¡i láº§n 2.</p>
+</section>
+
+<!-- M16 Checklist -->
+<section id="m16">
+    <h2>M16 â€” Checklist mÃ n má»›i &amp; lá»—i thÆ°á»ng gáº·p</h2>
+    <div class="diagram mermaid">
+flowchart TD
+    A["npm run uk -- scaffold ffr/003 a"]
+    B["npm run uk -- sync"]
+    C["Sá»­a *.vm.ts + index.vue"]
+    D["npm run uk -- build ffr/003 -- --force"]
+    E["npm run dev â†’ má»Ÿ URL"]
+    A --> B --> C --> D --> E
+    </div>
+    <table>
+        <tr><th>Triá»‡u chá»©ng</th><th>CÃ¡ch xá»­ lÃ½</th></tr>
+        <tr><td><code>getModel is not defined</code></td><td>Rebuild <code>--force</code>; kiá»ƒm tra <code>screen-view-import</code></td></tr>
+        <tr><td>Modal Ä‘Ã³ng láº§n 2 fail</td><td><code>setupView()</code> má»—i láº§n má»Ÿ</td></tr>
+        <tr><td>Datepicker layout vá»¡</td><td>DÃ¹ng <code>nts-datepicker-wrapper</code>; khÃ´ng <code>flipPicker: false</code></td></tr>
+        <tr><td>Build skip JS cÅ©</td><td><code>--force</code> hoáº·c <code>FORCE_SCREEN_BUILD=1</code></td></tr>
+    </table>
+    <h3>Thá»© tá»± Ä‘á»c code onboarding</h3>
+    <table>
+        <tr><th>#</th><th>File</th></tr>
+        <tr><td>1</td><td><code>uk.com/.../view/demo/001/a/index.vue</code></td></tr>
+        <tr><td>2</td><td><code>runtime/src/runtime/mount-screen.ts</code></td></tr>
+        <tr><td>3</td><td><code>build/cli/build-layers.cjs</code></td></tr>
+        <tr><td>4</td><td><code>build/cli/dev-proxy.cjs</code></td></tr>
+        <tr><td>5</td><td><code>uk.vue/webapps.manifest.json</code></td></tr>
+        <tr><td>6</td><td><code>uk.core/.../PlatformApplication.java</code></td></tr>
+    </table>
+</section>
+
+<!-- M17 Ports -->
+<section id="m17">
+    <h2>M17 â€” Port theo mÃ´i trÆ°á»ng</h2>
+    <p class="desc">SSOT: <code>build/config/ports.json</code></p>
+    <table>
+        <tr><th>MÃ´i trÆ°á»ng</th><th>Spring</th><th>Gateway</th><th>Vite</th><th>Browser</th></tr>
+        <tr><td><strong>Local</strong></td><td>8085</td><td>â€”</td><td>táº¯t</td><td>http://localhost:8085</td></tr>
+        <tr><td><strong>Dev HMR</strong></td><td>8082</td><td>8085</td><td>5200â€“5999</td><td>http://localhost:8085</td></tr>
+        <tr><td><strong>Prod</strong></td><td>8080*</td><td>â€”</td><td>táº¯t</td><td>http://localhost:8080</td></tr>
+    </table>
+    <pre><code># Dev full stack
+.\gradlew ukPlatformDev
+
+# Hoáº·c FE HMR
+cd uk.vue/src/main/webapp && npm run dev</code></pre>
+</section>
+
+<!-- M18 CSS -->
+<section id="m18">
+    <h2>M18 â€” CSS Style Stack (vue-ui)</h2>
+    <p class="desc">SSOT: <code>style-stack.ts</code> (<code>STYLE_CASCADE_ORDER</code>).</p>
+    <table>
+        <tr><th>Layer</th><th>Vai trÃ²</th></tr>
+        <tr><td>l1-shims</td><td>Control geometry, datepicker-panel-shim</td></tr>
+        <tr><td>l1-grids</td><td>tgrid, ntsgrid</td></tr>
+        <tr><td>l2-theme</td><td>MSN theme + tokens</td></tr>
+        <tr><td>common.bundle.css</td><td>Output chÃ­nh â€” thay legacy base.css báº¯t buá»™c</td></tr>
+    </table>
+    <pre><code>npm run uk -- check --style
+npm run vite:common          # rebuild bundle sau sá»­a SCSS</code></pre>
+</section>
+
+<!-- M19 Multi-webapp -->
+<section id="m19">
+    <h2>M19 â€” Monorepo Ä‘a webapp</h2>
+    <p class="desc">Má»—i product cÃ³ WAR riÃªng. Platform chung: <code>uk.core</code> + FE hub <code>uk.vue</code>. SSOT: <code>uk.vue/webapps.manifest.json</code>.</p>
+    <div class="diagram mermaid">
+flowchart TB
+    CORE["uk.core<br/>nts.arc + PlatformApplication"]
+    HUB["uk.vue/src/main/webapp<br/>FE hub"]
+
+    subgraph PRODUCTS["Product WAR"]
+        FNW["nts.uk.fn.web<br/>ctx: ffr"]
+        COMW["nts.uk.com.web<br/>ctx: basic, sys.auth"]
+        ATW["nts.uk.at.web"]
+    end
+
+    CORE --> FNW
+    CORE --> COMW
+    CORE --> ATW
+    HUB --> FNW
+    HUB --> COMW
+    HUB --> ATW
+
+    subgraph FNCTX["uk.fn/fn.ctx/ffr"]
+        FD["dom app infra ws"]
+    end
+    FNW --> FNCTX
+    </div>
+    <table>
+        <tr><th>id</th><th>gradleModule</th><th>contexts</th><th>view path</th></tr>
+        <tr><td><code>fn</code></td><td><code>nts.uk.fn.web</code></td><td><code>ffr</code></td><td><code>uk.fn/.../view/ffr/**</code></td></tr>
+        <tr><td><code>com</code></td><td><code>nts.uk.com.web</code></td><td><code>basic</code>, <code>sys.auth</code></td><td><code>uk.com/.../view/demo/**</code></td></tr>
+        <tr><td><code>at</code></td><td><code>nts.uk.at.web</code></td><td>â€”</td><td><code>uk.at/.../view/hbm/**</code></td></tr>
+    </table>
+    <pre><code>cd uk.vue/src/main/webapp
+npm run uk -- sync
+npm run uk -- list --app all
+npm run uk -- build --app fn
+UK_WEBAPP=at npm run uk -- build hbm/001</code></pre>
+    <table>
+        <tr><th>API navigation</th><th>Khi nÃ o</th></tr>
+        <tr><td><code>navigateToApp('at', 'view/hbm/001/a')</code></td><td>Chuyá»ƒn sang webapp khÃ¡c</td></tr>
+        <tr><td><code>navigateToProgramId(id)</code></td><td>Menu â€” tá»± chá»n webapp náº¿u khÃ¡c app hiá»‡n táº¡i</td></tr>
+    </table>
+    <h3>7 lá»›p / bounded context</h3>
+    <table>
+        <tr><th>Module</th><th>Vai trÃ²</th></tr>
+        <tr><td><code>dom</code></td><td>Aggregate, value object, repository interface</td></tr>
+        <tr><td><code>app</code></td><td>Use case â€” <code>@Service</code> handler</td></tr>
+        <tr><td><code>infra</code></td><td>JPA entity, repository impl</td></tr>
+        <tr><td><code>ws</code></td><td>REST controller</td></tr>
+        <tr><td><code>pub</code> / <code>pubimp</code> / <code>ac</code></td><td>Cross-context API</td></tr>
+    </table>
+    <p class="desc">Quy táº¯c: context A chá»‰ import <code>nts.uk.ctx.B.pub</code> â€” khÃ´ng import <code>dom</code> cá»§a B.</p>
+</section>
+
+<footer>
+    <p>
+        <strong>TÃ i liá»‡u SSOT</strong> â€” má»Ÿ file nÃ y trong trÃ¬nh duyá»‡t hoáº·c xem catalog demo
+        (<code>uk.com/.../view/demo/001/a</code>).
+        Cáº­p nháº­t khi Ä‘á»•i <code>webapps.manifest.json</code> hoáº·c convention Gradle.
+    </p>
+    <p>ÄÆ°á»ng dáº«n: <code>uk.vue/src/main/webapp/docs/flowcharts/xem-luu-do.html</code></p>
+</footer>
+
+<script>
+    mermaid.initialize({
+        startOnLoad: true,
+        theme: 'neutral',
+        flowchart: { curve: 'basis', htmlLabels: true },
+        sequence: { mirrorActors: false, useMaxWidth: true },
+    });
+</script>
+</body>
+</html>
+

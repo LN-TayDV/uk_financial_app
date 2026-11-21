@@ -1,0 +1,679 @@
+{
+  "results": [
+    {
+      "sheet": "Table of Contents",
+      "type": "Worksheet",
+      "rows": 65,
+      "cols": 3,
+      "cells": 127,
+      "formulas": 0,
+      "constants": 127,
+      "tables": 0
+    },
+    {
+      "sheet": "Chapter 11 Example",
+      "type": "Worksheet",
+      "rows": 42,
+      "cols": 7,
+      "cells": 101,
+      "formulas": 33,
+      "constants": 68,
+      "tables": 0
+    },
+    {
+      "sheet": "NAMING",
+      "type": "Worksheet",
+      "rows": 98,
+      "cols": 11,
+      "cells": 492,
+      "formulas": 0,
+      "constants": 492,
+      "tables": 0
+    },
+    {
+      "sheet": "Chapter 10-12 Top Model",
+      "type": "Worksheet",
+      "rows": 63,
+      "cols": 15,
+      "cells": 345,
+      "formulas": 138,
+      "constants": 207,
+      "tables": 0
+    },
+    {
+      "sheet": "FIN-STMT-ANALYSIS_DB",
+      "type": "Worksheet",
+      "rows": 182,
+      "cols": 55,
+      "cells": 763,
+      "formulas": 599,
+      "constants": 164,
+      "tables": 0
+    },
+    {
+      "sheet": "FIN-M-SCHEDULE_DB",
+      "type": "Worksheet",
+      "rows": 155,
+      "cols": 37,
+      "cells": 150,
+      "formulas": 0,
+      "constants": 150,
+      "tables": 0
+    },
+    {
+      "sheet": "FIN-P&L_CWS",
+      "type": "Worksheet",
+      "rows": 208,
+      "cols": 65,
+      "cells": 4730,
+      "formulas": 4494,
+      "constants": 236,
+      "tables": 0
+    },
+    {
+      "sheet": "FIN-CASHFLOW_CWS",
+      "type": "Worksheet",
+      "rows": 70,
+      "cols": 64,
+      "cells": 1306,
+      "formulas": 1116,
+      "constants": 190,
+      "tables": 0
+    },
+    {
+      "sheet": "FIN-BALANCE_CWS",
+      "type": "Worksheet",
+      "rows": 83,
+      "cols": 64,
+      "cells": 1271,
+      "formulas": 1100,
+      "constants": 171,
+      "tables": 0
+    },
+    {
+      "sheet": "FIN-VALUE_DB",
+      "type": "Worksheet",
+      "rows": 41,
+      "cols": 15,
+      "cells": 148,
+      "formulas": 18,
+      "constants": 130,
+      "tables": 0
+    },
+    {
+      "sheet": "FIN-VALUE_CWS",
+      "type": "Worksheet",
+      "rows": 75,
+      "cols": 64,
+      "cells": 722,
+      "formulas": 505,
+      "constants": 217,
+      "tables": 0
+    },
+    {
+      "sheet": "FIN_CHART-Cash Curve Monthly",
+      "type": "Chartsheet",
+      "rows": 0,
+      "cols": 0,
+      "cells": 0,
+      "formulas": 0,
+      "tables": 0
+    },
+    {
+      "sheet": "FIN_CHART-NO-INVEST",
+      "type": "Chartsheet",
+      "rows": 0,
+      "cols": 0,
+      "cells": 0,
+      "formulas": 0,
+      "tables": 0
+    },
+    {
+      "sheet": "FIN_CHART-YES-INVEST",
+      "type": "Chartsheet",
+      "rows": 0,
+      "cols": 0,
+      "cells": 0,
+      "formulas": 0,
+      "tables": 0
+    },
+    {
+      "sheet": "FIN_CHARTDAT",
+      "type": "Worksheet",
+      "rows": 59,
+      "cols": 64,
+      "cells": 2250,
+      "formulas": 1696,
+      "constants": 554,
+      "tables": 0
+    },
+    {
+      "sheet": "REV_CHART-REV-HC",
+      "type": "Chartsheet",
+      "rows": 0,
+      "cols": 0,
+      "cells": 0,
+      "formulas": 0,
+      "tables": 0
+    },
+    {
+      "sheet": "DEV_CHART-Operating Expense",
+      "type": "Chartsheet",
+      "rows": 0,
+      "cols": 0,
+      "cells": 0,
+      "formulas": 0,
+      "tables": 0
+    },
+    {
+      "sheet": "DEV_CHARTDAT",
+      "type": "Worksheet",
+      "rows": 13,
+      "cols": 62,
+      "cells": 494,
+      "formulas": 420,
+      "constants": 74,
+      "tables": 0
+    },
+    {
+      "sheet": "DEV_DB",
+      "type": "Worksheet",
+      "rows": 395,
+      "cols": 75,
+      "cells": 13409,
+      "formulas": 12966,
+      "constants": 443,
+      "tables": 0
+    },
+    {
+      "sheet": "DEV_CHART-TECHOPS-COST",
+      "type": "Chartsheet",
+      "rows": 0,
+      "cols": 0,
+      "cells": 0,
+      "formulas": 0,
+      "tables": 0
+    },
+    {
+      "sheet": "DEV_CHART-HC-DEPTCOST",
+      "type": "Chartsheet",
+      "rows": 0,
+      "cols": 0,
+      "cells": 0,
+      "formulas": 0,
+      "tables": 0
+    },
+    {
+      "sheet": "DEV_CWS",
+      "type": "Worksheet",
+      "rows": 99,
+      "cols": 64,
+      "cells": 1556,
+      "formulas": 490,
+      "constants": 1066,
+      "tables": 0
+    },
+    {
+      "sheet": "COSM_CHART-HC-UNITSSOLD",
+      "type": "Chartsheet",
+      "rows": 0,
+      "cols": 0,
+      "cells": 0,
+      "formulas": 0,
+      "tables": 0
+    },
+    {
+      "sheet": "COSM_CHART-SAL-WAGES",
+      "type": "Chartsheet",
+      "rows": 0,
+      "cols": 0,
+      "cells": 0,
+      "formulas": 0,
+      "tables": 0
+    },
+    {
+      "sheet": "COSM_CHART-REVPERHEAD",
+      "type": "Chartsheet",
+      "rows": 0,
+      "cols": 0,
+      "cells": 0,
+      "formulas": 0,
+      "tables": 0
+    },
+    {
+      "sheet": "COSM_CHARTDAT",
+      "type": "Worksheet",
+      "rows": 53,
+      "cols": 63,
+      "cells": 1878,
+      "formulas": 1515,
+      "constants": 363,
+      "tables": 0
+    },
+    {
+      "sheet": "COSM-BONUS_CWS",
+      "type": "Worksheet",
+      "rows": 96,
+      "cols": 67,
+      "cells": 2186,
+      "formulas": 2042,
+      "constants": 144,
+      "tables": 0
+    },
+    {
+      "sheet": "COSM_DB",
+      "type": "Worksheet",
+      "rows": 168,
+      "cols": 75,
+      "cells": 5011,
+      "formulas": 4813,
+      "constants": 198,
+      "tables": 0
+    },
+    {
+      "sheet": "COSM_CWS",
+      "type": "Worksheet",
+      "rows": 49,
+      "cols": 63,
+      "cells": 1135,
+      "formulas": 366,
+      "constants": 769,
+      "tables": 0
+    },
+    {
+      "sheet": "REV-SALES-FCAST_CWS",
+      "type": "Worksheet",
+      "rows": 54,
+      "cols": 20,
+      "cells": 309,
+      "formulas": 110,
+      "constants": 199,
+      "tables": 0
+    },
+    {
+      "sheet": "REV_DB",
+      "type": "Worksheet",
+      "rows": 48,
+      "cols": 11,
+      "cells": 242,
+      "formulas": 199,
+      "constants": 43,
+      "tables": 0
+    },
+    {
+      "sheet": "COSM-TRIPCALC_CWS",
+      "type": "Worksheet",
+      "rows": 37,
+      "cols": 4,
+      "cells": 83,
+      "formulas": 20,
+      "constants": 63,
+      "tables": 0
+    },
+    {
+      "sheet": "COSM-TRIPPLAN_CWS",
+      "type": "Worksheet",
+      "rows": 199,
+      "cols": 76,
+      "cells": 8399,
+      "formulas": 7984,
+      "constants": 415,
+      "tables": 0
+    },
+    {
+      "sheet": "COGS_CHART-INVENTORY",
+      "type": "Chartsheet",
+      "rows": 0,
+      "cols": 0,
+      "cells": 0,
+      "formulas": 0,
+      "tables": 0
+    },
+    {
+      "sheet": "COGS-INVENTORY_CWS",
+      "type": "Worksheet",
+      "rows": 70,
+      "cols": 69,
+      "cells": 1463,
+      "formulas": 1242,
+      "constants": 221,
+      "tables": 0
+    },
+    {
+      "sheet": "COGS-PRICE-MARGIN_CWS",
+      "type": "Worksheet",
+      "rows": 106,
+      "cols": 8,
+      "cells": 338,
+      "formulas": 187,
+      "constants": 151,
+      "tables": 0
+    },
+    {
+      "sheet": "COGS_DB",
+      "type": "Worksheet",
+      "rows": 83,
+      "cols": 66,
+      "cells": 3077,
+      "formulas": 2943,
+      "constants": 134,
+      "tables": 0
+    },
+    {
+      "sheet": "COGS_CHART_MARGIN",
+      "type": "Chartsheet",
+      "rows": 0,
+      "cols": 0,
+      "cells": 0,
+      "formulas": 0,
+      "tables": 0
+    },
+    {
+      "sheet": "REV_CHART-MONTH-SPREAD",
+      "type": "Chartsheet",
+      "rows": 0,
+      "cols": 0,
+      "cells": 0,
+      "formulas": 0,
+      "tables": 0
+    },
+    {
+      "sheet": "REV-COGS_CHARTDAT",
+      "type": "Worksheet",
+      "rows": 76,
+      "cols": 66,
+      "cells": 2156,
+      "formulas": 1682,
+      "constants": 474,
+      "tables": 0
+    },
+    {
+      "sheet": "REV-REVCALC_CWS",
+      "type": "Worksheet",
+      "rows": 42,
+      "cols": 66,
+      "cells": 1433,
+      "formulas": 1340,
+      "constants": 93,
+      "tables": 0
+    },
+    {
+      "sheet": "REV_CHART-SEASONAL",
+      "type": "Chartsheet",
+      "rows": 0,
+      "cols": 0,
+      "cells": 0,
+      "formulas": 0,
+      "tables": 0
+    },
+    {
+      "sheet": "REV-REC-MAINT_CWS",
+      "type": "Worksheet",
+      "rows": 144,
+      "cols": 72,
+      "cells": 1508,
+      "formulas": 990,
+      "constants": 518,
+      "tables": 0
+    },
+    {
+      "sheet": "REV-AR_CWS",
+      "type": "Worksheet",
+      "rows": 23,
+      "cols": 64,
+      "cells": 490,
+      "formulas": 403,
+      "constants": 87,
+      "tables": 0
+    },
+    {
+      "sheet": "REV_CHART-REVCHART",
+      "type": "Chartsheet",
+      "rows": 0,
+      "cols": 0,
+      "cells": 0,
+      "formulas": 0,
+      "tables": 0
+    },
+    {
+      "sheet": "CAPEX _CWS ",
+      "type": "Worksheet",
+      "rows": 104,
+      "cols": 67,
+      "cells": 1278,
+      "formulas": 1174,
+      "constants": 104,
+      "tables": 0
+    },
+    {
+      "sheet": "CAPEX-FA_CWS ",
+      "type": "Worksheet",
+      "rows": 26,
+      "cols": 64,
+      "cells": 561,
+      "formulas": 476,
+      "constants": 85,
+      "tables": 0
+    },
+    {
+      "sheet": "CAPEX-FA_DB ",
+      "type": "Worksheet",
+      "rows": 50,
+      "cols": 67,
+      "cells": 211,
+      "formulas": 170,
+      "constants": 41,
+      "tables": 0
+    },
+    {
+      "sheet": "CAPEX-DEP_CWS ",
+      "type": "Worksheet",
+      "rows": 70,
+      "cols": 66,
+      "cells": 2283,
+      "formulas": 2023,
+      "constants": 260,
+      "tables": 0
+    },
+    {
+      "sheet": "OPEX _CHART",
+      "type": "Chartsheet",
+      "rows": 0,
+      "cols": 0,
+      "cells": 0,
+      "formulas": 0,
+      "tables": 0
+    },
+    {
+      "sheet": "CAPEX_CHART",
+      "type": "Chartsheet",
+      "rows": 0,
+      "cols": 0,
+      "cells": 0,
+      "formulas": 0,
+      "tables": 0
+    },
+    {
+      "sheet": "OPEX-Y_DB ",
+      "type": "Worksheet",
+      "rows": 40,
+      "cols": 9,
+      "cells": 173,
+      "formulas": 139,
+      "constants": 34,
+      "tables": 0
+    },
+    {
+      "sheet": "Chapter 9 Chart",
+      "type": "Chartsheet",
+      "rows": 0,
+      "cols": 0,
+      "cells": 0,
+      "formulas": 0,
+      "tables": 0
+    },
+    {
+      "sheet": "OPEX-CAPEX_CHARTDAT ",
+      "type": "Worksheet",
+      "rows": 27,
+      "cols": 63,
+      "cells": 933,
+      "formulas": 795,
+      "constants": 138,
+      "tables": 0
+    },
+    {
+      "sheet": "OPEX-M_CWS",
+      "type": "Worksheet",
+      "rows": 41,
+      "cols": 66,
+      "cells": 1444,
+      "formulas": 1272,
+      "constants": 172,
+      "tables": 0
+    },
+    {
+      "sheet": "OPEX _CWS ",
+      "type": "Worksheet",
+      "rows": 47,
+      "cols": 64,
+      "cells": 1745,
+      "formulas": 1636,
+      "constants": 109,
+      "tables": 0
+    },
+    {
+      "sheet": "STAFF_CWS",
+      "type": "Worksheet",
+      "rows": 572,
+      "cols": 79,
+      "cells": 22422,
+      "formulas": 16867,
+      "constants": 5555,
+      "tables": 0
+    },
+    {
+      "sheet": "STAFFPLAN_CWS",
+      "type": "Worksheet",
+      "rows": 183,
+      "cols": 7,
+      "cells": 848,
+      "formulas": 538,
+      "constants": 310,
+      "tables": 0
+    },
+    {
+      "sheet": "STAFF_DB",
+      "type": "Worksheet",
+      "rows": 71,
+      "cols": 102,
+      "cells": 342,
+      "formulas": 277,
+      "constants": 65,
+      "tables": 0
+    },
+    {
+      "sheet": "Chart Example Chapter 9",
+      "type": "Chartsheet",
+      "rows": 0,
+      "cols": 0,
+      "cells": 0,
+      "formulas": 0,
+      "tables": 0
+    },
+    {
+      "sheet": "STAFF_CHARTDAT",
+      "type": "Worksheet",
+      "rows": 20,
+      "cols": 63,
+      "cells": 751,
+      "formulas": 544,
+      "constants": 207,
+      "tables": 0
+    },
+    {
+      "sheet": "STAFF CHART_Total FTE & Cost",
+      "type": "Chartsheet",
+      "rows": 0,
+      "cols": 0,
+      "cells": 0,
+      "formulas": 0,
+      "tables": 0
+    },
+    {
+      "sheet": "STAFF_CHART TOT HC",
+      "type": "Chartsheet",
+      "rows": 0,
+      "cols": 0,
+      "cells": 0,
+      "formulas": 0,
+      "tables": 0
+    }
+  ],
+  "named_ranges": [
+    {
+      "name": "____W.O.R.K.B.O.O.K..C.O.N.T.E.N.T.S____",
+      "attr_text": "'Table of Contents'!$A$2"
+    },
+    {
+      "name": "ADMIN_LBR",
+      "attr_text": "#REF!"
+    },
+    {
+      "name": "ADVENT_LBR",
+      "attr_text": "#REF!"
+    },
+    {
+      "name": "EQUES_LBR",
+      "attr_text": "#REF!"
+    },
+    {
+      "name": "FOOD_LBR",
+      "attr_text": "#REF!"
+    },
+    {
+      "name": "GENSTORE_LBR",
+      "attr_text": "#REF!"
+    },
+    {
+      "name": "GOLF_LBR",
+      "attr_text": "#REF!"
+    },
+    {
+      "name": "MAINT_LBR",
+      "attr_text": "#REF!"
+    },
+    {
+      "name": "MARKETING_LBR",
+      "attr_text": "#REF!"
+    },
+    {
+      "name": "MUSEUM_LBR",
+      "attr_text": "#REF!"
+    },
+    {
+      "name": "OUTFITTER_LBR",
+      "attr_text": "#REF!"
+    },
+    {
+      "name": "ROOMS_LBR",
+      "attr_text": "#REF!"
+    },
+    {
+      "name": "SALES_LBR",
+      "attr_text": "#REF!"
+    },
+    {
+      "name": "SECURITY_LBR",
+      "attr_text": "#REF!"
+    },
+    {
+      "name": "TELECOM_LBR",
+      "attr_text": "#REF!"
+    },
+    {
+      "name": "TESTOFRANGE",
+      "attr_text": "STAFF_CWS!$B$10"
+    }
+  ]
+}

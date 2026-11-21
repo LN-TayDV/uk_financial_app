@@ -1,0 +1,317 @@
+The Corporate Finance Institute
+
+Excel
+
+Excel
+
+corporatefinanceinstitute.com
+
+1
+
+The Corporate Finance Institute
+
+Excel
+
+About Corporate Finance Institute®
+CFI is a world-leading provider of online financial analyst training programs. CFI’s courses, programs,
+and certifications have been delivered to tens of thousands of individuals around the world to help
+them become world-class financial analysts.
+The analyst certification program begins where business school ends to teach you job-based skills for
+corporate finance, investment banking, corporate development, treasury, financial planning and analysis
+(FP&A), and accounting.
+CFI courses have been designed to make the complex simple by distilling large amounts of information
+into an easy to follow format. Our training will give you the practical skills, templates, and tools
+necessary to advance your career and stand out from the competition.
+Our financial analyst training program is suitable for students of various professional backgrounds and
+is designed to teach you everything from the bottom up. By moving through the three levels of mastery,
+you can expect to be performing industry-leading corporate finance analysis upon successful
+completion of the courses.
+
+corporatefinanceinstitute.com
+
+2
+
+The Corporate Finance Institute
+
+Excel
+
+Copyright © 2018 CFI Education Inc.
+
+All rights reserved. No part of this work may be reproduced or used in any form whatsoever, including
+photocopying, without prior written permission of the publisher.
+
+This book is intended to provide accurate information with regard to the subject matter covered at the
+time of publication. However, the author and publisher accept no legal responsibility for errors or
+omissions in the subject matter contained in this book, or the consequences thereof.
+
+Corporate Finance Institute
+learning@corporatefinanceinstitute.com
+1-800-817-7539
+www.corporatefinanceinstitute.com
+
+At various points in the manual a number of financial analysis issues are examined. The financial
+analysis implications for these issues, although relatively standard in treatment, remain an opinion of
+the authors of this manual. No responsibility is assumed for any action taken or inaction as a result of
+the financial analysis included in the manual.
+
+corporatefinanceinstitute.com
+
+3
+
+The Corporate Finance Institute
+
+Excel
+
+Table of contents
+6
+7
+8
+9
+10
+10
+10
+11
+11
+11
+12
+12
+13
+13
+
+Excel Shortcuts for PC and Mac
+Editing Shortcuts
+Formatting Shortcuts
+Navigation Shortcuts
+File Shortcuts
+Ribbon Shortcuts
+Paste Special Shortcuts
+Clear Shortcuts
+Selection Shortcuts
+Data Editing Shortcuts
+Data editing (inside cell) Shortcuts
+Other Shortcuts
+Reasons to use Excel Shortcuts
+Free Excel Course
+
+14
+15
+16
+21
+
+Basic Excel Formulas
+Basic Terms in Excel
+Five Time-saving Ways to Insert Data in Excel
+Seven Basic Excel Formulas For Your Workflow
+
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+
+Advanced Excel Formulas
+INDEX MATCH
+IF combined with AND / OR
+OFFSET combined with SUM or AVERAGE
+CHOOSE
+XNPV and XIRR
+SUMIF and COUNTIF
+PMT and IPMT
+LEN and TRIM
+CONCATENATE
+CELL, LEFT, MID and RIGHT functions
+
+corporatefinanceinstitute.com
+
+4
+
+The Corporate Finance Institute
+
+39
+40
+40
+44
+49
+52
+56
+60
+60
+64
+68
+71
+75
+78
+84
+88
+88
+90
+94
+94
+99
+106
+112
+118
+124
+128
+136
+141
+145
+150
+157
+157
+162
+166
+166
+171
+176
+184
+191
+198
+202
+
+corporatefinanceinstitute.com
+
+Excel
+
+Most Useful Excel function For Financial Modeling
+Date and Time
+DATE
+EOMONTH
+TODAY
+YEAR
+YEARFRAC
+Financial
+DURATION
+NPV
+PMT
+PPMT
+XIRR
+XNPV
+YIELD
+Information
+ERROR.TYPE
+ISBLANK
+Logical
+AND
+IF
+IFERROR
+IFS
+OR
+CHOOSE
+HLOOKUP
+INDEX
+MATCH
+OFFSET
+VLOOKUP
+Math
+ABS
+SUMIF
+Statistical
+AVERAGE
+CORREL
+COUNT
+COUNTA
+COUNTIF
+RANK
+SMALL
+
+5
+
+The Corporate Finance Institute
+
+PART 01
+
+corporatefinanceinstitute.com
+
+Excel
+
+Excel Shortcuts for
+PC and Mac
+
+6
+
+The Corporate Finance Institute
+
+Excel
+
+List of Excel Shortcuts
+To learn more, please
+
+PC shortcuts & Mac shortcuts
+
+check out our online
+courses
+
+Editing shortcuts
+
+corporatefinanceinstitute.com
+
+7
+
+The Corporate Finance Institute
+
+Excel
+
+Formatting shortcuts
+
+corporatefinanceinstitute.com
+
+8
+
+The Corporate Finance Institute
+
+Excel
+
+Navigation shortcuts
+
+corporatefinanceinstitute.com
+
+9
+
+The Corporate Finance Institute
+
+Excel
+
+File Shortcuts
+
+Ribbon Shortcuts
+
+Paste Special Shortcuts
+
+corporatefinanceinstitute.com
+
+10
+
+The Corporate Finance Institute
+
+Excel
+
+Clear Shortcuts
+
+Selection Shortcuts
+
+Data Editing Shortcuts
+
+corporatefinanceinstitute.com
+
+11
+
+The Corporate Finance Institute
+
+Excel
+
+Data Editing (inside cell) Shortcuts
+
+Other Shortcuts
+
+corporatefinanceinstitute.com
+
+12
+
+

@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title data-i18n="CFN002_1">CFN-002 — Đánh giá Sức khỏe Tài chính (Z-Score)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /*
+         * CFN-002 — Đánh giá Sức khỏe Tài chính (Z-Score)
+         * Screen Type: SDL-B / T2 — Phân tích đa kỳ
+         * Pattern: filter (RANGE 12Q) + multi result (gauge Z + bảng X1–X5 + chart line + band vùng) + tab covenant headroom
+         *
+         * Domain trace:
+         *   ZSCORE (VO) = 0.717*X1 + 0.847*X2 + 3.107*X3 + 0.420*X4 + 0.998*X5 (Altman VN private, BR-1)
+         *   X1_WC_TA … X5_S_TA (VO) — thành phần Altman
+         *   VUNG_RUI_RO (VO) — An toàn / Cảnh báo / Nguy hiểm
+         *   ICR (#128) · DebtEBITDA (#397) · DSCR (#399) · NetDebtEBITDA (#398 opt) — covenant headroom tab
+         *
+         * ALL TEXT rendered via i18n.getText('CFN002_N').
+         */
+        :root {
+            --uk-app-primary: #2563eb;
+            --uk-app-primary-hover: #1d4ed8;
+            --uk-app-success: #16a34a;
+            --uk-app-success-bg: #dcfce7;
+            --uk-app-danger: #dc2626;
+            --uk-app-danger-bg: #fee2e2;
+            --uk-app-warning: #d97706;
+            --uk-app-warning-bg: #fef3c7;
+            --uk-app-info: #3b82f6;
+            --uk-app-canvas: #f8fafc;
+            --uk-app-surface: #ffffff;
+            --uk-app-surface-sunken: #f8fafc;
+            --uk-app-border: #e2e8f0;
+            --uk-app-text: #1e293b;
+            --uk-app-text-muted: #64748b;
+            --uk-app-radius-lg: 10px;
+            --uk-app-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+            --uk-app-gap: 15px;
+            --uk-app-gap-sm: 12px;
+            --uk-app-gap-xs: 8px;
+            --uk-app-action-height: 30px;
+            --uk-app-card-pad: 16px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Noto Sans', ui-sans-serif, system-ui, sans-serif;
+            background: var(--uk-app-canvas);
+            color: var(--uk-app-text);
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: var(--uk-app-gap);
+        }
+
+        /* ===== Page Header ===== */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: var(--uk-app-gap);
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--uk-app-border);
+        }
+        .page-header__title { font-size: 20px; font-weight: 700; }
+        .page-header__meta { font-size: 13px; color: var(--uk-app-text-muted); margin-top: 4px; }
+
+        /* ===== Command bar (Z-CMD): tabs + range + actions ===== */
+        .cmd-bar { display: flex; flex-direction: column; gap: var(--uk-app-gap-sm); }
+        .cmd-bar__row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--uk-app-gap-sm); }
+        .tab-strip { display: flex; gap: var(--uk-app-gap-xs); }
+        .tab {
+            height: var(--uk-app-action-height);
+            padding: 0 16px;
+            border-radius: 8px 8px 0 0;
+            border: 1px solid var(--uk-app-border);
+            border-bottom: none;
+            background: var(--uk-app-surface-sunken);
+            color: var(--uk-app-text-muted);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .tab.active { background: var(--uk-app-surface); color: var(--uk-app-primary); border-color: var(--uk-app-primary); }
+
+        .criteria-strip { display: flex; gap: var(--uk-app-gap-sm); align-items: center; flex-wrap: wrap; }
+        .criteria-strip__label { font-size: 13px; color: var(--uk-app-text-muted); }
+        .select {
+            height: var(--uk-app-action-height);
+            padding: 0 10px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: 6px;
+            font-size: 13px;
+            background: var(--uk-app-surface);
+            cursor: pointer;
+        }
+
+        .fn-area { display: flex; gap: var(--uk-app-gap-xs); align-items: center; flex-wrap: wrap; }
+        .btn {
+            height: var(--uk-app-action-height);
+            padding: 0 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            white-space: nowrap;
+            transition: opacity 0.15s;
+        }
+        .btn:hover { opacity: 0.9; }
+        .btn--outline { background: transparent; border: 1px solid var(--uk-app-border); color: var(--uk-app-text); }
+        .btn--outline:hover { background: var(--uk-app-surface-sunken); border-color: var(--uk-app-primary); }
+        .btn--primary { background: var(--uk-app-primary); color: white; }
+        .btn--info { background: transparent; border: none; color: var(--uk-app-primary); font-size: 13px; text-decoration: none; cursor: pointer; padding: 0 4px; border-radius: 4px; }
+        .btn--info:hover { text-decoration: underline; }
+
+        /* ===== Gauge (Z-SUB) ===== */
+        .gauge-card { background: var(--uk-app-surface); border: 1px solid var(--uk-app-border); border-radius: var(--uk-app-radius-lg); box-shadow: var(--uk-app-shadow-sm); padding: var(--uk-app-card-pad); display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+        .gauge { position: relative; width: 220px; height: 120px; }
+        .gauge__value { font-size: 40px; font-weight: 700; text-align: center; margin-top: 30px; }
+        .gauge__zone { text-align: center; font-size: 13px; font-weight: 600; margin-top: 4px; }
+        .gauge__period { font-size: 12px; color: var(--uk-app-text-muted); text-align: center; margin-top: 2px; }
+        .gauge__meta { flex: 1; min-width: 240px; }
+        .gauge__meta-title { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+        .gauge__meta-row { display: flex; justify-content: space-between; font-size: 13px; padding: 4px 0; border-bottom: 1px dashed var(--uk-app-border); }
+        .gauge__meta-row:last-child { border-bottom: none; }
+        .zone--safe { color: var(--uk-app-success); }
+        .zone--warn { color: var(--uk-app-warning); }
+        .zone--danger { color: var(--uk-app-danger); }
+
+        /* ===== Card / Table ===== */
+        .card { background: var(--uk-app-surface); border: 1px solid var(--uk-app-border); border-radius: var(--uk-app-radius-lg); box-shadow: var(--uk-app-shadow-sm); overflow: hidden; }
+        .card__header { padding: 12px var(--uk-app-card-pad); border-bottom: 1px solid var(--uk-app-border); background: var(--uk-app-surface-sunken); display: flex; justify-content: space-between; align-items: center; gap: var(--uk-app-gap-sm); flex-wrap: wrap; }
+        .card__title { font-size: 14px; font-weight: 600; }
+        .card__subtitle { font-size: 12px; color: var(--uk-app-text-muted); }
+        .card__body { padding: var(--uk-app-card-pad); }
+
+        .data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        .data-table th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--uk-app-text-muted); padding: 10px 14px; border-bottom: 1px solid var(--uk-app-border); background: var(--uk-app-surface-sunken); }
+        .data-table td { padding: 10px 14px; border-bottom: 1px solid var(--uk-app-border); }
+        .data-table tr:last-child td { border-bottom: none; }
+        .data-table .number { text-align: right; }
+        .badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 500; }
+        .badge--draft { background: var(--uk-app-warning-bg); color: #92400e; }
+
+        .chart-area { height: 280px; width: 100%; }
+        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--uk-app-gap); }
+
+        /* ===== States ===== */
+        .empty-state { text-align: center; padding: 48px 24px; color: var(--uk-app-text-muted); }
+        .empty-state__icon { font-size: 32px; opacity: 0.3; margin-bottom: 8px; }
+        .empty-state__message { font-size: 14px; margin-bottom: 8px; }
+        .error-state { text-align: center; padding: 32px; color: var(--uk-app-danger); }
+        .error-state__message { font-size: 13px; margin-bottom: 12px; }
+        .skeleton-line { background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%); background-size: 200% 100%; border-radius: 4px; animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+        .skeleton-card { height: 160px; border-radius: var(--uk-app-radius-lg); }
+        .skeleton-table-row { height: 44px; }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 1024px) { .grid-2 { grid-template-columns: 1fr; } .gauge-card { flex-direction: column; } }
+        @media (max-width: 640px) { .page-header { flex-direction: column; } .cmd-bar__row { flex-direction: column; align-items: flex-start; } }
+    </style>
+</head>
+<body>
+<div class="container" id="app" aria-live="polite"></div>
+
+<script>
+/*
+ * CFN-002 — 5-Layer JavaScript Architecture
+ * LAYER 1: i18n service
+ * LAYER 2: Domain data source
+ * LAYER 3: Screen dialog service
+ * LAYER 4: Mock service
+ * LAYER 5: Component factory + Screen controller
+ */
+
+// ============================================================================
+// LAYER 1: I18N SERVICE
+// ============================================================================
+const i18n = {
+    _messages: {},
+    _currentLang: 'vi',
+
+    init() {
+        this._messages['vi'] = {
+            'CFN002_1': 'Đánh giá Sức khỏe Tài chính (Z-Score)',
+            'CFN002_2': 'Z-Score',
+            'CFN002_3': 'Dư địa covenant',
+            'CFN002_4': 'Dải kỳ',
+            'CFN002_5': '12 quý',
+            'CFN002_6': '8 quý',
+            'CFN002_7': '4 quý',
+            'CFN002_8': 'Xuất Excel',
+            'CFN002_9': 'Giải thích',
+            'CFN002_10': 'TS Hub',
+            'CFN002_11': 'SET-CFN-02',
+            'CFN002_12': 'Điểm Z',
+            'CFN002_13': 'Vùng rủi ro',
+            'CFN002_14': 'An toàn',
+            'CFN002_15': 'Cảnh báo',
+            'CFN002_16': 'Nguy hiểm',
+            'CFN002_17': 'Kỳ',
+            'CFN002_18': 'Thành phần',
+            'CFN002_19': 'Hệ số',
+            'CFN002_20': 'Giá trị',
+            'CFN002_21': 'Đóng góp',
+            'CFN002_22': 'X1 — Vốn lưu / Tổng tài sản',
+            'CFN002_23': 'X2 — Lợi nhuận giữ lại / Tổng tài sản',
+            'CFN002_24': 'X3 — EBIT / Tổng tài sản',
+            'CFN002_25': 'X4 — Giá trị thị trường / Tổng nợ',
+            'CFN002_26': 'X5 — Doanh thu / Tổng tài sản',
+            'CFN002_27': 'Bộ trọng số',
+            'CFN002_28': 'Altman gốc',
+            'CFN002_29': 'Điều chỉnh VN',
+            'CFN002_30': 'Khả năng trả lãi (ICR)',
+            'CFN002_31': 'Nợ / EBITDA',
+            'CFN002_32': 'DSCR',
+            'CFN002_33': 'Nợ ròng / EBITDA',
+            'CFN002_34': 'Ngưỡng',
+            'CFN002_35': '% còn tới ngưỡng',
+            'CFN002_36': 'Z theo kỳ',
+            'CFN002_37': 'Thiếu chỉ tiêu BCTC cho Z-Score.',
+            'CFN002_38': 'Nháp',
+            'CFN002_39': 'Đang tải...',
+            'CFN002_40': 'Không có dữ liệu',
+            'CFN002_41': 'Đã xảy ra lỗi',
+            'CFN002_42': 'Thử lại',
+            'CFN002_43': 'Đang xuất...',
+            'CFN002_44': 'Đã xuất thành công',
+            'CFN002_45': 'Công thức Z-Score'
+        };
+        this._messages['en'] = {
+            'CFN002_1': 'Financial Health Assessment (Z-Score)',
+            'CFN002_2': 'Z-Score',
+            'CFN002_3': 'Covenant Headroom',
+            'CFN002_4': 'Range',
+            'CFN002_5': '12 Quarters',
+            'CFN002_6': '8 Quarters',
+            'CFN002_7': '4 Quarters',
+            'CFN002_8': 'Export Excel',
+            'CFN002_9': 'Explain',
+            'CFN002_10': 'TS Hub',
+            'CFN002_11': 'SET-CFN-02',
+            'CFN002_12': 'Z Score',
+            'CFN002_13': 'Risk Zone',
+            'CFN002_14': 'Safe',
+            'CFN002_15': 'Warning',
+            'CFN002_16': 'Danger',
+            'CFN002_17': 'Period',
+            'CFN002_18': 'Component',
+            'CFN002_19': 'Coefficient',
+            'CFN002_20': 'Value',
+            'CFN002_21': 'Contribution',
+            'CFN002_22': 'X1 — Working Capital / Total Assets',
+            'CFN002_23': 'X2 — Retained Earnings / Total Assets',
+            'CFN002_24': 'X3 — EBIT / Total Assets',
+            'CFN002_25': 'X4 — Market Value / Total Debt',
+            'CFN002_26': 'X5 — Revenue / Total Assets',
+            'CFN002_27': 'Weighting Scheme',
+            'CFN002_28': 'Original Altman',
+            'CFN002_29': 'VN Adjusted',
+            'CFN002_30': 'Interest Coverage (ICR)',
+            'CFN002_31': 'Debt / EBITDA',
+            'CFN002_32': 'DSCR',
+            'CFN002_33': 'Net Debt / EBITDA',
+            'CFN002_34': 'Threshold',
+            'CFN002_35': 'Headroom %',
+            'CFN002_36': 'Z by Period',
+            'CFN002_37': 'Missing financial-statement items for Z-Score.',
+            'CFN002_38': 'Draft',
+            'CFN002_39': 'Loading...',
+            'CFN002_40': 'No data',
+            'CFN002_41': 'An error occurred',
+            'CFN002_42': 'Retry',
+            'CFN002_43': 'Exporting...',
+            'CFN002_44': 'Export successful',
+            'CFN002_45': 'Z-Score Formula'
+        };
+    },
+
+    getText(key) {
+        return this._messages[this._currentLang]?.[key] || key;
+    },
+
+    setLanguage(lang) {
+        this._currentLang = lang;
+        ScreenApp.refresh();
+    }
+};
+
+// ============================================================================
+// LAYER 2: DOMAIN DATA SOURCE
+// Altman Z-Score (VN private): Z = 0.717*X1 + 0.847*X2 + 3.107*X3 + 0.420*X4 + 0.998*X5
+// ============================================================================
+const DomainDataSource = {
+    company: { name: 'ABC', fullName: 'Công ty TNHH Đầu tư và Thương mại ABC' },
+    asOf: '2026-06-30',
+    weighting: 'ALTMAN_VN_PRIVATE',
+    // Z-Score components per quarter (X1..X5)
+    zSeries: [
+        { period: '2026-Q2', x1: 0.31, x2: 0.18, x3: 0.09, x4: 0.42, x5: 0.85, z: 2.64, draft: false },
+        { period: '2026-Q1', x1: 0.29, x2: 0.17, x3: 0.08, x4: 0.40, x5: 0.82, z: 2.51, draft: false },
+        { period: '2025-Q4', x1: 0.27, x2: 0.16, x3: 0.07, x4: 0.38, x5: 0.80, z: 2.38, draft: false },
+        { period: '2025-Q3', x1: 0.25, x2: 0.15, x3: 0.07, x4: 0.36, x5: 0.78, z: 2.24, draft: false },
+        { period: '2025-Q2', x1: 0.22, x2: 0.14, x3: 0.06, x4: 0.33, x5: 0.75, z: 2.05, draft: false }
+    ],
+    // Covenant headroom vs SET-CFN-02 thresholds
+    covenants: [
+        { id: 'ICR', metric: 'CFN002_30', value: 4.2, threshold: 2.0, headroomPct: 110 },
+        { id: 'DebtEBITDA', metric: 'CFN002_31', value: 2.8, threshold: 4.0, headroomPct: 30 },
+        { id: 'DSCR', metric: 'CFN002_32', value: 1.6, threshold: 1.2, headroomPct: 33 },
+        { id: 'NetDebtEBITDA', metric: 'CFN002_33', value: 2.1, threshold: 3.5, headroomPct: 40 }
+    ],
+    dataStatus: 'LOADED' // LOADED | MISSING_INPUT | DRAFT
+};
+
+// Z-Score risk zones (Altman VN private cutoffs)
+function zZone(z) {
+    if (z >= 2.6) return 'safe';
+    if (z >= 1.8) return 'warn';
+    return 'danger';
+}
+
+// ============================================================================
+// LAYER 3: SCREEN DIALOG SERVICE
+// ============================================================================
+const ScreenDialogService = {
+    navigateTo(screenId) { console.log('[Wireframe] Navigate to:', screenId); },
+    explain(message) { console.log('[Wireframe] Dialog:', message); },
+    showToast(message) { console.log('[Wireframe] Toast:', message); }
+};
+
+// ============================================================================
+// LAYER 4: MOCK SERVICE
+// ============================================================================
+const MockCFNService = {
+    fetchData() {
+        return new Promise((resolve, reject) => {
+            setTimeout(() => {
+                if (Math.random() < 0.03) {
+                    reject(new Error('Network error'));
+                    return;
+                }
+                resolve({
+                    zSeries: DomainDataSource.zSeries,
+                    covenants: DomainDataSource.covenants,
+                    dataStatus: DomainDataSource.dataStatus
+                });
+            }, 500 + Math.random() * 300);
+        });
+    }
+};
+
+// ============================================================================
+// LAYER 5: COMPONENT FACTORY
+// ============================================================================
+const ComponentFactory = {
+
+    createPageHeader() {
+        const header = document.createElement('header');
+        header.className = 'page-header';
+        header.setAttribute('role', 'banner');
+
+        const left = document.createElement('div');
+        const title = document.createElement('h1');
+        title.className = 'page-header__title';
+        title.textContent = i18n.getText('CFN002_1');
+        const meta = document.createElement('div');
+        meta.className = 'page-header__meta';
+        meta.textContent = DomainDataSource.company.fullName + ' · ' + i18n.getText('CFN002_17') + ' ' + DomainDataSource.asOf;
+        left.appendChild(title);
+        left.appendChild(meta);
+        header.appendChild(left);
+        return header;
+    },
+
+    createCmdBar(activeTab) {
+        const bar = document.createElement('div');
+        bar.className = 'cmd-bar';
+
+        const row = document.createElement('div');
+        row.className = 'cmd-bar__row';
+
+        // Tabs
+        const tabs = document.createElement('div');
+        tabs.className = 'tab-strip';
+        tabs.setAttribute('role', 'tablist');
+        [['zscore', 'CFN002_2'], ['covenant', 'CFN002_3']].forEach(([key, labelKey]) => {
+            const tab = document.createElement('button');
+            tab.className = 'tab' + (activeTab === key ? ' active' : '');
+            tab.setAttribute('role', 'tab');
+            tab.setAttribute('aria-selected', activeTab === key ? 'true' : 'false');
+            tab.textContent = i18n.getText(labelKey);
+            tab.addEventListener('click', () => ScreenApp.switchTab(key));
+            tabs.appendChild(tab);
+        });
+
+        // Range selector
+        const criteria = document.createElement('div');
+        criteria.className = 'criteria-strip';
+        criteria.setAttribute('role', 'search');
+        const rangeLabel = document.createElement('span');
+        rangeLabel.className = 'criteria-strip__label';
+        rangeLabel.textContent = i18n.getText('CFN002_4') + ':';
+        const rangeSelect = document.createElement('select');
+        rangeSelect.className = 'select';
+        rangeSelect.setAttribute('aria-label', i18n.getText('CFN002_4'));
+        [['12Q', 'CFN002_5'], ['8Q', 'CFN002_6'], ['4Q', 'CFN002_7']].forEach(([val, labelKey]) => {
+            const opt = document.createElement('option');
+            opt.value = val;
+            opt.textContent = i18n.getText(labelKey);
+            if (val === '12Q') opt.selected = true;
+            rangeSelect.appendChild(opt);
+        });
+        criteria.appendChild(rangeLabel);
+        criteria.appendChild(rangeSelect);
+
+        // Actions
+        const actions = document.createElement('div');
+        actions.className = 'fn-area';
+        actions.setAttribute('role', 'toolbar');
+        actions.setAttribute('aria-label', i18n.getText('CFN002_8'));
+
+        const btnExport = document.createElement('button');
+        btnExport.className = 'btn btn--primary';
+        btnExport.textContent = i18n.getText('CFN002_8');
+        btnExport.addEventListener('click', () => ScreenApp.exportData());
+
+        const btnExplain = document.createElement('button');
+        btnExplain.className = 'btn btn--outline';
+        btnExplain.textContent = '? ' + i18n.getText('CFN002_9');
+        btnExplain.addEventListener('click', () => ScreenDialogService.explain(i18n.getText('CFN002_45')));
+
+        const linkTS = document.createElement('button');
+        linkTS.className = 'btn btn--info';
+        linkTS.textContent = '→ ' + i18n.getText('CFN002_10');
+        linkTS.addEventListener('click', () => ScreenDialogService.navigateTo('MAIN-TS-01'));
+
+        const linkSet = document.createElement('button');
+        linkSet.className = 'btn btn--info';
+        linkSet.textContent = '→ ' + i18n.getText('CFN002_11');
+        linkSet.addEventListener('click', () => ScreenDialogService.navigateTo('SET-CFN-02'));
+
+        actions.appendChild(btnExport);
+        actions.appendChild(btnExplain);
+        actions.appendChild(linkTS);
+        actions.appendChild(linkSet);
+
+        row.appendChild(tabs);
+        row.appendChild(criteria);
+        row.appendChild(actions);
+        bar.appendChild(row);
+        return bar;
+    },
+
+    createGaugeCard(selected) {
+        const card = document.createElement('section');
+        card.className = 'gauge-card';
+        card.setAttribute('role', 'region');
+        card.setAttribute('aria-label', i18n.getText('CFN002_12'));
+
+        const zone = zZone(selected.z);
+        const zoneLabel = i18n.getText(zone === 'safe' ? 'CFN002_14' : zone === 'warn' ? 'CFN002_15' : 'CFN002_16');
+
+        const gauge = document.createElement('div');
+        gauge.className = 'gauge';
+        const value = document.createElement('div');
+        value.className = 'gauge__value';
+        value.textContent = selected.z.toFixed(2);
+        const zoneEl = document.createElement('div');
+        zoneEl.className = 'gauge__zone zone--' + zone;
+        zoneEl.textContent = zoneLabel;
+        const period = document.createElement('div');
+        period.className = 'gauge__period';
+        period.textContent = i18n.getText('CFN002_17') + ' ' + selected.period;
+        gauge.appendChild(value);
+        gauge.appendChild(zoneEl);
+        gauge.appendChild(period);
+
+        const meta = document.createElement('div');
+        meta.className = 'gauge__meta';
+        const metaTitle = document.createElement('div');
+        metaTitle.className = 'gauge__meta-title';
+        metaTitle.textContent = i18n.getText('CFN002_27') + ': ' + (DomainDataSource.weighting === 'ALTMAN_VN_PRIVATE' ? i18n.getText('CFN002_29') : i18n.getText('CFN002_28'));
+        meta.appendChild(metaTitle);
+        selected.components.forEach(([key, coef, val]) => {
+            const row = document.createElement('div');
+            row.className = 'gauge__meta-row';
+            const name = document.createElement('span');
+            name.textContent = i18n.getText(key);
+            const valEl = document.createElement('span');
+            valEl.textContent = coef + ' × ' + val.toFixed(2);
+            row.appendChild(name);
+            row.appendChild(valEl);
+            meta.appendChild(row);
+        });
+
+        if (selected.draft) {
+            const badge = document.createElement('span');
+            badge.className = 'badge badge--draft';
+            badge.textContent = i18n.getText('CFN002_38');
+            meta.appendChild(badge);
+        }
+
+        card.appendChild(gauge);
+        card.appendChild(meta);
+        return card;
+    },
+
+    createXTable(selected) {
+        const card = document.createElement('div');
+        card.className = 'card';
+        const header = document.createElement('div');
+        header.className = 'card__header';
+        const title = document.createElement('span');
+        title.className = 'card__title';
+        title.textContent = i18n.getText('CFN002_2') + ' — ' + i18n.getText('CFN002_18') + ' ' + i18n.getText('CFN002_17') + ' ' + selected.period;
+        header.appendChild(title);
+        card.appendChild(header);
+
+        const body = document.createElement('div');
+        body.className = 'card__body';
+        const table = document.createElement('table');
+        table.className = 'data-table';
+        const thead = document.createElement('thead');
+        const tr = document.createElement('tr');
+        ['CFN002_18', 'CFN002_19', 'CFN002_20', 'CFN002_21'].forEach((key, i) => {
+            const th = document.createElement('th');
+            th.setAttribute('scope', 'col');
+            th.textContent = i18n.getText(key);
+            if (i > 0) th.classList.add('number');
+            tr.appendChild(th);
+        });
+        thead.appendChild(tr);
+        table.appendChild(thead);
+
+        const tbody = document.createElement('tbody');
+        selected.components.forEach(([key, coef, val]) => {
+            const row = document.createElement('tr');
+            const tdName = document.createElement('td');
+            tdName.textContent = i18n.getText(key);
+            const tdCoef = document.createElement('td');
+            tdCoef.className = 'number';
+            tdCoef.textContent = coef.toFixed(3);
+            const tdVal = document.createElement('td');
+            tdVal.className = 'number';
+            tdVal.textContent = val.toFixed(4);
+            const tdContrib = document.createElement('td');
+            tdContrib.className = 'number';
+            tdContrib.textContent = (coef * val).toFixed(4);
+            row.appendChild(tdName);
+            row.appendChild(tdCoef);
+            row.appendChild(tdVal);
+            row.appendChild(tdContrib);
+            tbody.appendChild(row);
+        });
+        table.appendChild(tbody);
+        body.appendChild(table);
+        card.appendChild(body);
+        return card;
+    },
+
+    createZChart(zSeries) {
+        const card = document.createElement('div');
+        card.className = 'card';
+        const header = document.createElement('div');
+        header.className = 'card__header';
+        const title = document.createElement('span');
+        title.className = 'card__title';
+        title.textContent = i18n.getText('CFN002_36');
+        header.appendChild(title);
+        card.appendChild(header);
+        const body = document.createElement('div');
+        body.className = 'card__body';
+        const chartArea = document.createElement('div');
+        chartArea.className = 'chart-area';
+        chartArea.setAttribute('role', 'img');
+        chartArea.setAttribute('aria-label', i18n.getText('CFN002_36'));
+        chartArea.textContent = i18n.getText('CFN002_36') + ' — ' + zSeries.map(s => s.period + ': ' + s.z.toFixed(2)).join(' · ');
+        body.appendChild(chartArea);
+        card.appendChild(body);
+        return card;
+    },
+
+    createCovenantTable(covenants) {
+        const card = document.createElement('div');
+        card.className = 'card';
+        const header = document.createElement('div');
+        header.className = 'card__header';
+        const title = document.createElement('span');
+        title.className = 'card__title';
+        title.textContent = i18n.getText('CFN002_3');
+        const subtitle = document.createElement('span');
+        subtitle.className = 'card__subtitle';
+        subtitle.textContent = 'SET-CFN-02';
+        header.appendChild(title);
+        header.appendChild(subtitle);
+        card.appendChild(header);
+
+        const body = document.createElement('div');
+        body.className = 'card__body';
+        const table = document.createElement('table');
+        table.className = 'data-table';
+        const thead = document.createElement('thead');
+        const tr = document.createElement('tr');
+        ['CFN002_18', 'CFN002_20', 'CFN002_34', 'CFN002_35'].forEach((key, i) => {
+            const th = document.createElement('th');
+            th.setAttribute('scope', 'col');
+            th.textContent = i18n.getText(key);
+            if (i > 0) th.classList.add('number');
+            tr.appendChild(th);
+        });
+        thead.appendChild(tr);
+        table.appendChild(thead);
+
+        const tbody = document.createElement('tbody');
+        covenants.forEach(c => {
+            const row = document.createElement('tr');
+            const tdMetric = document.createElement('td');
+            tdMetric.textContent = i18n.getText(c.metric);
+            const tdValue = document.createElement('td');
+            tdValue.className = 'number';
+            tdValue.textContent = c.value.toFixed(2) + '×';
+            const tdThreshold = document.createElement('td');
+            tdThreshold.className = 'number';
+            tdThreshold.textContent = c.threshold.toFixed(2) + '×';
+            const tdHeadroom = document.createElement('td');
+            tdHeadroom.className = 'number';
+            tdHeadroom.textContent = c.headroomPct + '%';
+            row.appendChild(tdMetric);
+            row.appendChild(tdValue);
+            row.appendChild(tdThreshold);
+            row.appendChild(tdHeadroom);
+            tbody.appendChild(row);
+        });
+        table.appendChild(tbody);
+        body.appendChild(table);
+        card.appendChild(body);
+        return card;
+    },
+
+    createEmptyState() {
+        const state = document.createElement('div');
+        state.className = 'empty-state';
+        state.setAttribute('role', 'status');
+        const icon = document.createElement('div');
+        icon.className = 'empty-state__icon';
+        icon.textContent = '📊';
+        const msg = document.createElement('p');
+        msg.className = 'empty-state__message';
+        msg.textContent = i18n.getText('CFN002_40');
+        state.appendChild(icon);
+        state.appendChild(msg);
+        return state;
+    },
+
+    createErrorState() {
+        const state = document.createElement('div');
+        state.className = 'error-state';
+        state.setAttribute('role', 'alert');
+        const msg = document.createElement('p');
+        msg.className = 'error-state__message';
+        msg.textContent = i18n.getText('CFN002_41');
+        const retry = document.createElement('button');
+        retry.className = 'btn btn--outline';
+        retry.textContent = i18n.getText('CFN002_42');
+        retry.addEventListener('click', () => ScreenApp.refresh());
+        state.appendChild(msg);
+        state.appendChild(retry);
+        return state;
+    },
+
+    createLoadingSkeleton() {
+        const frag = document.createDocumentFragment();
+        const gauge = document.createElement('div');
+        gauge.className = 'skeleton-card skeleton-line';
+        frag.appendChild(gauge);
+        const tableSkeleton = document.createElement('div');
+        tableSkeleton.className = 'card';
+        const tableBody = document.createElement('div');
+        tableBody.className = 'card__body';
+        for (let i = 0; i < 5; i++) {
+            const row = document.createElement('div');
+            row.className = 'skeleton-table-row skeleton-line';
+            row.style.marginBottom = '8px';
+            tableBody.appendChild(row);
+        }
+        tableSkeleton.appendChild(tableBody);
+        frag.appendChild(tableSkeleton);
+        return frag;
+    }
+};
+
+// ============================================================================
+// LAYER 6: SCREEN CONTROLLER
+// ============================================================================
+const ScreenApp = {
+    state: 'INITIAL',
+    tab: 'zscore',
+    vm: null,
+
+    init() {
+        this.state = 'INITIAL';
+        this.renderLoading();
+        this.loadData();
+    },
+
+    loadData() {
+        MockCFNService.fetchData()
+            .then(vm => {
+                this.vm = vm;
+                this.state = 'LOADED';
+                this.renderScreen();
+            })
+            .catch(() => {
+                this.state = 'ERROR';
+                this.renderError();
+            });
+    },
+
+    switchTab(tab) {
+        this.tab = tab;
+        this.renderScreen();
+    },
+
+    exportData() {
+        ScreenDialogService.showToast(i18n.getText('CFN002_43'));
+        setTimeout(() => ScreenDialogService.showToast(i18n.getText('CFN002_44')), 800);
+    },
+
+    renderLoading() {
+        const app = document.getElementById('app');
+        app.innerHTML = '';
+        app.setAttribute('aria-busy', 'true');
+        app.appendChild(ComponentFactory.createPageHeader());
+        app.appendChild(ComponentFactory.createCmdBar(this.tab));
+        app.appendChild(ComponentFactory.createLoadingSkeleton());
+    },
+
+    renderError() {
+        const app = document.getElementById('app');
+        app.innerHTML = '';
+        app.setAttribute('aria-busy', 'false');
+        app.appendChild(ComponentFactory.createPageHeader());
+        app.appendChild(ComponentFactory.createCmdBar(this.tab));
+        app.appendChild(ComponentFactory.createErrorState());
+    },
+
+    renderScreen() {
+        if (!this.vm) return;
+        const app = document.getElementById('app');
+        app.innerHTML = '';
+        app.setAttribute('aria-busy', 'false');
+
+        app.appendChild(ComponentFactory.createPageHeader());
+        app.appendChild(ComponentFactory.createCmdBar(this.tab));
+
+        if (this.vm.dataStatus === 'MISSING_INPUT') {
+            const missing = document.createElement('div');
+            missing.className = 'empty-state';
+            missing.setAttribute('role', 'status');
+            const msg = document.createElement('p');
+            msg.className = 'empty-state__message';
+            msg.textContent = i18n.getText('CFN002_37');
+            missing.appendChild(msg);
+            app.appendChild(missing);
+            return;
+        }
+
+        if (this.tab === 'zscore') {
+            const selected = this.vm.zSeries[0];
+            selected.components = [
+                ['CFN002_22', 0.717, selected.x1],
+                ['CFN002_23', 0.847, selected.x2],
+                ['CFN002_24', 3.107, selected.x3],
+                ['CFN002_25', 0.420, selected.x4],
+                ['CFN002_26', 0.998, selected.x5]
+            ];
+            app.appendChild(ComponentFactory.createGaugeCard(selected));
+            const grid = document.createElement('div');
+            grid.className = 'grid-2';
+            grid.appendChild(ComponentFactory.createXTable(selected));
+            grid.appendChild(ComponentFactory.createZChart(this.vm.zSeries));
+            app.appendChild(grid);
+        } else {
+            app.appendChild(ComponentFactory.createCovenantTable(this.vm.covenants));
+        }
+    },
+
+    refresh() {
+        this.loadData();
+    }
+};
+
+// Init
+i18n.init();
+document.addEventListener('DOMContentLoaded', () => ScreenApp.init());
+</script>
+</body>
+</html>

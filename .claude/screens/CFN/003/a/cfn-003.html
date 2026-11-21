@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title data-i18n="CFN003_1">CFN-003 — Đánh giá Dự án Đầu tư (NPV / IRR)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /*
+         * CFN-003 — Đánh giá Dự án Đầu tư (NPV / IRR)
+         * Screen Type: SDL-G / T2 — Evaluation form
+         * Pattern: form thông tin dự án + kết quả tự tính (NPV/IRR/Payback) + grid dòng tiền
+         *
+         * Domain trace:
+         *   INVESTMENT_PROJECT (Entity) — TenDuAn, MoTaDuAn
+         *   CAPEX (VO) — ChiPhiDauTu
+         *   DISCOUNT_RATE (VO) — LaiSuatChietKhau (default = WACC từ SET-CFO-01)
+         *   CASH_FLOW_SERIES (VO) — DongTienNamN, N ≥ 1
+         *   NPV / IRR / PAYBACK_PERIOD (Calculation) — ALGO-CFN-003
+         *   RECOMMENDATION (VO) — NPV > 0 && IRR > WACC → Nên đầu tư
+         *
+         * ALL TEXT rendered via i18n.getText('CFN003_N').
+         */
+        :root {
+            --uk-app-primary: #2563eb;
+            --uk-app-primary-hover: #1d4ed8;
+            --uk-app-success: #16a34a;
+            --uk-app-success-bg: #dcfce7;
+            --uk-app-danger: #dc2626;
+            --uk-app-danger-bg: #fee2e2;
+            --uk-app-warning: #d97706;
+            --uk-app-warning-bg: #fef3c7;
+            --uk-app-info: #3b82f6;
+            --uk-app-canvas: #f8fafc;
+            --uk-app-surface: #ffffff;
+            --uk-app-surface-sunken: #f8fafc;
+            --uk-app-border: #e2e8f0;
+            --uk-app-text: #1e293b;
+            --uk-app-text-muted: #64748b;
+            --uk-app-radius-lg: 10px;
+            --uk-app-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+            --uk-app-gap: 15px;
+            --uk-app-gap-sm: 12px;
+            --uk-app-gap-xs: 8px;
+            --uk-app-action-height: 30px;
+            --uk-app-card-pad: 16px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Noto Sans', ui-sans-serif, system-ui, sans-serif;
+            background: var(--uk-app-canvas);
+            color: var(--uk-app-text);
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: var(--uk-app-gap);
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: var(--uk-app-gap);
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--uk-app-border);
+        }
+        .page-header__title { font-size: 20px; font-weight: 700; }
+        .page-header__meta { font-size: 13px; color: var(--uk-app-text-muted); margin-top: 4px; }
+
+        /* ===== Banner (NO_WACC / IRR_ERROR) ===== */
+        .banner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: var(--uk-app-gap-sm);
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            border: 1px solid;
+        }
+        .banner--warning { background: var(--uk-app-warning-bg); border-color: var(--uk-app-warning); color: #92400e; }
+        .banner--danger { background: var(--uk-app-danger-bg); border-color: var(--uk-app-danger); color: var(--uk-app-danger); }
+        .banner__link { color: inherit; font-weight: 600; cursor: pointer; text-decoration: underline; background: none; border: none; font-size: 13px; }
+
+        /* ===== Work grid: form left + results right ===== */
+        .work-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--uk-app-gap); align-items: start; }
+        .card { background: var(--uk-app-surface); border: 1px solid var(--uk-app-border); border-radius: var(--uk-app-radius-lg); box-shadow: var(--uk-app-shadow-sm); overflow: hidden; }
+        .card__header { padding: 12px var(--uk-app-card-pad); border-bottom: 1px solid var(--uk-app-border); background: var(--uk-app-surface-sunken); }
+        .card__title { font-size: 14px; font-weight: 600; }
+        .card__body { padding: var(--uk-app-card-pad); display: flex; flex-direction: column; gap: var(--uk-app-gap-sm); }
+
+        /* ===== Form ===== */
+        .form-group { display: flex; flex-direction: column; gap: 4px; }
+        .form-label { font-size: 13px; font-weight: 500; }
+        .form-label__req { color: var(--uk-app-danger); }
+        .form-input, .form-textarea {
+            height: var(--uk-app-action-height);
+            padding: 0 10px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: 6px;
+            font-size: 13px;
+            font-family: inherit;
+            background: var(--uk-app-surface);
+            color: var(--uk-app-text);
+        }
+        .form-textarea { height: auto; min-height: 60px; padding: 8px 10px; resize: vertical; }
+        .form-input:focus, .form-textarea:focus { outline: none; border-color: var(--uk-app-primary); }
+        .form-hint { font-size: 11px; color: var(--uk-app-text-muted); }
+        .form-error { font-size: 11px; color: var(--uk-app-danger); }
+
+        /* ===== Cash flow grid ===== */
+        .cf-grid { display: flex; flex-direction: column; gap: var(--uk-app-gap-xs); }
+        .cf-row { display: flex; gap: var(--uk-app-gap-xs); align-items: center; }
+        .cf-row .form-input { flex: 1; }
+        .btn-icon {
+            width: var(--uk-app-action-height);
+            height: var(--uk-app-action-height);
+            border-radius: 6px;
+            border: 1px solid var(--uk-app-border);
+            background: var(--uk-app-surface);
+            cursor: pointer;
+            font-size: 14px;
+            color: var(--uk-app-text-muted);
+        }
+        .btn-icon:hover { border-color: var(--uk-app-danger); color: var(--uk-app-danger); }
+
+        /* ===== Result cards ===== */
+        .result-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--uk-app-gap-sm); }
+        .result-card { background: var(--uk-app-surface-sunken); border: 1px solid var(--uk-app-border); border-radius: 8px; padding: 12px 16px; }
+        .result-card__label { font-size: 11px; color: var(--uk-app-text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+        .result-card__value { font-size: 22px; font-weight: 700; margin-top: 4px; }
+        .result-card__value--positive { color: var(--uk-app-success); }
+        .result-card__value--negative { color: var(--uk-app-danger); }
+        .result-card--full { grid-column: 1 / -1; }
+        .recommendation { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 600; }
+        .recommendation--invest { background: var(--uk-app-success-bg); color: var(--uk-app-success); }
+        .recommendation--avoid { background: var(--uk-app-danger-bg); color: var(--uk-app-danger); }
+
+        /* ===== Command bar (Z-CMD bottom) ===== */
+        .cmd-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: var(--uk-app-gap-sm);
+            flex-wrap: wrap;
+            padding: 12px 16px;
+            background: var(--uk-app-surface);
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-lg);
+            box-shadow: var(--uk-app-shadow-sm);
+        }
+        .cmd-bar__actions { display: flex; gap: var(--uk-app-gap-xs); flex-wrap: wrap; }
+        .btn {
+            height: var(--uk-app-action-height);
+            padding: 0 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            white-space: nowrap;
+            transition: opacity 0.15s;
+        }
+        .btn:hover { opacity: 0.9; }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .btn--primary { background: var(--uk-app-primary); color: white; }
+        .btn--success { background: var(--uk-app-success); color: white; }
+        .btn--outline { background: transparent; border: 1px solid var(--uk-app-border); color: var(--uk-app-text); }
+        .btn--outline:hover { background: var(--uk-app-surface-sunken); border-color: var(--uk-app-primary); }
+        .btn--info { background: transparent; border: none; color: var(--uk-app-primary); font-size: 13px; cursor: pointer; padding: 0 4px; border-radius: 4px; }
+        .btn--info:hover { text-decoration: underline; }
+        .spinner { display: inline-block; width: 12px; height: 12px; border: 2px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin 0.7s linear infinite; margin-right: 6px; vertical-align: middle; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ===== Chart ===== */
+        .chart-area { height: 200px; width: 100%; }
+
+        /* ===== States ===== */
+        .empty-state { text-align: center; padding: 48px 24px; color: var(--uk-app-text-muted); }
+        .empty-state__message { font-size: 14px; }
+        .error-state { text-align: center; padding: 32px; color: var(--uk-app-danger); }
+        .error-state__message { font-size: 13px; margin-bottom: 12px; }
+        .skeleton-line { background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%); background-size: 200% 100%; border-radius: 4px; animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+        .skeleton-form { height: 300px; border-radius: var(--uk-app-radius-lg); }
+        .skeleton-result { height: 200px; border-radius: var(--uk-app-radius-lg); }
+
+        @media (max-width: 1024px) { .work-grid { grid-template-columns: 1fr; } .result-grid { grid-template-columns: 1fr; } }
+        @media (max-width: 640px) { .page-header { flex-direction: column; } }
+    </style>
+</head>
+<body>
+<div class="container" id="app" aria-live="polite"></div>
+
+<script>
+/*
+ * CFN-003 — 5-Layer JavaScript Architecture
+ * LAYER 1: i18n service
+ * LAYER 2: Domain data source
+ * LAYER 3: Screen dialog service
+ * LAYER 4: Mock service (NPV/IRR/Payback calculation)
+ * LAYER 5: Component factory + Screen controller
+ */
+
+// ============================================================================
+// LAYER 1: I18N SERVICE
+// ============================================================================
+const i18n = {
+    _messages: {},
+    _currentLang: 'vi',
+
+    init() {
+        this._messages['vi'] = {
+            'CFN003_1': 'Đánh giá Dự án Đầu tư (NPV / IRR)',
+            'CFN003_2': 'Tên dự án',
+            'CFN003_3': 'Mô tả',
+            'CFN003_4': 'Chi phí đầu tư ban đầu',
+            'CFN003_5': 'Lãi suất chiết khấu',
+            'CFN003_6': 'Dòng tiền từng năm',
+            'CFN003_7': 'Năm',
+            'CFN003_8': 'Dòng tiền',
+            'CFN003_9': 'Thêm năm',
+            'CFN003_10': 'Xóa năm',
+            'CFN003_11': 'Tính toán',
+            'CFN003_12': 'Lưu dự án',
+            'CFN003_13': 'So sánh dự án',
+            'CFN003_14': 'Giải thích',
+            'CFN003_15': 'Xuất PDF',
+            'CFN003_16': 'NPV',
+            'CFN003_17': 'IRR',
+            'CFN003_18': 'Thời gian hoàn vốn',
+            'CFN003_19': 'Khuyến nghị',
+            'CFN003_20': 'Nên đầu tư',
+            'CFN003_21': 'Không nên đầu tư',
+            'CFN003_22': 'năm',
+            'CFN003_23': 'WACC',
+            'CFN003_24': 'Chưa cấu hình WACC.',
+            'CFN003_25': 'Tham số WACC',
+            'CFN003_26': 'Không tính được IRR — kiểm tra dòng tiền.',
+            'CFN003_27': 'Đang tính toán...',
+            'CFN003_28': 'Đã lưu dự án',
+            'CFN003_29': 'Đang lưu...',
+            'CFN003_30': 'Đang tải...',
+            'CFN003_31': 'Không có dữ liệu',
+            'CFN003_32': 'Đã xảy ra lỗi',
+            'CFN003_33': 'Thử lại',
+            'CFN003_34': 'Đóng',
+            'CFN003_35': 'Chi phí đầu tư phải lớn hơn 0',
+            'CFN003_36': 'Lãi suất chiết khấu phải từ 0% đến 100%',
+            'CFN003_37': 'Cần ít nhất 1 năm dòng tiền',
+            'CFN003_38': 'Tên dự án không được để trống',
+            'CFN003_39': 'Dòng tiền theo năm',
+            'CFN003_40': 'Kết quả đánh giá'
+        };
+        this._messages['en'] = {
+            'CFN003_1': 'Investment Project Evaluation (NPV / IRR)',
+            'CFN003_2': 'Project Name',
+            'CFN003_3': 'Description',
+            'CFN003_4': 'Initial Investment',
+            'CFN003_5': 'Discount Rate',
+            'CFN003_6': 'Cash Flow by Year',
+            'CFN003_7': 'Year',
+            'CFN003_8': 'Cash Flow',
+            'CFN003_9': 'Add Year',
+            'CFN003_10': 'Remove Year',
+            'CFN003_11': 'Calculate',
+            'CFN003_12': 'Save Project',
+            'CFN003_13': 'Compare Projects',
+            'CFN003_14': 'Explain',
+            'CFN003_15': 'Export PDF',
+            'CFN003_16': 'NPV',
+            'CFN003_17': 'IRR',
+            'CFN003_18': 'Payback Period',
+            'CFN003_19': 'Recommendation',
+            'CFN003_20': 'Invest',
+            'CFN003_21': 'Do Not Invest',
+            'CFN003_22': 'years',
+            'CFN003_23': 'WACC',
+            'CFN003_24': 'WACC not configured.',
+            'CFN003_25': 'WACC Settings',
+            'CFN003_26': 'Cannot compute IRR — check cash flows.',
+            'CFN003_27': 'Calculating...',
+            'CFN003_28': 'Project saved',
+            'CFN003_29': 'Saving...',
+            'CFN003_30': 'Loading...',
+            'CFN003_31': 'No data',
+            'CFN003_32': 'An error occurred',
+            'CFN003_33': 'Retry',
+            'CFN003_34': 'Close',
+            'CFN003_35': 'Initial investment must be greater than 0',
+            'CFN003_36': 'Discount rate must be between 0% and 100%',
+            'CFN003_37': 'At least 1 cash-flow year is required',
+            'CFN003_38': 'Project name is required',
+            'CFN003_39': 'Cash Flow by Year',
+            'CFN003_40': 'Evaluation Results'
+        };
+    },
+
+    getText(key) {
+        return this._messages[this._currentLang]?.[key] || key;
+    },
+
+    setLanguage(lang) {
+        this._currentLang = lang;
+        ScreenApp.refresh();
+    }
+};
+
+// ============================================================================
+// LAYER 2: DOMAIN DATA SOURCE
+// WACC default from SET-CFO-01; discount rate overridable (SPEC §5.2 rule 2)
+// ============================================================================
+const DomainDataSource = {
+    company: { name: 'ABC', fullName: 'Công ty TNHH Đầu tư và Thương mại ABC' },
+    waccConfigured: true,
+    wacc: 0.12, // 12% WACC từ SET-CFO-01
+    // Default project (MOCK — declared, not real data)
+    project: {
+        name: 'Dự án mở rộng nhà máy',
+        description: 'Mở rộng công suất sản xuất giai đoạn 2026–2030',
+        capex: 50000000000,
+        discountRate: 0.12,
+        cashFlows: [12000000000, 15000000000, 15000000000, 13000000000, 11000000000]
+    }
+};
+
+// ============================================================================
+// LAYER 3: SCREEN DIALOG SERVICE
+// ============================================================================
+const ScreenDialogService = {
+    navigateTo(screenId) { console.log('[Wireframe] Navigate to:', screenId); },
+    explain(message) { console.log('[Wireframe] Dialog:', message); },
+    showToast(message) { console.log('[Wireframe] Toast:', message); }
+};
+
+// ============================================================================
+// LAYER 4: MOCK SERVICE — NPV / IRR / Payback calculation (ALGO-CFN-003)
+// NPV = -CapEx + Σ CF_t / (1+r)^t ; IRR: NPV=0 (bisection, 1e-6, 200 iter)
+// Payback: first year cumulative CF >= CapEx (linear interpolation)
+// ============================================================================
+const MockCFNService = {
+    evaluate(capex, discountRate, cashFlows) {
+        return new Promise((resolve) => {
+            setTimeout(() => {
+                const result = this._compute(capex, discountRate, cashFlows);
+                resolve(result);
+            }, 400 + Math.random() * 300);
+        });
+    },
+
+    _compute(capex, r, flows) {
+        let npv = -capex;
+        let cumulative = -capex;
+        let payback = null;
+        let prevCumulative = -capex;
+        const series = [];
+        for (let t = 0; t < flows.length; t++) {
+            const discounted = flows[t] / Math.pow(1 + r, t + 1);
+            npv += discounted;
+            prevCumulative = cumulative;
+            cumulative += flows[t];
+            series.push({ year: t + 1, raw: flows[t], discounted: discounted, cumulative: cumulative });
+            if (payback === null && cumulative >= 0) {
+                const frac = prevCumulative < 0 ? (-prevCumulative) / (cumulative - prevCumulative) : 0;
+                payback = t + frac;
+            }
+        }
+        // IRR via bisection on [-0.99, 10]
+        let irr = null;
+        const f = (rate) => {
+            let v = -capex;
+            for (let t = 0; t < flows.length; t++) v += flows[t] / Math.pow(1 + rate, t + 1);
+            return v;
+        };
+        let lo = -0.99, hi = 10;
+        if (f(lo) * f(hi) < 0) {
+            for (let i = 0; i < 200; i++) {
+                const mid = (lo + hi) / 2;
+                if (f(lo) * f(mid) <= 0) hi = mid; else lo = mid;
+                if (hi - lo < 1e-6) break;
+            }
+            irr = (lo + hi) / 2;
+        }
+        const recommend = npv > 0 && irr !== null && irr > r;
+        return { npv, irr, payback, recommend, series, irrError: irr === null };
+    }
+};
+
+// ============================================================================
+// LAYER 5: COMPONENT FACTORY
+// ============================================================================
+const ComponentFactory = {
+
+    createPageHeader() {
+        const header = document.createElement('header');
+        header.className = 'page-header';
+        header.setAttribute('role', 'banner');
+        const left = document.createElement('div');
+        const title = document.createElement('h1');
+        title.className = 'page-header__title';
+        title.textContent = i18n.getText('CFN003_1');
+        const meta = document.createElement('div');
+        meta.className = 'page-header__meta';
+        meta.textContent = DomainDataSource.company.fullName;
+        left.appendChild(title);
+        left.appendChild(meta);
+        header.appendChild(left);
+        return header;
+    },
+
+    createNoWaccBanner() {
+        const banner = document.createElement('div');
+        banner.className = 'banner banner--warning';
+        banner.setAttribute('role', 'alert');
+        const msg = document.createElement('span');
+        msg.textContent = i18n.getText('CFN003_24');
+        const link = document.createElement('button');
+        link.className = 'banner__link';
+        link.textContent = i18n.getText('CFN003_25');
+        link.addEventListener('click', () => ScreenDialogService.navigateTo('SET-CFO-01'));
+        banner.appendChild(msg);
+        banner.appendChild(link);
+        return banner;
+    },
+
+    createIrrErrorBanner() {
+        const banner = document.createElement('div');
+        banner.className = 'banner banner--danger';
+        banner.setAttribute('role', 'alert');
+        const msg = document.createElement('span');
+        msg.textContent = i18n.getText('CFN003_26');
+        banner.appendChild(msg);
+        return banner;
+    },
+
+    createFormCard(state) {
+        const card = document.createElement('div');
+        card.className = 'card';
+        const header = document.createElement('div');
+        header.className = 'card__header';
+        const title = document.createElement('span');
+        title.className = 'card__title';
+        title.textContent = i18n.getText('CFN003_2');
+        header.appendChild(title);
+        card.appendChild(header);
+
+        const body = document.createElement('div');
+        body.className = 'card__body';
+
+        // Project name
+        body.appendChild(this._formField('CFN003_2', 'text', state.name, true, 'CFN003_38', 'name'));
+        // Description
+        body.appendChild(this._formField('CFN003_3', 'textarea', state.description, false, null, 'description'));
+        // Capex
+        body.appendChild(this._formField('CFN003_4', 'number', state.capex, true, 'CFN003_35', 'capex'));
+        // Discount rate (default WACC)
+        const rateField = this._formField('CFN003_5', 'number', state.discountRate * 100, true, 'CFN003_36', 'discountRate');
+        const rateHint = document.createElement('span');
+        rateHint.className = 'form-hint';
+        rateHint.textContent = i18n.getText('CFN003_23') + ': ' + (DomainDataSource.wacc * 100).toFixed(1) + '%';
+        rateField.appendChild(rateHint);
+        body.appendChild(rateField);
+
+        // Cash flow grid
+        const cfGroup = document.createElement('div');
+        cfGroup.className = 'form-group';
+        cfGroup.id = 'cf-group';
+        const cfLabel = document.createElement('label');
+        cfLabel.className = 'form-label';
+        cfLabel.innerHTML = i18n.getText('CFN003_6') + ' <span class="form-label__req">*</span>';
+        cfGroup.appendChild(cfLabel);
+
+        state.cashFlows.forEach((cf, idx) => {
+            cfGroup.appendChild(this._cfRow(idx + 1, cf));
+        });
+        const cfError = document.createElement('span');
+        cfError.className = 'form-error';
+        cfError.id = 'cf-error';
+        cfError.textContent = '';
+        cfGroup.appendChild(cfError);
+        const addBtn = document.createElement('button');
+        addBtn.className = 'btn btn--outline';
+        addBtn.style.width = 'fit-content';
+        addBtn.textContent = '+ ' + i18n.getText('CFN003_9');
+        addBtn.addEventListener('click', () => ScreenApp.addYear());
+        cfGroup.appendChild(addBtn);
+        body.appendChild(cfGroup);
+
+        card.appendChild(body);
+        return card;
+    },
+
+    _formField(labelKey, type, value, required, errorKey, id) {
+        const group = document.createElement('div');
+        group.className = 'form-group';
+        const label = document.createElement('label');
+        label.className = 'form-label';
+        label.setAttribute('for', 'cfn003-' + id);
+        label.innerHTML = i18n.getText(labelKey) + (required ? ' <span class="form-label__req">*</span>' : '');
+        let input;
+        if (type === 'textarea') {
+            input = document.createElement('textarea');
+            input.className = 'form-textarea';
+            input.textContent = value || '';
+        } else {
+            input = document.createElement('input');
+            input.className = 'form-input';
+            input.type = type;
+            input.value = value || '';
+        }
+        input.id = 'cfn003-' + id;
+        input.setAttribute('aria-label', i18n.getText(labelKey));
+        if (errorKey) {
+            const err = document.createElement('span');
+            err.className = 'form-error';
+            err.id = 'cfn003-' + id + '-error';
+            err.textContent = '';
+            group.appendChild(label);
+            group.appendChild(input);
+            group.appendChild(err);
+            return group;
+        }
+        group.appendChild(label);
+        group.appendChild(input);
+        return group;
+    },
+
+    _cfRow(year, value) {
+        const row = document.createElement('div');
+        row.className = 'cf-row';
+        const yearInput = document.createElement('input');
+        yearInput.className = 'form-input';
+        yearInput.type = 'number';
+        yearInput.min = '1';
+        yearInput.value = year;
+        yearInput.setAttribute('aria-label', i18n.getText('CFN003_7'));
+        yearInput.style.maxWidth = '80px';
+        const cfInput = document.createElement('input');
+        cfInput.className = 'form-input';
+        cfInput.type = 'number';
+        cfInput.value = value || '';
+        cfInput.placeholder = i18n.getText('CFN003_8');
+        cfInput.setAttribute('aria-label', i18n.getText('CFN003_8'));
+        const delBtn = document.createElement('button');
+        delBtn.className = 'btn-icon';
+        delBtn.textContent = '×';
+        delBtn.title = i18n.getText('CFN003_10');
+        delBtn.setAttribute('aria-label', i18n.getText('CFN003_10'));
+        delBtn.addEventListener('click', () => {
+            row.remove();
+            ScreenApp._renumberCfRows();
+        });
+        row.appendChild(yearInput);
+        row.appendChild(cfInput);
+        row.appendChild(delBtn);
+        return row;
+    },
+
+    createResultCard(result, discountRate) {
+        const card = document.createElement('div');
+        card.className = 'card';
+        const header = document.createElement('div');
+        header.className = 'card__header';
+        const title = document.createElement('span');
+        title.className = 'card__title';
+        title.textContent = i18n.getText('CFN003_40');
+        header.appendChild(title);
+        card.appendChild(header);
+
+        const body = document.createElement('div');
+        body.className = 'card__body';
+        const grid = document.createElement('div');
+        grid.className = 'result-grid';
+
+        if (!result) {
+            const empty = document.createElement('div');
+            empty.className = 'empty-state';
+            const msg = document.createElement('p');
+            msg.className = 'empty-state__message';
+            msg.textContent = i18n.getText('CFN003_11') + ' → ' + i18n.getText('CFN003_16') + ' / ' + i18n.getText('CFN003_17') + ' / ' + i18n.getText('CFN003_18');
+            empty.appendChild(msg);
+            body.appendChild(empty);
+            card.appendChild(body);
+            return card;
+        }
+
+        // NPV
+        const npvCard = document.createElement('div');
+        npvCard.className = 'result-card';
+        const npvLabel = document.createElement('div');
+        npvLabel.className = 'result-card__label';
+        npvLabel.textContent = i18n.getText('CFN003_16');
+        const npvValue = document.createElement('div');
+        npvValue.className = 'result-card__value ' + (result.npv > 0 ? 'result-card__value--positive' : 'result-card__value--negative');
+        npvValue.textContent = (result.npv > 0 ? '+' : '') + this._fmtMoney(result.npv);
+        npvCard.appendChild(npvLabel);
+        npvCard.appendChild(npvValue);
+
+        // IRR
+        const irrCard = document.createElement('div');
+        irrCard.className = 'result-card';
+        const irrLabel = document.createElement('div');
+        irrLabel.className = 'result-card__label';
+        irrLabel.textContent = i18n.getText('CFN003_17');
+        const irrValue = document.createElement('div');
+        irrValue.className = 'result-card__value' + (result.irr !== null && result.irr > discountRate ? ' result-card__value--positive' : ' result-card__value--negative');
+        irrValue.textContent = result.irr !== null ? (result.irr * 100).toFixed(2) + '%' : '—';
+        irrCard.appendChild(irrLabel);
+        irrCard.appendChild(irrValue);
+
+        // Payback
+        const paybackCard = document.createElement('div');
+        paybackCard.className = 'result-card';
+        const pbLabel = document.createElement('div');
+        pbLabel.className = 'result-card__label';
+        pbLabel.textContent = i18n.getText('CFN003_18');
+        const pbValue = document.createElement('div');
+        pbValue.className = 'result-card__value';
+        pbValue.textContent = result.payback !== null ? result.payback.toFixed(1) + ' ' + i18n.getText('CFN003_22') : '—';
+        paybackCard.appendChild(pbLabel);
+        paybackCard.appendChild(pbValue);
+
+        // Recommendation
+        const recCard = document.createElement('div');
+        recCard.className = 'result-card result-card--full';
+        const recLabel = document.createElement('div');
+        recLabel.className = 'result-card__label';
+        recLabel.textContent = i18n.getText('CFN003_19');
+        const rec = document.createElement('span');
+        rec.className = 'recommendation ' + (result.recommend ? 'recommendation--invest' : 'recommendation--avoid');
+        rec.textContent = result.recommend ? '✓ ' + i18n.getText('CFN003_20') : '✗ ' + i18n.getText('CFN003_21');
+        recCard.appendChild(recLabel);
+        recCard.appendChild(rec);
+
+        grid.appendChild(npvCard);
+        grid.appendChild(irrCard);
+        grid.appendChild(paybackCard);
+        grid.appendChild(recCard);
+        body.appendChild(grid);
+
+        // Cash flow chart
+        const chartTitle = document.createElement('div');
+        chartTitle.className = 'card__title';
+        chartTitle.style.marginTop = '12px';
+        chartTitle.textContent = i18n.getText('CFN003_39');
+        body.appendChild(chartTitle);
+        const chartArea = document.createElement('div');
+        chartArea.className = 'chart-area';
+        chartArea.setAttribute('role', 'img');
+        chartArea.setAttribute('aria-label', i18n.getText('CFN003_39'));
+        chartArea.textContent = i18n.getText('CFN003_39') + ' — ' + result.series.map(s => 'Y' + s.year + ': ' + this._fmtMoney(s.raw)).join(' · ');
+        body.appendChild(chartArea);
+
+        card.appendChild(body);
+        return card;
+    },
+
+    createCmdBar(evaluating, saving) {
+        const bar = document.createElement('div');
+        bar.className = 'cmd-bar';
+        const actions = document.createElement('div');
+        actions.className = 'cmd-bar__actions';
+        actions.setAttribute('role', 'toolbar');
+
+        const btnCalc = document.createElement('button');
+        btnCalc.className = 'btn btn--primary';
+        btnCalc.id = 'cfn003-btn-calc';
+        btnCalc.disabled = evaluating || saving;
+        btnCalc.innerHTML = (evaluating ? '<span class="spinner"></span>' : '') + (evaluating ? i18n.getText('CFN003_27') : i18n.getText('CFN003_11'));
+        btnCalc.addEventListener('click', () => ScreenApp.calculate());
+
+        const btnSave = document.createElement('button');
+        btnSave.className = 'btn btn--success';
+        btnSave.disabled = evaluating || saving;
+        btnSave.innerHTML = (saving ? '<span class="spinner"></span>' : '') + (saving ? i18n.getText('CFN003_29') : i18n.getText('CFN003_12'));
+        btnSave.addEventListener('click', () => ScreenApp.saveProject());
+
+        const btnCompare = document.createElement('button');
+        btnCompare.className = 'btn btn--outline';
+        btnCompare.textContent = i18n.getText('CFN003_13');
+        btnCompare.addEventListener('click', () => ScreenDialogService.navigateTo('CFN-004'));
+
+        const btnExplain = document.createElement('button');
+        btnExplain.className = 'btn btn--outline';
+        btnExplain.textContent = '? ' + i18n.getText('CFN003_14');
+        btnExplain.addEventListener('click', () => ScreenDialogService.explain(i18n.getText('CFN003_14')));
+
+        const btnExport = document.createElement('button');
+        btnExport.className = 'btn btn--outline';
+        btnExport.textContent = i18n.getText('CFN003_15');
+        btnExport.addEventListener('click', () => ScreenDialogService.showToast(i18n.getText('CFN003_15')));
+
+        actions.appendChild(btnCalc);
+        actions.appendChild(btnSave);
+        actions.appendChild(btnCompare);
+        actions.appendChild(btnExplain);
+        actions.appendChild(btnExport);
+        bar.appendChild(actions);
+        return bar;
+    },
+
+    createLoadingSkeleton() {
+        const frag = document.createDocumentFragment();
+        const form = document.createElement('div');
+        form.className = 'skeleton-form skeleton-line';
+        const result = document.createElement('div');
+        result.className = 'skeleton-result skeleton-line';
+        const grid = document.createElement('div');
+        grid.className = 'work-grid';
+        grid.appendChild(form);
+        grid.appendChild(result);
+        frag.appendChild(grid);
+        return frag;
+    },
+
+    createErrorState() {
+        const state = document.createElement('div');
+        state.className = 'error-state';
+        state.setAttribute('role', 'alert');
+        const msg = document.createElement('p');
+        msg.className = 'error-state__message';
+        msg.textContent = i18n.getText('CFN003_32');
+        const retry = document.createElement('button');
+        retry.className = 'btn btn--outline';
+        retry.textContent = i18n.getText('CFN003_33');
+        retry.addEventListener('click', () => ScreenApp.refresh());
+        state.appendChild(msg);
+        state.appendChild(retry);
+        return state;
+    },
+
+    _fmtMoney(v) {
+        const abs = Math.abs(v);
+        if (abs >= 1e9) return (v / 1e9).toFixed(2) + ' tỷ';
+        if (abs >= 1e6) return (v / 1e6).toFixed(1) + ' triệu';
+        return v.toLocaleString('vi-VN');
+    },
+
+    _renumberCfRows() { /* handled by controller */ }
+};
+
+// ============================================================================
+// LAYER 6: SCREEN CONTROLLER
+// ============================================================================
+const ScreenApp = {
+    state: 'INITIAL',
+    form: {
+        name: DomainDataSource.project.name,
+        description: DomainDataSource.project.description,
+        capex: DomainDataSource.project.capex,
+        discountRate: DomainDataSource.project.discountRate,
+        cashFlows: DomainDataSource.project.cashFlows.slice()
+    },
+    result: null,
+    evaluating: false,
+    saving: false,
+
+    init() {
+        this.state = 'INITIAL';
+        this.renderLoading();
+        setTimeout(() => {
+            this.state = 'LOADED';
+            this.renderScreen();
+        }, 400);
+    },
+
+    refresh() {
+        this.init();
+    },
+
+    addYear() {
+        this.form.cashFlows.push(0);
+        this.renderScreen();
+    },
+
+    _renumberCfRows() { /* rows renumbered on next render */ },
+
+    collectForm() {
+        const nameEl = document.getElementById('cfn003-name');
+        const descEl = document.getElementById('cfn003-description');
+        const capexEl = document.getElementById('cfn003-capex');
+        const rateEl = document.getElementById('cfn003-discountRate');
+        if (nameEl) this.form.name = nameEl.value;
+        if (descEl) this.form.description = descEl.value;
+        if (capexEl) this.form.capex = parseFloat(capexEl.value) || 0;
+        if (rateEl) this.form.discountRate = (parseFloat(rateEl.value) || 0) / 100;
+        const cfRows = document.querySelectorAll('.cf-row');
+        const flows = [];
+        cfRows.forEach(row => {
+            const cfInput = row.querySelectorAll('.form-input')[1];
+            flows.push(cfInput ? (parseFloat(cfInput.value) || 0) : 0);
+        });
+        this.form.cashFlows = flows;
+    },
+
+    validate() {
+        const errors = [];
+        if (!this.form.name || !this.form.name.trim()) errors.push({ field: 'name', key: 'CFN003_38' });
+        if (!(this.form.capex > 0)) errors.push({ field: 'capex', key: 'CFN003_35' });
+        if (!(this.form.discountRate >= 0 && this.form.discountRate <= 1)) errors.push({ field: 'discountRate', key: 'CFN003_36' });
+        if (!this.form.cashFlows || this.form.cashFlows.length < 1) errors.push({ field: 'cf', key: 'CFN003_37' });
+        return errors;
+    },
+
+    _showErrors(errors) {
+        ['name', 'capex', 'discountRate'].forEach(field => {
+            const errEl = document.getElementById('cfn003-' + field + '-error');
+            if (errEl) {
+                const found = errors.find(e => e.field === field);
+                errEl.textContent = found ? i18n.getText(found.key) : '';
+            }
+        });
+        const cfErr = document.getElementById('cf-error');
+        if (cfErr) {
+            const found = errors.find(e => e.field === 'cf');
+            cfErr.textContent = found ? i18n.getText(found.key) : '';
+        }
+    },
+
+    calculate() {
+        this.collectForm();
+        const errors = this.validate();
+        this._showErrors(errors);
+        if (errors.length > 0) return;
+        this.evaluating = true;
+        this.state = 'EVALUATING';
+        this.renderScreen();
+        MockCFNService.evaluate(this.form.capex, this.form.discountRate, this.form.cashFlows)
+            .then(result => {
+                this.result = result;
+                this.evaluating = false;
+                this.state = 'EVALUATED';
+                this.renderScreen();
+            });
+    },
+
+    saveProject() {
+        this.saving = true;
+        this.state = 'SAVING';
+        this.renderScreen();
+        setTimeout(() => {
+            this.saving = false;
+            this.state = 'SAVED';
+            ScreenDialogService.showToast(i18n.getText('CFN003_28'));
+            this.renderScreen();
+        }, 600);
+    },
+
+    renderLoading() {
+        const app = document.getElementById('app');
+        app.innerHTML = '';
+        app.setAttribute('aria-busy', 'true');
+        app.appendChild(ComponentFactory.createPageHeader());
+        app.appendChild(ComponentFactory.createLoadingSkeleton());
+    },
+
+    renderError() {
+        const app = document.getElementById('app');
+        app.innerHTML = '';
+        app.setAttribute('aria-busy', 'false');
+        app.appendChild(ComponentFactory.createPageHeader());
+        app.appendChild(ComponentFactory.createErrorState());
+    },
+
+    renderScreen() {
+        const app = document.getElementById('app');
+        app.innerHTML = '';
+        app.setAttribute('aria-busy', 'false');
+
+        app.appendChild(ComponentFactory.createPageHeader());
+
+        if (!DomainDataSource.waccConfigured) {
+            app.appendChild(ComponentFactory.createNoWaccBanner());
+        }
+
+        const grid = document.createElement('div');
+        grid.className = 'work-grid';
+        grid.appendChild(ComponentFactory.createFormCard(this.form));
+        grid.appendChild(ComponentFactory.createResultCard(this.result, this.form.discountRate));
+        app.appendChild(grid);
+
+        if (this.result && this.result.irrError) {
+            app.appendChild(ComponentFactory.createIrrErrorBanner());
+        }
+
+        app.appendChild(ComponentFactory.createCmdBar(this.evaluating, this.saving));
+    }
+};
+
+// Init
+i18n.init();
+document.addEventListener('DOMContentLoaded', () => ScreenApp.init());
+</script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+/**
+ * nts-tab-panel — legacy-ref/_tabpanel.scss chỉ cấu trúc (màu ở L2 hr-tab-panel-chrome)
+ */
+@use '../theme/hr-tokens' as hr;
+
+$tab-vertical-width: 224px;
+
+.tabs-panel.nts-tab-panel {
+    &.no-content {
+        width: auto;
+        display: inline-block;
+    }
+
+    &.has-content {
+        width: 100%;
+        overflow: hidden;
+    }
+
+    &.vertical,
+    &.vertical-link,
+    &.horizontal {
+        > .tabs-list {
+            box-sizing: border-box;
+            padding: 15px;
+            overflow: hidden;
+
+            label {
+                margin-right: 6px;
+                padding: 0;
+                display: inline-block;
+
+                > input + span {
+                    position: relative;
+                    display: inline-block;
+                    padding: 5px 10px;
+                    border-radius: hr.$hr-radius-sm;
+
+                    &::before,
+                    &::after {
+                        content: none;
+                    }
+                }
+            }
+        }
+
+        > .tabs-content {
+            padding: 10px;
+            box-sizing: border-box;
+            /* !important: đè rule legacy không scope .tabs-content{border:1px dashed} từ
+               public/lib/nittsu/ui/style/stylesheets/base.css (base_jb.css) — không sửa được
+               file vendor đó vì dùng chung màn KO cũ */
+            border: none !important;
+        }
+    }
+
+    &.vertical,
+    &.vertical-link {
+        display: flex;
+
+        > .tabs-list {
+            flex: 0 0 auto;
+            min-width: $tab-vertical-width;
+
+            .radio-wrappers {
+                flex-direction: column;
+                flex-wrap: nowrap;
+                align-items: stretch;
+            }
+
+            label {
+                display: block;
+
+                &:not(:first-child) {
+                    margin-top: 5px;
+                }
+
+                > input + span {
+                    display: block;
+                    white-space: nowrap;
+                }
+            }
+        }
+
+        > .tabs-content {
+            flex: 1 1 auto;
+            min-height: 0;
+            margin-left: 0;
+            overflow: hidden auto;
+            display: flex;
+            flex-direction: column;
+        }
+    }
+
+    &.vertical-link {
+        > .tabs-list label > input + span > svg:first-child {
+            margin-top: 20px;
+        }
+
+        > .tabs-list label > input:checked + span::after {
+            content: none;
+        }
+    }
+}

@@ -1,0 +1,41 @@
+{
+  "pageId": "uk-app-theme",
+  "tag": "html.uk-vue-app",
+  "steps": [
+    {
+      "title": "Theme MSN duy nhất",
+      "desc": "theme/_uk-app-theme-msn.scss — một map màu cho toàn app Vue"
+    },
+    {
+      "title": "Runtime",
+      "desc": "applyThemeVariant() gắn uk-vue-app; --uk-app-* / --cat-* / --hr-* tự theo"
+    },
+    {
+      "title": "Màn hình",
+      "desc": "Chỉ dùng var(--uk-app-*) — không hardcode màu"
+    }
+  ],
+  "script": "import { UK_APP_THEME_NAME } from 'nts.uk.vue.web';\n// UK_APP_THEME_NAME === 'msn'",
+  "template": "<app-page-layout title=\"Tiêu đề\">\n <article class=\"uk-app-panel\">Nội dung</article>\n</app-page-layout>",
+  "props": [
+    {
+      "name": "UK_APP_THEME_NAME",
+      "type": "config",
+      "default": "msn",
+      "desc": "Nhãn cố định — đổi màu tại _uk-app-theme-msn.scss"
+    },
+    {
+      "name": "--uk-app-canvas-gradient",
+      "type": "CSS var",
+      "desc": "Nền canvas từ token MSN"
+    },
+    {
+      "name": "--cat-*",
+      "type": "CSS var alias",
+      "desc": "Catalog kế thừa --uk-app-* tự động"
+    }
+  ],
+  "events": [],
+  "expose": []
+}
+

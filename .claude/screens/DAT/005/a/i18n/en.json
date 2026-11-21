@@ -1,0 +1,23 @@
+{
+  "screenId": "DAT005A",
+  "screenName": "DAT-005",
+  "DAT005A_1": "Business Drivers",
+  "DAT005A_10": "Headcount",
+  "DAT005A_11": "Units Sold",
+  "DAT005A_12": "Price",
+  "DAT005A_13": "Capacity",
+  "DAT005A_14": "All Units",
+  "DAT005A_15": "Driver Value",
+  "DAT005A_16": "Change %",
+  "DAT005A_17": "Stale Driver",
+  "DAT005A_18": "Not refreshed",
+  "DAT005A_19": "Refreshed",
+  "DAT005A_2": "Driver List",
+  "DAT005A_3": "Driver Code",
+  "DAT005A_4": "Driver Name",
+  "DAT005A_5": "Refresh Driver",
+  "DAT005A_6": "Edit Driver",
+  "DAT005A_7": "Export Driver",
+  "DAT005A_8": "No drivers.",
+  "DAT005A_9": "Error occurred"
+}

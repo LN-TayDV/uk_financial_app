@@ -1,0 +1,198 @@
+### PDFPAGE 19
+
+xiv CONTENTS
+12.5 How Combinatorial Purged Cross-Validation Addresses
+Backtest Overfitting, 166
+Exercises, 167
+References, 168
+13 Backtesting on Synthetic Data 169
+13.1 Motivation , 169
+13.2 Trading Rules, 169
+13.3 The Problem, 170
+13.4 Our Framework, 172
+13.5 Numerical Determination of Optimal Trading Rules, 173
+13.5.1 The Algorithm, 173
+13.5.2 Implementation , 174
+13.6 Experimental Results, 176
+13.6.1 Cases with Zero Long-Run Equilibrium, 177
+13.6.2 Cases with Positive Long-Run Equilibrium, 180
+13.6.3 Cases with Negative Long-Run Equilibrium, 182
+13.7 Conclusion , 192
+Exercises, 192
+References, 193
+14 Backtest Statistics 195
+14.1 Motivation , 195
+14.2 Types of Backtest Statistics, 195
+14.3 General Characteristics, 196
+14.4 Performance , 198
+14.4.1 Time-Weighted Rate of Return, 198
+14.5 Runs , 199
+14.5.1 Returns Concentration, 199
+14.5.2 Drawdown and Time under Water, 201
+14.5.3 Runs Statistics for Performance Evaluation, 201
+14.6 Implementation Shortfall, 202
+14.7 Efficiency , 203
+14.7.1 The Sharpe Ratio, 203
+14.7.2 The Probabilistic Sharpe Ratio, 203
+14.7.3 The Deflated Sharpe Ratio, 204
+14.7.4 Efficiency Statistics, 205
+14.8 Classification Scores, 206
+14.9 Attribution , 207
+
+### PDFPAGE 20
+
+CONTENTS xv
+Exercises, 208
+References, 209
+Bibliography, 209
+15 Understanding Strategy Risk 211
+15.1 Motivation , 211
+15.2 Symmetric Payouts , 211
+15.3 Asymmetric Payouts , 213
+15.4 The Probability of Strategy Failure , 216
+15.4.1 Algorithm , 217
+15.4.2 Implementation , 217
+Exercises, 219
+References, 220
+16 Machine Learning Asset Allocation 221
+16.1 Motivation , 221
+16.2 The Problem with Convex Portfolio Optimization, 221
+16.3 Markowitz’s Curse , 222
+16.4 From Geometric to Hierarchical Relationships , 223
+16.4.1 Tree Clustering, 224
+16.4.2 Quasi-Diagonalization , 229
+16.4.3 Recursive Bisection, 229
+16.5 A Numerical Example , 231
+16.6 Out-of-Sample Monte Carlo Simulations , 234
+16.7 Further Research , 236
+16.8 Conclusion , 238
+Appendices, 239
+16.A.1 Correlation-based Metric , 239
+16.A.2 Inverse Variance Allocation, 239
+16.A.3 Reproducing the Numerical Example, 240
+16.A.4 Reproducing the Monte Carlo Experiment, 242
+Exercises, 244
+References, 245
+PART 4 USEFUL FINANCIAL FEATURES 247
+17 Structural Breaks 249
+17.1 Motivation , 249
+17.2 Types of Structural Break Tests , 249
+
+### PDFPAGE 21
+
+xvi CONTENTS
+17.3 CUSUM Tests, 250
+17.3.1 Brown-Durbin-Evans CUSUM Test on Recursive
+Residuals, 250
+17.3.2 Chu-Stinchcombe-White CUSUM Test on Levels, 251
+17.4 Explosiveness Tests, 251
+17.4.1 Chow-Type Dickey-Fuller Test, 251
+17.4.2 Supremum Augmented Dickey-Fuller, 252
+17.4.3 Sub- and Super-Martingale Tests, 259
+Exercises, 261
+References, 261
+18 Entropy Features 263
+18.1 Motivation , 263
+18.2 Shannon’s Entropy, 263
+18.3 The Plug-in (or Maximum Likelihood) Estimator, 264
+18.4 Lempel-Ziv Estimators, 265
+18.5 Encoding Schemes, 269
+18.5.1 Binary Encoding, 270
+18.5.2 Quantile Encoding, 270
+18.5.3 Sigma Encoding, 270
+18.6 Entropy of a Gaussian Process, 271
+18.7 Entropy and the Generalized Mean, 271
+18.8 A Few Financial Applications of Entropy, 275
+18.8.1 Market Efficiency, 275
+18.8.2 Maximum Entropy Generation, 275
+18.8.3 Portfolio Concentration, 275
+18.8.4 Market Microstructure, 276
+Exercises, 277
+References, 278
+Bibliography, 279
+19 Microstructural Features 281
+19.1 Motivation , 281
+19.2 Review of the Literature, 281
+19.3 First Generation: Price Sequences, 282
+19.3.1 The Tick Rule, 282
+19.3.2 The Roll Model, 282
+
+### PDFPAGE 22
+
+CONTENTS xvii
+19.3.3 High-Low Volatility Estimator, 283
+19.3.4 Corwin and Schultz, 284
+19.4 Second Generation: Strategic Trade Models, 286
+19.4.1 Kyle’s Lambda, 286
+19.4.2 Amihud’s Lambda, 288
+19.4.3 Hasbrouck’s Lambda, 289
+19.5 Third Generation: Sequential Trade Models, 290
+19.5.1 Probability of Information-based Trading, 290
+19.5.2 Volume-Synchronized Probability of Informed
+Trading, 292
+19.6 Additional Features from Microstructural Datasets, 293
+19.6.1 Distibution of Order Sizes, 293
+19.6.2 Cancellation Rates, Limit Orders, Market Orders, 293
+19.6.3 Time-Weighted Average Price Execution Algorithms, 294
+19.6.4 Options Markets, 295
+19.6.5 Serial Correlation of Signed Order Flow, 295
+19.7 What Is Microstructural Information?, 295
+Exercises, 296
+References, 298
+PART 5 HIGH-PERFORMANCE COMPUTING RECIPES 301
+20 Multiprocessing and V ectorization 303
+20.1 Motivation , 303
+20.2 Vectorization Example, 303
+20.3 Single-Thread vs. Multithreading vs. Multiprocessing, 304
+20.4 Atoms and Molecules, 306
+20.4.1 Linear Partitions, 306
+20.4.2 Two-Nested Loops Partitions, 307
+20.5 Multiprocessing Engines, 309
+20.5.1 Preparing the Jobs, 309
+20.5.2 Asynchronous Calls , 311
+20.5.3 Unwrapping the Callback, 312
+20.5.4 Pickle/Unpickle Objects, 313
+20.5.5 Output Reduction, 313
+20.6 Multiprocessing Example, 315
+Exercises, 316
+
+### PDFPAGE 23
+
+xviii CONTENTS
+Reference, 317
+Bibliography, 317
+21 Brute Force and Quantum Computers 319
+21.1 Motivation , 319
+21.2 Combinatorial Optimization, 319
+21.3 The Objective Function, 320
+21.4 The Problem, 321
+21.5 An Integer Optimization Approach, 321
+21.5.1 Pigeonhole Partitions, 321
+21.5.2 Feasible Static Solutions, 323
+21.5.3 Evaluating Trajectories, 323
+21.6 A Numerical Example, 325
+21.6.1 Random Matrices, 325
+21.6.2 Static Solution, 326
+21.6.3 Dynamic Solution, 327
+Exercises, 327
+References, 328
+22 High-Performance Computational Intelligence and Forecasting
+Technologies 329
+Kesheng Wu and Horst D. Simon
+22.1 Motivation , 329
+22.2 Regulatory Response to the Flash Crash of 2010, 329
+22.3 Background , 330
+22.4 HPC Hardware, 331
+22.5 HPC Software, 335
+22.5.1 Message Passing Interface, 335
+22.5.2 Hierarchical Data Format 5, 336
+22.5.3 In Situ Processing, 336
+22.5.4 Convergence , 337
+22.6 Use Cases, 337
+22.6.1 Supernova Hunting, 337
+22.6.2 Blobs in Fusion Plasma, 338
+22.6.3 Intraday Peak Electricity Usage, 340
+22.6.4 The Flash Crash of 2010, 341
+22.6.5 Volume-synchronized Probability of Informed Trading
+Calibration, 346
+

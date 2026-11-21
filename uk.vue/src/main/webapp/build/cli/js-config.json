@@ -1,0 +1,4 @@
+{
+  "extends": "../typescript/js-config-tools.json",
+  "include": ["./**/*.cjs"]
+}

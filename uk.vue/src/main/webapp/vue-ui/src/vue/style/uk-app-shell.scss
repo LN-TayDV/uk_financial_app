@@ -1,0 +1,120 @@
+/**
+ * Tier 2 — uk.fn shell（màu · modal · flex #app）
+ * Geometry: L1 frame-shim（nhánh html.uk-vue-app）— không ghi đè ở đây
+ * L4: chỉ vá L0 base.css #fff（uk-app-l0-leaks.ts）
+ */
+@use 'theme/uk-app-tokens';
+
+/* ── flex shell — 100dvh ── */
+html.uk-vue-app {
+    font-family: var(--uk-app-font-sans, ui-sans-serif, system-ui, sans-serif);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    body #app {
+        display: flex;
+        flex-direction: column;
+        min-height: 100dvh;
+        height: 100dvh;
+        overflow: hidden;
+
+        #kiban-wrapper.view {
+            position: absolute;
+            width: 0;
+            height: 0;
+            overflow: visible;
+            pointer-events: none;
+        }
+
+        #master-wrapper.view {
+            flex: 1 1 0%;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+
+            > #header,
+            > .header {
+                flex: 0 0 auto;
+            }
+
+            > #master-content,
+            > .master-content {
+                flex: 1 1 0%;
+                min-height: 0;
+                display: flex;
+                flex-direction: column;
+                overflow: hidden;
+
+                > .functions-area,
+                > div[id^='functions-area'],
+                > .functions-area-bottom,
+                > div[id^='functions-area-bottom'] {
+                    flex: 0 0 auto;
+                }
+
+                > #contents-area,
+                > .contents-area,
+                > div[id^='contents-area'] {
+                    flex: 1 1 0%;
+                    min-height: 0;
+                    display: flex;
+                    flex-direction: column;
+                    overflow: hidden;
+                }
+            }
+        }
+    }
+
+    /* モーダル中 — 背面操作ブロック（挙動のみ・layout は L1） */
+    &.uk-vue-modal-open body #app,
+    &.uk-vue-modal-open body #app * {
+        pointer-events: none !important;
+        user-select: none;
+    }
+
+    &.uk-vue-modal-open .nts-dialog-layer,
+    &.uk-vue-modal-open .nts-modal-layer,
+    &.uk-vue-modal-open .uk-popup-overlay.modal {
+        pointer-events: auto;
+    }
+
+    &.uk-vue-modal-open {
+        body #app #master-wrapper.view > #master-content > #contents-area,
+        body #app #master-wrapper.view > #master-content > .contents-area {
+            overflow: hidden !important;
+            scrollbar-gutter: stable !important;
+        }
+
+        .app-workspace__scroll,
+        .app-workspace__scroll-host,
+        .catalog-nav__scroll {
+            scrollbar-gutter: stable;
+        }
+    }
+}
+
+/* ── canvas / surface（token — geometry は L1） ── */
+html.uk-vue-app #contents-area,
+html.uk-vue-app .contents-area,
+html.uk-vue-app .app-workspace__main,
+html.uk-vue-app .uk-app-canvas {
+    background: var(--uk-app-canvas);
+    color: var(--uk-app-text);
+}
+
+html.uk-vue-app div#master-wrapper div#master-content div[id^='contents-area'] > .one-panel,
+html.uk-vue-app div#master-wrapper div#master-content > #contents-area > .one-panel,
+html.uk-vue-app div#master-wrapper div#master-content > .contents-area > .one-panel,
+html.uk-vue-app #contents-area .one-panel,
+html.uk-vue-app .contents-area .one-panel,
+html.uk-vue-app .uk-app-screen-body {
+    background: var(--uk-app-canvas);
+}
+
+html.uk-vue-app .app-master-detail__detail-body,
+html.uk-vue-app .app-split__start,
+html.uk-vue-app .app-split__end {
+    background: var(--uk-app-surface);
+    color: var(--uk-app-text);
+}

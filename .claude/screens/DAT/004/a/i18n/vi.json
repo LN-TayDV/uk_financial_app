@@ -1,0 +1,23 @@
+{
+  "screenId": "DAT004A",
+  "screenName": "DAT-004",
+  "DAT004A_1": "Công nợ phải thu / phải trả",
+  "DAT004A_10": "Phải thu (AR)",
+  "DAT004A_11": "Phải trả (AP)",
+  "DAT004A_12": "Tất cả đối tác",
+  "DAT004A_13": "Tổng phải thu mở",
+  "DAT004A_14": "Tổng phải trả mở",
+  "DAT004A_15": "Số quá hạn",
+  "DAT004A_16": "Phiếu quá hạn",
+  "DAT004A_17": "Danh sách phải thu",
+  "DAT004A_18": "Nháp",
+  "DAT004A_19": "Đã chốt",
+  "DAT004A_2": "Danh sách phải trả",
+  "DAT004A_3": "Số phiếu",
+  "DAT004A_4": "Đối tác",
+  "DAT004A_5": "Tính aging",
+  "DAT004A_6": "Xuất aging",
+  "DAT004A_7": "Đánh dấu đã thanh",
+  "DAT004A_8": "Không có phiếu nào.",
+  "DAT004A_9": "Đã xảy ra lỗi"
+}

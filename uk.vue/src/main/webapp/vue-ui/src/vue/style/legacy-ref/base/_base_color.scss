@@ -1,0 +1,40 @@
+// _base_def
+$base-background-color: #E0F59E;
+$base-formlabel-color: #97D155;
+$base-button-color: #A4EEB0;
+$activated_color: #00B050;
+$selected-color: #30cc40;
+
+// _menu
+$menu_color: #1AC911;
+$menu_header_color: #90F203;
+
+// _button
+$button-proceed-base-color: #01956A;
+$button-proceed-base-hover-color: #229F8B;
+$button-proceed-focus-outline: darken(saturate($button-proceed-base-color, 3), 8.55); /* #196E60; */
+$button-proceed-active-color: #1D7769;
+$hover-light-bg: #f1fdfb;
+$background-pale: #f2ffcf;
+
+// _combobox
+$combo_active: #99aea9;
+
+// dialog
+$hover-item-color: linear-gradient(0deg, rgba(68, 224, 140, 0.1), rgba(68, 224, 140, 0.1)), #fff;
+
+// _functionpanel
+$green-yellow: GreenYellow;
+
+// _radiobox
+$checkbox_back_color_on: #258F7E;
+
+// _header
+$next-slider: #2DCD3D;
+$background-color-tab-menu: #01956A;
+
+// _wizard
+$list-item-bg: #44E08C;
+
+// _color
+$bg-calendar-ym-set: #BFEA60;

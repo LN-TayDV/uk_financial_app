@@ -1,0 +1,12 @@
+/**
+ * NtsTreeView / Tree DnD — base gtt-tree-shell + scroll
+ */
+@use '../shared/grid-tree-table-base' as gtt;
+
+nts-tree-view,
+nts-tree-drag-drop {
+    @include gtt.gtt-shell-host('nts-tree-view, nts-tree-drag-drop');
+}
+
+@include gtt.gtt-tree-shell();
+@include gtt.gtt-tree-scroll-inset();

@@ -1,0 +1,218 @@
+{
+  "sheet": "NewNatResOption",
+  "nrows": 43,
+  "ncols": 7,
+  "cells_count": 62,
+  "sample": [
+    [
+      "A1",
+      {
+        "v": "VALUING A NATURAL RESOURCE OPTION",
+        "t": "text"
+      }
+    ],
+    [
+      "A2",
+      {
+        "v": "This spreadsheet calculates the value of a natural resource option.",
+        "t": "text"
+      }
+    ],
+    [
+      "B3",
+      {
+        "v": "Assumptions",
+        "t": "text"
+      }
+    ],
+    [
+      "B4",
+      {
+        "v": "1. All the assumptions underlying the Black-Scholes model apply",
+        "t": "text"
+      }
+    ],
+    [
+      "B5",
+      {
+        "v": "2. The estimated reserves of the natural resource are known.",
+        "t": "text"
+      }
+    ],
+    [
+      "B7",
+      {
+        "v": "The user has to input the following variables",
+        "t": "text"
+      }
+    ],
+    [
+      "B8",
+      {
+        "v": "1. Present value of estimated reserves, net of royalties and marginal costs.",
+        "t": "text"
+      }
+    ],
+    [
+      "B9",
+      {
+        "v": "2. Variance in the price of the natural resource.",
+        "t": "text"
+      }
+    ],
+    [
+      "B10",
+      {
+        "v": "3. Present value of the cost of developing the natural resource.",
+        "t": "text"
+      }
+    ],
+    [
+      "B11",
+      {
+        "v": "4. Riskless interest rate that corresponds to relinquishment period.",
+        "t": "text"
+      }
+    ],
+    [
+      "B12",
+      {
+        "v": "5. Length of the relinquishment period on resource reserves.",
+        "t": "text"
+      }
+    ],
+    [
+      "B13",
+      {
+        "v": "6. Expected annual after-tax cashflow from resource after it is developed.",
+        "t": "text"
+      }
+    ],
+    [
+      "B15",
+      {
+        "v": "Inputs relating the underlying asset",
+        "t": "text"
+      }
+    ],
+    [
+      "B16",
+      {
+        "v": "Enter the estimated reserves of the natural resource =",
+        "t": "text"
+      }
+    ],
+    [
+      "F16",
+      {
+        "v": "100000.0",
+        "t": "number"
+      }
+    ],
+    [
+      "G16",
+      {
+        "v": "(in units)",
+        "t": "text"
+      }
+    ],
+    [
+      "B17",
+      {
+        "v": "Enter the current price of the natural resource, per unit =",
+        "t": "text"
+      }
+    ],
+    [
+      "F17",
+      {
+        "v": "22.5",
+        "t": "number"
+      }
+    ],
+    [
+      "G17",
+      {
+        "v": "(in currency)",
+        "t": "text"
+      }
+    ],
+    [
+      "B18",
+      {
+        "v": "Enter the marginal cost per unit of extracting the natural resource =",
+        "t": "text"
+      }
+    ],
+    [
+      "F18",
+      {
+        "v": "10.0",
+        "t": "number"
+      }
+    ],
+    [
+      "G18",
+      {
+        "v": "(In currency)",
+        "t": "text"
+      }
+    ],
+    [
+      "B20",
+      {
+        "v": "Enter the standard deviation in the price of the natural resource (ln) =",
+        "t": "text"
+      }
+    ],
+    [
+      "F20",
+      {
+        "v": "0.3",
+        "t": "number"
+      }
+    ],
+    [
+      "G20",
+      {
+        "v": "(in %)",
+        "t": "text"
+      }
+    ],
+    [
+      "B22",
+      {
+        "v": "Enter the estimated annual after-tax cashflow after developing resource =",
+        "t": "text"
+      }
+    ],
+    [
+      "F22",
+      {
+        "v": "50000.0",
+        "t": "number"
+      }
+    ],
+    [
+      "G22",
+      {
+        "v": "(in currency)",
+        "t": "text"
+      }
+    ],
+    [
+      "B24",
+      {
+        "v": "Inputs relating to the option",
+        "t": "text"
+      }
+    ],
+    [
+      "B25",
+      {
+        "v": "Enter the present value of the cost of developing the resource option =",
+        "t": "text"
+      }
+    ]
+  ]
+}

@@ -1,0 +1,1660 @@
+[view-vm-test] bundle + run: 31 file(s)
+
+--- uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\acc\001\a\acc001.a.vm.test.ts ---
+▶ ACC001_A — lifecycle
+  ✔ init/destroy không throw (0.8961ms)
+  ✔ mount nạp dữ liệu → LOADED (203.8129ms)
+  ✔ mặc định Q3-2026 với 9 dòng LOCKED_V2 (201.1428ms)
+✔ ACC001_A — lifecycle (407.4708ms)
+▶ ACC001_A — BR-ACC001-001 kỳ báo cáo
+  ✔ prevPeriod Q3 → Q2, đổi khoảng ngày (416.9062ms)
+  ✔ prevPeriod Q1 → Q4 năm trước (415.8389ms)
+  ✔ nextPeriod Q4 → Q1 năm sau (418.896ms)
+  ✔ DEFAULT_PERIOD khớp LOCKED_V2 (0.2701ms)
+✔ ACC001_A — BR-ACC001-001 kỳ báo cáo (1252.4976ms)
+▶ ACC001_A — BR-ACC001-002 EMPTY
+  ✔ kỳ không có dữ liệu → EMPTY (429.9308ms)
+  ✔ EMPTY vẫn tính tổng bằng 0 (405.3582ms)
+✔ ACC001_A — BR-ACC001-002 EMPTY (835.8335ms)
+▶ ACC001_A — BR-ACC001-003 tổng theo type
+  ✔ tổng tiền vào/ra/cân đối của LOCKED_V2 (215.1717ms)
+  ✔ đơn vị tiền tệ là VND/ty (203.823ms)
+✔ ACC001_A — BR-ACC001-003 tổng theo type (420.0393ms)
+▶ ACC001_A — BR-ACC001-004/005 cumulative + breach
+  ✔ cumulative chạy theo thứ tự ngày tăng dần (201.2354ms)
+  ✔ isBreachDate chỉ true ở dòng đầu tiên vượt ngưỡng (200.4778ms)
+  ✔ isBreach bật khi có breachDate (201.4778ms)
+  ✔ cumulative luôn trên ngưỡng → isBreach false (407.2798ms)
+✔ ACC001_A — BR-ACC001-004/005 cumulative + breach (1010.9243ms)
+▶ ACC001_A — BR-ACC001-006/007 filter
+  ✔ áp dụng không có filter → chặn (201.5841ms)
+  ✔ toggleCategory chọn nhiều rồi lọc (201.9399ms)
+  ✔ toggle lần hai bỏ chọn (205.0516ms)
+  ✔ khoảng ngày không hợp lệ → chặn + thông báo (202.5235ms)
+  ✔ clearFilters xoá hết và về trang 1 (202.1258ms)
+  ✔ filterByCategory chuyển sang tab Danh sách (405.8546ms)
+✔ ACC001_A — BR-ACC001-006/007 filter (1419.9326ms)
+▶ ACC001_A — BR-ACC001-008 phân trang
+  ✔ pageSize mặc định 20 → 1 trang (203.0128ms)
+  ✔ đổi pageSize về trang 1 (200.6554ms)
+  ✔ pageSize 5 → 2 trang, phân trang đúng (203.6ms)
+  ✔ goToPage chặn ngoài [1, totalPages] (201.1172ms)
+  ✔ pageSize lạ bị chặn (205.9737ms)
+✔ ACC001_A — BR-ACC001-008 phân trang (1015.1706ms)
+▶ ACC001_A — BR-ACC001-009 sort
+  ✔ mặc định sort date desc (201.7714ms)
+  ✔ toggleSort đổi chiều khi cùng field (203.1212ms)
+  ✔ toggleSort sang amount → asc (202.9766ms)
+✔ ACC001_A — BR-ACC001-009 sort (608.2429ms)
+▶ ACC001_A — BR-ACC001-010 export
+  ✔ chưa LOADED thì không export (0.231ms)
+  ✔ LOADED → EXPORTING → LOADED (527.7664ms)
+  ✔ EMPTY vẫn cho export (rỗng) (729.5685ms)
+✔ ACC001_A — BR-ACC001-010 export (1257.8863ms)
+▶ ACC001_A — BR-ACC001-011 chọn dòng
+  ✔ chọn dòng hợp lệ → lưu id + điều hướng modal (202.5534ms)
+  ✔ chọn dòng không tồn tại → bỏ qua (203.3129ms)
+  ✔ dòng đang lọc không có trong trang vẫn chọn được (202.8722ms)
+  ✔ onHome điều hướng HOM-001 (203.4345ms)
+✔ ACC001_A — BR-ACC001-011 chọn dòng (812.7196ms)
+▶ ACC001_A — BR-ACC001-012 category/trend
+  ✔ categoryItems đủ 3 danh mục, tổng khớp statements (201.2062ms)
+  ✔ percentageOfTotal cộng lại xấp xỉ 100 (203.0982ms)
+  ✔ trendPoints theo ngày, cumulative cuối khớp dòng cuối (201.7245ms)
+  ✔ trendSummary có đủ 5 chỉ số (202.0649ms)
+  ✔ chart option có series + axis (202.3823ms)
+  ✔ resetTrendZoom đưa view mode về amount (200.8812ms)
+✔ ACC001_A — BR-ACC001-012 category/trend (1211.8313ms)
+▶ ACC001_A — BR-ACC001-013 đổi tab
+  ✔ đổi tab không gọi BE (200.9862ms)
+  ✔ prevPeriod gọi BE (khác đổi tab) (403.7549ms)
+✔ ACC001_A — BR-ACC001-013 đổi tab (604.959ms)
+▶ ACC001_A — error + retry
+  ✔ BE lỗi → ERROR + retry load lại (447.8391ms)
+  ✔ onRefresh bị chặn khi đang bận (527.7006ms)
+✔ ACC001_A — error + retry (975.7945ms)
+▶ ACC001_A — helpers
+  ✔ formatAmount định dạng 1 chữ số thập phân (209.2783ms)
+  ✔ formatDate trả dd/MM/yyyy (211.019ms)
+  ✔ formatSigned dùng netAmount của dòng (202.3949ms)
+  ✔ amountClassOf phân biệt thu/chi (202.1258ms)
+  ✔ periodLabel trả Qn-yyyy (203.6751ms)
+  ✔ pageLabel trả current/totalPages + tổng dòng (203.4669ms)
+  ✔ categoryLabel/statusLabelOf trả key i18n (201.6832ms)
+  ✔ statusClassOf phân biệt 3 mức (203.0446ms)
+✔ ACC001_A — helpers (1637.8776ms)
+ℹ tests 54
+ℹ suites 14
+ℹ pass 54
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13697.0883
+
+--- uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\acc\002\a\acc002.a.vm.test.ts ---
+▶ ACC002_A — lifecycle
+  ✔ init/destroy không throw (1.2775ms)
+  ✔ mount nạp dữ liệu → LOADED (213.9475ms)
+  ✔ BR-ACC002-001 — mặc định Q3-2026, 13 dòng, balance card không đổi theo kỳ (530.3653ms)
+  ✔ mock BE lỗi → ERROR + message (214.7095ms)
+✔ ACC002_A — lifecycle (961.9164ms)
+▶ ACC002_A — BR-ACC002-002 ALGO-001
+  ✔ total = số dư đầu kỳ + thu ròng của COMPLETED (202.8314ms)
+  ✔ COMPLETED cộng, WITHDRAW/TRADE/FEE trừ netAmount, FEE trừ đúng phí (204.281ms)
+  ✔ chuỗi balanceBefore/balanceAfter liên tục, dòng cuối = tổng (212.1738ms)
+✔ ACC002_A — BR-ACC002-002 ALGO-001 (619.7545ms)
+▶ ACC002_A — BR-ACC002-003 ALGO-002
+  ✔ pending = Σ amount giao dịch PENDING nhóm chi (205.3146ms)
+  ✔ available = total − pending (202.4295ms)
+  ✔ PENDING nhóm thu không trừ vào số khả dụng (204.3636ms)
+  ✔ FAILED không ảnh hưởng số dư đã ghi sổ (201.6478ms)
+✔ ACC002_A — BR-ACC002-003 ALGO-002 (814.2817ms)
+▶ ACC002_A — BR-ACC002-004 tab
+  ✔ tab ALL = mọi giao dịch (215.048ms)
+  ✔ tab DEPOSIT chỉ giữ loại DEPOSIT (216.0829ms)
+  ✔ tab WITHDRAW chỉ giữ loại WITHDRAW (200.9005ms)
+  ✔ tab HISTORY chỉ giữ COMPLETED (204.6599ms)
+  ✔ đổi tab không gọi BE, không đổi state (214.6773ms)
+  ✔ setTabFilter đổi tab theo loại (203.7688ms)
+✔ ACC002_A — BR-ACC002-004 tab (1255.719ms)
+▶ ACC002_A — BR-ACC002-005/006/007 filter
+  ✔ không có filter nào → chặn apply (202.6453ms)
+  ✔ filter status → chỉ còn dòng đúng trạng thái (201.1839ms)
+  ✔ filter type → chỉ còn loại đã chọn (203.9356ms)
+  ✔ tìm kiếm theo mã tham chiếu (201.0074ms)
+  ✔ tìm kiếm theo đối tượng (201.4062ms)
+  ✔ filter không khớp dòng nào → EMPTY (201.8995ms)
+  ✔ xóa filter reset về kỳ mặc định + trang 1 (203.2264ms)
+  ✔ filter + tab cộng dồn (WITHDRAW + COMPLETED) (203.049ms)
+✔ ACC002_A — BR-ACC002-005/006/007 filter (1619.4945ms)
+▶ ACC002_A — BR-ACC002-008 phân trang
+  ✔ mặc định pageSize 5 → 13 dòng / 3 trang (203.4276ms)
+  ✔ prev/next kẹp trong [1, totalPages] (203.2568ms)
+  ✔ đổi pageSize về trang 1 và tính lại totalPages (202.0095ms)
+  ✔ pageSize không hợp lệ → giữ nguyên (202.1391ms)
+  ✔ trang cuối chỉ còn 3 dòng (215.1711ms)
+✔ ACC002_A — BR-ACC002-008 phân trang (1026.4102ms)
+▶ ACC002_A — BR-ACC002-009 sort
+  ✔ mặc định ngày giảm dần (201.2533ms)
+  ✔ toggleSort đổi sang tăng dần rồi quay lại (202.4319ms)
+✔ ACC002_A — BR-ACC002-009 sort (403.9711ms)
+▶ ACC002_A — BR-ACC002-010 số dư dự kiến
+  ✔ dòng PENDING hiển thị số dư dự kiến (posted − netAmount) (203.0551ms)
+  ✔ dòng COMPLETED giữ số dư đã ghi sổ (215.8463ms)
+  ✔ dòng PENDING nhóm thu cộng vào số dư dự kiến (201.4074ms)
+✔ ACC002_A — BR-ACC002-010 số dư dự kiến (620.8199ms)
+▶ ACC002_A — BR-ACC002-011 export
+  ✔ export khi LOADED → ok (327.6745ms)
+  ✔ account rỗng → export fail + message (326.8335ms)
+  ✔ state LOADING → export bị chặn (0.2108ms)
+✔ ACC002_A — BR-ACC002-011 export (654.8905ms)
+▶ ACC002_A — BR-ACC002-012 refresh / retry
+  ✔ refresh gọi lại BE và giữ filter/tab (327.8394ms)
+  ✔ refresh khi đang loading bị chặn (0.2394ms)
+  ✔ retry nạp lại từ ERROR → LOADED (326.2284ms)
+✔ ACC002_A — BR-ACC002-012 refresh / retry (654.967ms)
+▶ ACC002_A — BR-ACC002-013 modal nạp/rút
+  ✔ openDeposit → acc/002/b (215.993ms)
+  ✔ openWithdraw → acc/002/c (215.8239ms)
+  ✔ đang loading → chặn mở modal (0.288ms)
+✔ ACC002_A — BR-ACC002-013 modal nạp/rút (432.8626ms)
+▶ ACC002_A — BR-ACC002-014 mở ACC-102
+  ✔ selectTransaction ghi id + điều hướng (201.1023ms)
+  ✔ id không tồn tại → không đổi (200.3118ms)
+  ✔ onBack → acc/001/a (203.2127ms)
+✔ ACC002_A — BR-ACC002-014 mở ACC-102 (605.0235ms)
+▶ ACC002_A — BR-ACC002-015 hạn mức ngày
+  ✔ nạp 50/500 triệu → 10% (203.4032ms)
+  ✔ rút 0/200 triệu → 0% (204.796ms)
+  ✔ vượt hạn mức → kẹp 100%, còn lại 0 (202.6602ms)
+✔ ACC002_A — BR-ACC002-015 hạn mức ngày (611.1409ms)
+▶ ACC002_A — helpers hiển thị
+  ✔ định dạng tiền tệ + ngày (209.6436ms)
+  ✔ nhãn loại/trạng thái/phương thức trả về key i18n (212.3424ms)
+  ✔ periodOptions đủ 6 kỳ, pageSize 3 mức (203.16ms)
+✔ ACC002_A — helpers hiển thị (625.4866ms)
+ℹ tests 53
+ℹ suites 14
+ℹ pass 53
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11135.3421
+
+--- uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\acc\002\b\acc002.b.vm.test.ts ---
+▶ ACC002_B — lifecycle
+  ✔ init/destroy không throw (1.2456ms)
+  ✔ mount → mở modal → LOADING → IDLE (201.5582ms)
+  ✔ BR-ACC002B-001 — pre-fill account + amount 0 + BANK_TRANSFER mặc định (201.2901ms)
+  ✔ BR-ACC002B-001 — reference theo format NAP_{YYYYMMDD}_{rand4} (201.3563ms)
+  ✔ BE lỗi khi mở → ERROR + message, dialog vẫn mở (201.7393ms)
+  ✔ loadAccount chỉ nạp, không mở dialog (124.233ms)
+✔ ACC002_B — lifecycle (933.4922ms)
+▶ ACC002_B — BR-ACC002B-002/003/004 ALGO-004
+  ✔ amount 0 → INV-DEP-001 (phải > 0) (202.8639ms)
+  ✔ amount âm → INV-DEP-001 (201.5156ms)
+  ✔ amount vượt hạn mức còn lại → INV-DEP-002 (203.0604ms)
+  ✔ amount đúng bằng hạn mức còn lại → hợp lệ (202.0549ms)
+  ✔ amount tối thiểu hợp lệ (10.000) (203.8154ms)
+  ✔ không chọn phương thức → INV-DEP-003 (202.5707ms)
+  ✔ giá trị method không hợp lệ → null (kích hoạt INV-DEP-003) (201.7505ms)
+  ✔ đổi amount/method validate lại ngay (BR-ACC002B-013) (200.8016ms)
+✔ ACC002_B — BR-ACC002B-002/003/004 ALGO-004 (1619.669ms)
+▶ ACC002_B — BR-ACC002B-005 enable rule
+  ✔ amount 0 → không confirm được (215.7299ms)
+  ✔ form hợp lệ → confirm được (201.4871ms)
+  ✔ PROCESSING → không confirm được + khoá form (BR-ACC002B-011) (327.7516ms)
+✔ ACC002_B — BR-ACC002B-005 enable rule (745.6852ms)
+▶ ACC002_B — BR-ACC002B-006 success
+  ✔ confirm hợp lệ → PROCESSING → SUCCESS + payload đúng (340.4703ms)
+  ✔ balanceAfterPreview = available + amount (202.7173ms)
+✔ ACC002_B — BR-ACC002B-006 success (543.4802ms)
+▶ ACC002_B — BR-ACC002B-007 error + retry
+  ✔ BE lỗi khi confirm → ERROR, giữ form (326.6538ms)
+  ✔ retry sau lỗi → SUCCESS (450.8348ms)
+  ✔ retry khi PROCESSING bị chặn (203.41ms)
+✔ ACC002_B — BR-ACC002B-007 error + retry (981.2098ms)
+▶ ACC002_B — BR-ACC002B-008/009 đóng modal
+  ✔ SUCCESS không auto-dismiss, [Đóng] mới đóng (341.5932ms)
+  ✔ đóng rồi mở lại → form reset về IDLE (328.6147ms)
+✔ ACC002_B — BR-ACC002B-008/009 đóng modal (670.5127ms)
+▶ ACC002_B — BR-ACC002B-010 copy
+  ✔ copy chuỗi rỗng → false, không ghi lastCopied (201.3785ms)
+  ✔ không có clipboard → false (môi trường test) (214.6937ms)
+  ✔ copy bank/STK không throw khi clipboard thiếu (200.4654ms)
+✔ ACC002_B — BR-ACC002B-010 copy (617.0353ms)
+▶ ACC002_B — BR-ACC002B-012 hạn mức
+  ✔ còn lại = 500tr − 50tr = 450tr (202.8864ms)
+  ✔ đã nạp hết hạn mức → còn lại 0, mọi amount > 0 đều lỗi (203.7101ms)
+  ✔ đã nạp vượt hạn mức (dữ liệu bẩn) → kẹp 0 (200.006ms)
+✔ ACC002_B — BR-ACC002B-012 hạn mức (606.9431ms)
+▶ ACC002_B — BR-ACC002B-014 chặn double submit
+  ✔ form không hợp lệ → confirm không gọi BE (200.8835ms)
+  ✔ đã SUCCESS → confirm bị chặn (325.1306ms)
+✔ ACC002_B — BR-ACC002B-014 chặn double submit (526.2314ms)
+▶ ACC002_B — helpers
+  ✔ định dạng tiền + ngày giờ (215.3459ms)
+  ✔ nhãn phương thức + options (205.5921ms)
+  ✔ generateReference bám nowSource/randomSource (200.724ms)
+✔ ACC002_B — helpers (622.0031ms)
+ℹ tests 35
+ℹ suites 10
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8094.1663
+
+--- uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\acc\002\c\acc002.c.vm.test.ts ---
+▶ ACC002_C — lifecycle
+  ✔ init/destroy không throw (1.0616ms)
+  ✔ mount → mở modal → LOADING → IDLE (212.5914ms)
+  ✔ BR-ACC002C-001 — pre-fill account + amount 0 + form trống (203.4418ms)
+  ✔ BR-ACC002C-001 — reference WIT_{YYYYMMDD}_{rand4} (214.8891ms)
+  ✔ BE lỗi khi mở → ERROR, dialog vẫn mở (216.2267ms)
+✔ ACC002_C — lifecycle (849.759ms)
+▶ ACC002_C — BR-ACC002C-002/003/004 amount
+  ✔ amount 0 → INV-WIT-001 (200.0197ms)
+  ✔ amount vượt số dư khả dụng → INV-WIT-002 (201.8698ms)
+  ✔ amount vượt hạn mức rút ngày → INV-WIT-003 (201.7475ms)
+  ✔ amount bằng đúng số dư khả dụng → hợp lệ (202.2788ms)
+  ✔ amount âm → INV-WIT-001 (201.4231ms)
+✔ ACC002_C — BR-ACC002C-002/003/004 amount (1007.9447ms)
+▶ ACC002_C — BR-ACC002C-005/006 bank fields
+  ✔ thiếu STK → INV-WIT-004 (204.042ms)
+  ✔ thiếu tên chủ TK → INV-WIT-005 (201.9035ms)
+  ✔ thiếu ngân hàng → không có inline error nhưng chặn submit (202.1042ms)
+  ✔ đổi field validate lại ngay (203.798ms)
+✔ ACC002_C — BR-ACC002C-005/006 bank fields (812.4148ms)
+▶ ACC002_C — BR-ACC002C-007 ALGO-003 phí
+  ✔ amount nhỏ → phí = min 10.000 (201.5134ms)
+  ✔ amount lớn → phí = max 50.000 (203.3072ms)
+  ✔ amount 5.000.000 → 0,1% = 5.000 < min → phí = 10.000 (201.335ms)
+  ✔ amount 10.000.000 → phí đúng 10.000 (biên min) (204.1576ms)
+  ✔ amount 0 → fee breakdown = 0/0/0 (200.8766ms)
+  ✔ amount đổi → phí tính lại ngay (không cần submit) (203.4624ms)
+✔ ACC002_C — BR-ACC002C-007 ALGO-003 phí (1215.3821ms)
+▶ ACC002_C — BR-ACC002C-008 enable rule
+  ✔ form rỗng → không confirm (204.2275ms)
+  ✔ form hợp lệ → confirm được (200.4606ms)
+  ✔ PROCESSING → khoá form + chặn confirm (BR-ACC002C-013) (328.56ms)
+✔ ACC002_C — BR-ACC002C-008 enable rule (733.6531ms)
+▶ ACC002_C — BR-ACC002C-009 success
+  ✔ confirm hợp lệ → SUCCESS + payload đúng (324.6012ms)
+✔ ACC002_C — BR-ACC002C-009 success (324.7807ms)
+▶ ACC002_C — BR-ACC002C-010 error + retry
+  ✔ BE lỗi khi confirm → ERROR, giữ form (327.6162ms)
+  ✔ retry sau lỗi → SUCCESS (450.3979ms)
+✔ ACC002_C — BR-ACC002C-010 error + retry (778.288ms)
+▶ ACC002_C — BR-ACC002C-011/012 đóng modal
+  ✔ SUCCESS không auto-dismiss, [Đóng] mới đóng (327.4982ms)
+  ✔ mở lại → form reset (339.8282ms)
+✔ ACC002_C — BR-ACC002C-011/012 đóng modal (667.5977ms)
+▶ ACC002_C — BR-ACC002C-013 chặn double submit
+  ✔ form không hợp lệ → không gọi BE (215.2637ms)
+  ✔ đã SUCCESS → confirm bị chặn (326.8099ms)
+✔ ACC002_C — BR-ACC002C-013 chặn double submit (542.2933ms)
+▶ ACC002_C — BR-ACC002C-014 hạn mức
+  ✔ maxWithdrawable = min(available, còn lại) (200.7871ms)
+  ✔ hạn mức ngày nhỏ hơn khả dụng → lấy hạn mức (202.1592ms)
+  ✔ đã rút hết hạn mức → còn lại 0, amount > 0 đều lỗi (214.7539ms)
+✔ ACC002_C — BR-ACC002C-014 hạn mức (618.001ms)
+▶ ACC002_C — helpers
+  ✔ định dạng tiền + ngày + ngân hàng (213.7874ms)
+  ✔ generateReference bám nowSource/randomSource (207.0922ms)
+✔ ACC002_C — helpers (421.1465ms)
+ℹ tests 35
+ℹ suites 11
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8211.2893
+
+--- uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\dat\001\a\dat001.a.vm.test.ts ---
+▶ DAT001_A — lifecycle
+  ✔ init/destroy không throw (1.0647ms)
+  ✔ mount nạp ma trận → LOADED (610.2284ms)
+  ✔ mặc định dùng kỳ DEFAULT_PERIOD (601.2087ms)
+  ✔ mỗi pack có đủ nguồn theo SOURCES (604.6064ms)
+✔ DAT001_A — lifecycle (1818.6602ms)
+▶ DAT001_A — KPI
+  ✔ readyCount đếm pack READY (610.5513ms)
+  ✔ overallReadyPct khớp matrix (611.054ms)
+  ✔ todoList lấy từ matrix (607.4071ms)
+  ✔ certificationStatus mặc định DRAFT (606.4297ms)
+✔ DAT001_A — KPI (2437.0013ms)
+▶ DAT001_A — BR-DAT001-006/007/008
+  ✔ có pack MISSING → chốt bị chặn (BR-DAT001-007) (615.3894ms)
+  ✔ không có ô LOI → publish nháp được (604.2441ms)
+  ✔ BR-DAT001-008: chỉ có STALE → vẫn chốt được (605.6941ms)
+  ✔ có ô ERROR → publish nháp bị chặn (604.5865ms)
+  ✔ chốt số khi hợp lệ → điều hướng MAIN-GOV-01 (606.0447ms)
+  ✔ chốt số khi bị chặn → không điều hướng (609.0709ms)
+✔ DAT001_A — BR-DAT001-006/007/008 (3646.2892ms)
+▶ DAT001_A — ô ma trận
+  ✔ cellStatus trả đúng trạng thái nguồn (605.048ms)
+  ✔ cellStatus trả null khi nguồn không tồn tại (603.7207ms)
+  ✔ cellClass map đủ 4 trạng thái (608.3936ms)
+  ✔ openSource dùng deepLink của cell (602.3829ms)
+  ✔ openSource thiếu deepLink → fallback packId/sourceId (602.7922ms)
+✔ DAT001_A — ô ma trận (3022.7984ms)
+▶ DAT001_A — tab lịch sử
+  ✔ setTab history nạp lịch sử, state = HISTORY (1212.2552ms)
+  ✔ missingPeriodCount đếm kỳ thiếu dữ liệu (1217.6383ms)
+  ✔ BR-DAT001-009: có lỗ kỳ → hiện banner (1210.7034ms)
+  ✔ tab hiện tại không hiện banner (605.5499ms)
+  ✔ setTab cùng tab → không nạp lại (604.4334ms)
+  ✔ isTabActive phản ánh đúng tab (603.952ms)
+✔ DAT001_A — tab lịch sử (5455.4202ms)
+▶ DAT001_A — actions
+  ✔ onRefresh kết thúc LOADED (1319.9777ms)
+  ✔ onRefresh khi đang bận → bỏ qua (610.679ms)
+  ✔ onPublishDraft thành công → CERTIFIED (1009.9856ms)
+  ✔ onPublishDraft khi có ô LOI → không đổi trạng thái (607.3717ms)
+  ✔ onOpenSource không có pack → fallback điều hướng chung (607.3916ms)
+  ✔ onDownloadTemplate điều hướng mẫu (612.8111ms)
+  ✔ onLoadHistoryBulk điều hướng DAT-006 (606.9109ms)
+✔ DAT001_A — actions (5375.8793ms)
+▶ DAT001_A — đổi kỳ
+  ✔ onPeriodChange đổi kỳ và nạp lại (1527.4556ms)
+  ✔ giá trị rỗng → quay về DEFAULT_PERIOD (919.6188ms)
+✔ DAT001_A — đổi kỳ (2447.3ms)
+ℹ tests 34
+ℹ suites 7
+ℹ pass 34
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 24425.2904
+
+--- uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\dat\002\a\dat002.a.vm.test.ts ---
+▶ DAT002_A — previousPeriod
+  ✔ Q2 → Q1 cùng năm (0.534ms)
+  ✔ Q1 → Q4 năm trước (0.1345ms)
+  ✔ định dạng sai → null (0.1241ms)
+✔ DAT002_A — previousPeriod (1.5572ms)
+▶ DAT002_A — lifecycle
+  ✔ init/destroy không throw (0.6727ms)
+  ✔ mount nạp BCTC → LOADED (616.3473ms)
+  ✔ mặc định kỳ + chuẩn kế toán (603.2104ms)
+  ✔ items khớp bctc.items (609.5135ms)
+✔ DAT002_A — lifecycle (1830.6378ms)
+▶ DAT002_A — BR-DAT002-01 lỗi validate
+  ✔ đếm đúng số chỉ tiêu có loiValidate (610.5966ms)
+  ✔ errorItems chỉ chứa item lỗi (608.6505ms)
+  ✔ không có lỗi → errorCount = 0 (608.7378ms)
+✔ DAT002_A — BR-DAT002-01 lỗi validate (1828.4869ms)
+▶ DAT002_A — BR-DAT002-09 publish
+  ✔ có lỗi → publishDisabled (607.7458ms)
+  ✔ publish khi có lỗi → không đổi trạng thái (606.9048ms)
+  ✔ publish khi sạch lỗi → CERTIFIED (1009.9474ms)
+  ✔ không có chỉ tiêu → publishDisabled (606.6598ms)
+✔ DAT002_A — BR-DAT002-09 publish (2831.7485ms)
+▶ DAT002_A — BR-DAT002-04 khoá khi CERTIFIED
+  ✔ kỳ CERTIFIED → CERTIFIED_LOCK (918.9382ms)
+  ✔ certLabel / certClass đổi theo trạng thái (610.3062ms)
+  ✔ import bị chặn khi đã chốt (606.307ms)
+✔ DAT002_A — BR-DAT002-04 khoá khi CERTIFIED (2135.9909ms)
+▶ DAT002_A — so sánh kỳ trước
+  ✔ chưa bật showDelta → deltaPercent null (605.6227ms)
+  ✔ onCompare bật showDelta + ghi lastComparison (920.3253ms)
+  ✔ deltaPercent tính đúng % (919.9925ms)
+  ✔ kỳ trước bằng 0 → null (tránh chia 0) (606.8538ms)
+  ✔ giaTri null → null (610.8455ms)
+  ✔ onCompare không có item → bỏ qua (605.2247ms)
+✔ DAT002_A — so sánh kỳ trước (4269.5262ms)
+▶ DAT002_A — tabs
+  ✔ setStatementTab đổi tab hiện tại (606.761ms)
+  ✔ setTab history nạp version (1213.8793ms)
+  ✔ setTab cùng tab → không nạp lại (609.1472ms)
+✔ DAT002_A — tabs (2430.0882ms)
+▶ DAT002_A — import / đổi kỳ / chuẩn
+  ✔ onImportFile thành công → IMPORT_RESULT (1011.4827ms)
+  ✔ onPeriodChange nạp lại theo kỳ mới (917.3828ms)
+  ✔ onPeriodChange giá trị rỗng → DEFAULT_PERIOD (919.3506ms)
+  ✔ đổi chuẩn kế toán → REMAP_WARNING rồi LOADED (927.5697ms)
+  ✔ chọn lại chuẩn hiện tại → không nạp lại (606.5663ms)
+  ✔ onExportDraft điều hướng (607.4929ms)
+  ✔ onPreview điều hướng (606.1998ms)
+✔ DAT002_A — import / đổi kỳ / chuẩn (5596.8136ms)
+ℹ tests 33
+ℹ suites 8
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21144.3758
+
+--- uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\dat\003\a\dat003.a.vm.test.ts ---
+▶ DAT003_A — lifecycle
+  ✔ init/destroy không throw (1.0113ms)
+  ✔ mount nạp giao dịch → LOADED (605.0684ms)
+  ✔ mount chọn tài khoản đầu của ngân hàng mặc định (605.104ms)
+  ✔ đồng bộ xong → trạng thái SYNCED (610.0106ms)
+✔ DAT003_A — lifecycle (1822.3264ms)
+▶ DAT003_A — BR-DAT003-02 số dư
+  ✔ đã chọn tài khoản → số dư MOCK_BALANCE (611.9371ms)
+  ✔ không chọn tài khoản → số dư 0 (605.2183ms)
+  ✔ accountOptions chỉ theo ngân hàng đang chọn (608.8635ms)
+  ✔ đổi ngân hàng → reset tài khoản (1122.3247ms)
+✔ DAT003_A — BR-DAT003-02 số dư (2949.3781ms)
+▶ DAT003_A — BR-DAT003-01 lọc
+  ✔ mặc định hiện tất cả giao dịch (603.1902ms)
+  ✔ bật lọc → chỉ còn UNMATCHED (604.2629ms)
+  ✔ tắt lọc → trở lại đầy đủ (608.2458ms)
+  ✔ unmatchedCount + matchedCount = txnCount (608.9911ms)
+✔ DAT003_A — BR-DAT003-01 lọc (2425.626ms)
+▶ DAT003_A — helpers hiển thị
+  ✔ txnClass map trạng thái (605.9237ms)
+  ✔ amountClass: âm → negative (606.6676ms)
+  ✔ formatAmount null → — (607.4832ms)
+  ✔ formatAmount dùng locale vi-VN (624.8963ms)
+✔ DAT003_A — helpers hiển thị (2445.3757ms)
+▶ DAT003_A — đồng bộ
+  ✔ onSyncBank cập nhật thời điểm + giữ giao dịch (1328.0854ms)
+  ✔ onSyncBank không có tài khoản → lỗi, không đổi trạng thái (604.661ms)
+✔ DAT003_A — đồng bộ (1933.022ms)
+▶ DAT003_A — đối soát
+  ✔ onReconcile chuyển toàn bộ sang MATCHED (1013.4865ms)
+  ✔ onReconcile không có giao dịch → bỏ qua (601.5376ms)
+✔ DAT003_A — đối soát (1615.2714ms)
+▶ DAT003_A — đổi kỳ / tải sao kê
+  ✔ onPeriodChange nạp lại (1122.4157ms)
+  ✔ onPeriodChange rỗng → DEFAULT_PERIOD (1118.4887ms)
+  ✔ onDownloadStatement điều hướng (605.0108ms)
+✔ DAT003_A — đổi kỳ / tải sao kê (2846.2895ms)
+ℹ tests 23
+ℹ suites 7
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16262.7909
+
+--- uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\dat\004\a\dat004.a.vm.test.ts ---
+▶ DAT004_A — lifecycle
+  ✔ init/destroy không throw (0.9719ms)
+  ✔ mount nạp open items → LOADED (603.7738ms)
+  ✔ mặc định tab AR + kỳ hiện tại (603.9095ms)
+  ✔ chỉ nạp dòng của loại đang chọn (AR) (603.1883ms)
+  ✔ partnerOptions có "Tất cả đối tác" ở đầu (610.3251ms)
+  ✔ periodOptions khớp PERIODS (608.1935ms)
+✔ DAT004_A — lifecycle (3031.6809ms)
+▶ DAT004_A — BR-DAT004-005 bucket
+  ✔ bucketOf phân 5 mức (0.2624ms)
+  ✔ bucket dẫn xuất khớp dữ liệu mock (605.4393ms)
+✔ DAT004_A — BR-DAT004-005 bucket (606.0576ms)
+▶ DAT004_A — BR-DAT004-006 earTag
+  ✔ earTagOf phân 3 mức (0.1755ms)
+  ✔ earTag dẫn xuất khớp dữ liệu mock (605.6692ms)
+✔ DAT004_A — BR-DAT004-006 earTag (606.0686ms)
+▶ DAT004_A — BR-DAT004-002 số tiền / quá hạn
+  ✔ daysPastDue kẹp về 0 khi chưa tới hạn (0.1559ms)
+  ✔ daysPastDue đếm đúng số ngày (0.0634ms)
+  ✔ daysPastDue ngày không hợp lệ → 0 (0.1154ms)
+  ✔ mọi dòng có soTienConNo >= 0 (BR-DAT004-002) (605.3454ms)
+✔ DAT004_A — BR-DAT004-002 số tiền / quá hạn (605.9451ms)
+▶ DAT004_A — lọc
+  ✔ mặc định hiện tất cả dòng của loại (609.8227ms)
+  ✔ bật lọc → chỉ còn OVERDUE (1211.5008ms)
+  ✔ lọc theo đối tác (606.2959ms)
+  ✔ bỏ chọn đối tác → trở lại đầy đủ (613.5913ms)
+  ✔ onOverdueFilterChange chỉ nhận true (605.1594ms)
+✔ DAT004_A — lọc (3648.0378ms)
+▶ DAT004_A — tổng hợp
+  ✔ summary khớp dữ liệu đang xem (607.1169ms)
+  ✔ totalOutstanding = tổng còn nợ (607.9674ms)
+  ✔ đổi tab AP → KPI theo AP (918.6932ms)
+  ✔ giá trị loại không hợp lệ → AR (915.7628ms)
+✔ DAT004_A — tổng hợp (3049.9364ms)
+▶ DAT004_A — hành động
+  ✔ onComputeAging giữ nguyên số dòng, kết thúc LOADED (916.1735ms)
+  ✔ onMarkPaid loại các dòng đang lọc (1013.3916ms)
+  ✔ onMarkPaid không có dòng → bỏ qua (1211.8497ms)
+  ✔ onExportAging điều hướng (608.5351ms)
+✔ DAT004_A — hành động (3750.4572ms)
+▶ DAT004_A — helpers hiển thị
+  ✔ earTagClass map 3 mức (605.6383ms)
+  ✔ rowClass chỉ đánh dấu OVERDUE (604.5818ms)
+  ✔ formatAmount dùng locale vi-VN (618.5264ms)
+  ✔ mock data có đủ 2 loại (0.2495ms)
+✔ DAT004_A — helpers hiển thị (1829.3149ms)
+ℹ tests 31
+ℹ suites 8
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17349.6773
+
+--- uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\dat\005\a\dat005.a.vm.test.ts ---
+▶ DAT005_A — lifecycle
+  ✔ init/destroy không throw (1.0282ms)
+  ✔ mount nạp driver → LOADED (608.1307ms)
+  ✔ mặc định headcount + kỳ hiện tại (605.8837ms)
+  ✔ typeOptions có 4 loại driver (607.3131ms)
+  ✔ unitOptions có "Tất cả đơn vị" ở đầu (604.2589ms)
+  ✔ periodOptions khớp PERIODS (605.7882ms)
+✔ DAT005_A — lifecycle (3034.074ms)
+▶ DAT005_A — BR-DAT005-001 lọc theo loại
+  ✔ chỉ hiện driver của loại đang chọn (605.9991ms)
+  ✔ đổi sang units → nạp lại, chỉ còn units (921.8278ms)
+  ✔ giá trị không hợp lệ → headcount (918.0027ms)
+  ✔ mỗi loại có ít nhất một dòng mock (0.2953ms)
+✔ DAT005_A — BR-DAT005-001 lọc theo loại (2446.5478ms)
+▶ DAT005_A — BR-DAT005-003 % tăng trưởng
+  ✔ growthPctOf tính đúng (601.9993ms)
+  ✔ growthPctOf trả null khi không có baseline (919.6604ms)
+  ✔ changePct = 0 khi không có baseline (924.1808ms)
+  ✔ biên cho phép là [-50, 200] (0.1937ms)
+  ✔ growthBreach false với dữ liệu mock (601.7528ms)
+✔ DAT005_A — BR-DAT005-003 % tăng trưởng (3048.5215ms)
+▶ DAT005_A — tổng hợp
+  ✔ driverValue = tổng giá trị driver đang xem (610.3089ms)
+  ✔ changePctLabel có dấu + khi dương (603.0503ms)
+  ✔ selectedUnit trả tên đơn vị (605.408ms)
+  ✔ selectedUnit rỗng khi chọn tất cả (611.4271ms)
+✔ DAT005_A — tổng hợp (2430.9382ms)
+▶ DAT005_A — driver lỗi thời
+  ✔ price có driver stale (914.248ms)
+  ✔ headcount không có driver stale (608.4529ms)
+  ✔ rowClass đánh dấu dòng stale (605.8306ms)
+✔ DAT005_A — driver lỗi thời (2129.2105ms)
+▶ DAT005_A — hành động
+  ✔ onRefreshDriver kết thúc LOADED + refreshed (1005.6379ms)
+  ✔ onRefreshDriver giữ nguyên số dòng (1010.6025ms)
+  ✔ onEditDriver chuyển EDITING, onCancelEdit quay lại LOADED (608.5461ms)
+  ✔ onExportDriver điều hướng (604.6115ms)
+  ✔ onPeriodChange rỗng → DEFAULT_PERIOD (921.5315ms)
+✔ DAT005_A — hành động (4151.5045ms)
+▶ DAT005_A — helpers hiển thị
+  ✔ formatAmount dùng locale vi-VN (622.5657ms)
+  ✔ formatPrior trả — khi không có baseline (923.0871ms)
+  ✔ formatPrior trả số khi có baseline (606.6031ms)
+  ✔ certClass theo trạng thái làm mới (607.3273ms)
+✔ DAT005_A — helpers hiển thị (2760.1932ms)
+ℹ tests 31
+ℹ suites 7
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20226.5432
+
+--- uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\dat\006\a\dat006.a.vm.test.ts ---
+▶ DAT006_A — lifecycle
+  ✔ init/destroy không throw (1.2235ms)
+  ✔ mount nạp dòng → LOADED (811.8107ms)
+  ✔ mặc định bctc + kỳ hiện tại (811.4701ms)
+  ✔ typeOptions có 4 loại dữ liệu (807.6534ms)
+  ✔ periodOptions khớp PERIODS (808.1706ms)
+✔ DAT006_A — lifecycle (3242.0825ms)
+▶ DAT006_A — BR-DAT006-001 chỉ dòng OK được nạp
+  ✔ totalRows / loadedRows / errorRows nhất quán (809.3606ms)
+  ✔ startBulkLoad chỉ tính dòng OK vào successRows (1409.9002ms)
+  ✔ loadHash khác nhau giữa 2 lần nạp (BR-DAT006-002) (2021.1052ms)
+  ✔ mock có dòng lỗi để test (0.2229ms)
+✔ DAT006_A — BR-DAT006-001 chỉ dòng OK được nạp (4241.0578ms)
+▶ DAT006_A — BR-DAT006-003 chỉ validate
+  ✔ validateOnly không đổi dữ liệu (1208.2927ms)
+  ✔ validateOnly không tạo kết quả nạp (1209.1166ms)
+✔ DAT006_A — BR-DAT006-003 chỉ validate (2417.7926ms)
+▶ DAT006_A — lọc dòng lỗi
+  ✔ mặc định hiện tất cả (807.7111ms)
+  ✔ bật lọc → chỉ còn ERROR (805.8953ms)
+  ✔ tắt lọc → trở lại đầy đủ (809.1688ms)
+  ✔ onErrorsFilterChange chỉ nhận true (811.533ms)
+✔ DAT006_A — lọc dòng lỗi (3234.8936ms)
+▶ DAT006_A — chọn file / đổi loại
+  ✔ onFileSelect chuyển NO_FILE → READY (0.2454ms)
+  ✔ onFileSelect khi đã có file giữ nguyên READY (808.4107ms)
+  ✔ đổi loại → nạp lại (1119.0813ms)
+  ✔ loại không hợp lệ → bctc (1121.4203ms)
+  ✔ onPeriodChange rỗng → DEFAULT_PERIOD (1122.9922ms)
+✔ DAT006_A — chọn file / đổi loại (4173.0455ms)
+▶ DAT006_A — trạng thái file / helpers
+  ✔ loadStatusLabel theo trạng thái (1414.2758ms)
+  ✔ certClass certified khi đã nạp (1416.6977ms)
+  ✔ rowClass / badge / label theo trạng thái dòng (810.2015ms)
+  ✔ canBulkLoad cần có file và có dòng (808.7583ms)
+  ✔ onPreviewFile / onBackToRows cập nhật trạng thái (1422.3272ms)
+✔ DAT006_A — trạng thái file / helpers (5872.8432ms)
+ℹ tests 25
+ℹ suites 6
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 23409.1882
+
+--- uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\dat\007\a\dat007.a.vm.test.ts ---
+▶ DAT007_A — lifecycle
+  ✔ init/destroy không throw (1.1335ms)
+  ✔ mount nạp nền dữ liệu → LOADED (611.1753ms)
+  ✔ mặc định view ma trận, không filter (606.3502ms)
+  ✔ options có "Tất cả" ở đầu mỗi danh sách (609.0423ms)
+  ✔ metricOptions sinh từ metric thật (610.1682ms)
+  ✔ entityOptions sinh từ observation thật (608.0941ms)
+  ✔ periodOptions sinh từ observation thật (605.4588ms)
+✔ DAT007_A — lifecycle (3653.2674ms)
+▶ DAT007_A — lọc observation
+  ✔ không filter → toàn bộ observation (608.5409ms)
+  ✔ lọc theo metric (604.663ms)
+  ✔ lọc theo entity (609.7032ms)
+  ✔ kết hợp metric + entity thu hẹp thêm (606.2355ms)
+  ✔ BR-DAT007-004 — không khớp → EMPTY, không ERROR (606.8048ms)
+  ✔ resetFilters xóa toàn bộ filter (606.7172ms)
+  ✔ visibleObservations giới hạn theo MATRIX_ROW_LIMIT (608.0922ms)
+✔ DAT007_A — lọc observation (4251.4839ms)
+▶ DAT007_A — BR-DAT007-001 provenance
+  ✔ mọi observation có chuỗi truy xuất workbook → sheet → cell (604.6566ms)
+  ✔ provenanceLabel nối bằng mũi tên (609.9714ms)
+  ✔ nguồn có observation đều có provenance (608.5478ms)
+✔ DAT007_A — BR-DAT007-001 provenance (1823.5118ms)
+▶ DAT007_A — BR-DAT007-002 nhãn phân loại
+  ✔ classificationLabelOf trả nguyên giá trị enum (607.9033ms)
+  ✔ classificationClassOf map 4 nhãn sang 4 class khác nhau (605.3343ms)
+  ✔ layerClassOf map 3 lớp sang 3 class khác nhau (604.8084ms)
+  ✔ nguồn CALCULATED mang nhãn TINH_TOAN, RAW/REFERENCE mang QUAN_SAT (604.1446ms)
+✔ DAT007_A — BR-DAT007-002 nhãn phân loại (2422.6346ms)
+▶ DAT007_A — BR-DAT007-003 dataset BLOCKED
+  ✔ canOpenDataset chỉ nhận QUERYABLE (605.4212ms)
+  ✔ dataset BLOCKED không nằm trong ingestedDatasets (610.6872ms)
+✔ DAT007_A — BR-DAT007-003 dataset BLOCKED (1216.3956ms)
+▶ DAT007_A — KPI / trạng thái
+  ✔ totalObservations khớp nền dữ liệu (606.4527ms)
+  ✔ registryStatus dạng ingested/total (608.2155ms)
+  ✔ certClass draft khi có rule chất lượng fail (605.3554ms)
+  ✔ failedQualityCount đếm đúng rule pass=false (604.8917ms)
+✔ DAT007_A — KPI / trạng thái (2425.5043ms)
+▶ DAT007_A — series theo kỳ
+  ✔ seriesByPeriod chỉ gồm metric đang chọn (608.7156ms)
+  ✔ value là trung bình các observation trong kỳ (606.3039ms)
+  ✔ series rỗng khi filter không khớp (608.9621ms)
+✔ DAT007_A — series theo kỳ (1824.7871ms)
+▶ DAT007_A — helpers hiển thị
+  ✔ formatValue giữ 4 chữ số cho PERCENT/RATIO (615.8566ms)
+  ✔ setView đổi cách trình bày (614.8956ms)
+  ✔ openObservations set metric + sang time-series (607.9212ms)
+✔ DAT007_A — helpers hiển thị (1838.9723ms)
+ℹ tests 33
+ℹ suites 8
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19696.7723
+
+--- uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\dat\101\a\dat101.a.vm.test.ts ---
+▶ DAT101_A — lifecycle
+  ✔ init/destroy không throw (1.2102ms)
+✔ DAT101_A — lifecycle (2.1343ms)
+▶ DAT101_A — load
+  ✔ mount nạp danh sách mock → LOADED (506.5661ms)
+  ✔ đếm ACTIVE / ERROR từ danh sách (509.5767ms)
+✔ DAT101_A — load (1016.5115ms)
+▶ DAT101_A — filter
+  ✔ lọc theo loại kết nối (511.7604ms)
+  ✔ lọc theo trạng thái error (512.149ms)
+  ✔ kết hợp loại + trạng thái (514.6112ms)
+  ✔ giá trị null → về all (510.3715ms)
+✔ DAT101_A — filter (2049.6328ms)
+▶ DAT101_A — nhãn hiển thị
+  ✔ kindLabel / statusLabel theo enum (509.2182ms)
+  ✔ statusBadgeClass ánh xạ đúng lớp badge (512.8529ms)
+✔ DAT101_A — nhãn hiển thị (1022.362ms)
+▶ DAT101_A — actions
+  ✔ addConnection không kẹt ở ADDING (513.2827ms)
+  ✔ testAll chuyển mọi kết nối sang ACTIVE (1213.6029ms)
+  ✔ testConnection đẩy toast có id (501.3062ms)
+✔ DAT101_A — actions (2228.607ms)
+ℹ tests 12
+ℹ suites 5
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6580.2394
+
+--- uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\dat\102\a\dat102.a.vm.test.ts ---
+▶ DAT102_A — lifecycle
+  ✔ init/destroy không throw (1.2297ms)
+  ✔ mount nạp mapping → LOADED (487.0665ms)
+  ✔ mặc định regime TT99, entity bctc (483.3039ms)
+  ✔ options regime/entity/source đều có (484.3963ms)
+✔ DAT102_A — lifecycle (1457.3288ms)
+▶ DAT102_A — KPI
+  ✔ mappedCount đếm dòng ACTIVE (486.483ms)
+  ✔ unmappedCount đếm dòng DRAFT (494.6957ms)
+  ✔ deprecatedCount đếm dòng DEPRECATED (482.2509ms)
+  ✔ total = ACTIVE + DRAFT + DEPRECATED (485.8148ms)
+  ✔ BR-DAT102-005 — còn DRAFT ⇒ chưa sẵn sàng import production (481.57ms)
+  ✔ productionReady khi mọi dòng ACTIVE (481.9559ms)
+  ✔ total = 0 ⇒ productionReady false (482.4719ms)
+✔ DAT102_A — KPI (3396.088ms)
+▶ DAT102_A — BR-DAT102-P001 trùng mã/cột
+  ✔ dữ liệu mock không có trùng (482.7622ms)
+  ✔ trùng maNoiBo → duplicateCodes + chặn save (482.4613ms)
+  ✔ trùng cotFile → duplicateColumns + chặn save (481.3413ms)
+  ✔ rowErrorClass đánh dấu cả 2 dòng trùng (483.1894ms)
+✔ DAT102_A — BR-DAT102-P001 trùng mã/cột (1930.1358ms)
+▶ DAT102_A — thêm / sửa / hủy
+  ✔ onAddMapping thêm dòng DRAFT + chuyển DIRTY (484.5014ms)
+  ✔ onAddMapping không sinh mã trùng (481.6247ms)
+  ✔ onCancel hoàn tác về bản đã lưu (494.7279ms)
+  ✔ BR-DAT102-004 — onToggleWc bật cờ WC (483.0217ms)
+  ✔ onSetStatus đổi ACTIVE → DEPRECATED (481.0483ms)
+✔ DAT102_A — thêm / sửa / hủy (2425.8874ms)
+▶ DAT102_A — save
+  ✔ onSave thành công → LOADED + savedRows cập nhật (902.6303ms)
+  ✔ onSave khi trùng mã → giữ DIRTY + báo lỗi, không gọi updateMapping (484.2426ms)
+✔ DAT102_A — save (1387.1856ms)
+▶ DAT102_A — BR-DAT102-002/003 validate
+  ✔ onValidate có DRAFT → invalid + lỗi NOT_ACTIVE (889.246ms)
+  ✔ onValidate khi trùng mã → thêm lỗi DUPLICATE_CODE (889.303ms)
+  ✔ onValidate khi trùng cột → thêm lỗi DUPLICATE_COLUMN (891.6721ms)
+  ✔ BR-DAT102-002 — bỏ ACTIVE của trường bắt buộc → REQUIRED_FIELD (888.1493ms)
+  ✔ mọi dòng ACTIVE + đủ trường bắt buộc → PASS (886.432ms)
+  ✔ validation.rowCount khớp tổng dòng (888.8705ms)
+  ✔ validation.rules có 3 pack (888.1886ms)
+✔ DAT102_A — BR-DAT102-002/003 validate (6222.4712ms)
+▶ DAT102_A — xuất / nhập map
+  ✔ onExport ghi nhận đích + chỉ dòng ACTIVE (483.8785ms)
+  ✔ onExport không đổi state (485.3914ms)
+  ✔ onImportMap chuyển IMPORTING rồi về LOADED (1278.3271ms)
+✔ DAT102_A — xuất / nhập map (2247.962ms)
+▶ DAT102_A — helpers hiển thị
+  ✔ statusLabel map 3 trạng thái sang i18n key (482.0516ms)
+  ✔ statusClass cho 3 class khác nhau (481.164ms)
+  ✔ entityLabel trả key i18n của loại đối tượng (484.2449ms)
+  ✔ rowsView gắn nhãn + packLabel (482.0785ms)
+  ✔ packRulesView có nhãn required/optional (494.9338ms)
+  ✔ mappingStatus rỗng khi chưa có mapping (483.8035ms)
+  ✔ mappingStatus báo chưa lưu khi đang DIRTY (483.7238ms)
+  ✔ mappingStatus báo chưa ánh xạ khi còn DRAFT (481.9482ms)
+✔ DAT102_A — helpers hiển thị (3874.5128ms)
+ℹ tests 40
+ℹ suites 8
+ℹ pass 40
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 23173.0254
+
+--- uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\dat\103\a\dat103.a.vm.test.ts ---
+▶ DAT103_A — lifecycle
+  ✔ init/destroy không throw (1.4297ms)
+  ✔ mount nạp ngưỡng → LOADED (485.9818ms)
+  ✔ nạp đúng mặc định hệ thống (486.1873ms)
+  ✔ updatedAt/updatedBy lấy từ BE (484.8864ms)
+  ✔ saved khớp form sau khi nạp → không dirty (483.1634ms)
+✔ DAT103_A — lifecycle (1943.2039ms)
+▶ DAT103_A — BR-DAT103-001/002/003 số ngày ≥ 1
+  ✔ MIN_STALE_DAYS = 1 (0.1627ms)
+  ✔ mặc định hợp lệ (481.6835ms)
+  ✔ BCTC = 0 → lỗi + chặn save (481.8705ms)
+  ✔ BANK âm → lỗi (484.3991ms)
+  ✔ AR/AP = 1 → hợp lệ (biên) (482.7269ms)
+  ✔ số thập phân → lỗi (phải nguyên) (494.382ms)
+  ✔ giá trị không parse được → giữ giá trị cũ (483.3579ms)
+  ✔ chuỗi số hợp lệ → nhận (484.5833ms)
+  ✔ ngưỡng lệch ngoài [0,100] → lỗi (483.8421ms)
+  ✔ ngưỡng lệch biên 100 → hợp lệ (483.7936ms)
+✔ DAT103_A — BR-DAT103-001/002/003 số ngày ≥ 1 (4361.7187ms)
+▶ DAT103_A — BR-DAT103-004/005/006 staleness
+  ✔ 3 nguồn, mỗi nguồn 1 dòng (480.3776ms)
+  ✔ mặc định: BANK vi phạm (age 4 > ngưỡng 2) (481.7736ms)
+  ✔ nâng ngưỡng BANK lên 4 → hết vi phạm (483.9002ms)
+  ✔ hạ ngưỡng BCTC xuống 12 → BCTC vi phạm (485.7206ms)
+  ✔ staleLabel/staleClass phân biệt vi phạm (482.8139ms)
+  ✔ certClass draft khi có vi phạm (495.0843ms)
+✔ DAT103_A — BR-DAT103-004/005/006 staleness (2910.3063ms)
+▶ DAT103_A — BR-DAT103-007 lệch tiền
+  ✔ mặc định lệch 5.60% > 5% → breach (481.0415ms)
+  ✔ nâng ngưỡng lệch lên 10% → hết breach (494.1119ms)
+  ✔ cashDeviationPct = |bctc − bank| / |bctc| × 100 (485.7002ms)
+  ✔ formatMoney dùng locale VN (498.1933ms)
+✔ DAT103_A — BR-DAT103-007 lệch tiền (1959.4446ms)
+▶ DAT103_A — BR-DAT103-008 email
+  ✔ mặc định có 1 email hợp lệ (482.2588ms)
+  ✔ email sai định dạng bị chặn thêm (482.5188ms)
+  ✔ email đúng định dạng được thêm (486.3826ms)
+  ✔ thêm email trùng → không nhân đôi (493.4983ms)
+  ✔ onRemoveEmail xóa đúng email (482.3375ms)
+  ✔ email rỗng → draftEmailError null (483.534ms)
+✔ DAT103_A — BR-DAT103-008 email (2911.9303ms)
+▶ DAT103_A — BR-DAT103-010 test notification
+  ✔ mặc định đủ recipient + kênh → canTest (480.3383ms)
+  ✔ xóa hết email → không test được (480.8478ms)
+  ✔ bỏ hết kênh → không test được (481.6262ms)
+  ✔ onTest khi không đủ điều kiện → không gửi, giữ nguyên state (483.3745ms)
+  ✔ onTest thành công → testResult true (1275.5822ms)
+  ✔ onTest tới email cụ thể (1281.8213ms)
+  ✔ onTest khi đang DIRTY → trở về DIRTY (1281.6254ms)
+  ✔ onToggleChannel thêm kênh mới (482.0583ms)
+  ✔ channelLabel map 3 kênh (482.223ms)
+✔ DAT103_A — BR-DAT103-010 test notification (6730.2445ms)
+▶ DAT103_A — save / cancel / reset
+  ✔ onSave thành công → LOADED + updatedAt mới (887.7104ms)
+  ✔ onSave khi có lỗi → không gọi BE (484.2944ms)
+  ✔ onCancel hoàn tác về bản đã lưu (481.7806ms)
+  ✔ onReset đưa về mặc định + DIRTY (482.1902ms)
+  ✔ onExport ghi nhận đích (485.6961ms)
+✔ DAT103_A — save / cancel / reset (2822.0787ms)
+▶ DAT103_A — helpers hiển thị
+  ✔ channelOptions có checked đúng theo kenhCanhBao (481.9544ms)
+  ✔ channelLabels chỉ gồm kênh đang bật (495.1213ms)
+  ✔ thresholdStatus báo chưa lưu khi DIRTY (484.6169ms)
+  ✔ thresholdStatus báo lỗi khi form không hợp lệ (481.4507ms)
+  ✔ statusLabel báo đang lưu / đang gửi (482.8204ms)
+✔ DAT103_A — helpers hiển thị (2426.4149ms)
+ℹ tests 50
+ℹ suites 8
+ℹ pass 50
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 26301.5168
+
+--- uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\dat\104\a\dat104.a.vm.test.ts ---
+▶ DAT104_A — lifecycle
+  ✔ init/destroy không throw (1.0631ms)
+  ✔ mount nạp lịch sử → LOADED (224.1535ms)
+  ✔ nạp 3 lượt chạy + 9 lỗi (234.6552ms)
+  ✔ chọn lượt FAIL gần nhất làm mặc định (233.8789ms)
+  ✔ runOptions có nhãn mã + kết quả + số lỗi (232.8466ms)
+✔ DAT104_A — lifecycle (927.7874ms)
+▶ DAT104_A — lịch sử KPI
+  ✔ passCount / failCount / totalRuns nhất quán (234.8171ms)
+  ✔ historyClass draft khi còn lượt fail (232.7834ms)
+  ✔ onClearHistory xóa toàn bộ lịch sử (357.5061ms)
+  ✔ onRerun nạp lại lịch sử (948.7559ms)
+✔ DAT104_A — lịch sử KPI (1774.4342ms)
+▶ DAT104_A — BR-DAT104-001 phạm vi lượt
+  ✔ runErrors chỉ gồm lỗi của lượt đang chọn (231.6077ms)
+  ✔ đổi lượt → đổi tập lỗi (234.8697ms)
+  ✔ đổi lượt reset chi tiết + selection (235.9111ms)
+  ✔ lượt PASS không có lỗi → danh sách rỗng (236.08ms)
+  ✔ hành động lên id của lượt khác bị bỏ qua (232.0345ms)
+✔ DAT104_A — BR-DAT104-001 phạm vi lượt (1170.9527ms)
+▶ DAT104_A — filter
+  ✔ mặc định không lọc (231.4615ms)
+  ✔ lọc theo dataType (234.2712ms)
+  ✔ lọc theo severity ERROR (223.1446ms)
+  ✔ lọc theo source (233.0637ms)
+  ✔ kết hợp severity + source thu hẹp (235.4945ms)
+  ✔ onResetFilters xóa toàn bộ (231.985ms)
+  ✔ lọc không khớp → EMPTY, không ERROR (234.3134ms)
+  ✔ dataTypeOptions có "Tất cả" ở đầu (233.1346ms)
+✔ DAT104_A — filter (1857.6634ms)
+▶ DAT104_A — summary
+  ✔ totalRows/validRows/errorRows nhất quán (233.8882ms)
+  ✔ đếm theo severity (232.4921ms)
+  ✔ unprocessedCount giảm sau khi xử lý (359.4647ms)
+✔ DAT104_A — summary (826.2514ms)
+▶ DAT104_A — BR-DAT104-002/003/004/005 hành động đơn lẻ
+  ✔ accept đánh dấu ACCEPTED + processedBy/At (358.8637ms)
+  ✔ correct ghi correctedValue từ ô nhập (358.599ms)
+  ✔ correct khi ô nhập không phải số → không xử lý (230.6165ms)
+  ✔ skip đánh dấu SKIPPED (357.0634ms)
+  ✔ applyRule cần ruleId khác rỗng (355.053ms)
+  ✔ soLoi của lượt cập nhật sau khi xử lý (359.917ms)
+  ✔ xử lý xong xóa khỏi selection (359.8564ms)
+✔ DAT104_A — BR-DAT104-002/003/004/005 hành động đơn lẻ (2380.4863ms)
+▶ DAT104_A — BR-DAT104-006 bulk
+  ✔ không chọn dòng → canBulk false (232.3977ms)
+  ✔ bulk khi không có selection → không xử lý (232.0289ms)
+  ✔ bulk accept xử lý toàn bộ dòng đã chọn (356.9263ms)
+  ✔ bulk skip xử lý các dòng đã chọn (359.9615ms)
+  ✔ bulk correct cần giá trị hợp lệ (234.7841ms)
+  ✔ bulk applyRule cần ruleId (233.9496ms)
+  ✔ allSelected false khi chưa chọn đủ (233.8705ms)
+  ✔ onClearSelection xóa selection (232.3149ms)
+✔ DAT104_A — BR-DAT104-006 bulk (2116.8885ms)
+▶ DAT104_A — BR-DAT104-007 idempotent
+  ✔ xử lý lại lỗi đã ACCEPTED → giữ nguyên (478.3136ms)
+  ✔ isProcessed đúng sau khi xử lý (357.3382ms)
+  ✔ detailProcessed bật sau khi xử lý (356.1463ms)
+✔ DAT104_A — BR-DAT104-007 idempotent (1192.2575ms)
+▶ DAT104_A — helpers hiển thị
+  ✔ severityLabel map 3 mức (234.2412ms)
+  ✔ severityClass cho 3 class khác nhau (233.1799ms)
+  ✔ actionLabel map 4 hành động + chưa xử lý (230.8768ms)
+  ✔ actionClass phân biệt đã xử lý / chưa (232.9372ms)
+  ✔ formatValue định dạng tiền VN (243.9227ms)
+  ✔ onSelectError nạp giá trị gợi ý vào ô sửa (222.9376ms)
+  ✔ detailRecordJson là JSON của recordData (232.24ms)
+  ✔ onExport ghi nhận đích (234.5878ms)
+✔ DAT104_A — helpers hiển thị (1865.5962ms)
+ℹ tests 51
+ℹ suites 9
+ℹ pass 51
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14333.551
+
+--- uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\dat\200\a\dat200.a.vm.test.ts ---
+▶ DAT200_A — lifecycle
+  ✔ init/destroy không throw (0.9627ms)
+  ✔ mount nạp dataset → LOADED (228.9222ms)
+  ✔ nạp đúng dataset theo datasetId (232.2901ms)
+  ✔ openDataset nạp tập khác (467.6348ms)
+✔ DAT200_A — lifecycle (931.0149ms)
+▶ DAT200_A — tab (SPEC §4.2)
+  ✔ 4 tab đúng thứ tự SPEC (0.2558ms)
+  ✔ tabOptions mang label key (233.5239ms)
+  ✔ BR-DAT200-006 — đổi tab không đổi state, không mất dữ liệu (233.2973ms)
+  ✔ mặc định mở tab Tổng quan (231.8829ms)
+✔ DAT200_A — tab (SPEC §4.2) (699.545ms)
+▶ DAT200_A — BR-DAT200-001 EMPTY
+  ✔ datasetId lạ → LOADED + isEmpty (233.7483ms)
+  ✔ empty không cho export (235.8795ms)
+✔ DAT200_A — BR-DAT200-001 EMPTY (469.9437ms)
+▶ DAT200_A — BR-DAT200-002/003/004 schema
+  ✔ soDong ≥ 0 và soCot ≥ 1 (234.95ms)
+  ✔ BR-DAT200-003 — cells khớp sampleColumns, số dòng mẫu ≤ soDong (234.22ms)
+  ✔ BR-DAT200-004 — schema không có kiểu lạ, batBuoc là boolean (230.7955ms)
+  ✔ requiredFieldCount đếm trường bắt buộc (233.8395ms)
+✔ DAT200_A — BR-DAT200-002/003/004 schema (934.2806ms)
+▶ DAT200_A — BR-DAT200-005 chất lượng
+  ✔ fillRate nằm trong [0,100] (231.0649ms)
+  ✔ validRows = soDong − dongTrung (232.5333ms)
+  ✔ qualityRows đủ 4 chỉ số, PCT chỉ có 1 dòng (221.6561ms)
+  ✔ formatMetric định dạng PCT/COUNT khác nhau (252.3483ms)
+  ✔ certClass certified khi không có dòng trùng/ô rỗng (465.209ms)
+✔ DAT200_A — BR-DAT200-005 chất lượng (1403.2792ms)
+▶ DAT200_A — BR-DAT200-007 export
+  ✔ chưa LOADED thì không export (0.1759ms)
+  ✔ LOADED → EXPORTING → LOADED, exportResult true (589.5623ms)
+✔ DAT200_A — BR-DAT200-007 export (589.9533ms)
+▶ DAT200_A — BR-DAT200-008 error + retry
+  ✔ BE lỗi → ERROR + errorMessage + retry load lại (480.8855ms)
+  ✔ onRefresh bị chặn khi đang bận (590.6146ms)
+✔ DAT200_A — BR-DAT200-008 error + retry (1071.8289ms)
+▶ DAT200_A — helpers
+  ✔ formatDateTime trả dd/MM/yyyy HH:mm (234.5986ms)
+  ✔ formatNumber dùng vi-VN (232.2381ms)
+  ✔ fieldRequiredLabel trả key i18n (232.4231ms)
+  ✔ onBack điều hướng về DAT-001 (232.3277ms)
+✔ DAT200_A — helpers (932.2517ms)
+ℹ tests 27
+ℹ suites 8
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7263.1923
+
+--- uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\dat\201\a\dat201.a.vm.test.ts ---
+▶ DAT201_A — lifecycle
+  ✔ init/destroy không throw (1.5023ms)
+  ✔ mount nạp validation → LOADED (235.2514ms)
+  ✔ nạp đúng mã kiểm tra (232.9446ms)
+  ✔ openValidation nạp kết quả khác (466.713ms)
+✔ DAT201_A — lifecycle (937.9957ms)
+▶ DAT201_A — tab (SPEC §4.2)
+  ✔ 3 tab đúng thứ tự SPEC (0.1615ms)
+  ✔ BR-DAT201-007 — đổi tab không đổi state, không mất dữ liệu (232.4934ms)
+✔ DAT201_A — tab (SPEC §4.2) (232.9188ms)
+▶ DAT201_A — BR-DAT201-001 EMPTY
+  ✔ validationId lạ → LOADED + isEmpty (235.1941ms)
+  ✔ empty chặn sửa/bỏ qua (233.2681ms)
+✔ DAT201_A — BR-DAT201-001 EMPTY (468.9357ms)
+▶ DAT201_A — BR-DAT201-002/003 đếm lỗi
+  ✔ VAL-201: 3 CRITICAL + 9 WARNING chưa xử lý (233.8037ms)
+  ✔ VAL-202 không có lỗi → EMPTY lỗi, cert certified (233.3053ms)
+  ✔ VAL-203 chỉ có WARNING (233.9298ms)
+  ✔ mọi dòng có mucDo thuộc enum (236.0423ms)
+  ✔ summaryRows gồm mã, tổng, nghiêm trọng, cảnh báo, nguồn (235.0191ms)
+✔ DAT201_A — BR-DAT201-002/003 đếm lỗi (1172.5959ms)
+▶ DAT201_A — BR-DAT201-004/005 sửa lỗi
+  ✔ fix chỉ đánh dấu CRITICAL (588.538ms)
+  ✔ BR-DAT201-005 — hết dòng chưa xử lý sau bỏ qua → status SKIPPED (949.1246ms)
+  ✔ BR-DAT201-005 — còn dòng chưa xử lý → status PENDING (589.3426ms)
+✔ DAT201_A — BR-DAT201-004/005 sửa lỗi (2127.491ms)
+▶ DAT201_A — BR-DAT201-004 bỏ qua
+  ✔ skip chỉ đánh dấu WARNING (590.2352ms)
+  ✔ VAL-203 không có CRITICAL → không fix được (232.5131ms)
+✔ DAT201_A — BR-DAT201-004 bỏ qua (823.2771ms)
+▶ DAT201_A — BR-DAT201-006 chặn thao tác rỗng
+  ✔ VAL-202 không có lỗi → fix/skip bị chặn (233.9789ms)
+  ✔ đã xử lý hết → canFix/canSkip false (950.1327ms)
+✔ DAT201_A — BR-DAT201-006 chặn thao tác rỗng (1184.473ms)
+▶ DAT201_A — BR-DAT201-008 gợi ý
+  ✔ useSuggestion sao chép giá trị gợi ý (233.0881ms)
+  ✔ applyFix đánh dấu dòng đã xử lý (233.2174ms)
+  ✔ gợi ý rỗng → không xử lý (233.4196ms)
+✔ DAT201_A — BR-DAT201-008 gợi ý (700.0462ms)
+▶ DAT201_A — error + retry
+  ✔ BE lỗi → ERROR + retry load lại (479.9561ms)
+✔ DAT201_A — error + retry (480.3297ms)
+▶ DAT201_A — helpers
+  ✔ severityLabel/severityClass phân biệt CRITICAL (234.4442ms)
+  ✔ handledLabel/handledClass theo cờ daXuLy (221.1527ms)
+  ✔ validationStatusLabel phủ 3 trạng thái (232.7647ms)
+  ✔ formatDateTime trả dd/MM/yyyy HH:mm (233.4851ms)
+  ✔ onBack điều hướng về DAT-002 (231.7747ms)
+✔ DAT201_A — helpers (1154.1625ms)
+ℹ tests 29
+ℹ suites 10
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9507.5332
+
+--- uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\dat\202\a\dat202.a.vm.test.ts ---
+▶ DAT202_A — lifecycle
+  ✔ init/destroy không throw (1.5386ms)
+  ✔ mount nạp job → LOADED (222.7485ms)
+  ✔ nạp đúng mã tác vụ (233.9176ms)
+  ✔ openJob nạp tác vụ khác (466.8651ms)
+✔ DAT202_A — lifecycle (926.5794ms)
+▶ DAT202_A — tab (SPEC §4.2)
+  ✔ 3 tab đúng thứ tự SPEC (0.1294ms)
+  ✔ BR-DAT202-006 — đổi tab không đổi state, không mất dữ liệu (231.8329ms)
+✔ DAT202_A — tab (SPEC §4.2) (232.2296ms)
+▶ DAT202_A — BR-DAT202-001 EMPTY
+  ✔ refreshJobId lạ → LOADED + isEmpty (235.039ms)
+  ✔ empty chặn làm mới lại/xem log (233.7228ms)
+✔ DAT202_A — BR-DAT202-001 EMPTY (469.1149ms)
+▶ DAT202_A — BR-DAT202-002 tiến độ
+  ✔ COMPLETED → 100% (232.7576ms)
+  ✔ PENDING → 0% (233.0786ms)
+  ✔ RUNNING → 45% (234.5632ms)
+  ✔ FAILED giữ tiến độ đã xử lý (234.5482ms)
+  ✔ soDong = 0 → không chia cho 0 (232.7182ms)
+✔ DAT202_A — BR-DAT202-002 tiến độ (1168.211ms)
+▶ DAT202_A — BR-DAT202-003 status/log
+  ✔ mọi status thuộc enum (934.29ms)
+  ✔ FAILED có log lỗi (233.4182ms)
+  ✔ PENDING/RUNNING chưa có log (467.0151ms)
+  ✔ statusLabelOf/statusClassOf phủ 4 trạng thái (233.3447ms)
+✔ DAT202_A — BR-DAT202-003 status/log (1868.579ms)
+▶ DAT202_A — BR-DAT202-004 làm mới lại
+  ✔ chỉ chạy khi LOADED (0.3889ms)
+  ✔ tạo lượt mới, tăng runCount, status COMPLETED (587.9419ms)
+  ✔ BR-DAT202-004 — chặn double-submit khi đang REFRESHING (588.7583ms)
+✔ DAT202_A — BR-DAT202-004 làm mới lại (1177.6025ms)
+▶ DAT202_A — BR-DAT202-005 xem log
+  ✔ có log → điều hướng tới logUrl (234.0679ms)
+  ✔ không có log → không điều hướng (234.7654ms)
+✔ DAT202_A — BR-DAT202-005 xem log (469.1616ms)
+▶ DAT202_A — BR-DAT202-007 thời lượng
+  ✔ có finishedAt → thời lượng theo phút (233.5279ms)
+  ✔ RUNNING chưa có finishedAt → không khả dụng (234.0397ms)
+  ✔ finishedAt < startedAt → không khả dụng (232.8272ms)
+✔ DAT202_A — BR-DAT202-007 thời lượng (701.6822ms)
+▶ DAT202_A — error + retry
+  ✔ BE lỗi → ERROR + retry load lại (477.9177ms)
+✔ DAT202_A — error + retry (478.2577ms)
+▶ DAT202_A — helpers
+  ✔ formatDateTime trả dd/MM/yyyy HH:mm (236.1283ms)
+  ✔ formatNumber dùng vi-VN (245.1561ms)
+  ✔ certClass certified khi COMPLETED và 0 lỗi (453.9103ms)
+  ✔ onBack điều hướng về DAT-001 (219.9085ms)
+✔ DAT202_A — helpers (1155.5522ms)
+ℹ tests 30
+ℹ suites 10
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8870.3891
+
+--- uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\set\001\a\set001.a.vm.test.ts ---
+▶ SET001_A — lifecycle
+  ✔ init/destroy không throw (1.8204ms)
+  ✔ mount nạp auth/me + sys/locale → LOADED (77.1803ms)
+  ✔ ghép profile từ auth/me, preferences từ sys/locale (77.3552ms)
+  ✔ BE lỗi → ERROR + activeError (61.7511ms)
+✔ SET001_A — lifecycle (219.3033ms)
+▶ SET001_A — tabs
+  ✔ mặc định mở tab profile (63.7024ms)
+  ✔ đổi tab không set dirty (76.9216ms)
+  ✔ TABS đủ 4 tab, id và labelKey khớp (62.2348ms)
+✔ SET001_A — tabs (203.5108ms)
+▶ SET001_A — validation
+  ✔ dữ liệu BE hợp lệ → không lỗi (62.1382ms)
+  ✔ name rỗng → lỗi (63.3939ms)
+  ✔ email sai định dạng → lỗi (76.2738ms)
+  ✔ email đúng định dạng → không lỗi (60.6714ms)
+✔ SET001_A — validation (263.0943ms)
+▶ SET001_A — field change
+  ✔ combo box giá trị lạ → về mặc định (61.5955ms)
+  ✔ combo box giá trị hợp lệ → nhận đúng (61.9036ms)
+  ✔ checkbox chỉ nhận true (63.3281ms)
+✔ SET001_A — field change (187.2046ms)
+▶ SET001_A — save / cancel
+  ✔ có lỗi → không gọi PUT (60.9579ms)
+  ✔ hợp lệ → PUT /sys/locale, reset dirty (62.6469ms)
+  ✔ cancel khôi phục toàn bộ 4 tab (61.8635ms)
+✔ SET001_A — save / cancel (185.7766ms)
+ℹ tests 17
+ℹ suites 5
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1276.834
+
+--- uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\set\001\b\set001.b.vm.test.ts ---
+▶ SET001_B — lifecycle
+  ✔ init/destroy không throw (1.099ms)
+  ✔ mount nạp hồ sơ → LOADED, không dirty (408.4561ms)
+  ✔ nhãn dẫn xuất từ profile (406.4096ms)
+✔ SET001_B — lifecycle (816.979ms)
+▶ SET001_B — getField / setField
+  ✔ chưa sửa → trả giá trị gốc (406.5591ms)
+  ✔ đã sửa → trả giá trị draft (403.1549ms)
+  ✔ setField field khác fullName không validate fullName (404.4476ms)
+  ✔ đặt lại đúng giá trị gốc → hết dirty (404.6427ms)
+✔ SET001_B — getField / setField (1619.683ms)
+▶ SET001_B — validation fullName
+  ✔ rỗng → BR-SET001B-01 (407.9625ms)
+  ✔ 1 ký tự → BR-SET001B-02 (402.9852ms)
+  ✔ đủ 2 ký tự → hợp lệ (402.3835ms)
+  ✔ vượt 100 ký tự → BR-SET001B-02 (407.5268ms)
+✔ SET001_B — validation fullName (1622.0553ms)
+▶ SET001_B — save / cancel
+  ✔ không dirty → không lưu (401.6643ms)
+  ✔ có lỗi fullName → không lưu (406.195ms)
+  ✔ hợp lệ → lưu, reset draft, SAVED (808.9742ms)
+  ✔ cancel xóa draft, quay về giá trị gốc (405.1664ms)
+✔ SET001_B — save / cancel (2022.8145ms)
+▶ SET001_B — avatar
+  ✔ changeAvatar cập nhật URL, kết thúc LOADED (1319.267ms)
+  ✔ removeAvatar đặt undefined và chuyển DIRTY (404.8653ms)
+✔ SET001_B — avatar (1724.4793ms)
+▶ SET001_B — formatDate
+  ✔ ISO → dd/MM/yyyy (0.1622ms)
+  ✔ chuỗi không phải ngày → giữ nguyên (0.0749ms)
+✔ SET001_B — formatDate (0.3154ms)
+ℹ tests 19
+ℹ suites 6
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8041.023
+
+--- uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\set\001\c\set001.c.vm.test.ts ---
+▶ SET001_C — lifecycle
+  ✔ init/destroy không throw (1.1138ms)
+  ✔ mount nạp prefs → LOADED (516.0327ms)
+  ✔ tất cả 11 toggle được sinh đủ 3 nhóm (513.743ms)
+  ✔ mỗi row có nhãn + mô tả i18n (513.8839ms)
+✔ SET001_C — lifecycle (1546.5012ms)
+▶ SET001_C — BR-SET001C-01 smsOtp
+  ✔ smsOtp được đánh dấu disabled (513.0066ms)
+  ✔ onToggle smsOtp=false bị bỏ qua, giá trị không đổi (514.6647ms)
+  ✔ smsSecurity vẫn tắt được (764.4251ms)
+✔ SET001_C — BR-SET001C-01 smsOtp (1792.5536ms)
+▶ SET001_C — toggle
+  ✔ bật emailPromotions (mặc định tắt) (760.9583ms)
+  ✔ tắt emailOrder (mặc định bật) (778.2209ms)
+  ✔ giá trị không phải boolean → coi là false (778.954ms)
+  ✔ toggle không ảnh hưởng toggle khác (777.0966ms)
+  ✔ enabledCount đếm đúng số toggle đang bật (515.03ms)
+✔ SET001_C — toggle (3610.8212ms)
+▶ SET001_C — restore defaults
+  ✔ khôi phục đúng DEFAULT_PREFS (1349.3019ms)
+✔ SET001_C — restore defaults (1349.522ms)
+▶ SET001_C — retry
+  ✔ onRetry nạp lại, kết thúc LOADED (824.2576ms)
+✔ SET001_C — retry (824.5473ms)
+ℹ tests 14
+ℹ suites 5
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9342.553
+
+--- uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\set\001\d\set001.d.vm.test.ts ---
+▶ SET001_D — lifecycle
+  ✔ init/destroy không throw (1.2101ms)
+  ✔ mount nạp settings + sessions → LOADED (617.8062ms)
+  ✔ exactly one current session (608.4978ms)
+  ✔ sessions không vượt MAX_SESSIONS (607.2722ms)
+✔ SET001_D — lifecycle (1836.1071ms)
+▶ SET001_D — BR-SET001D-01 độ mạnh mật khẩu
+  ✔ dưới 8 ký tự → yếu (605.0364ms)
+  ✔ thiếu chữ hoa → yếu (606.0635ms)
+  ✔ thiếu chữ thường → yếu (608.3089ms)
+  ✔ thiếu số → yếu (606.2861ms)
+  ✔ đủ điều kiện → mạnh (605.2101ms)
+  ✔ rỗng → yếu (606.9694ms)
+✔ SET001_D — BR-SET001D-01 độ mạnh mật khẩu (3638.847ms)
+▶ SET001_D — BR-SET001D-02 khớp mật khẩu
+  ✔ confirm khác new → mismatch (607.6845ms)
+  ✔ khớp nhau → hết mismatch (611.2684ms)
+  ✔ chỉ nhập confirm → không tính mismatch (605.1257ms)
+  ✔ thiếu mật khẩu hiện tại → không đổi được (606.83ms)
+✔ SET001_D — BR-SET001D-02 khớp mật khẩu (2431.4182ms)
+▶ SET001_D — đổi mật khẩu
+  ✔ hợp lệ → PASSWORD_CHANGED, reset form (918.2092ms)
+  ✔ BR-SET001D-05: đổi mật khẩu chỉ giữ phiên hiện tại (914.0541ms)
+  ✔ không hợp lệ → không đổi, giữ nguyên form (607.4292ms)
+  ✔ setField chuyển sang PASSWORD_DIRTY (605.1264ms)
+  ✔ onCancelPassword xóa form, về LOADED (609.9874ms)
+✔ SET001_D — đổi mật khẩu (3655.4034ms)
+▶ SET001_D — BR-SET001D-03 OTP
+  ✔ OTP khác 6 chữ số → không hợp lệ (608.8085ms)
+  ✔ OTP có chữ → không hợp lệ (604.1049ms)
+  ✔ OTP đúng 6 chữ số → hợp lệ (605.3843ms)
+  ✔ setOtp chỉ giữ chữ số, giới hạn OTP_LENGTH (609.1802ms)
+  ✔ gửi OTP ghi mốc thời gian, xóa mã cũ (870.4055ms)
+  ✔ xác thực OTP hợp lệ → bật 2FA (1121.0563ms)
+  ✔ xác thực OTP sai → ERROR, không đổi trạng thái 2FA (1119.8221ms)
+  ✔ OTP sai định dạng → không gọi verify (869.1238ms)
+  ✔ OTP hết hạn sau OTP_TTL_MS (603.9149ms)
+✔ SET001_D — BR-SET001D-03 OTP (7012.6978ms)
+▶ SET001_D — tắt 2FA
+  ✔ thiếu mật khẩu hiện tại → không tắt được (607.7757ms)
+  ✔ có mật khẩu → tắt 2FA, xóa form (871.2844ms)
+✔ SET001_D — tắt 2FA (1479.3264ms)
+▶ SET001_D — BR-SET001D-04 thu hồi phiên
+  ✔ không thu hồi được phiên hiện tại (608.6936ms)
+  ✔ thu hồi phiên khác → xóa khỏi danh sách (869.5779ms)
+  ✔ thu hồi tất cả → chỉ còn phiên hiện tại (870.8852ms)
+  ✔ không còn phiên nào khác → canRevokeAll = false (871.7407ms)
+✔ SET001_D — BR-SET001D-04 thu hồi phiên (3221.4966ms)
+▶ SET001_D — format
+  ✔ formatDate ISO → dd/MM/yy (604.4675ms)
+  ✔ formatDate chuỗi sai → giữ nguyên (607.6833ms)
+  ✔ formatTime ISO → HH:mm (608.6238ms)
+✔ SET001_D — format (1821.0621ms)
+ℹ tests 37
+ℹ suites 8
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25334.5077
+
+--- uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\set\002\a\set002.a.vm.test.ts ---
+▶ SET002_A — lifecycle
+  ✔ init/destroy không throw (1.2187ms)
+  ✔ mount nạp enterprise + locale → LOADED (77.8067ms)
+  ✔ ghép đúng field từ 2 nguồn BE (61.7035ms)
+  ✔ BE lỗi → ERROR + activeError (62.2428ms)
+✔ SET002_A — lifecycle (204.2273ms)
+▶ SET002_A — validation
+  ✔ dữ liệu BE hợp lệ → không lỗi (62.204ms)
+  ✔ BR-SET002-01 — companyName rỗng → lỗi (64.0104ms)
+  ✔ BR-SET002-02 — taxId 9 chữ số → lỗi (63.0497ms)
+  ✔ BR-SET002-02 — taxId 10 chữ số hợp lệ (63.4798ms)
+  ✔ BR-SET002-02 — taxId 13 chữ số hợp lệ (62.6705ms)
+  ✔ BR-SET002-04 — fiscalYear không phải 4 chữ số → lỗi (61.2855ms)
+  ✔ BR-SET002-03 — decimalPlaces ngoài 0..4 → lỗi (63.3672ms)
+✔ SET002_A — validation (441.1944ms)
+▶ SET002_A — save / cancel
+  ✔ có lỗi → không gọi PUT (62.7434ms)
+  ✔ hợp lệ → PUT /enterprise, reset dirty (76.4211ms)
+  ✔ cancel khôi phục ảnh chụp (62.7627ms)
+✔ SET002_A — save / cancel (202.3853ms)
+ℹ tests 14
+ℹ suites 3
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1074.7099
+
+--- uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\set\003\a\set003.a.vm.test.ts ---
+▶ SET003_A — lifecycle
+  ✔ init/destroy không throw (1.6043ms)
+  ✔ mount nạp preference → LOADED, không dirty (414.6363ms)
+  ✔ nạp đúng giá trị mặc định (402.5593ms)
+✔ SET003_A — lifecycle (820.1169ms)
+▶ SET003_A — toggle
+  ✔ bật một toggle → dirty, isChanged đúng key đó (404.0647ms)
+  ✔ giá trị không phải true → false (checkbox unknown) (405.4205ms)
+  ✔ đổi rồi đổi lại → hết dirty (403.6158ms)
+  ✔ changedKeys liệt kê đúng các key đã đổi (407.0229ms)
+✔ SET003_A — toggle (1620.9612ms)
+▶ SET003_A — save / cancel
+  ✔ không dirty → save không đổi state (404.8748ms)
+  ✔ dirty → save thành công, reset dirty + snapshot (1416.7572ms)
+  ✔ cancel khôi phục ảnh chụp và hết dirty (409.8986ms)
+✔ SET003_A — save / cancel (2232.0057ms)
+ℹ tests 10
+ℹ suites 3
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4909.1551
+
+--- uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\set\004\a\set004.a.vm.test.ts ---
+▶ SET004_A — lifecycle
+  ✔ init/destroy không throw (1.8949ms)
+  ✔ mount nạp cấu hình → LOADED, không dirty, không lỗi (407.7513ms)
+✔ SET004_A — lifecycle (411.0341ms)
+▶ SET004_A — validation số
+  ✔ giá trị mặc định hợp lệ (403.3664ms)
+  ✔ sessionTimeout dưới ngưỡng → lỗi (406.5738ms)
+  ✔ sessionTimeout vượt ngưỡng → lỗi (405.009ms)
+  ✔ sessionTimeout không nguyên → lỗi (404.1254ms)
+  ✔ passwordExpiry = 0 → lỗi (410.8223ms)
+✔ SET004_A — validation số (2030.5704ms)
+▶ SET004_A — validation IP whitelist
+  ✔ rỗng hợp lệ (không giới hạn) (408.0402ms)
+  ✔ một IPv4 hợp lệ (405.3408ms)
+  ✔ nhiều IP phân tách bởi dấu phẩy (405.2068ms)
+  ✔ octet > 255 → lỗi (405.1947ms)
+  ✔ thiếu octet → lỗi (405.8467ms)
+  ✔ IP không hợp lệ trong danh sách → lỗi cả danh sách (406.1988ms)
+✔ SET004_A — validation IP whitelist (2436.5426ms)
+▶ SET004_A — toggle
+  ✔ bật 2FA → dirty (403.5548ms)
+  ✔ giá trị không phải true → false (402.9105ms)
+✔ SET004_A — toggle (806.9238ms)
+▶ SET004_A — save / cancel
+  ✔ có lỗi → save không đổi state (402.9048ms)
+  ✔ hợp lệ → save thành công, reset dirty (2527.7512ms)
+  ✔ save trim whitelist và ép kiểu số (1411.0457ms)
+  ✔ cancel khôi phục ảnh chụp (401.6434ms)
+✔ SET004_A — save / cancel (4744.0706ms)
+ℹ tests 19
+ℹ suites 5
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10695.302
+
+--- uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\sys\101\a\sys101.a.vm.test.ts ---
+▶ SYS101_A — lifecycle
+  ✔ init/mount/unmounted/destroy không throw (1.469ms)
+✔ SYS101_A — lifecycle (2.2393ms)
+▶ SYS101_A — load
+  ✔ mount nạp profile từ BE → state LOADED, form khớp contract (3.2747ms)
+  ✔ BE lỗi → state ERROR, không bịa dữ liệu (2.4871ms)
+✔ SYS101_A — load (6.0585ms)
+▶ SYS101_A — BR-SYS101 validation
+  ✔ BR-SYS101-04 — tên pháp lý bắt buộc, tối đa 200 ký tự (0.4547ms)
+  ✔ BR-SYS101-01 — MST phải 10 hoặc 13 chữ số (0.1744ms)
+  ✔ BR-SYS101-06 — mã ngành 4 hoặc 5 chữ số nếu có (0.2186ms)
+  ✔ BR-SYS101-07 — tháng bắt đầu năm tài chính 1–12 (0.1279ms)
+✔ SYS101_A — BR-SYS101 validation (1.2285ms)
+▶ SYS101_A — dirty / cancel
+  ✔ onFieldChange → DIRTY + hasChanges, canSave bật (1.495ms)
+  ✔ onCancel → phục hồi giá trị đã lưu, sạch thay đổi (5.111ms)
+✔ SYS101_A — dirty / cancel (6.8898ms)
+▶ SYS101_A — BR-SYS101-02 đổi chế độ BCTC
+  ✔ đổi Thông tư → confirm được chấp nhận → áp dụng giá trị mới (15.8289ms)
+  ✔ đổi Thông tư → confirm bị huỷ → giữ giá trị cũ (0.4829ms)
+✔ SYS101_A — BR-SYS101-02 đổi chế độ BCTC (16.4799ms)
+▶ SYS101_A — save
+  ✔ validate fail → không gọi BE, state ERROR (0.2553ms)
+  ✔ hợp lệ → PUT thành công, state SAVED, sạch thay đổi (1.0804ms)
+  ✔ BE replace toàn bộ data → VM giữ giá trị đã nhập (không mất field) (0.28ms)
+✔ SYS101_A — save (1.7129ms)
+ℹ tests 14
+ℹ suites 6
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 297.8814
+
+--- uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\sys\102\a\sys102.a.vm.test.ts ---
+▶ SYS102_A — lifecycle
+  ✔ init/mount/unmounted/destroy không throw (1.0892ms)
+✔ SYS102_A — lifecycle (1.7665ms)
+▶ SYS102_A — load
+  ✔ mount nạp thang thuế từ BE → LOADED, ladder sắp theo năm (3.857ms)
+  ✔ BE lỗi → ERROR, không bịa dữ liệu (2.7137ms)
+  ✔ currentRow trỏ đúng năm BE đánh dấu current (5.6357ms)
+✔ SYS102_A — load (12.6222ms)
+▶ SYS102_A — BR-SYS102-01 CIT 0–50%
+  ✔ CIT ngoài khoảng → lỗi (15.2396ms)
+✔ SYS102_A — BR-SYS102-01 CIT 0–50% (15.4267ms)
+▶ SYS102_A — BR-SYS102-02 năm hợp lệ
+  ✔ năm ngoài 2000–2100 → lỗi (15.621ms)
+✔ SYS102_A — BR-SYS102-02 năm hợp lệ (15.8396ms)
+▶ SYS102_A — BR-SYS102-05 ladder liên tục
+  ✔ lỗ hổng năm → lỗi gap (0.8426ms)
+  ✔ thêm năm liên tiếp → không lỗi (0.7041ms)
+✔ SYS102_A — BR-SYS102-05 ladder liên tục (1.7317ms)
+▶ SYS102_A — after-tax factor (1−T)
+  ✔ CIT 20% → hệ số 0.8 (12.5818ms)
+  ✔ đổi CIT năm hiện hành → hệ số thay đổi theo (16.009ms)
+✔ SYS102_A — after-tax factor (1−T) (28.8086ms)
+▶ SYS102_A — dirty / cancel / save
+  ✔ onFieldChange → DIRTY, canSave bật khi ladder hợp lệ (15.8544ms)
+  ✔ onCancel → phục hồi ladder đã nạp (15.228ms)
+  ✔ validate fail → không gọi BE, ERROR (15.9447ms)
+  ✔ hợp lệ → PUT thành công, SAVED, sạch thay đổi (0.8532ms)
+✔ SYS102_A — dirty / cancel / save (48.3346ms)
+ℹ tests 14
+ℹ suites 7
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 373.1045
+
+--- uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\sys\103\a\sys103.a.vm.test.ts ---
+▶ SYS103_A — lifecycle
+  ✔ init/mount/unmounted/destroy không throw (1.2715ms)
+✔ SYS103_A — lifecycle (2.1159ms)
+▶ SYS103_A — load
+  ✔ mount nạp danh sách tài khoản → LOADED, chọn mặc định từ BE (2.8098ms)
+  ✔ BR-SYS103-02 — không có tài khoản → EMPTY_ACCOUNTS, không cho lưu (1.1948ms)
+  ✔ BE lỗi → ERROR, không bịa dữ liệu (16.1467ms)
+  ✔ accountLabel ghép ngân hàng + số tài khoản (15.286ms)
+✔ SYS103_A — load (35.9183ms)
+▶ SYS103_A — BR-SYS103-01 tài khoản tồn tại
+  ✔ chọn tài khoản hợp lệ → sạch lỗi (1.9452ms)
+  ✔ chọn tài khoản không tồn tại → lỗi VALIDATION_UNKNOWN (13.4395ms)
+  ✔ không chọn gì → lỗi VALIDATION_REQUIRED (14.7282ms)
+✔ SYS103_A — BR-SYS103-01 tài khoản tồn tại (30.9062ms)
+▶ SYS103_A — save / cancel
+  ✔ hợp lệ → PUT thành công, SAVED, sạch thay đổi (2.553ms)
+  ✔ validate fail → không gọi BE, ERROR (1.9985ms)
+  ✔ EMPTY_ACCOUNTS → onCancel giữ trạng thái EMPTY (0.7477ms)
+  ✔ onCancel → phục hồi tài khoản đã nạp (9.3333ms)
+✔ SYS103_A — save / cancel (15.2521ms)
+ℹ tests 12
+ℹ suites 4
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 309.2024
+
+--- uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\sys\104\a\sys104.a.vm.test.ts ---
+▶ SYS104_A — lifecycle
+  ✔ init/mount/unmounted/destroy không throw (1.2788ms)
+✔ SYS104_A — lifecycle (1.9279ms)
+▶ SYS104_A — load
+  ✔ mount nạp ma trận → LOADED, đủ 4 dòng (2.7304ms)
+  ✔ roles lấy từ BE (2.9857ms)
+  ✔ BE lỗi → ERROR, ma trận rỗng (8.6582ms)
+✔ SYS104_A — load (14.8184ms)
+▶ SYS104_A — BR-SYS104-01 cột QTV khoá
+  ✔ cellLevel luôn trả config cho QTV, kể cả khi dữ liệu khác (15.7617ms)
+  ✔ setLevel lên QTV bị bỏ qua — không đổi, không dirty (0.719ms)
+  ✔ cyclePermission lên QTV bị bỏ qua (15.0948ms)
+✔ SYS104_A — BR-SYS104-01 cột QTV khoá (31.9333ms)
+▶ SYS104_A — BR-SYS104-04 chu kỳ quyền
+  ✔ none → view → config → none (14.8889ms)
+  ✔ mức đặc biệt (partial) → quay về none theo chu kỳ (15.6492ms)
+  ✔ cycle → DIRTY + hasChanges (0.7231ms)
+✔ SYS104_A — BR-SYS104-04 chu kỳ quyền (31.6165ms)
+▶ SYS104_A — BR-SYS104-05 HOME luôn view
+  ✔ normalizeHomeRow đặt view cho mọi vai trò (14.0731ms)
+✔ SYS104_A — BR-SYS104-05 HOME luôn view (14.2372ms)
+▶ SYS104_A — save / cancel
+  ✔ hợp lệ → PUT thành công, SAVED, sạch thay đổi (15.7838ms)
+  ✔ onCancel → phục hồi ma trận đã nạp (0.8818ms)
+  ✔ restoreOriginal → về trạng thái lúc nạp (0.8306ms)
+✔ SYS104_A — save / cancel (17.7261ms)
+ℹ tests 14
+ℹ suites 6
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 334.6113
+
+--- uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\sys\105\a\sys105.a.vm.test.ts ---
+▶ SYS105_A — lifecycle
+  ✔ init/mount/unmounted/destroy không throw (1.0184ms)
+✔ SYS105_A — lifecycle (1.806ms)
+▶ SYS105_A — load
+  ✔ mount nạp kỳ hiện tại + danh sách kỳ → LOADED (4.1419ms)
+  ✔ BR-SYS105-05 — không có kỳ → EMPTY (2.5175ms)
+  ✔ BE lỗi → ERROR (24.1972ms)
+  ✔ periodRows sinh nhãn cho từng kỳ (1.0559ms)
+✔ SYS105_A — load (32.3215ms)
+▶ SYS105_A — BR-SYS105-03 dataStatus
+  ✔ has_bctc → READY + nhãn tương ứng (2.1368ms)
+  ✔ incomplete → INCOMPLETE (11.7298ms)
+  ✔ stale → STALE (15.3005ms)
+  ✔ giá trị lạ → UNKNOWN (14.7667ms)
+✔ SYS105_A — BR-SYS105-03 dataStatus (44.5006ms)
+▶ SYS105_A — BR-SYS105-01 kỳ hợp lệ
+  ✔ chọn kỳ trong danh sách → sạch lỗi (15.1911ms)
+  ✔ chọn kỳ ngoài danh sách → lỗi VALIDATION_UNKNOWN (0.6556ms)
+  ✔ không chọn kỳ → lỗi VALIDATION_REQUIRED (15.2329ms)
+✔ SYS105_A — BR-SYS105-01 kỳ hợp lệ (32.0597ms)
+▶ SYS105_A — save / cancel
+  ✔ hợp lệ → PUT thành công, SAVED, sạch thay đổi (3.799ms)
+  ✔ validate fail → không gọi BE, ERROR (0.3834ms)
+  ✔ onCancel → phục hồi kỳ đã nạp (10.3467ms)
+  ✔ periodAsOf chỉ hiện ngày chốt cho kỳ hiện tại (0.9423ms)
+✔ SYS105_A — save / cancel (15.9153ms)
+ℹ tests 16
+ℹ suites 5
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 340.3336
+
+--- uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\sys\106\a\sys106.a.vm.test.ts ---
+▶ SYS106_A — lifecycle
+  ✔ init/mount/unmounted/destroy không throw (1.9609ms)
+✔ SYS106_A — lifecycle (3.1592ms)
+▶ parseNumberFormat — DOMAIN_GAP-12
+  ✔ pattern #.### → phân nghìn ".", thập phân mặc định "," (0.4761ms)
+  ✔ pattern #,###.## → theo VỊ TRÍ: phẩy phân nghìn, chấm thập phân (0.2586ms)
+  ✔ pattern #.###,## → chấm phân nghìn, phẩy thập phân (0.2687ms)
+  ✔ pattern không có dấu phân cách → mặc định . và , (0.2916ms)
+✔ parseNumberFormat — DOMAIN_GAP-12 (1.6522ms)
+▶ composeNumberFormat — DOMAIN_GAP-12
+  ✔ không thập phân → #.### (0.3081ms)
+  ✔ có thập phân → #.###,## (0.1517ms)
+  ✔ compose rồi parse lại cho ra cùng giá trị (round-trip) (0.1449ms)
+✔ composeNumberFormat — DOMAIN_GAP-12 (0.8995ms)
+▶ formatNumber / formatDate — preview
+  ✔ formatNumber nhóm nghìn (0.4476ms)
+  ✔ formatNumber giữ thập phân (0.2272ms)
+  ✔ formatDate dd/MM/yyyy (0.2096ms)
+✔ formatNumber / formatDate — preview (1.0936ms)
+▶ SYS106_A — load
+  ✔ mount nạp locale từ BE → LOADED (6.1708ms)
+  ✔ tách numberFormat thành 3 control (4.4768ms)
+  ✔ BE lỗi → ERROR (16.166ms)
+✔ SYS106_A — load (27.1709ms)
+▶ SYS106_A — BR-SYS106-01/12 locale
+  ✔ vi-VN hợp lệ (15.6476ms)
+  ✔ vi-vn sai (quốc gia phải HOA) → lỗi (0.5979ms)
+  ✔ thiếu phần quốc gia → lỗi (14.2806ms)
+✔ SYS106_A — BR-SYS106-01/12 locale (30.8148ms)
+▶ SYS106_A — BR-SYS106-04 dấu phân cách
+  ✔ hai dấu giống nhau → lỗi (15.4307ms)
+  ✔ hai dấu khác nhau → sạch lỗi (15.9563ms)
+✔ SYS106_A — BR-SYS106-04 dấu phân cách (31.6074ms)
+▶ SYS106_A — currency + number format
+  ✔ mã tiền tệ phải 3 chữ HOA (0.8074ms)
+  ✔ ký hiệu tiền tệ không được rỗng (15.006ms)
+  ✔ pattern không chứa # → lỗi (16.0258ms)
+✔ SYS106_A — currency + number format (32.196ms)
+▶ SYS106_A — separator controls cập nhật pattern
+  ✔ đổi dấu phân nghìn → pattern cập nhật + dirty (14.9545ms)
+  ✔ bật phần thập phân → pattern có 2 dấu (14.7837ms)
+✔ SYS106_A — separator controls cập nhật pattern (30.2053ms)
+▶ SYS106_A — save / cancel
+  ✔ hợp lệ → PUT thành công, SAVED, sạch thay đổi (15.1124ms)
+  ✔ validate fail → không gọi BE, ERROR (15.3589ms)
+  ✔ onCancel → phục hồi form + 3 control (15.6176ms)
+✔ SYS106_A — save / cancel (46.4567ms)
+ℹ tests 27
+ℹ suites 10
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 459.7277
+
+[view-vm-test] Káº¿t quáº£ theo file:
+  PASS â€” uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\acc\001\a\acc001.a.vm.test.ts
+  PASS â€” uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\acc\002\a\acc002.a.vm.test.ts
+  PASS â€” uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\acc\002\b\acc002.b.vm.test.ts
+  PASS â€” uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\acc\002\c\acc002.c.vm.test.ts
+  PASS â€” uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\dat\001\a\dat001.a.vm.test.ts
+  PASS â€” uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\dat\002\a\dat002.a.vm.test.ts
+  PASS â€” uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\dat\003\a\dat003.a.vm.test.ts
+  PASS â€” uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\dat\004\a\dat004.a.vm.test.ts
+  PASS â€” uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\dat\005\a\dat005.a.vm.test.ts
+  PASS â€” uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\dat\006\a\dat006.a.vm.test.ts
+  PASS â€” uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\dat\007\a\dat007.a.vm.test.ts
+  PASS â€” uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\dat\101\a\dat101.a.vm.test.ts
+  PASS â€” uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\dat\102\a\dat102.a.vm.test.ts
+  PASS â€” uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\dat\103\a\dat103.a.vm.test.ts
+  PASS â€” uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\dat\104\a\dat104.a.vm.test.ts
+  PASS â€” uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\dat\200\a\dat200.a.vm.test.ts
+  PASS â€” uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\dat\201\a\dat201.a.vm.test.ts
+  PASS â€” uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\dat\202\a\dat202.a.vm.test.ts
+  PASS â€” uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\set\001\a\set001.a.vm.test.ts
+  PASS â€” uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\set\001\b\set001.b.vm.test.ts
+  PASS â€” uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\set\001\c\set001.c.vm.test.ts
+  PASS â€” uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\set\001\d\set001.d.vm.test.ts
+  PASS â€” uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\set\002\a\set002.a.vm.test.ts
+  PASS â€” uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\set\003\a\set003.a.vm.test.ts
+  PASS â€” uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\set\004\a\set004.a.vm.test.ts
+  PASS â€” uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\sys\101\a\sys101.a.vm.test.ts
+  PASS â€” uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\sys\102\a\sys102.a.vm.test.ts
+  PASS â€” uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\sys\103\a\sys103.a.vm.test.ts
+  PASS â€” uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\sys\104\a\sys104.a.vm.test.ts
+  PASS â€” uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\sys\105\a\sys105.a.vm.test.ts
+  PASS â€” uk.fn\fn.web\nts.uk.fn.web\src\main\webapp\view\sys\106\a\sys106.a.vm.test.ts
+[view-vm-test] 31/31 file PASS

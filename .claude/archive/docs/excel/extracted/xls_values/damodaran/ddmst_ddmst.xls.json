@@ -1,0 +1,218 @@
+{
+  "sheet": "ddmst.xls",
+  "nrows": 56,
+  "ncols": 6,
+  "cells_count": 72,
+  "sample": [
+    [
+      "B1",
+      {
+        "v": "GORDON GROWTH MODEL",
+        "t": "text"
+      }
+    ],
+    [
+      "B3",
+      {
+        "v": "This model is designed to value the equity in a stable firm paying",
+        "t": "text"
+      }
+    ],
+    [
+      "B4",
+      {
+        "v": "dividends, which are roughly equal to Free Cashflows to",
+        "t": "text"
+      }
+    ],
+    [
+      "B5",
+      {
+        "v": "Equity.",
+        "t": "text"
+      }
+    ],
+    [
+      "B7",
+      {
+        "v": "Assumptions in the model:",
+        "t": "text"
+      }
+    ],
+    [
+      "B8",
+      {
+        "v": "1. The firm is in steady state and will grow at a stable rate forever.",
+        "t": "text"
+      }
+    ],
+    [
+      "B9",
+      {
+        "v": "2. The firm pays out what it can afford to in dividends, i.e., Dividends = FCFE.",
+        "t": "text"
+      }
+    ],
+    [
+      "B11",
+      {
+        "v": "User defined inputs",
+        "t": "text"
+      }
+    ],
+    [
+      "B12",
+      {
+        "v": "The user has to define the following inputs to the model:",
+        "t": "text"
+      }
+    ],
+    [
+      "B13",
+      {
+        "v": "1. Current Earnings per share and Payout ratio (Dividends/Earnings)",
+        "t": "text"
+      }
+    ],
+    [
+      "B14",
+      {
+        "v": "2. Cost of Equity or Inputs to the CAPM (Beta, Riskfree rate, Risk Premium)",
+        "t": "text"
+      }
+    ],
+    [
+      "B15",
+      {
+        "v": "3. Expected Growth Rate in Earnings and dividends forever.",
+        "t": "text"
+      }
+    ],
+    [
+      "B17",
+      {
+        "v": "Please enter inputs to the model:",
+        "t": "text"
+      }
+    ],
+    [
+      "B18",
+      {
+        "v": "Current Earnings per share =",
+        "t": "text"
+      }
+    ],
+    [
+      "D18",
+      {
+        "v": "4.33",
+        "t": "number"
+      }
+    ],
+    [
+      "E18",
+      {
+        "v": "(in currency)",
+        "t": "text"
+      }
+    ],
+    [
+      "B19",
+      {
+        "v": "Current Payout Ratio =",
+        "t": "text"
+      }
+    ],
+    [
+      "D19",
+      {
+        "v": "0.63",
+        "t": "number"
+      }
+    ],
+    [
+      "E19",
+      {
+        "v": "(in percent)",
+        "t": "text"
+      }
+    ],
+    [
+      "B21",
+      {
+        "v": "Are you directly entering the cost of equity? (Yes or No)",
+        "t": "text"
+      }
+    ],
+    [
+      "F21",
+      {
+        "v": "No",
+        "t": "text"
+      }
+    ],
+    [
+      "B22",
+      {
+        "v": "If yes, enter cost of equity =",
+        "t": "text"
+      }
+    ],
+    [
+      "E22",
+      {
+        "v": "(in percent)",
+        "t": "text"
+      }
+    ],
+    [
+      "B23",
+      {
+        "v": "If no, enter the inputs for the CAPM",
+        "t": "text"
+      }
+    ],
+    [
+      "B24",
+      {
+        "v": "Beta of the stock =",
+        "t": "text"
+      }
+    ],
+    [
+      "D24",
+      {
+        "v": "0.95",
+        "t": "number"
+      }
+    ],
+    [
+      "B25",
+      {
+        "v": "Riskfree rate =",
+        "t": "text"
+      }
+    ],
+    [
+      "D25",
+      {
+        "v": "0.07",
+        "t": "number"
+      }
+    ],
+    [
+      "E25",
+      {
+        "v": "(in percent)",
+        "t": "text"
+      }
+    ],
+    [
+      "B26",
+      {
+        "v": "Risk Premium=",
+        "t": "text"
+      }
+    ]
+  ]
+}

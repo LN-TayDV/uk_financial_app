@@ -1,0 +1,31 @@
+/**
+ * Grid / Table セル左右余白 — Tree & Grid グループ共通
+ */
+@use '../theme/hr-tokens' as hr;
+
+@mixin grid-cell-padding-x($host, $x: hr.$hr-grid-cell-padding-x) {
+    #{$host} {
+        table.ui-iggrid-headertable th,
+        table.ui-iggrid-table th,
+        table.ui-iggrid-table td,
+        table.fixed-table > thead > tr > th,
+        table.fixed-table > tbody > tr > th,
+        table.fixed-table > tbody > tr > td,
+        .nts-column {
+            padding-left: $x;
+            padding-right: $x;
+        }
+
+        /* 行セレクター・checkbox・アイコン列は中央寄せのため余白なし */
+        th.ui-iggrid-rowselector-header,
+        td.ui-iggrid-rowselector-class,
+        thead th.tree-checkbox-col,
+        tbody td.tree-checkbox-col,
+        th.nts-listbox-hiring-col-icon,
+        td.nts-listbox-hiring-col-icon {
+            padding-left: 0;
+            padding-right: 0;
+            text-align: center;
+        }
+    }
+}

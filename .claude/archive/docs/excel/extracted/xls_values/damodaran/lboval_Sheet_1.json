@@ -1,0 +1,218 @@
+{
+  "sheet": "Sheet 1",
+  "nrows": 122,
+  "ncols": 13,
+  "cells_count": 608,
+  "sample": [
+    [
+      "A1",
+      {
+        "v": "INPUT SHEET: MERGER & LBO VALUATION",
+        "t": "text"
+      }
+    ],
+    [
+      "A2",
+      {
+        "v": "STEP 1: Estimate the total cost of the deal",
+        "t": "text"
+      }
+    ],
+    [
+      "A3",
+      {
+        "v": "Price per share=",
+        "t": "text"
+      }
+    ],
+    [
+      "C3",
+      {
+        "v": "201.0",
+        "t": "number"
+      }
+    ],
+    [
+      "E3",
+      {
+        "v": "Debt outstanding currently (mil)=",
+        "t": "text"
+      }
+    ],
+    [
+      "H3",
+      {
+        "v": "1800.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A4",
+      {
+        "v": "# shares outstanding (mil)=",
+        "t": "text"
+      }
+    ],
+    [
+      "C4",
+      {
+        "v": "21.9",
+        "t": "number"
+      }
+    ],
+    [
+      "E4",
+      {
+        "v": "Other costs (Investment banker etc.)=",
+        "t": "text"
+      }
+    ],
+    [
+      "A5",
+      {
+        "v": "Total cost of the deal=",
+        "t": "text"
+      }
+    ],
+    [
+      "C5",
+      {
+        "v": "6201.9",
+        "t": "number"
+      }
+    ],
+    [
+      "A7",
+      {
+        "v": "STEP 2: Define how the deal will be financed",
+        "t": "text"
+      }
+    ],
+    [
+      "G8",
+      {
+        "v": "Repayment schedule ( as % of principal)",
+        "t": "text"
+      }
+    ],
+    [
+      "A9",
+      {
+        "v": "Source",
+        "t": "text"
+      }
+    ],
+    [
+      "B9",
+      {
+        "v": "Amount",
+        "t": "text"
+      }
+    ],
+    [
+      "C9",
+      {
+        "v": "Int. rate",
+        "t": "text"
+      }
+    ],
+    [
+      "D9",
+      {
+        "v": "1.0",
+        "t": "number"
+      }
+    ],
+    [
+      "E9",
+      {
+        "v": "2.0",
+        "t": "number"
+      }
+    ],
+    [
+      "F9",
+      {
+        "v": "3.0",
+        "t": "number"
+      }
+    ],
+    [
+      "G9",
+      {
+        "v": "4.0",
+        "t": "number"
+      }
+    ],
+    [
+      "H9",
+      {
+        "v": "5.0",
+        "t": "number"
+      }
+    ],
+    [
+      "I9",
+      {
+        "v": "6.0",
+        "t": "number"
+      }
+    ],
+    [
+      "J9",
+      {
+        "v": "7.0",
+        "t": "number"
+      }
+    ],
+    [
+      "K9",
+      {
+        "v": "8.0",
+        "t": "number"
+      }
+    ],
+    [
+      "L9",
+      {
+        "v": "9.0",
+        "t": "number"
+      }
+    ],
+    [
+      "M9",
+      {
+        "v": "10.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A10",
+      {
+        "v": "Equity",
+        "t": "text"
+      }
+    ],
+    [
+      "B10",
+      {
+        "v": "1000.0",
+        "t": "number"
+      }
+    ],
+    [
+      "C10",
+      {
+        "v": "NA",
+        "t": "text"
+      }
+    ],
+    [
+      "A11",
+      {
+        "v": "Pfd. STOCK",
+        "t": "text"
+      }
+    ]
+  ]
+}

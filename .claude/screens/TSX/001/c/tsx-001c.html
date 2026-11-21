@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="TSX001C_TITLE">TSX-001c — Xuất dữ liệu</title>
+    <!-- @screen TSX-001c | @pattern R-fin-L-12 Dashboard/Matrix | @density D2 | @anchor export-form | @domain SYS — Job & Task Orchestration | @api POST /api/v1/jobs/enqueue + GET /api/v1/jobs/{job_id} -->
+    <style>
+        /*
+         * TSX-001c — Xuất dữ liệu
+         * Screen Type: S1 Analysis | Pattern: R-fin-L-12 Dashboard / Matrix | Density: D2 | Anchor: export-form
+         *
+         * Domain trace (xem ../domain/design.md §6.1 — 25 screen items):
+         *   ALGO-TSX001C-001: loadExportSource → fieldColumns · historyTable
+         *   ALGO-TSX001C-002: enqueueExportJob  → jobSection · actionCreateBtn
+         *   ALGO-TSX001C-003: validate           → fieldColumnsError · fieldRangeError
+         *   ALGO-TSX001C-004: buildExportContent → actionDownloadBtn
+         *
+         * ⚠ DOMAIN_GAP-TSX-04 — backend không sinh file. Tệp được dựng client-side.
+         */
+        :root {
+            --uk-app-primary: #2563eb;
+            --uk-app-primary-hover: #1d4ed8;
+            --uk-app-success: #16a34a;
+            --uk-app-success-bg: #dcfce7;
+            --uk-app-danger: #dc2626;
+            --uk-app-danger-bg: #fee2e2;
+            --uk-app-info: #3b82f6;
+            --uk-app-info-bg: #dbeafe;
+            --uk-app-canvas: #f8fafc;
+            --uk-app-surface: #ffffff;
+            --uk-app-border: #e2e8f0;
+            --uk-app-text: #1e293b;
+            --uk-app-text-muted: #64748b;
+            --uk-app-warning: #d97706;
+            --uk-app-radius: 8px;
+            --uk-app-radius-lg: 12px;
+            --uk-app-shadow: 0 1px 3px rgba(0, 0, 0, .1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--uk-app-canvas);
+            color: var(--uk-app-text);
+            font-size: 14px;
+            min-height: 100vh;
+        }
+
+        /* ===== Z-CMD ===== */
+        .z-cmd {
+            display: flex; justify-content: space-between; align-items: center;
+            gap: 16px; flex-wrap: wrap;
+            padding: 16px 24px; background: var(--uk-app-surface);
+            border-bottom: 1px solid var(--uk-app-border);
+        }
+        .z-cmd__title { font-size: 22px; font-weight: 700; }
+        .z-cmd__subtitle { font-size: 13px; color: var(--uk-app-text-muted); margin-top: 2px; }
+
+        /* ===== Buttons ===== */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+            height: 34px; padding: 0 14px; border: none; border-radius: var(--uk-app-radius);
+            font-size: 13px; font-weight: 500; font-family: inherit; cursor: pointer;
+        }
+        .btn--primary { background: var(--uk-app-primary); color: #fff; }
+        .btn--primary:hover:not(:disabled) { background: var(--uk-app-primary-hover); }
+        .btn--outline { background: transparent; border: 1px solid var(--uk-app-border); color: var(--uk-app-text); }
+        .btn:disabled { opacity: .5; cursor: not-allowed; }
+        .btn:focus-visible { outline: 2px solid var(--uk-app-primary); outline-offset: 2px; }
+
+        /* ===== Z-WORK ===== */
+        .z-work { padding: 24px; max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+        .grid-2 { display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px; }
+        .card {
+            background: var(--uk-app-surface); border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-lg); padding: 18px; box-shadow: var(--uk-app-shadow);
+        }
+        .section__title { font-size: 15px; font-weight: 600; margin-bottom: 14px; }
+
+        /* ===== Form ===== */
+        .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 14px; }
+        .field__label { font-size: 12px; font-weight: 600; color: var(--uk-app-text-muted); }
+        .select {
+            height: 36px; padding: 0 10px; border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius); font-size: 13px; font-family: inherit;
+            background: var(--uk-app-surface); color: var(--uk-app-text); max-width: 220px;
+        }
+        .select:focus { outline: 2px solid var(--uk-app-primary); outline-offset: 1px; }
+        .fieldset { border: none; margin-bottom: 14px; }
+        .fieldset legend { font-size: 12px; font-weight: 600; color: var(--uk-app-text-muted); margin-bottom: 6px; }
+        .checkbox { display: flex; align-items: center; gap: 8px; font-size: 13px; margin-bottom: 4px; }
+        .range { display: flex; gap: 16px; flex-wrap: wrap; }
+        .form-error { font-size: 12px; color: var(--uk-app-danger); margin-bottom: 12px; }
+        .form-error::before { content: "⚠ "; }
+
+        /* ===== Deflist ===== */
+        .deflist { display: flex; flex-direction: column; }
+        .deflist__row {
+            display: flex; justify-content: space-between; align-items: center; gap: 12px;
+            padding: 9px 0; border-bottom: 1px dashed var(--uk-app-border);
+        }
+        .deflist__row:last-child { border-bottom: none; }
+        .deflist__row dt { font-size: 13px; color: var(--uk-app-text-muted); }
+        .deflist__row dd { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+        .badge {
+            display: inline-flex; align-items: center; height: 22px; padding: 0 10px;
+            border-radius: 999px; font-size: 11px; font-weight: 600;
+            background: #e2e8f0; color: var(--uk-app-text-muted);
+        }
+        .badge--ok { background: var(--uk-app-success-bg); color: #15803d; }
+        .badge--info { background: var(--uk-app-info-bg); color: #1d4ed8; }
+        .badge--error { background: var(--uk-app-danger-bg); color: #b91c1c; }
+
+        /* ===== Progress ===== */
+        .progress { height: 8px; border-radius: 999px; background: var(--uk-app-canvas); overflow: hidden; margin-top: 12px; }
+        .progress__bar { display: block; height: 100%; background: var(--uk-app-primary); }
+
+        .muted { font-size: 13px; color: var(--uk-app-text-muted); }
+
+        /* ===== Table ===== */
+        .table-scroll { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td {
+            padding: 10px 12px; font-size: 13px; border-bottom: 1px solid var(--uk-app-border);
+            text-align: left; font-variant-numeric: tabular-nums; white-space: nowrap;
+        }
+        thead th {
+            font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .4px;
+            color: var(--uk-app-text-muted); background: var(--uk-app-canvas);
+        }
+        tbody th { font-weight: 500; }
+
+        /* ===== Z-ACTION ===== */
+        .z-action {
+            display: flex; justify-content: space-between; align-items: center; gap: 16px;
+            padding: 14px 24px; background: var(--uk-app-surface); border-top: 1px solid var(--uk-app-border);
+        }
+        .z-action__buttons { display: flex; gap: 10px; }
+        .hint { font-size: 12px; color: var(--uk-app-text-muted); }
+        .mock-notice { color: var(--uk-app-warning); font-style: italic; }
+
+        /* ===== A11y ===== */
+        .sr-only {
+            position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+            overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+        }
+
+        @media (max-width: 900px) {
+            .grid-2 { grid-template-columns: 1fr; }
+            .z-work { padding: 16px; }
+            .z-cmd { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+<div class="container" id="app" role="main">
+
+    <!-- ===== Z-CMD ===== -->
+    <header class="z-cmd">
+        <div>
+            <h1 class="z-cmd__title" data-i18n="TSX001C_TITLE">Xuất dữ liệu</h1>
+            <p class="z-cmd__subtitle" data-i18n="TSX001C_SUBTITLE">Tạo job xuất chuỗi chỉ tiêu theo kỳ và tải về bản cục bộ</p>
+        </div>
+
+        <button class="btn btn--outline" type="button" data-i18n="TSX001C_BACK">Quay lại Workspace đa kỳ</button>
+    </header>
+
+    <!-- ===== Z-WORK ===== -->
+    <main class="z-work">
+        <div class="grid-2">
+
+            <!-- Form -->
+            <section class="card" aria-labelledby="tsx001c-form-heading">
+                <h2 class="section__title" id="tsx001c-form-heading" data-i18n="TSX001C_SECTION_FORM">Cấu hình xuất</h2>
+
+                <label class="field">
+                    <span class="field__label" data-i18n="TSX001C_FIELD_FORMAT">Định dạng tệp</span>
+                    <select class="select" id="tsx001c-format">
+                        <!-- ⚠ Chỉ 1 định dạng — contract không có định dạng khác -->
+                        <option value="csv" selected data-i18n="TSX001C_FORMAT_CSV">CSV</option>
+                    </select>
+                </label>
+
+                <fieldset class="fieldset">
+                    <legend data-i18n="TSX001C_FIELD_COLUMNS">Cột dữ liệu</legend>
+                    <label class="checkbox"><input type="checkbox" checked> <span>ROE (%)</span></label>
+                    <label class="checkbox"><input type="checkbox" checked> <span>ROIC (%)</span></label>
+                    <label class="checkbox"><input type="checkbox" checked> <span>Spread ROIC−WACC (%)</span></label>
+                    <label class="checkbox"><input type="checkbox"> <span>EVA (VND)</span></label>
+                    <label class="checkbox"><input type="checkbox"> <span>Altman Z″</span></label>
+                </fieldset>
+
+                <div class="range">
+                    <label class="field">
+                        <span class="field__label" data-i18n="TSX001C_FIELD_FROM">Từ kỳ</span>
+                        <select class="select" id="tsx001c-from">
+                            <option>2025-Q1</option>
+                            <option>2025-Q2</option>
+                            <option>2025-Q3</option>
+                            <option selected>2025-Q4</option>
+                            <option>2026-Q1</option>
+                            <option>2026-Q2</option>
+                        </select>
+                    </label>
+
+                    <label class="field">
+                        <span class="field__label" data-i18n="TSX001C_FIELD_TO">Đến kỳ</span>
+                        <select class="select" id="tsx001c-to">
+                            <option>2025-Q1</option>
+                            <option>2025-Q2</option>
+                            <option>2025-Q3</option>
+                            <option selected>2025-Q4</option>
+                            <option>2026-Q1</option>
+                            <option>2026-Q2</option>
+                        </select>
+                    </label>
+                </div>
+            </section>
+
+            <!-- Job status -->
+            <section class="card" aria-labelledby="tsx001c-job-heading">
+                <h2 class="section__title" id="tsx001c-job-heading" data-i18n="TSX001C_SECTION_JOB">Trạng thái job</h2>
+
+                <dl class="deflist">
+                    <div class="deflist__row">
+                        <dt data-i18n="TSX001C_JOB_ID">Mã job</dt>
+                        <dd>job-tsx-export-0001</dd>
+                    </div>
+                    <div class="deflist__row">
+                        <dt data-i18n="TSX001C_JOB_STATUS">Trạng thái</dt>
+                        <dd><span class="badge badge--ok">DONE</span></dd>
+                    </div>
+                    <div class="deflist__row">
+                        <dt data-i18n="TSX001C_JOB_PROGRESS">Tiến độ</dt>
+                        <dd>100%</dd>
+                    </div>
+                    <div class="deflist__row">
+                        <dt data-i18n="TSX001C_JOB_CREATED">Tạo lúc</dt>
+                        <dd>2026-07-15T10:00:00+07:00</dd>
+                    </div>
+                </dl>
+
+                <div class="progress" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
+                    <span class="progress__bar" style="width: 100%"></span>
+                </div>
+
+                <p class="muted" style="margin-top: 10px;" data-i18n="TSX001C_JOB_DONE">Job đã hoàn tất</p>
+            </section>
+        </div>
+
+        <!-- History -->
+        <section class="card" aria-labelledby="tsx001c-history-heading">
+            <h2 class="section__title" id="tsx001c-history-heading" data-i18n="TSX001C_SECTION_HISTORY">Lịch sử xuất</h2>
+
+            <div class="table-scroll">
+                <table>
+                    <caption class="sr-only">Lịch sử xuất</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col" data-i18n="TSX001C_HISTORY_JOB">Mã job</th>
+                            <th scope="col" data-i18n="TSX001C_HISTORY_STATUS">Trạng thái</th>
+                            <th scope="col" data-i18n="TSX001C_HISTORY_RANGE">Khoảng kỳ</th>
+                            <th scope="col" data-i18n="TSX001C_HISTORY_CREATED">Tạo lúc</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">job-tsx-export-0001</th>
+                            <td>DONE</td>
+                            <td>2025-Q1 → 2025-Q4</td>
+                            <td>2026-07-15T10:00:00+07:00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== Z-ACTION ===== -->
+    <footer class="z-action">
+        <p class="hint">
+                    <span data-i18n="TSX001C_ACTION_HINT">Backend chưa sinh tệp — tệp được tạo từ dữ liệu đang có trên máy này.</span>
+                    <span class="mock-notice" data-i18n="TSX001C_MOCK_NOTICE">Dữ liệu mô phỏng theo contract backend (fixture).</span>
+                </p>
+        <div class="z-action__buttons">
+            <!-- ⚠ Tệp dựng client-side — không có endpoint tải file (DOMAIN_GAP-TSX-04) -->
+            <button class="btn btn--outline" type="button" data-i18n="TSX001C_ACTION_DOWNLOAD">Tải xuống (bản cục bộ)</button>
+            <button class="btn btn--primary" type="button" data-i18n="TSX001C_ACTION_CREATE">Tạo job xuất</button>
+        </div>
+    </footer>
+</div>
+</body>
+</html>

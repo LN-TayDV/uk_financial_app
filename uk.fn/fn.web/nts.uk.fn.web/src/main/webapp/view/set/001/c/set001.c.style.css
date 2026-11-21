@@ -1,0 +1,52 @@
+/* SET001-C — layout nhóm thông báo; mỗi dòng dùng .uk-app-form-row chuẩn. */
+.set001c-a-page {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.set001c-a-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.set001c-state {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+}
+
+.set001c-state__text {
+    margin: 0;
+    font-size: 13px;
+    opacity: 0.75;
+}
+
+.set001c-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.set001c-group__title {
+    margin: 0;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--uk-app-border, #c8ced6);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.set001c-row {
+    align-items: flex-start;
+}
+
+.set001c-row__desc {
+    margin: 4px 0 0;
+    font-size: 12px;
+    opacity: 0.7;
+}

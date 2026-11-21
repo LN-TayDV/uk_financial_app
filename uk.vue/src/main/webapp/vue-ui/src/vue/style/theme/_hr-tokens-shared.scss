@@ -1,0 +1,232 @@
+/**
+ * token dùng chung — Standard / Joobee (theo base.web _base_def.scss)
+ * màu brand chuyển theo variant qua CSS variable _hr-css-vars.scss
+ */
+
+/* ── Input focus（cả hai variant — xanh dương） ─────────────────── */
+$hr-focus-input: #0096f2 !default;
+$hr-focus-input-ring: #8cd3ff !default;
+$hr-focus-error: #ff6666 !default;
+
+/* ── focus nút mặc định (xám — _button.scss 1:1) ─────── */
+$hr-button-focus-width: 3px !default;
+$hr-button-default-focus-outline: #a3a3a3 !default;
+$hr-button-danger-focus-outline: #a73436 !default;
+
+/* ── Text ────────────────────────────────────────────────────── */
+$hr-text-primary: #333333 !default;
+$hr-text-secondary: #616161 !default;
+$hr-text-muted: #64748b !default;
+$hr-text-body: #555555 !default;
+$hr-text-disabled: #aaaaaa !default;
+$hr-text-placeholder: #bbbbbb !default;
+
+/* ── Surface / Border (kiểu GDrive — viền xám nhạt) ───────────── */
+$hr-bg-surface: #ffffff !default;
+$hr-bg-muted: #f8f9fa !default;
+$hr-bg-panel: #f8fafc !default;
+$hr-bg-canvas: #f3f4f6 !default;
+$hr-bg-palette: #f8f9fa !default;
+$hr-bg-palette-header: #eef1f4 !default;
+
+$hr-border: #dadce0 !default;
+$hr-border-light: #dadce0 !default;
+$hr-border-editor: #dadce0 !default;
+$hr-border-pale: #e8eaed !default;
+$hr-border-subtle: #e8eaed !default;
+$hr-border-frame: #dadce0 !default;
+$hr-border-grid: #e8eaed !default;
+$hr-border-dashed-add: #dadce0 !default;
+
+/* ── Checkbox / Radio（trạng thái off — chung） ─────────────────────── */
+$hr-checkbox-border: #aaaaaa !default;
+$hr-checkbox-off: #ffffff !default;
+$hr-checkbox-disabled: #d5d5d5 !default;
+$hr-checkbox-focus-ring: #e8eaed !default;
+
+/* ── Typography ──────────────────────────────────────────────── */
+/* T-030 Phase 3.A: 'Noto Sans JP' đứng đầu làm vỡ dấu tiếng Việt (checkbox/radio/combobox label —
+ * xem hr-choice-control-wrapper, hr-choice-nts-input-reset, combobox-shim.scss). Thêm 'Segoe UI' +
+ * hệ system-font lên trước — ĐÚNG stack đã dùng ổn định ở --uk-app-font-sans (_uk-app-emit-preset.scss)
+ * — không xoá 'Noto Sans JP' vì có thể vẫn phục vụ CJK ở nơi khác. */
+$hr-font-family: 'Segoe UI', ui-sans-serif, system-ui, -apple-system, Roboto, 'Noto Sans JP', sans-serif !default;
+$hr-font-mono: 'DroidSansMono', 'Noto Sans JP', monospace !default;
+$hr-font-size-xs: 10px !default;
+$hr-font-size-sm: 12px !default;
+$hr-font-size-base: 13px !default;
+$hr-font-size-md: 14px !default;
+$hr-font-size-lg: 16px !default;
+$hr-font-size-xl: 18px !default;
+$hr-line-height-control: 30px !default;
+
+/* ── Spacing / Radius / Elevation ────────────────────────────── */
+$hr-space-1: 4px !default;
+$hr-space-2: 6px !default;
+$hr-space-3: 8px !default;
+$hr-space-4: 10px !default;
+$hr-space-5: 12px !default;
+$hr-space-6: 15px !default;
+$hr-space-7: 20px !default;
+$hr-space-8: 40px !default;
+
+/* MSN thang bo góc (đồng bộ _uk-app-theme-msn.scss) */
+$hr-radius-xs: 4px !default;
+$hr-radius-sm: 6px !default;
+$hr-radius-md: 8px !default;
+$hr-radius-lg: 12px !default;
+$hr-radius-xl: 16px !default;
+$hr-radius-2xl: 20px !default;
+$hr-radius-pill: 999px !default;
+$hr-radius-button: 8px !default;
+
+$hr-shadow-elevation-1: 0 1px 2px 0 rgba(60, 64, 67, 0.3), 0 1px 3px 1px rgba(60, 64, 67, 0.15) !default;
+$hr-shadow-card: $hr-shadow-elevation-1 !default;
+$hr-shadow-popup: $hr-shadow-elevation-1 !default;
+$hr-shadow-panel: $hr-shadow-elevation-1 !default;
+$hr-shadow-panel-hover: 0 1px 3px 0 rgba(60, 64, 67, 0.3), 0 4px 8px 3px rgba(60, 64, 67, 0.15) !default;
+
+/* ── Control sizes ───────────────────────────────────────────── */
+$hr-btn-height: 30px !default;
+$hr-btn-height-sm: 25px !default;
+$hr-btn-height-pill: 32px !default;
+$hr-icon-btn-size: 22px !default;
+$hr-input-height: 30px !default;
+$hr-grid-row-height: 40px !default;
+/* Grid / Table セル左右余白 — Tree & Grid 共通 */
+$hr-grid-cell-padding-x: $hr-space-3 !default;
+$hr-dialog-titlebar-min: 48px !default;
+$hr-dialog-header-fg: $hr-bg-surface !default;
+$hr-dialog-error-header-bg: #ff9999 !default;
+
+/* ── Tab inactive ────────────────────────────────────────────── */
+$hr-tab-inactive-bg: #f1f3f4 !default;
+
+/* ── Warning / Danger ────────────────────────────────────────── */
+$hr-warning-bg: #fde9df !default;
+$hr-warning-border: #e88450 !default;
+$hr-warning-icon: #f18855 !default;
+$hr-danger-bg: #db4f51 !default;
+$hr-danger-hover: #ef4444 !default;
+$hr-danger-icon: $hr-danger-bg !default;
+
+/* ── Row / Sidebar / Scrollbar neutral ───────────────────────── */
+$hr-row-hover-bg: #eeeedf !default;
+$hr-row-active-bg: #a6a6a6 !default;
+$hr-grid-header-fg: $hr-text-primary !default;
+$hr-grid-header-bg: #6a6a6a !default;
+$hr-zebra-odd: #fcfcfc !default;
+$hr-zebra-even: #f3f3f3 !default;
+$hr-sidebar-bg: #7f7f7f !default;
+$hr-sidebar-theme: #f0f0f0 !default;
+$hr-sidebar-border: #666666 !default;
+$hr-sidebar-nav-disabled: $hr-text-placeholder !default;
+$hr-combo-button-icon-bg: #ececec !default;
+$hr-combo-filter-bg: #f6f6f6 !default;
+$hr-wizard-future-fg: #898989 !default;
+$hr-wizard-future-bg: #c6c6d1 !default;
+/* Scrollbar pill — 10px, track hòa canvas, thumb xám nhạt, không mũi tên */
+$hr-scrollbar-size: 10px !default;
+$hr-scrollbar-track: #f0f0f0 !default;
+$hr-scrollbar-neutral: #c4c4c4 !default;
+$hr-scrollbar-neutral-hover: #a8a8a8 !default;
+$hr-scrollbar-neutral-active: #909090 !default;
+
+/* ── Dropdown / hover surfaces（base.web riêng） ──────────────── */
+$hr-bg-hover-subtle: #fbfcff !default;
+$hr-bg-link-large-icon: #f5f3fa !default;
+$hr-border-dropdown-caret: #dadce0 !default;
+
+/* ── Accordion / symbol / popup chrome ───────────────────────── */
+$hr-border-strong: #bdc1c6 !default;
+$hr-text-accordion: #595959 !default;
+$hr-text-symbol: #999999 !default;
+$hr-text-subtle: #666666 !default;
+$hr-text-hint: #9a9a9a !default;
+$hr-text-disabled-light: #e1e1e1 !default;
+$hr-text-on-accent: #ffffff !default;
+$hr-text-shell-title: #2b2e44 !default;
+$hr-border-control: #dadce0 !default;
+$hr-bg-demo-kiban: #fafafa !default;
+$hr-overlay-backdrop: rgba(0, 0, 0, 0.35) !default;
+
+/* ── Header / menu chrome ────────────────────────────────────── */
+$hr-header-fg: #ffffff !default;
+$hr-menu-fg: #000000 !default;
+$hr-menu-divider: #909090 !default;
+
+/* ── ntsgrid trạng thái ô (semantic) ────────────────────────────── */
+$hr-cell-disable-bg: #cccccc !default;
+$hr-cell-disable-fg: #333333 !default;
+$hr-cell-calc-bg: #f69164 !default;
+$hr-cell-manual-edit-bg: #cee6ff !default;
+$hr-cell-error-bg: #fd4d4d !default;
+$hr-cell-warn-bg: #f6f636 !default;
+$hr-cell-info-bg: #94b7fe !default;
+
+$hr-required-bg: #ff9800 !default;
+$hr-icon-numbered-base: '/lib/nittsu/ui/style/stylesheets/images/icons/numbered' !default;
+
+/* ── TGrid / MGrid chrome（_mgrid.scss / _tgrid.scss） ───────── */
+$hr-tgrid-pane-bg: #f3f3f3 !default;
+$hr-tgrid-summary-bg: #f6f6f6 !default;
+$hr-tgrid-toolbar-bg: #e9e9e9 !default;
+$hr-tgrid-header-band-bg: #6a6a6a !default;
+$hr-border-widget: #dadce0 !default;
+$hr-text-widget: #454545 !default;
+$hr-mgrid-hover-hl: #e8e8dd !default;
+$hr-link-default: #0066cc !default;
+$hr-mgrid-button-normal: #ececec !default;
+$hr-mgrid-button-normal-hover: #ededed !default;
+$hr-mgrid-combo-active: #99aea9 !default;
+$hr-mgrid-combo-hover: #c8d4d1 !default;
+$hr-mgrid-combo-focus-ring: #b3e5fc !default;
+$hr-cell-manual-edit-other-bg: #c1e6fe !default;
+$hr-cell-manual-edit-target-bg: #bfc5ff !default;
+$hr-border-error-inline: #ff0000 !default;
+$hr-bg-error-inline: #ffcccc !default;
+$hr-bg-placeholder-drag: #efefef !default;
+$hr-shadow-inset-placeholder: #c6c6c6 !default;
+$hr-border-dotted-guide: #e8eaed !default;
+$hr-bg-tooltip-warn: #ffffcc !default;
+$hr-border-tooltip-warn: #e9d9a7 !default;
+$hr-bg-filter-hover: #e8f4fd !default;
+$hr-border-panel-soft: #e8eaed !default;
+$hr-scrollbar-thumb-muted: #b0b0b0 !default;
+$hr-scrollbar-thumb-muted-hover: #959595 !default;
+/* legacy base.scss scrollbar toàn cục (10px) */
+$hr-scrollbar-global-thumb: #6a6a6a !default;
+$hr-scrollbar-global-thumb-hover: #5a5a5a !default;
+$hr-scrollbar-global-track: #cecece !default;
+$hr-proceed-hover-alt: #229f8b !default;
+$hr-switch-disabled-selected: #6fd47b !default;
+$hr-medit-outline: #aab7b8 !default;
+$hr-bg-combo-btn-hover: #efebeb !default;
+$hr-focus-ring-material: rgba(33, 150, 243, 0.25) !default;
+$hr-focus-border-material: #2196f3 !default;
+$hr-bg-summary-row: #c5f1f7 !default;
+$hr-border-summary: #dee2e6 !default;
+$hr-bg-context-menu: #f3f3f3 !default;
+$hr-bg-context-hover: #e0e0e0 !default;
+$hr-bg-context-active: #d5d5d5 !default;
+$hr-bg-popup-scrim: rgba(0, 0, 0, 0.25) !default;
+$hr-shadow-popup-heavy: rgba(60, 64, 67, 0.2) !default;
+$hr-bg-filter-panel: #f2ecd9 !default;
+$hr-text-disabled-muted: #aaaaaa !default;
+$hr-text-scrollbar-disabled: gray !default;
+
+/* ── File upload / PDF / Userguide ───────────────────────────── */
+$hr-file-upload-drop-bg: #f3f2f2 !default;
+$hr-file-upload-add-icon-bg: #cfcfcf !default;
+$hr-file-upload-add-icon-fg: #4b4b4b !default;
+$hr-file-upload-label-muted: #9f9f9f !default;
+$hr-pdf-canvas-bg: lightgrey !default;
+$hr-userguide-overlay: rgba(0, 0, 0, 0.3) !default;
+
+/* ── Listbox / Tab panel ─────────────────────────────────────── */
+$hr-listbox-bg: #fcfcfc !default;
+$hr-listbox-hiring-accent: #20a181 !default;
+$hr-listbox-hiring-hover-bg: #e0f2f1 !default;
+$hr-listbox-hiring-scroll-track-hover: #ebebed !default;
+$hr-tab-panel-active-bg: #dde4e9 !default;
+$hr-tab-inactive-fg: #4e4e4e !default;
+$hr-tab-disabled-fg: #d7d7d7 !default;

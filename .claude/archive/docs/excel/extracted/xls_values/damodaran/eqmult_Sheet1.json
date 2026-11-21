@@ -1,0 +1,218 @@
+{
+  "sheet": "Sheet1",
+  "nrows": 35,
+  "ncols": 7,
+  "cells_count": 80,
+  "sample": [
+    [
+      "B1",
+      {
+        "v": "Equity Multiples from a DDM ",
+        "t": "text"
+      }
+    ],
+    [
+      "B2",
+      {
+        "v": "Enter the following inputs for the two-stage DDM (If you are using FCFE, compute the potential payout ratio = 1- FCFE/ Net Income)",
+        "t": "text"
+      }
+    ],
+    [
+      "C3",
+      {
+        "v": "High Growth",
+        "t": "text"
+      }
+    ],
+    [
+      "D3",
+      {
+        "v": "Stable Growth",
+        "t": "text"
+      }
+    ],
+    [
+      "B4",
+      {
+        "v": "Number of years",
+        "t": "text"
+      }
+    ],
+    [
+      "C4",
+      {
+        "v": "10.0",
+        "t": "number"
+      }
+    ],
+    [
+      "B5",
+      {
+        "v": "Expected growth rate",
+        "t": "text"
+      }
+    ],
+    [
+      "C5",
+      {
+        "v": "0.1",
+        "t": "number"
+      }
+    ],
+    [
+      "D5",
+      {
+        "v": "0.03",
+        "t": "number"
+      }
+    ],
+    [
+      "B6",
+      {
+        "v": "Payout ratio or FCFE as % of Net Income",
+        "t": "text"
+      }
+    ],
+    [
+      "C6",
+      {
+        "v": "0.371",
+        "t": "number"
+      }
+    ],
+    [
+      "D6",
+      {
+        "v": "0.7",
+        "t": "number"
+      }
+    ],
+    [
+      "B7",
+      {
+        "v": "Riskfree rate",
+        "t": "text"
+      }
+    ],
+    [
+      "C7",
+      {
+        "v": "0.035",
+        "t": "number"
+      }
+    ],
+    [
+      "D7",
+      {
+        "v": "0.03",
+        "t": "number"
+      }
+    ],
+    [
+      "B8",
+      {
+        "v": "Equity risk premium",
+        "t": "text"
+      }
+    ],
+    [
+      "C8",
+      {
+        "v": "0.05",
+        "t": "number"
+      }
+    ],
+    [
+      "D8",
+      {
+        "v": "0.05",
+        "t": "number"
+      }
+    ],
+    [
+      "B9",
+      {
+        "v": "Beta",
+        "t": "text"
+      }
+    ],
+    [
+      "C9",
+      {
+        "v": "1.0",
+        "t": "number"
+      }
+    ],
+    [
+      "D9",
+      {
+        "v": "1.0",
+        "t": "number"
+      }
+    ],
+    [
+      "B10",
+      {
+        "v": "Net profit margin",
+        "t": "text"
+      }
+    ],
+    [
+      "C10",
+      {
+        "v": "0.025",
+        "t": "number"
+      }
+    ],
+    [
+      "D10",
+      {
+        "v": "0.025",
+        "t": "number"
+      }
+    ],
+    [
+      "B12",
+      {
+        "v": "Current Inputs",
+        "t": "text"
+      }
+    ],
+    [
+      "B13",
+      {
+        "v": "Expected Net Income next year",
+        "t": "text"
+      }
+    ],
+    [
+      "C13",
+      {
+        "v": "1.0",
+        "t": "number"
+      }
+    ],
+    [
+      "D13",
+      {
+        "v": "(in $ per share)",
+        "t": "text"
+      }
+    ],
+    [
+      "B14",
+      {
+        "v": "Book value of equity",
+        "t": "text"
+      }
+    ],
+    [
+      "C14",
+      {
+        "v": "6.29",
+        "t": "number"
+      }
+    ]
+  ]
+}

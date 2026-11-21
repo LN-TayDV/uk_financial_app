@@ -1,0 +1,38 @@
+/**
+ * NtsTreeView / Tree DnD — スクロール領域レイアウトのみ（見た目は tree-shim）
+ * 注意: カンマ区切り host は子セレクターをネストしないと結合が壊れる
+ */
+@mixin tree-scroll-inset($host: '.ig-tree-background.nts-tree-view, .ig-tree-background.nts-tree-dnd') {
+    #{$host} {
+        display: inline-block;
+        vertical-align: top;
+        box-sizing: border-box;
+        width: auto;
+        max-width: 100%;
+        overflow: hidden;
+
+        &.gtt-tree-fixed-height {
+            display: inline-flex;
+            flex-direction: column;
+
+            > .ui-igtree-scrollbody {
+                flex: 1 1 auto;
+                width: 100%;
+                max-width: 100%;
+                height: auto !important;
+            }
+        }
+
+        > .ui-igtree-scrollbody {
+            display: block;
+            min-height: 0;
+            width: max-content;
+            max-width: 100%;
+            box-sizing: border-box;
+            overflow-x: hidden;
+            overflow-y: auto;
+            padding-top: 0;
+            margin-top: 0;
+        }
+    }
+}

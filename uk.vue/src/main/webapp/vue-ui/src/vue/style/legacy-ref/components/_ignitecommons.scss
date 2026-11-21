@@ -1,0 +1,152 @@
+@import "_button.scss";
+
+$hover_row_back_color: #eeeedf;
+$hover_row_color: #6A6A6A;
+$active_row_back_color: #A6A6A6;
+
+%ig_table_header_thtd {
+    background-color: #6A6A6A;
+    color: #fff;
+    font-weight: 300;
+}
+
+
+@mixin iggridstyle {
+    table {
+        tr {
+            td, th {
+                font: {
+                    size: $normal_font_size;
+                    family: $font_family_monospace;
+                }
+
+                // vô hiệu hóa jQueryUI
+                &.ui-state-active, &.ui-widget-content &.ui-state-active, &.ui-widget-header &.ui-state-active {
+                    color: #FFFFFF;
+                }
+
+                &, &.ui-iggrid-header, &.ui-state-hover, &.ui-state-active, &.ui-state-focus, &.ui-state-active.ui-state-focus {
+                    padding: 0 2px;
+                    border: 1px solid #fff;
+                }
+            }
+        }
+
+        thead {
+            tr {
+                th, td {
+                    @extend %ig_table_header_thtd;
+                }
+            }
+        }
+
+        tbody {
+            tr {
+                &:nth-child(odd) {
+                    background-color: #FCFCFC;
+                }
+
+                &:nth-child(even) {
+                    background-color: #F3F3F3;
+                }
+            }
+        }
+
+        .ui-ig-altrecord {
+            background-color: #FFFFFF;
+        }
+
+        .ui-igcheckbox-normal {
+            position: relative !important;
+        }
+
+        .ui-igcheckbox-normal-on {
+            position: absolute !important;
+        }
+
+        .ui-iggrid-indicatorcontainer {
+            margin-top: calc(1em - 8px);
+        }
+
+        .ui-iggrid-hiding-indicator, .ui-iggrid-hiding-hiddencolumnindicator {
+            display: none;
+        }
+
+        &.clickable-row {
+            tbody {
+                tr {
+                    cursor: pointer;
+
+                    &:hover {
+                        &:nth-child(odd), &:nth-child(even) {
+                            background-color: $button-proceed-base-color;
+                            color: #fff;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .ui-iggrid-pager {
+        .ui-state-active,
+        .ui-widget-content .ui-state-active,
+        .ui-widget-header .ui-state-active,
+        a.ui-button:active,
+        .ui-button:active,
+        .ui-button.ui-state-active:hover {
+            border: 0px;
+            font-weight: 700;
+            color: #30CC40;
+            background: linear-gradient(0deg, rgba(68, 224, 140, 0.1), rgba(68, 224, 140, 0.1)), #FFFFFF;
+            box-shadow: 0px 8px 10px rgba(22, 154, 28, 0.1);
+        }
+
+        .ui-icon-background,
+        .ui-state-active .ui-icon-background {
+            border: #003eff;
+            background-color: #ffffff;
+        }
+
+        .ui-state-active a,
+        .ui-state-active a:link,
+        .ui-state-active a:visited {
+            color: #30CC40;
+            text-decoration: none;
+        }
+    }
+}
+
+@mixin iggridrowselector {
+    table tr {
+
+
+        .ui-state-highlight {
+            border-color: #CCC;
+            color: inherit;
+            background-color: inherit;
+
+        }
+
+        .ui-state-active {
+            background: inherit;
+            box-shadow: inherit;
+        }
+
+        &, &.ui-state-focus, &.ui-ig-altrecord.ui-state-focus {
+            td, th {
+                &.ui-state-hover {
+                    background: $hover_row_back_color;
+                }
+
+                &.ui-state-active {
+                    background: $active_row_back_color;
+                }
+            }
+
+            .ui-state-active .ui-icon {
+                background-image: url(../images/ui-icons_444444_256x240.png);
+            }
+        }
+    }
+}

@@ -1,0 +1,306 @@
+/*
+ * SEC002B — Price Chart Tab (Chart Panel)
+ * Styles using global design system variables
+ * Pattern: SDL-B / T2 — Chart Panel (PATTERN-004)
+ * Zone: Z-CMD + Z-SUB + Z-WORK
+ */
+
+.sec002b {
+    --sec002b-bg: var(--bg, #f8fafc);
+    --sec002b-surface: var(--card-bg, #ffffff);
+    --sec002b-border: var(--border, #e2e8f0);
+    --sec002b-border-hover: var(--border-hover, #cbd5e1);
+    --sec002b-text: var(--text, #1e293b);
+    --sec002b-text-muted: var(--text-muted, #64748b);
+    --sec002b-primary: var(--primary, #2563eb);
+    --sec002b-primary-hover: var(--primary-hover, #1d4ed8);
+    --sec002b-success: var(--success, #16a34a);
+    --sec002b-success-bg: var(--success-bg, #dcfce7);
+    --sec002b-danger: var(--danger, #dc2626);
+    --sec002b-danger-bg: var(--danger-bg, #fee2e2);
+    --sec002b-radius-sm: var(--radius-sm, 6px);
+    --sec002b-radius-md: var(--radius-md, 8px);
+    --sec002b-shadow-sm: var(--shadow-sm, 0 1px 3px rgba(0,0,0,0.1));
+    --sec002b-gap-sm: var(--space-sm, 12px);
+    --sec002b-gap: var(--space-md, 15px);
+    --sec002b-font-mono: 'JetBrains Mono', Consolas, monospace;
+    --sec002b-font-sans: var(--font-family, system-ui, sans-serif);
+
+    padding: 1rem;
+}
+
+/* Command Bar (Z-CMD) */
+.cmd-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    background: var(--sec002b-surface-sunken, #f9fafb);
+    border-radius: var(--sec002b-radius-sm);
+    border: 1px solid var(--sec002b-border);
+}
+
+.cmd-bar__title {
+    font-weight: 600;
+    color: var(--sec002b-text);
+    font-size: 1rem;
+}
+
+.cmd-bar__price {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.last-price {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--sec002b-text);
+}
+
+.change--up {
+    color: var(--sec002b-success);
+    font-weight: 600;
+}
+
+.change--down {
+    color: var(--sec002b-danger);
+    font-weight: 600;
+}
+
+/* Card */
+.card {
+    background: var(--sec002b-surface);
+    border: 1px solid var(--sec002b-border);
+    border-radius: var(--sec002b-radius-md);
+    padding: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+/* Control Bar (Z-SUB) */
+.control-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+    margin-bottom: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    background: var(--sec002b-surface);
+    border: 1px solid var(--sec002b-border);
+    border-radius: var(--sec002b-radius-sm);
+}
+
+.control-group {
+    display: flex;
+    gap: 0.25rem;
+    align-items: center;
+}
+
+.control-label {
+    color: var(--sec002b-text-muted);
+    font-size: 0.85rem;
+    margin-right: 0.25rem;
+    font-weight: 500;
+}
+
+.control-btn {
+    background: var(--sec002b-surface);
+    border: 1px solid var(--sec002b-border);
+    border-radius: var(--sec002b-radius-sm);
+    padding: 0.3rem 0.55rem;
+    cursor: pointer;
+    font-size: 0.8rem;
+    color: var(--sec002b-text);
+    font-family: var(--sec002b-font-sans);
+    transition: all 0.15s;
+}
+
+.control-btn:hover {
+    border-color: var(--sec002b-primary);
+    color: var(--sec002b-primary);
+}
+
+.control-btn--active {
+    background: var(--sec002b-primary);
+    color: #fff;
+    border-color: var(--sec002b-primary);
+}
+
+.control-btn:focus {
+    outline: 2px solid var(--sec002b-primary);
+    outline-offset: 2px;
+}
+
+.control-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.85rem;
+    color: var(--sec002b-text);
+    cursor: pointer;
+}
+
+.control-toggle input {
+    accent-color: var(--sec002b-primary);
+}
+
+/* Chart Card (Z-WORK) */
+.chart-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.75rem 0.5rem;
+}
+
+.chart-y-axis {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: absolute;
+    right: 0.5rem;
+    top: 4rem;
+    bottom: 4rem;
+    pointer-events: none;
+    font-size: 0.75rem;
+    color: var(--sec002b-text-muted);
+    font-family: var(--sec002b-font-mono);
+}
+
+.chart-canvas {
+    height: 320px;
+    width: 100%;
+    background: linear-gradient(to bottom, var(--sec002b-surface-sunken, #fafafa) 0%, var(--sec002b-surface, #fff) 100%);
+    border-radius: var(--sec002b-radius-sm);
+    position: relative;
+    overflow: hidden;
+}
+
+.chart-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Volume overlay */
+.volume-overlay {
+    background: var(--sec002b-surface-sunken, #f3f4f6);
+    padding: 0.4rem 0.6rem;
+    border-radius: var(--sec002b-radius-sm);
+    font-size: 0.85rem;
+    color: var(--sec002b-text);
+    text-align: center;
+}
+
+.volume-label {
+    font-weight: 600;
+}
+
+/* Chart Tooltip */
+.chart-tooltip {
+    position: relative;
+    background: var(--sec002b-text);
+    color: var(--sec002b-surface);
+    padding: 0.6rem 0.85rem;
+    border-radius: var(--sec002b-radius-sm);
+    font-size: 0.85rem;
+    font-family: var(--sec002b-font-sans);
+}
+
+.chart-tooltip strong {
+    color: var(--sec002b-primary);
+    display: block;
+    margin-bottom: 0.35rem;
+}
+
+.tooltip-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.tooltip-row span:first-child {
+    color: var(--sec002b-text-muted);
+}
+
+/* Chart Meta */
+.chart-meta {
+    display: flex;
+    gap: 1.5rem;
+    font-size: 0.85rem;
+    color: var(--sec002b-text-muted);
+    flex-wrap: wrap;
+}
+
+.meta-item strong {
+    color: var(--sec002b-text);
+}
+
+/* State indicators */
+.state-loading,
+.state-error,
+.state-empty {
+    padding: 2rem;
+    text-align: center;
+    color: var(--sec002b-text-muted);
+}
+
+.state-error {
+    color: var(--sec002b-danger);
+}
+
+/* Buttons */
+.btn {
+    padding: 0.4rem 0.8rem;
+    border-radius: var(--sec002b-radius-sm);
+    border: 1px solid transparent;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-family: var(--sec002b-font-sans);
+    background: var(--sec002b-surface);
+    color: var(--sec002b-text);
+    transition: all 0.15s;
+}
+
+.btn:hover {
+    background: var(--sec002b-surface-sunken);
+}
+
+.btn:focus {
+    outline: 2px solid var(--sec002b-primary);
+    outline-offset: 2px;
+}
+
+.btn--primary {
+    background: var(--sec002b-primary);
+    color: #fff;
+    border-color: var(--sec002b-primary);
+}
+
+.btn--primary:hover {
+    background: var(--sec002b-primary-hover);
+    border-color: var(--sec002b-primary-hover);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .chart-y-axis {
+        display: none;
+    }
+
+    .cmd-bar {
+        flex-direction: column;
+        gap: 0.5rem;
+        align-items: flex-start;
+    }
+
+    .control-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .control-group {
+        width: 100%;
+        justify-content: space-between;
+    }
+}

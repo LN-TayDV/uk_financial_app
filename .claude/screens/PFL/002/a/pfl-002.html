@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title data-i18n="PFL002A_1">PFL-002 — Chi tiết danh mục đầu tư</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /*
+         * PFL-002 — Chi tiết danh mục đầu tư (Portfolio Detail)
+         * Screen Type: SDL Detail — 5 tabs: Tổng quan / Vị thế / Giao dịch / Phân bổ / Hiệu suất
+         *
+         * Domain trace:
+         *   Portfolio (AR) — name, currency, cashBalance, totalValue, totalUnrealizedGain
+         *   Position (Entity) — symbol, name, quantity, avgCost, currentPrice, marketValue, unrealizedGain, weight, dayPct
+         *   PerformanceMetrics (VO) — YTD, 1Y return, volatility (XIRR/CAGR/Sharpe/Alpha per fn-formula.md §1)
+         *   AllocationPercent (VO) — sector target vs actual
+         *   Transaction (Entity) — date, type, symbol, quantity, price, amount, fee, status
+         * State machine: INITIAL / LOADING / LOADED / ADDING_POSITION / CLOSING_POSITION / NAVIGATING / ERROR
+         *
+         * ALL TEXT rendered via i18n.getText('PFL002A_N').
+         */
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --success: #16a34a;
+            --success-bg: #dcfce7;
+            --danger: #dc2626;
+            --danger-bg: #fee2e2;
+            --warning: #d97706;
+            --warning-bg: #fef3c7;
+            --info: #3b82f6;
+            --info-bg: #dbeafe;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+            --text: #1e293b;
+            --text-light: #64748b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        .container { max-width: 1400px; margin: 0 auto; padding: 24px; }
+
+        .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
+        .header__left { display: flex; flex-direction: column; gap: 6px; }
+        .breadcrumb { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--text-light); }
+        .breadcrumb a { color: var(--primary); text-decoration: none; cursor: pointer; }
+        .header__title { font-size: 24px; font-weight: 700; }
+        .header__meta { font-size: 12px; color: var(--text-light); }
+        .header__actions { display: flex; gap: 8px; }
+
+        .btn { padding: 8px 16px; border-radius: 6px; font-weight: 500; cursor: pointer; border: none; font-size: 14px; }
+        .btn--primary { background: var(--primary); color: white; }
+        .btn--outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+        .btn--danger { background: var(--danger); color: white; }
+        .btn--success { background: var(--success); color: white; }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .btn--back { background: transparent; border: none; color: var(--primary); cursor: pointer; font-size: 14px; padding: 0; }
+        .spinner { display: inline-block; width: 12px; height: 12px; border: 2px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin 0.7s linear infinite; margin-right: 6px; vertical-align: middle; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+        .kpi-card { background: var(--card-bg); border-radius: 10px; padding: 16px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); }
+        .kpi-card__label { font-size: 13px; color: var(--text-light); margin-bottom: 4px; }
+        .kpi-card__value { font-size: 22px; font-weight: 700; }
+        .kpi-card__value--positive { color: var(--success); }
+        .kpi-card__detail { font-size: 12px; color: var(--text-light); margin-top: 4px; }
+        .kpi-card__detail--positive { color: var(--success); }
+
+        .tabs { display: flex; gap: 4px; margin-bottom: 20px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+        .tab { padding: 10px 20px; border: none; background: transparent; color: var(--text-light); font-size: 14px; cursor: pointer; border-bottom: 2px solid transparent; font-family: inherit; }
+        .tab.active { color: var(--primary); border-bottom-color: var(--primary); font-weight: 600; }
+
+        .card { background: var(--card-bg); border-radius: 10px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); overflow: hidden; margin-bottom: 20px; }
+        .card__header { padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .card__title { font-size: 15px; font-weight: 600; }
+        .card__body { padding: 16px; }
+
+        .chart-placeholder { height: 250px; background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: var(--text-light); }
+        .chart-legend { display: flex; gap: 16px; font-size: 12px; }
+        .chart-legend__item { display: flex; align-items: center; gap: 6px; }
+        .chart-legend__line { width: 20px; height: 3px; border-radius: 2px; }
+        .metric-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+        .metric-card { background: var(--bg); border-radius: 8px; padding: 12px; text-align: center; }
+        .metric-card__value { font-size: 18px; font-weight: 700; color: var(--success); }
+        .metric-card__label { font-size: 12px; color: var(--text-light); margin-top: 4px; }
+
+        .activity-list { display: flex; flex-direction: column; }
+        .activity-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+        .activity-item:last-child { border-bottom: none; }
+        .activity-item__date { color: var(--text-light); width: 150px; }
+        .activity-item__desc { flex: 1; }
+        .badge { padding: 2px 8px; border-radius: 4px; font-size: 12px; }
+        .badge--filled { background: var(--success-bg); color: var(--success); }
+        .badge--pending { background: var(--warning-bg); color: var(--warning); }
+        .badge--buy { background: var(--success-bg); color: var(--success); }
+        .badge--sell { background: var(--danger-bg); color: var(--danger); }
+
+        .filter-bar { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 16px; }
+        .filter-group { display: flex; flex-direction: column; gap: 4px; }
+        .filter-group label { font-size: 12px; color: var(--text-light); font-weight: 500; }
+        .filter-select, .filter-input { padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; font-family: inherit; background: white; color: var(--text); }
+
+        .data-table { width: 100%; border-collapse: collapse; }
+        .data-table th, .data-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); font-size: 13px; }
+        .data-table th { background: #f8fafc; color: var(--text-light); font-weight: 500; text-transform: uppercase; font-size: 11px; }
+        .data-table tr:last-child td { border-bottom: none; }
+        .data-table .cell-right { text-align: right; }
+        .data-table .total-row { background: #f0f9ff; font-weight: 700; }
+        .amount--positive { color: var(--success); }
+        .amount--negative { color: var(--danger); }
+
+        .alloc-list { display: flex; flex-direction: column; gap: 10px; }
+        .alloc-item { display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+        .alloc-item__name { display: flex; flex-direction: column; gap: 2px; }
+        .alloc-item__sector { font-size: 11px; color: var(--text-light); }
+        .alloc-item__value { text-align: right; font-weight: 600; }
+        .alloc-item__pct { font-size: 12px; color: var(--text-light); font-weight: 400; }
+
+        .alloc-bar { height: 8px; border-radius: 4px; background: var(--bg); overflow: hidden; margin-top: 4px; }
+        .alloc-bar__fill { height: 100%; border-radius: 4px; }
+
+        .status-tag { padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+        .status-tag--overweight { background: var(--warning-bg); color: var(--warning); }
+        .status-tag--near { background: var(--success-bg); color: var(--success); }
+        .status-tag--underweight { background: var(--danger-bg); color: var(--danger); }
+
+        .rebalance-panel { background: var(--bg); border-radius: 8px; padding: 16px; margin-top: 16px; }
+        .rebalance-summary { display: flex; gap: 24px; margin: 12px 0; flex-wrap: wrap; font-size: 13px; }
+        .rebalance-summary__item { display: flex; flex-direction: column; gap: 2px; }
+        .rebalance-summary__label { font-size: 11px; color: var(--text-light); }
+        .rebalance-summary__value { font-weight: 600; }
+        .trade-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+        .trade-row:last-child { border-bottom: none; }
+
+        .empty-state { text-align: center; padding: 48px 20px; color: var(--text-light); }
+        .empty-state__title { font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+        .error-state { text-align: center; padding: 40px 20px; color: var(--danger); }
+        .error-state__message { font-size: 14px; margin-bottom: 16px; }
+        .skeleton-line { background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%); background-size: 200% 100%; border-radius: 4px; animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+        .skeleton-kpi { height: 100px; border-radius: 10px; }
+        .skeleton-card { height: 300px; border-radius: 10px; }
+        .period-chips { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
+        .period-chip { padding: 4px 12px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--text-light); font-size: 12px; cursor: pointer; font-family: inherit; }
+        .period-chip.active { background: var(--primary); border-color: var(--primary); color: white; font-weight: 600; }
+
+        @media (max-width: 1024px) { .kpi-strip { grid-template-columns: repeat(2, 1fr); } .metric-cards { grid-template-columns: repeat(2, 1fr); } .period-chips { flex-wrap: wrap; } }
+        @media (max-width: 640px) { .kpi-strip { grid-template-columns: 1fr; } .metric-cards { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+<div class="container" id="app" aria-live="polite"></div>
+
+<script>
+/*
+ * PFL-002 — 5-Layer JavaScript Architecture
+ * LAYER 1: i18n service
+ * LAYER 2: Domain data source (Portfolio AR, Position, Transaction, PerformanceMetrics)
+ * LAYER 3: Screen dialog service
+ * LAYER 4: Mock service (getDetail, addPosition, closePosition, runRebalance, exportExcel)
+ * LAYER 5: Component factory
+ * LAYER 6: Screen controller (INITIAL/LOADING/LOADED/ADDING_POSITION/CLOSING_POSITION/NAVIGATING/ERROR)
+ */
+
+// ============================================================================
+// LAYER 1: I18N SERVICE
+// ============================================================================
+const i18n = {
+    _messages: {},
+    _currentLang: 'vi',
+
+    init() {
+        this._messages['vi'] = {
+            'PFL002A_1': 'Chi tiết danh mục đầu tư',
+            'PFL002A_CTX': 'Mã danh mục',
+            'PFL002A_2': 'Tổng giá trị tài sản ròng',
+            'PFL002A_3': 'Lãi/Lỗ',
+            'PFL002A_4': 'Tổng lợi nhuận',
+            'PFL002A_5': '% Lợi nhuận',
+            'PFL002A_6': 'Sửa',
+            'PFL002A_7': 'Xóa',
+            'PFL002A_8': 'Thêm vị thế đầu tư',
+            'PFL002A_9': 'Chưa có vị thế đầu tư nào',
+            'PFL002A_10': 'Thêm vị thế đầu tư',
+            'PFL002A_11': 'Chưa có giao dịch nào',
+            'PFL002A_12': 'Đã xảy ra lỗi khi tải dữ liệu',
+            'PFL002A_13': 'Thử lại',
+            'PFL002A_14': 'Tổng quan',
+            'PFL002A_15': 'Vị thế đầu tư',
+            'PFL002A_16': 'Giao dịch',
+            'PFL002A_17': 'Phân bổ tài sản',
+            'PFL002A_18': 'Số lượng',
+            'PFL002A_19': 'Giá mua trung bình',
+            'PFL002A_20': 'Tổng giá trị',
+            'PFL002A_21': 'Quay lại',
+            'PFL002A_22': 'Đang tải...',
+            'PFL002A_23': 'Tên danh mục',
+            'PFL002A_24': 'Hiệu suất (12 tháng)',
+            'PFL002A_25': 'Lợi nhuận YTD',
+            'PFL002A_26': 'Số vị thế',
+            'PFL002A_27': 'Chưa thực hiện',
+            'PFL002A_28': 'Portfolio',
+            'PFL002A_29': 'Benchmark',
+            'PFL002A_30': 'YTD',
+            'PFL002A_31': 'Lợi nhuận 1N',
+            'PFL002A_32': 'Biến động',
+            'PFL002A_33': 'Hoạt động gần đây',
+            'PFL002A_34': 'Xem tất cả',
+            'PFL002A_35': 'Ngày giao dịch',
+            'PFL002A_36': 'Loại',
+            'PFL002A_37': 'Mã chứng khoán',
+            'PFL002A_38': 'Giá',
+            'PFL002A_39': 'Trạng thái',
+            'PFL002A_40': 'Đã khớp',
+            'PFL002A_41': 'Chờ khớp',
+            'PFL002A_42': 'Danh sách vị thế',
+            'PFL002A_43': 'Giá hiện tại',
+            'PFL002A_44': 'Tỷ trọng',
+            'PFL002A_45': 'Lãi/Lỗ chưa thực hiện',
+            'PFL002A_46': 'Day %',
+            'PFL002A_47': 'Hành động',
+            'PFL002A_48': 'Tiền mặt / Cash',
+            'PFL002A_49': 'Tổng cộng',
+            'PFL002A_50': 'Xuất Excel',
+            'PFL002A_51': 'Tất cả',
+            'PFL002A_52': 'Cổ tức',
+            'PFL002A_53': 'Từ ngày',
+            'PFL002A_54': 'Đến ngày',
+            'PFL002A_55': 'Tổng',
+            'PFL002A_56': 'Phí',
+            'PFL002A_57': 'Chứng khoán',
+            'PFL002A_58': 'Tiền mặt',
+            'PFL002A_59': 'Mục tiêu vs Thực tế (Sector)',
+            'PFL002A_60': 'Nhóm ngành',
+            'PFL002A_61': 'Mục tiêu',
+            'PFL002A_62': 'Thực tế',
+            'PFL002A_63': 'Chênh lệch',
+            'PFL002A_64': 'Overweight',
+            'PFL002A_65': 'Gần mục tiêu',
+            'PFL002A_66': 'Underweight',
+            'PFL002A_67': 'Đề xuất cân đối lại',
+            'PFL002A_68': 'Chạy Rebalance',
+            'PFL002A_69': 'Số tiền',
+            'PFL002A_70': 'Nguồn → Đích',
+            'PFL002A_71': 'Tổng giao dịch',
+            'PFL002A_72': 'Net',
+            'PFL002A_73': 'Phí ước tính',
+            'PFL002A_74': 'Danh mục chính',
+            'PFL002A_75': 'Đơn vị',
+            'PFL002A_76': 'Tỷ',
+            'PFL002A_77': 'triệu',
+            'PFL002A_78': 'nghìn',
+            'PFL002A_79': 'Mua',
+            'PFL002A_80': 'Bán',
+            'PFL002A_81': '1 tuần',
+            'PFL002A_82': '1 tháng',
+            'PFL002A_83': '3 tháng',
+            'PFL002A_84': '6 tháng',
+            'PFL002A_85': '1 năm',
+            'PFL002A_86': '3 năm',
+            'PFL002A_87': 'CAGR 3 năm',
+            'PFL002A_88': 'Alpha',
+            'PFL002A_89': 'Beta',
+            'PFL002A_90': 'Sharpe',
+            'PFL002A_91': 'Sụt giảm tối đa',
+            'PFL002A_92': 'Hiệu suất',
+            'PFL002A_93': 'Xác nhận xóa danh mục',
+            'PFL002A_94': 'không?',
+            'PFL002A_95': 'Bạn có chắc muốn xóa danh mục',
+            'PFL002A_96': 'Không tìm thấy danh mục',
+            'PFL002A_97': 'Đã cập nhật danh mục',
+            'PFL002A_98': 'Đã ngừng hoạt động danh mục',
+            'PFL002A_99': 'Đã xuất Excel',
+            'PFL002A_100': 'Danh mục sẽ chuyển sang trạng thái ngừng hoạt động'
+        };
+        this._messages['en'] = {
+            'PFL002A_1': 'Portfolio Detail',
+            'PFL002A_CTX': 'Portfolio ID',
+            'PFL002A_2': 'Total Net Asset Value',
+            'PFL002A_3': 'Gain/Loss',
+            'PFL002A_4': 'Total Profit',
+            'PFL002A_5': 'Profit %',
+            'PFL002A_6': 'Edit',
+            'PFL002A_7': 'Delete',
+            'PFL002A_8': 'Add Investment Position',
+            'PFL002A_9': 'No Investment Positions',
+            'PFL002A_10': 'Add Investment Position',
+            'PFL002A_11': 'No Transactions',
+            'PFL002A_12': 'Failed to Load Data',
+            'PFL002A_13': 'Retry',
+            'PFL002A_14': 'Overview',
+            'PFL002A_15': 'Investment Positions',
+            'PFL002A_16': 'Transactions',
+            'PFL002A_17': 'Asset Allocation',
+            'PFL002A_18': 'Quantity',
+            'PFL002A_19': 'Avg Buy Price',
+            'PFL002A_20': 'Total Value',
+            'PFL002A_21': 'Back',
+            'PFL002A_22': 'Loading...',
+            'PFL002A_23': 'Portfolio Name',
+            'PFL002A_24': 'Performance (12 months)',
+            'PFL002A_25': 'YTD Profit',
+            'PFL002A_26': 'Position Count',
+            'PFL002A_27': 'Unrealized',
+            'PFL002A_28': 'Portfolio',
+            'PFL002A_29': 'Benchmark',
+            'PFL002A_30': 'YTD',
+            'PFL002A_31': '1Y Return',
+            'PFL002A_32': 'Volatility',
+            'PFL002A_33': 'Recent Activity',
+            'PFL002A_34': 'View All',
+            'PFL002A_35': 'Transaction Date',
+            'PFL002A_36': 'Type',
+            'PFL002A_37': 'Symbol',
+            'PFL002A_38': 'Price',
+            'PFL002A_39': 'Status',
+            'PFL002A_40': 'Filled',
+            'PFL002A_41': 'Pending',
+            'PFL002A_42': 'Positions List',
+            'PFL002A_43': 'Current Price',
+            'PFL002A_44': 'Weight',
+            'PFL002A_45': 'Unrealized P/L',
+            'PFL002A_46': 'Day %',
+            'PFL002A_47': 'Action',
+            'PFL002A_48': 'Cash / Cash',
+            'PFL002A_49': 'Total',
+            'PFL002A_50': 'Export Excel',
+            'PFL002A_51': 'All',
+            'PFL002A_52': 'Dividend',
+            'PFL002A_53': 'From Date',
+            'PFL002A_54': 'To Date',
+            'PFL002A_55': 'Amount',
+            'PFL002A_56': 'Fee',
+            'PFL002A_57': 'Securities',
+            'PFL002A_58': 'Cash',
+            'PFL002A_59': 'Target vs Actual (Sector)',
+            'PFL002A_60': 'Sector',
+            'PFL002A_61': 'Target',
+            'PFL002A_62': 'Actual',
+            'PFL002A_63': 'Diff',
+            'PFL002A_64': 'Overweight',
+            'PFL002A_65': 'Near target',
+            'PFL002A_66': 'Underweight',
+            'PFL002A_67': 'Rebalance Suggestion',
+            'PFL002A_68': 'Run Rebalance',
+            'PFL002A_69': 'Amount',
+            'PFL002A_70': 'Source → Target',
+            'PFL002A_71': 'Total Trades',
+            'PFL002A_72': 'Net',
+            'PFL002A_73': 'Est. Fees',
+            'PFL002A_74': 'Main Portfolio',
+            'PFL002A_75': 'Unit',
+            'PFL002A_76': 'billion',
+            'PFL002A_77': 'million',
+            'PFL002A_78': 'thousand',
+            'PFL002A_79': 'Buy',
+            'PFL002A_80': 'Sell',
+            'PFL002A_81': '1W',
+            'PFL002A_82': '1M',
+            'PFL002A_83': '3M',
+            'PFL002A_84': '6M',
+            'PFL002A_85': '1Y',
+            'PFL002A_86': '3Y',
+            'PFL002A_87': '3Y CAGR',
+            'PFL002A_88': 'Alpha',
+            'PFL002A_89': 'Beta',
+            'PFL002A_90': 'Sharpe',
+            'PFL002A_91': 'Max Drawdown',
+            'PFL002A_92': 'Performance',
+            'PFL002A_93': 'Confirm Delete Portfolio',
+            'PFL002A_94': '?',
+            'PFL002A_95': 'Are you sure you want to delete portfolio',
+            'PFL002A_96': 'Portfolio not found',
+            'PFL002A_97': 'Portfolio updated',
+            'PFL002A_98': 'Portfolio deactivated',
+            'PFL002A_99': 'Excel exported',
+            'PFL002A_100': 'The portfolio will be set to inactive'
+        };
+    },
+
+    getText(key) {
+        return this._messages[this._currentLang]?.[key] || key;
+    },
+
+    setLanguage(lang) {
+        this._currentLang = lang;
+        ScreenApp.refresh();
+    }
+};
+
+// ============================================================================
+// LAYER 2: DOMAIN DATA SOURCE (MOCK — declared data, not real)
+// ============================================================================
+const DomainDataSource = {
+    company: { name: 'ABC', fullName: 'Công ty TNHH Đầu tư và Thương mại ABC' },
+    portfolio: {
+        id: 'PF-001',
+        name: 'Danh mục chính',
+        currency: 'VND',
+        totalValue: 150000000000,
+        totalCost: 83400000000,
+        totalGain: 9450000000,
+        gainPct: 11.33,
+        ytdProfit: 11370000000,
+        ytdPct: 8.2,
+        cashBalance: 57150000000,
+        positionCount: 5
+    },
+    positions: [
+        { symbol: 'VCB', name: 'Vietcombank', quantity: 1000000, avgCost: 50000, currentPrice: 57500, marketValue: 57500000000, unrealizedGain: 7500000000, weight: 38.33, dayPct: 1.2, sector: 'Tài chính' },
+        { symbol: 'VNM', name: 'Vinamilk', quantity: 50000, avgCost: 160000, currentPrice: 170000, marketValue: 8500000000, unrealizedGain: 500000000, weight: 5.67, dayPct: -0.4, sector: 'Tiêu dùng' },
+        { symbol: 'VHM', name: 'Vinhomes', quantity: 80000, avgCost: 130000, currentPrice: 145000, marketValue: 11600000000, unrealizedGain: 1200000000, weight: 7.73, dayPct: 2.1, sector: 'Bất động sản' },
+        { symbol: 'BID', name: 'BIDV', quantity: 60000, avgCost: 150000, currentPrice: 150000, marketValue: 9000000000, unrealizedGain: 0, weight: 6.0, dayPct: 0.0, sector: 'Tài chính' },
+        { symbol: 'FPT', name: 'FPT Corporation', quantity: 25000, avgCost: 240000, currentPrice: 250000, marketValue: 6250000000, unrealizedGain: 250000000, weight: 4.17, dayPct: -1.1, sector: 'Công nghệ' }
+    ],
+    transactions: [
+        { date: '19/09/2026 10:30', type: 'BUY', symbol: 'VNM', quantity: 100, price: 170000, amount: 17000000, fee: 17000, status: 'filled' },
+        { date: '18/09/2026 14:20', type: 'SELL', symbol: 'SSI', quantity: 200, price: 45000, amount: 9000000, fee: 9000, status: 'filled' },
+        { date: '17/09/2026 09:00', type: 'BUY', symbol: 'TRC', quantity: 150, price: 88000, amount: 13200000, fee: 13200, status: 'pending' }
+    ],
+    recentActivity: [
+        { date: '16/09/2026 11:00', type: 'BUY', symbol: 'VCB', amount: 5750000000, status: 'filled' },
+        { date: '15/09/2026 10:00', type: 'SELL', symbol: 'VHM', amount: 2800000000, status: 'filled' }
+    ],
+    performance: {
+        labels: ["Q4'25", "Q1'26", "Q2'26", "Q3'26"],
+        portfolio: [138.9, 145.2, 154.8, 164.6],
+        benchmark: [138.9, 141.5, 144.9, 148.3],
+        metrics: { totalReturn: 18.5, ytd: 8.2, oneYear: 15.3, cagr3y: 12.4, alpha: 11.7, beta: 1.24, sharpe: 1.45, maxDrawdown: -12.5, volatility: 15.2 }
+    },
+    allocation: [
+        { symbol: 'VCB', name: 'VCB', sector: 'Tài chính', value: 57500000000, pct: 38.33, color: '#2563eb' },
+        { symbol: 'VHM', name: 'VHM', sector: 'Bất động sản', value: 11600000000, pct: 7.73, color: '#10b981' },
+        { symbol: 'BID', name: 'BID', sector: 'Tài chính', value: 9000000000, pct: 6.0, color: '#f59e0b' },
+        { symbol: 'VNM', name: 'VNM', sector: 'Tiêu dùng', value: 8500000000, pct: 5.67, color: '#8b5cf6' },
+        { symbol: 'FPT', name: 'FPT', sector: 'Công nghệ', value: 6250000000, pct: 4.17, color: '#ec4899' },
+        { symbol: 'CASH', name: 'Tiền mặt', sector: 'Tiền mặt', value: 57150000000, pct: 38.1, color: '#94a3b8' }
+    ],
+    sectorTargets: [
+        { sector: 'Tài chính (VCB+BID)', target: 40.0, actual: 44.3, status: 'overweight' },
+        { sector: 'Bất động sản (VHM)', target: 25.0, actual: 7.7, status: 'underweight' },
+        { sector: 'Tiêu dùng (VNM)', target: 10.0, actual: 5.7, status: 'underweight' },
+        { sector: 'Công nghệ (FPT)', target: 15.0, actual: 4.2, status: 'underweight' }
+    ],
+    rebalance: {
+        trades: [
+            { amount: -6450000000, sourceTarget: 'Tài chính → Tiền mặt', side: 'SELL' },
+            { amount: 25950000000, sourceTarget: 'Tiền mặt → Bất động sản', side: 'BUY' },
+            { amount: 6450000000, sourceTarget: 'Tiền mặt → Tiêu dùng', side: 'BUY' },
+            { amount: 16200000000, sourceTarget: 'Tiền mặt → Công nghệ', side: 'BUY' }
+        ],
+        totalTrades: 4,
+        net: 42150000000,
+        estFees: 55050000
+    },
+    demoState: 'LOADED'
+};
+
+// ============================================================================
+// LAYER 3: SCREEN DIALOG SERVICE
+// ============================================================================
+const ScreenDialogService = {
+    navigateTo(screenId) { console.log('[Wireframe] Navigate to:', screenId); },
+    showToast(message) { console.log('[Wireframe] Toast:', message); },
+    openAddPosition() { console.log('[Wireframe] Add position modal'); },
+    openClosePosition(position) { console.log('[Wireframe] Close position:', position.symbol); },
+    openEditPortfolio() { console.log('[Wireframe] Edit portfolio'); },
+    openDeletePortfolio() { console.log('[Wireframe] Delete portfolio confirm'); }
+};
+
+// ============================================================================
+// LAYER 4: MOCK SERVICE
+// ============================================================================
+const MockPFLService = {
+    getDetail() {
+        return new Promise((resolve, reject) => {
+            setTimeout(() => {
+                if (DomainDataSource.demoState === 'ERROR') reject(new Error('LOAD_FAILED'));
+                else resolve(DomainDataSource.portfolio);
+            }, 400 + Math.random() * 300);
+        });
+    },
+    addPosition() {
+        return new Promise((resolve) => {
+            setTimeout(() => resolve({ added: true }), 600);
+        });
+    },
+    closePosition(symbol) {
+        return new Promise((resolve) => {
+            setTimeout(() => resolve({ closed: symbol }), 600);
+        });
+    },
+    runRebalance() {
+        return new Promise((resolve) => {
+            setTimeout(() => resolve({ rebalanced: true }), 900);
+        });
+    },
+    exportExcel() {
+        return new Promise((resolve) => {
+            setTimeout(() => resolve({ file: 'PFL-002_positions.xlsx' }), 500);
+        });
+    }
+};
+
+// ============================================================================
+// LAYER 5: COMPONENT FACTORY
+// ============================================================================
+const ComponentFactory = {
+
+    createHeader() {
+        const header = document.createElement('div');
+        header.className = 'header';
+
+        const left = document.createElement('div');
+        left.className = 'header__left';
+        const crumb = document.createElement('nav');
+        crumb.className = 'breadcrumb';
+        const homeLink = document.createElement('a');
+        homeLink.textContent = i18n.getText('PFL002A_74');
+        homeLink.addEventListener('click', () => ScreenDialogService.navigateTo('PFL-001'));
+        const sep = document.createTextNode(' / ');
+        const current = document.createElement('span');
+        current.textContent = i18n.getText('PFL002A_1');
+        crumb.appendChild(homeLink);
+        crumb.appendChild(sep);
+        crumb.appendChild(current);
+        const backRow = document.createElement('div');
+        const backBtn = document.createElement('button');
+        backBtn.className = 'btn--back';
+        backBtn.textContent = '← ' + i18n.getText('PFL002A_21');
+        backBtn.addEventListener('click', () => ScreenDialogService.navigateTo('PFL-001'));
+        backRow.appendChild(backBtn);
+        const title = document.createElement('h1');
+        title.className = 'header__title';
+        title.textContent = DomainDataSource.portfolio.name + ' — ' + i18n.getText('PFL002A_1');
+        const meta = document.createElement('div');
+        meta.className = 'header__meta';
+        meta.textContent = i18n.getText('PFL002A_23') + ': ' + DomainDataSource.portfolio.name + ' · ' + DomainDataSource.portfolio.currency;
+        left.appendChild(crumb);
+        left.appendChild(backRow);
+        left.appendChild(title);
+        left.appendChild(meta);
+
+        const actions = document.createElement('div');
+        actions.className = 'header__actions';
+        const btnEdit = document.createElement('button');
+        btnEdit.className = 'btn btn--outline';
+        btnEdit.textContent = i18n.getText('PFL002A_6');
+        btnEdit.addEventListener('click', () => ScreenDialogService.openEditPortfolio());
+        const btnDelete = document.createElement('button');
+        btnDelete.className = 'btn btn--danger';
+        btnDelete.textContent = i18n.getText('PFL002A_7');
+        btnDelete.addEventListener('click', () => ScreenDialogService.openDeletePortfolio());
+        const btnExport = document.createElement('button');
+        btnExport.className = 'btn btn--outline';
+        btnExport.id = 'pfl002-btn-export';
+        btnExport.textContent = i18n.getText('PFL002A_50');
+        btnExport.addEventListener('click', () => ScreenApp.exportExcel());
+        actions.appendChild(btnEdit);
+        actions.appendChild(btnDelete);
+        actions.appendChild(btnExport);
+
+        header.appendChild(left);
+        header.appendChild(actions);
+        return header;
+    },
+
+    createKpiStrip() {
+        const strip = document.createElement('div');
+        strip.className = 'kpi-strip';
+        const p = DomainDataSource.portfolio;
+        const perf = DomainDataSource.performance;
+        const benchReturn = (perf.benchmark[perf.benchmark.length - 1] / perf.benchmark[0] - 1) * 100;
+        const excess = perf.metrics.totalReturn - benchReturn;
+        strip.appendChild(this._kpiCard('PFL002A_2', this._fmtMoney(p.totalValue) + ' ' + p.currency, null, '▲ ' + p.gainPct.toFixed(2) + '% ' + i18n.getText('PFL002A_27').toLowerCase(), true));
+        strip.appendChild(this._kpiCard('PFL002A_3', '+' + this._fmtMoney(p.totalGain) + ' ' + p.currency, 'positive', '▲ ' + p.gainPct.toFixed(2) + '%', true));
+        strip.appendChild(this._kpiCard('PFL002A_4', '+' + perf.metrics.totalReturn.toFixed(1) + '%', 'positive', '▲ ' + excess.toFixed(1) + '% ' + i18n.getText('PFL002A_29').toLowerCase() + ' · ' + i18n.getText('PFL002A_25') + ': +' + perf.metrics.ytd.toFixed(1) + '%', true));
+        strip.appendChild(this._kpiCard('PFL002A_26', String(p.positionCount), null, p.positionCount + ' ' + i18n.getText('PFL002A_15').toLowerCase() + ' · ' + this._fmtMoney(p.cashBalance) + ' ' + i18n.getText('PFL002A_58').toLowerCase(), null));
+        return strip;
+    },
+
+    _kpiCard(labelKey, value, tone, detail, detailPositive) {
+        const card = document.createElement('div');
+        card.className = 'kpi-card';
+        const label = document.createElement('div');
+        label.className = 'kpi-card__label';
+        label.textContent = i18n.getText(labelKey);
+        const val = document.createElement('div');
+        val.className = 'kpi-card__value' + (tone ? ' kpi-card__value--' + tone : '');
+        val.textContent = value;
+        card.appendChild(label);
+        card.appendChild(val);
+        if (detail) {
+            const d = document.createElement('div');
+            d.className = 'kpi-card__detail' + (detailPositive ? ' kpi-card__detail--positive' : '');
+            d.textContent = detail;
+            card.appendChild(d);
+        }
+        return card;
+    },
+
+    createTabs(activeTab) {
+        const tabs = document.createElement('div');
+        tabs.className = 'tabs';
+        tabs.setAttribute('role', 'tablist');
+        const tabDefs = [
+            { id: 'overview', key: 'PFL002A_14' },
+            { id: 'positions', key: 'PFL002A_15' },
+            { id: 'transactions', key: 'PFL002A_16' },
+            { id: 'allocation', key: 'PFL002A_17' },
+            { id: 'performance', key: 'PFL002A_92' }
+        ];
+        tabDefs.forEach(def => {
+            const tab = document.createElement('button');
+            tab.className = 'tab' + (activeTab === def.id ? ' active' : '');
+            tab.textContent = i18n.getText(def.key);
+            tab.setAttribute('role', 'tab');
+            tab.addEventListener('click', () => ScreenApp.setTab(def.id));
+            tabs.appendChild(tab);
+        });
+        return tabs;
+    },
+
+    createOverviewTab() {
+        const frag = document.createDocumentFragment();
+
+        // Performance chart card
+        const chartCard = document.createElement('div');
+        chartCard.className = 'card';
+        const chartHeader = document.createElement('div');
+        chartHeader.className = 'card__header';
+        const chartTitle = document.createElement('h2');
+        chartTitle.className = 'card__title';
+        chartTitle.textContent = i18n.getText('PFL002A_24');
+        chartHeader.appendChild(chartTitle);
+        chartCard.appendChild(chartHeader);
+        const chartBody = document.createElement('div');
+        chartBody.className = 'card__body';
+        const chart = document.createElement('div');
+        chart.className = 'chart-placeholder';
+        chart.setAttribute('role', 'img');
+        chart.setAttribute('aria-label', i18n.getText('PFL002A_24'));
+        const perf = DomainDataSource.performance;
+        const chartText = document.createElement('div');
+        chartText.textContent = i18n.getText('PFL002A_24') + ' — ' + i18n.getText('PFL002A_28') + ': ' + perf.portfolio.join(' → ') + ' (' + i18n.getText('PFL002A_75') + ': tỷ)';
+        const legend = document.createElement('div');
+        legend.className = 'chart-legend';
+        const leg1 = document.createElement('span');
+        leg1.className = 'chart-legend__item';
+        const line1 = document.createElement('span');
+        line1.className = 'chart-legend__line';
+        line1.style.background = 'var(--primary)';
+        leg1.appendChild(line1);
+        leg1.appendChild(document.createTextNode(i18n.getText('PFL002A_28')));
+        const leg2 = document.createElement('span');
+        leg2.className = 'chart-legend__item';
+        const line2 = document.createElement('span');
+        line2.className = 'chart-legend__line';
+        line2.style.background = 'var(--text-light)';
+        leg2.appendChild(line2);
+        leg2.appendChild(document.createTextNode(i18n.getText('PFL002A_29')));
+        legend.appendChild(leg1);
+        legend.appendChild(leg2);
+        chart.appendChild(chartText);
+        chart.appendChild(legend);
+        chartBody.appendChild(chart);
+        chartCard.appendChild(chartBody);
+        frag.appendChild(chartCard);
+
+        // Metric cards (BC-15 performance KPIs)
+        const metrics = document.createElement('div');
+        metrics.className = 'metric-cards';
+        const m = perf.metrics;
+        metrics.appendChild(this._metricCard('PFL002A_4', '+' + m.totalReturn.toFixed(1) + '%'));
+        metrics.appendChild(this._metricCard('PFL002A_30', '+' + m.ytd.toFixed(1) + '%'));
+        metrics.appendChild(this._metricCard('PFL002A_31', '+' + m.oneYear.toFixed(1) + '%'));
+        metrics.appendChild(this._metricCard('PFL002A_87', '+' + m.cagr3y.toFixed(1) + '%'));
+        metrics.appendChild(this._metricCard('PFL002A_88', (m.alpha >= 0 ? '+' : '') + m.alpha.toFixed(2) + '%'));
+        metrics.appendChild(this._metricCard('PFL002A_89', m.beta.toFixed(2)));
+        metrics.appendChild(this._metricCard('PFL002A_90', m.sharpe.toFixed(2)));
+        metrics.appendChild(this._metricCard('PFL002A_91', m.maxDrawdown.toFixed(1) + '%'));
+        metrics.appendChild(this._metricCard('PFL002A_32', m.volatility.toFixed(1) + '%'));
+        frag.appendChild(metrics);
+
+        // Recent activity
+        const actCard = document.createElement('div');
+        actCard.className = 'card';
+        const actHeader = document.createElement('div');
+        actHeader.className = 'card__header';
+        const actTitle = document.createElement('h2');
+        actTitle.className = 'card__title';
+        actTitle.textContent = i18n.getText('PFL002A_33');
+        const viewAll = document.createElement('button');
+        viewAll.className = 'btn btn--outline';
+        viewAll.textContent = i18n.getText('PFL002A_34') + ' →';
+        viewAll.addEventListener('click', () => ScreenApp.setTab('transactions'));
+        actHeader.appendChild(actTitle);
+        actHeader.appendChild(viewAll);
+        actCard.appendChild(actHeader);
+        const actBody = document.createElement('div');
+        actBody.className = 'card__body';
+        const list = document.createElement('div');
+        list.className = 'activity-list';
+        DomainDataSource.recentActivity.forEach(act => {
+            const item = document.createElement('div');
+            item.className = 'activity-item';
+            const date = document.createElement('span');
+            date.className = 'activity-item__date';
+            date.textContent = act.date;
+            const desc = document.createElement('span');
+            desc.className = 'activity-item__desc';
+            desc.textContent = (act.type === 'BUY' ? i18n.getText('PFL002A_79') : i18n.getText('PFL002A_80')) + ' ' + act.symbol;
+            const amt = document.createElement('span');
+            amt.className = 'amount--' + (act.type === 'BUY' ? 'negative' : 'positive');
+            amt.textContent = (act.type === 'BUY' ? '-' : '+') + this._fmtMoney(act.amount);
+            const badge = document.createElement('span');
+            badge.className = 'badge badge--' + act.status;
+            badge.textContent = act.status === 'filled' ? i18n.getText('PFL002A_40') : i18n.getText('PFL002A_41');
+            item.appendChild(date);
+            item.appendChild(desc);
+            item.appendChild(amt);
+            item.appendChild(badge);
+            list.appendChild(item);
+        });
+        actBody.appendChild(list);
+        actCard.appendChild(actBody);
+        frag.appendChild(actCard);
+
+        return frag;
+    },
+
+    _metricCard(labelKey, value) {
+        const card = document.createElement('div');
+        card.className = 'metric-card';
+        const val = document.createElement('div');
+        val.className = 'metric-card__value';
+        val.textContent = value;
+        const label = document.createElement('div');
+        label.className = 'metric-card__label';
+        label.textContent = i18n.getText(labelKey);
+        card.appendChild(val);
+        card.appendChild(label);
+        return card;
+    },
+
+    createPositionsTab() {
+        const frag = document.createDocumentFragment();
+        const card = document.createElement('div');
+        card.className = 'card';
+        const header = document.createElement('div');
+        header.className = 'card__header';
+        const title = document.createElement('h2');
+        title.className = 'card__title';
+        title.textContent = i18n.getText('PFL002A_42') + ' (' + DomainDataSource.positions.length + ' ' + i18n.getText('PFL002A_37').toLowerCase() + ')';
+        const addBtn = document.createElement('button');
+        addBtn.className = 'btn btn--primary';
+        addBtn.textContent = '+ ' + i18n.getText('PFL002A_8');
+        addBtn.addEventListener('click', () => ScreenApp.addPosition());
+        header.appendChild(title);
+        header.appendChild(addBtn);
+        card.appendChild(header);
+
+        if (DomainDataSource.positions.length === 0) {
+            const body = document.createElement('div');
+            body.className = 'empty-state';
+            const t = document.createElement('div');
+            t.className = 'empty-state__title';
+            t.textContent = i18n.getText('PFL002A_9');
+            const addEmptyBtn = document.createElement('button');
+            addEmptyBtn.className = 'btn btn--primary';
+            addEmptyBtn.textContent = '+ ' + i18n.getText('PFL002A_10');
+            addEmptyBtn.addEventListener('click', () => ScreenApp.addPosition());
+            body.appendChild(t);
+            body.appendChild(addEmptyBtn);
+            card.appendChild(body);
+            frag.appendChild(card);
+            return frag;
+        }
+
+        const table = document.createElement('table');
+        table.className = 'data-table';
+        const thead = document.createElement('thead');
+        const headRow = document.createElement('tr');
+        [i18n.getText('PFL002A_37'), i18n.getText('PFL002A_18'), i18n.getText('PFL002A_19'), i18n.getText('PFL002A_43'), i18n.getText('PFL002A_20'), i18n.getText('PFL002A_44'), i18n.getText('PFL002A_45'), i18n.getText('PFL002A_5'), i18n.getText('PFL002A_46'), i18n.getText('PFL002A_47')].forEach((txt, idx) => {
+            const th = document.createElement('th');
+            th.textContent = txt;
+            if (idx >= 1 && idx <= 8) th.className = 'cell-right';
+            headRow.appendChild(th);
+        });
+        thead.appendChild(headRow);
+        table.appendChild(thead);
+
+        const tbody = document.createElement('tbody');
+        DomainDataSource.positions.forEach(pos => {
+            const tr = document.createElement('tr');
+            const tdName = document.createElement('td');
+            const sym = document.createElement('strong');
+            sym.textContent = pos.symbol;
+            const nameSpan = document.createElement('div');
+            nameSpan.style.color = 'var(--text-light)';
+            nameSpan.style.fontSize = '12px';
+            nameSpan.textContent = pos.name;
+            tdName.appendChild(sym);
+            tdName.appendChild(nameSpan);
+            tr.appendChild(tdName);
+            const costBasis = pos.quantity * pos.avgCost;
+            const gainPct = costBasis > 0 ? (pos.unrealizedGain / costBasis * 100) : 0;
+            const cells = [
+                pos.quantity.toLocaleString('vi-VN'),
+                this._fmtMoney(pos.avgCost),
+                this._fmtMoney(pos.currentPrice),
+                this._fmtMoney(pos.marketValue),
+                pos.weight.toFixed(2) + '%',
+                '+' + this._fmtMoney(pos.unrealizedGain),
+                (gainPct >= 0 ? '+' : '') + gainPct.toFixed(2) + '%',
+                (pos.dayPct >= 0 ? '+' : '') + pos.dayPct.toFixed(1) + '%'
+            ];
+            cells.forEach((val, idx) => {
+                const td = document.createElement('td');
+                td.className = 'cell-right';
+                td.textContent = val;
+                if (idx === 5) td.classList.add('amount--positive');
+                if (idx === 6) td.classList.add(gainPct >= 0 ? 'amount--positive' : 'amount--negative');
+                if (idx === 7) td.classList.add(pos.dayPct >= 0 ? 'amount--positive' : 'amount--negative');
+                tr.appendChild(td);
+            });
+            const tdAction = document.createElement('td');
+            const closeBtn = document.createElement('button');
+            closeBtn.className = 'btn btn--outline';
+            closeBtn.style.padding = '4px 10px';
+            closeBtn.style.fontSize = '12px';
+            closeBtn.textContent = i18n.getText('PFL002A_39');
+            closeBtn.addEventListener('click', () => ScreenDialogService.openClosePosition(pos));
+            tdAction.appendChild(closeBtn);
+            tr.appendChild(tdAction);
+            tbody.appendChild(tr);
+        });
+
+        // Cash row
+        const cashPct = (DomainDataSource.portfolio.cashBalance / DomainDataSource.portfolio.totalValue * 100).toFixed(1);
+        const cashRow = document.createElement('tr');
+        const cashName = document.createElement('td');
+        cashName.textContent = i18n.getText('PFL002A_48');
+        cashRow.appendChild(cashName);
+        ['—', '—', '—', this._fmtMoney(DomainDataSource.portfolio.cashBalance), cashPct + '%', '—', '—', '—'].forEach(val => {
+            const td = document.createElement('td');
+            td.className = 'cell-right';
+            td.textContent = val;
+            cashRow.appendChild(td);
+        });
+        cashRow.appendChild(document.createElement('td'));
+        tbody.appendChild(cashRow);
+
+        // Total row
+        const totalRow = document.createElement('tr');
+        totalRow.className = 'total-row';
+        const totalName = document.createElement('td');
+        totalName.textContent = i18n.getText('PFL002A_49');
+        totalRow.appendChild(totalName);
+        // Total row — portfolio-level aggregates (BC-14)
+        const mvSum = DomainDataSource.positions.reduce((s, p) => s + p.marketValue, 0);
+        const dayChange = DomainDataSource.positions.reduce((s, p) => s + p.marketValue * p.dayPct, 0) / mvSum;
+        ['', '', '', this._fmtMoney(DomainDataSource.portfolio.totalValue), '100%', '+' + this._fmtMoney(DomainDataSource.portfolio.totalGain), '+' + DomainDataSource.portfolio.gainPct.toFixed(2) + '%', (dayChange >= 0 ? '+' : '') + dayChange.toFixed(2) + '%'].forEach(val => {
+            const td = document.createElement('td');
+            td.className = 'cell-right';
+            td.textContent = val;
+            if (val.startsWith('+')) td.classList.add('amount--positive');
+            totalRow.appendChild(td);
+        });
+        totalRow.appendChild(document.createElement('td'));
+        tbody.appendChild(totalRow);
+
+        table.appendChild(tbody);
+        card.appendChild(table);
+        frag.appendChild(card);
+        return frag;
+    },
+
+    createTransactionsTab() {
+        const frag = document.createDocumentFragment();
+        const card = document.createElement('div');
+        card.className = 'card';
+        const header = document.createElement('div');
+        header.className = 'card__header';
+        const title = document.createElement('h2');
+        title.className = 'card__title';
+        title.textContent = i18n.getText('PFL002A_16');
+        header.appendChild(title);
+        card.appendChild(header);
+
+        const body = document.createElement('div');
+        body.className = 'card__body';
+
+        // Filters
+        const filters = document.createElement('div');
+        filters.className = 'filter-bar';
+        const typeGroup = document.createElement('div');
+        typeGroup.className = 'filter-group';
+        const typeLabel = document.createElement('label');
+        typeLabel.setAttribute('for', 'pfl002-filter-type');
+        typeLabel.textContent = i18n.getText('PFL002A_36');
+        const typeSelect = document.createElement('select');
+        typeSelect.id = 'pfl002-filter-type';
+        typeSelect.className = 'filter-select';
+        [i18n.getText('PFL002A_51'), i18n.getText('PFL002A_79'), i18n.getText('PFL002A_80'), i18n.getText('PFL002A_52'), i18n.getText('PFL002A_56')].forEach((opt, idx) => {
+            const o = document.createElement('option');
+            o.textContent = opt;
+            if (idx === 0) o.selected = true;
+            typeSelect.appendChild(o);
+        });
+        typeGroup.appendChild(typeLabel);
+        typeGroup.appendChild(typeSelect);
+
+        const secGroup = document.createElement('div');
+        secGroup.className = 'filter-group';
+        const secLabel = document.createElement('label');
+        secLabel.setAttribute('for', 'pfl002-filter-security');
+        secLabel.textContent = i18n.getText('PFL002A_57');
+        const secInput = document.createElement('input');
+        secInput.id = 'pfl002-filter-security';
+        secInput.type = 'text';
+        secInput.className = 'filter-input';
+        secInput.placeholder = 'VCB';
+        secGroup.appendChild(secLabel);
+        secGroup.appendChild(secInput);
+
+        const fromGroup = document.createElement('div');
+        fromGroup.className = 'filter-group';
+        const fromLabel = document.createElement('label');
+        fromLabel.setAttribute('for', 'pfl002-filter-from');
+        fromLabel.textContent = i18n.getText('PFL002A_53');
+        const fromInput = document.createElement('input');
+        fromInput.id = 'pfl002-filter-from';
+        fromInput.type = 'date';
+        fromInput.className = 'filter-input';
+        fromGroup.appendChild(fromLabel);
+        fromGroup.appendChild(fromInput);
+
+        const toGroup = document.createElement('div');
+        toGroup.className = 'filter-group';
+        const toLabel = document.createElement('label');
+        toLabel.setAttribute('for', 'pfl002-filter-to');
+        toLabel.textContent = i18n.getText('PFL002A_54');
+        const toInput = document.createElement('input');
+        toInput.id = 'pfl002-filter-to';
+        toInput.type = 'date';
+        toInput.className = 'filter-input';
+        toGroup.appendChild(toLabel);
+        toGroup.appendChild(toInput);
+
+        filters.appendChild(typeGroup);
+        filters.appendChild(secGroup);
+        filters.appendChild(fromGroup);
+        filters.appendChild(toGroup);
+        body.appendChild(filters);
+
+        // Table
+        if (DomainDataSource.transactions.length === 0) {
+            const empty = document.createElement('div');
+            empty.className = 'empty-state';
+            const t = document.createElement('div');
+            t.className = 'empty-state__title';
+            t.textContent = i18n.getText('PFL002A_11');
+            empty.appendChild(t);
+            body.appendChild(empty);
+        } else {
+            const table = document.createElement('table');
+            table.className = 'data-table';
+            const thead = document.createElement('thead');
+            const headRow = document.createElement('tr');
+            [i18n.getText('PFL002A_35'), i18n.getText('PFL002A_36'), i18n.getText('PFL002A_37'), i18n.getText('PFL002A_18'), i18n.getText('PFL002A_38'), i18n.getText('PFL002A_55'), i18n.getText('PFL002A_56'), i18n.getText('PFL002A_39')].forEach((txt, idx) => {
+                const th = document.createElement('th');
+                th.textContent = txt;
+                if (idx >= 3 && idx <= 6) th.className = 'cell-right';
+                headRow.appendChild(th);
+            });
+            thead.appendChild(headRow);
+            table.appendChild(thead);
+            const tbody = document.createElement('tbody');
+            DomainDataSource.transactions.forEach(tx => {
+                const tr = document.createElement('tr');
+                const cells = [
+                    { text: tx.date, right: false },
+                    { text: tx.type === 'BUY' ? i18n.getText('PFL002A_79') : tx.type === 'SELL' ? i18n.getText('PFL002A_80') : tx.type, right: false, badge: tx.type === 'BUY' ? 'buy' : tx.type === 'SELL' ? 'sell' : null },
+                    { text: tx.symbol, right: false },
+                    { text: tx.quantity.toLocaleString('vi-VN'), right: true },
+                    { text: this._fmtMoney(tx.price), right: true },
+                    { text: this._fmtMoney(tx.amount), right: true },
+                    { text: this._fmtMoney(tx.fee), right: true },
+                    { text: tx.status === 'filled' ? i18n.getText('PFL002A_40') : i18n.getText('PFL002A_41'), right: false, badge: tx.status }
+                ];
+                cells.forEach(c => {
+                    const td = document.createElement('td');
+                    if (c.right) td.className = 'cell-right';
+                    if (c.badge) {
+                        const badge = document.createElement('span');
+                        badge.className = 'badge badge--' + c.badge;
+                        badge.textContent = c.text;
+                        td.appendChild(badge);
+                    } else {
+                        td.textContent = c.text;
+                    }
+                    tr.appendChild(td);
+                });
+                tbody.appendChild(tr);
+            });
+            table.appendChild(tbody);
+            body.appendChild(table);
+        }
+        card.appendChild(body);
+        frag.appendChild(card);
+        return frag;
+    },
+
+    createAllocationTab() {
+        const frag = document.createDocumentFragment();
+
+        // Allocation list card
+        const card = document.createElement('div');
+        card.className = 'card';
+        const header = document.createElement('div');
+        header.className = 'card__header';
+        const title = document.createElement('h2');
+        title.className = 'card__title';
+        title.textContent = i18n.getText('PFL002A_17') + ' — ' + i18n.getText('PFL002A_49') + ': ' + this._fmtMoney(DomainDataSource.portfolio.totalValue / 10) + 'M ' + DomainDataSource.portfolio.currency;
+        header.appendChild(title);
+        card.appendChild(header);
+        const body = document.createElement('div');
+        body.className = 'card__body';
+        const list = document.createElement('div');
+        list.className = 'alloc-list';
+        DomainDataSource.allocation.forEach(a => {
+            const item = document.createElement('div');
+            item.className = 'alloc-item';
+            const name = document.createElement('div');
+            name.className = 'alloc-item__name';
+            const sym = document.createElement('strong');
+            sym.textContent = a.symbol === 'CASH' ? i18n.getText('PFL002A_58') : a.name;
+            const sector = document.createElement('span');
+            sector.className = 'alloc-item__sector';
+            sector.textContent = a.sector;
+            name.appendChild(sym);
+            name.appendChild(sector);
+            const value = document.createElement('div');
+            value.className = 'alloc-item__value';
+            value.textContent = this._fmtMoney(a.value);
+            const pct = document.createElement('div');
+            pct.className = 'alloc-item__pct';
+            pct.textContent = a.pct.toFixed(1) + '%';
+            const bar = document.createElement('div');
+            bar.className = 'alloc-bar';
+            const fill = document.createElement('div');
+            fill.className = 'alloc-bar__fill';
+            fill.style.background = a.color;
+            fill.style.width = Math.min(a.pct * 2, 100) + '%';
+            bar.appendChild(fill);
+            const right = document.createElement('div');
+            right.appendChild(value);
+            right.appendChild(pct);
+            right.appendChild(bar);
+            item.appendChild(name);
+            item.appendChild(right);
+            list.appendChild(item);
+        });
+        body.appendChild(list);
+        card.appendChild(body);
+        frag.appendChild(card);
+
+        // Sector target vs actual
+        const sectorCard = document.createElement('div');
+        sectorCard.className = 'card';
+        const sectorHeader = document.createElement('div');
+        sectorHeader.className = 'card__header';
+        const sectorTitle = document.createElement('h2');
+        sectorTitle.className = 'card__title';
+        sectorTitle.textContent = i18n.getText('PFL002A_59');
+        sectorHeader.appendChild(sectorTitle);
+        sectorCard.appendChild(sectorHeader);
+        const sectorTable = document.createElement('table');
+        sectorTable.className = 'data-table';
+        const sThead = document.createElement('thead');
+        const sHeadRow = document.createElement('tr');
+        [i18n.getText('PFL002A_60'), i18n.getText('PFL002A_61'), i18n.getText('PFL002A_62'), i18n.getText('PFL002A_63'), i18n.getText('PFL002A_39')].forEach((txt, idx) => {
+            const th = document.createElement('th');
+            th.textContent = txt;
+            if (idx >= 1 && idx <= 3) th.className = 'cell-right';
+            sHeadRow.appendChild(th);
+        });
+        sThead.appendChild(sHeadRow);
+        sectorTable.appendChild(sThead);
+        const sTbody = document.createElement('tbody');
+        DomainDataSource.sectorTargets.forEach(st => {
+            const tr = document.createElement('tr');
+            const tdSector = document.createElement('td');
+            tdSector.textContent = st.sector;
+            tr.appendChild(tdSector);
+            const diff = st.actual - st.target;
+            const vals = [st.target.toFixed(1) + '%', st.actual.toFixed(1) + '%', (diff >= 0 ? '+' : '') + diff.toFixed(1) + '%'];
+            vals.forEach(v => {
+                const td = document.createElement('td');
+                td.className = 'cell-right';
+                td.textContent = v;
+                tr.appendChild(td);
+            });
+            const tdStatus = document.createElement('td');
+            const tag = document.createElement('span');
+            tag.className = 'status-tag status-tag--' + st.status;
+            tag.textContent = st.status === 'overweight' ? i18n.getText('PFL002A_64') : st.status === 'near' ? i18n.getText('PFL002A_65') : i18n.getText('PFL002A_66');
+            tdStatus.appendChild(tag);
+            tr.appendChild(tdStatus);
+            sTbody.appendChild(tr);
+        });
+        sectorTable.appendChild(sTbody);
+        sectorCard.appendChild(sectorTable);
+        frag.appendChild(sectorCard);
+
+        // Rebalance panel
+        const panel = document.createElement('div');
+        panel.className = 'rebalance-panel';
+        const panelTitle = document.createElement('h3');
+        panelTitle.textContent = i18n.getText('PFL002A_67');
+        panel.appendChild(panelTitle);
+        const rb = DomainDataSource.rebalance;
+        const summary = document.createElement('div');
+        summary.className = 'rebalance-summary';
+        summary.appendChild(this._rebalanceStat('PFL002A_71', String(rb.totalTrades)));
+        summary.appendChild(this._rebalanceStat('PFL002A_72', this._fmtMoney(rb.net) + ' ' + DomainDataSource.portfolio.currency));
+        summary.appendChild(this._rebalanceStat('PFL002A_73', this._fmtMoney(rb.estFees) + ' ' + DomainDataSource.portfolio.currency));
+        panel.appendChild(summary);
+        const rbTable = document.createElement('table');
+        rbTable.className = 'data-table';
+        const rbThead = document.createElement('thead');
+        const rbHeadRow = document.createElement('tr');
+        [i18n.getText('PFL002A_36'), i18n.getText('PFL002A_70'), i18n.getText('PFL002A_69')].forEach((txt, idx) => {
+            const th = document.createElement('th');
+            th.textContent = txt;
+            if (idx === 2) th.className = 'cell-right';
+            rbHeadRow.appendChild(th);
+        });
+        rbThead.appendChild(rbHeadRow);
+        rbTable.appendChild(rbThead);
+        const rbTbody = document.createElement('tbody');
+        rb.trades.forEach(t => {
+            const tr = document.createElement('tr');
+            const tdSide = document.createElement('td');
+            const badge = document.createElement('span');
+            badge.className = 'badge badge--' + (t.side === 'BUY' ? 'buy' : 'sell');
+            badge.textContent = t.side === 'BUY' ? i18n.getText('PFL002A_79') : i18n.getText('PFL002A_80');
+            tdSide.appendChild(badge);
+            const tdRoute = document.createElement('td');
+            tdRoute.textContent = t.sourceTarget;
+            const tdAmt = document.createElement('td');
+            tdAmt.className = 'cell-right amount--' + (t.amount >= 0 ? 'positive' : 'negative');
+            tdAmt.textContent = (t.amount >= 0 ? '+' : '') + this._fmtMoney(t.amount);
+            tr.appendChild(tdSide);
+            tr.appendChild(tdRoute);
+            tr.appendChild(tdAmt);
+            rbTbody.appendChild(tr);
+        });
+        rbTable.appendChild(rbTbody);
+        panel.appendChild(rbTable);
+        const runBtn = document.createElement('button');
+        runBtn.className = 'btn btn--success';
+        runBtn.id = 'pfl002-btn-rebalance';
+        runBtn.textContent = i18n.getText('PFL002A_68');
+        runBtn.addEventListener('click', () => ScreenApp.runRebalance());
+        panel.appendChild(runBtn);
+        frag.appendChild(panel);
+
+        return frag;
+    },
+
+    _rebalanceStat(labelKey, value) {
+        const item = document.createElement('div');
+        item.className = 'rebalance-summary__item';
+        const label = document.createElement('span');
+        label.className = 'rebalance-summary__label';
+        label.textContent = i18n.getText(labelKey);
+        const val = document.createElement('span');
+        val.className = 'rebalance-summary__value';
+        val.textContent = value;
+        item.appendChild(label);
+        item.appendChild(val);
+        return item;
+    },
+
+    createPerformanceTab() {
+        const frag = document.createDocumentFragment();
+        const card = document.createElement('div');
+        card.className = 'card';
+        const header = document.createElement('div');
+        header.className = 'card__header';
+        const title = document.createElement('h2');
+        title.className = 'card__title';
+        title.textContent = i18n.getText('PFL002A_24');
+        header.appendChild(title);
+        card.appendChild(header);
+        const body = document.createElement('div');
+        body.className = 'card__body';
+
+        // Period selector (BC-15)
+        const chips = document.createElement('div');
+        chips.className = 'period-chips';
+        chips.setAttribute('role', 'group');
+        const periodDefs = [
+            { id: '1w', key: 'PFL002A_81' },
+            { id: '1m', key: 'PFL002A_82' },
+            { id: '3m', key: 'PFL002A_83' },
+            { id: '6m', key: 'PFL002A_84' },
+            { id: '1y', key: 'PFL002A_85', active: true },
+            { id: '3y', key: 'PFL002A_86' },
+            { id: 'all', key: 'PFL002A_51' }
+        ];
+        periodDefs.forEach(def => {
+            const chip = document.createElement('button');
+            chip.className = 'period-chip' + (def.active ? ' active' : '');
+            chip.textContent = i18n.getText(def.key);
+            chip.addEventListener('click', () => {
+                chips.querySelectorAll('.period-chip').forEach(c => c.classList.remove('active'));
+                chip.classList.add('active');
+            });
+            chips.appendChild(chip);
+        });
+        body.appendChild(chips);
+
+        const chart = document.createElement('div');
+        chart.className = 'chart-placeholder';
+        chart.setAttribute('role', 'img');
+        chart.setAttribute('aria-label', i18n.getText('PFL002A_24'));
+        const perf = DomainDataSource.performance;
+        const chartText = document.createElement('div');
+        chartText.textContent = i18n.getText('PFL002A_28') + ': ' + perf.portfolio.join(' → ') + ' | ' + i18n.getText('PFL002A_29') + ': ' + perf.benchmark.join(' → ') + ' (' + i18n.getText('PFL002A_75') + ': tỷ)';
+        const legend = document.createElement('div');
+        legend.className = 'chart-legend';
+        const leg1 = document.createElement('span');
+        leg1.className = 'chart-legend__item';
+        const line1 = document.createElement('span');
+        line1.className = 'chart-legend__line';
+        line1.style.background = 'var(--primary)';
+        leg1.appendChild(line1);
+        leg1.appendChild(document.createTextNode(i18n.getText('PFL002A_28')));
+        const leg2 = document.createElement('span');
+        leg2.className = 'chart-legend__item';
+        const line2 = document.createElement('span');
+        line2.className = 'chart-legend__line';
+        line2.style.background = 'var(--text-light)';
+        leg2.appendChild(line2);
+        leg2.appendChild(document.createTextNode(i18n.getText('PFL002A_29')));
+        legend.appendChild(leg1);
+        legend.appendChild(leg2);
+        chart.appendChild(chartText);
+        chart.appendChild(legend);
+        body.appendChild(chart);
+
+        // BC-15 performance KPIs
+        const metrics = document.createElement('div');
+        metrics.className = 'metric-cards';
+        const m = perf.metrics;
+        metrics.appendChild(this._metricCard('PFL002A_4', '+' + m.totalReturn.toFixed(1) + '%'));
+        metrics.appendChild(this._metricCard('PFL002A_30', '+' + m.ytd.toFixed(1) + '%'));
+        metrics.appendChild(this._metricCard('PFL002A_31', '+' + m.oneYear.toFixed(1) + '%'));
+        metrics.appendChild(this._metricCard('PFL002A_87', '+' + m.cagr3y.toFixed(1) + '%'));
+        metrics.appendChild(this._metricCard('PFL002A_88', (m.alpha >= 0 ? '+' : '') + m.alpha.toFixed(2) + '%'));
+        metrics.appendChild(this._metricCard('PFL002A_89', m.beta.toFixed(2)));
+        metrics.appendChild(this._metricCard('PFL002A_90', m.sharpe.toFixed(2)));
+        metrics.appendChild(this._metricCard('PFL002A_91', m.maxDrawdown.toFixed(1) + '%'));
+        metrics.appendChild(this._metricCard('PFL002A_32', m.volatility.toFixed(1) + '%'));
+        body.appendChild(metrics);
+        card.appendChild(body);
+        frag.appendChild(card);
+        return frag;
+    },
+
+    createEmptyState() {
+        const empty = document.createElement('div');
+        empty.className = 'empty-state';
+        const title = document.createElement('div');
+        title.className = 'empty-state__title';
+        title.textContent = i18n.getText('PFL002A_9');
+        empty.appendChild(title);
+        return empty;
+    },
+
+    createErrorState() {
+        const state = document.createElement('div');
+        state.className = 'error-state';
+        state.setAttribute('role', 'alert');
+        const msg = document.createElement('p');
+        msg.className = 'error-state__message';
+        msg.textContent = i18n.getText('PFL002A_12');
+        const retry = document.createElement('button');
+        retry.className = 'btn btn--outline';
+        retry.textContent = i18n.getText('PFL002A_13');
+        retry.addEventListener('click', () => ScreenApp.refresh());
+        state.appendChild(msg);
+        state.appendChild(retry);
+        return state;
+    },
+
+    createLoadingSkeleton() {
+        const frag = document.createDocumentFragment();
+        const loadingLabel = document.createElement('span');
+        loadingLabel.className = 'skeleton-line';
+        loadingLabel.style.width = '100%';
+        loadingLabel.style.height = '14px';
+        loadingLabel.style.marginBottom = '12px';
+        loadingLabel.textContent = i18n.getText('PFL002A_22');
+        const strip = document.createElement('div');
+        strip.className = 'kpi-strip';
+        for (let i = 0; i < 4; i++) {
+            const sk = document.createElement('div');
+            sk.className = 'skeleton-line skeleton-kpi';
+            strip.appendChild(sk);
+        }
+        const skCard = document.createElement('div');
+        skCard.className = 'skeleton-line skeleton-card';
+        frag.appendChild(loadingLabel);
+        frag.appendChild(strip);
+        frag.appendChild(skCard);
+        return frag;
+    },
+
+    _fmtMoney(v) {
+        const abs = Math.abs(v);
+        const sign = v < 0 ? '-' : '';
+        if (abs >= 1e9) return sign + (abs / 1e9).toFixed(2).replace('.', ',') + ' ' + i18n.getText('PFL002A_76');
+        if (abs >= 1e6) return sign + (abs / 1e6).toFixed(1).replace('.', ',') + ' ' + i18n.getText('PFL002A_77');
+        if (abs >= 1e3) return sign + (abs / 1e3).toFixed(1).replace('.', ',') + ' ' + i18n.getText('PFL002A_78');
+        return sign + abs.toLocaleString('vi-VN');
+    }
+};
+
+// ============================================================================
+// LAYER 6: SCREEN CONTROLLER
+// ============================================================================
+const ScreenApp = {
+    state: 'INITIAL',
+    activeTab: 'overview',
+    addingPosition: false,
+    closingPosition: false,
+    rebalancing: false,
+    exporting: false,
+
+    init() {
+        this.state = 'LOADING';
+        this.renderLoading();
+        MockPFLService.getDetail()
+            .then(() => {
+                this.state = DomainDataSource.demoState === 'LOADED' ? 'LOADED' : DomainDataSource.demoState;
+                this.renderScreen();
+            })
+            .catch(() => {
+                this.state = 'ERROR';
+                this.renderScreen();
+            });
+    },
+
+    refresh() {
+        this.init();
+    },
+
+    setTab(tabId) {
+        this.activeTab = tabId;
+        this.state = 'NAVIGATING';
+        this.renderScreen();
+    },
+
+    addPosition() {
+        if (this.addingPosition) return;
+        this.addingPosition = true;
+        this.state = 'ADDING_POSITION';
+        ScreenDialogService.openAddPosition();
+        MockPFLService.addPosition().then(() => {
+            this.addingPosition = false;
+            this.state = 'LOADED';
+            ScreenDialogService.showToast(i18n.getText('PFL002A_8'));
+            this.renderScreen();
+        });
+    },
+
+    exportExcel() {
+        if (this.exporting) return;
+        this.exporting = true;
+        const btn = document.getElementById('pfl002-btn-export');
+        if (btn) {
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner"></span>' + i18n.getText('PFL002A_50');
+        }
+        MockPFLService.exportExcel().then(res => {
+            this.exporting = false;
+            ScreenDialogService.showToast(i18n.getText('PFL002A_50') + ': ' + res.file);
+            this.renderScreen();
+        });
+    },
+
+    runRebalance() {
+        if (this.rebalancing) return;
+        this.rebalancing = true;
+        const btn = document.getElementById('pfl002-btn-rebalance');
+        if (btn) {
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner"></span>' + i18n.getText('PFL002A_68');
+        }
+        MockPFLService.runRebalance().then(() => {
+            this.rebalancing = false;
+            ScreenDialogService.showToast(i18n.getText('PFL002A_68') + ' ✓');
+            this.renderScreen();
+        });
+    },
+
+    renderLoading() {
+        const app = document.getElementById('app');
+        app.innerHTML = '';
+        app.appendChild(ComponentFactory.createHeader());
+        app.appendChild(ComponentFactory.createLoadingSkeleton());
+    },
+
+    renderScreen() {
+        const app = document.getElementById('app');
+        app.innerHTML = '';
+
+        app.appendChild(ComponentFactory.createHeader());
+
+        if (this.state === 'ERROR') {
+            app.appendChild(ComponentFactory.createErrorState());
+            return;
+        }
+        if (this.state === 'LOADING') {
+            app.appendChild(ComponentFactory.createLoadingSkeleton());
+            return;
+        }
+
+        app.appendChild(ComponentFactory.createKpiStrip());
+        app.appendChild(ComponentFactory.createTabs(this.activeTab));
+
+        const tabContent = document.createElement('div');
+        tabContent.id = 'tab-content';
+        if (this.activeTab === 'overview') {
+            tabContent.appendChild(ComponentFactory.createOverviewTab());
+        } else if (this.activeTab === 'positions') {
+            tabContent.appendChild(ComponentFactory.createPositionsTab());
+        } else if (this.activeTab === 'transactions') {
+            tabContent.appendChild(ComponentFactory.createTransactionsTab());
+        } else if (this.activeTab === 'allocation') {
+            tabContent.appendChild(ComponentFactory.createAllocationTab());
+        } else if (this.activeTab === 'performance') {
+            tabContent.appendChild(ComponentFactory.createPerformanceTab());
+        }
+        app.appendChild(tabContent);
+    }
+};
+
+// Init
+i18n.init();
+document.addEventListener('DOMContentLoaded', () => ScreenApp.init());
+</script>
+</body>
+</html>

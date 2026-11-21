@@ -1,0 +1,175 @@
+/*
+ * PFL-002c — Danh sách tài sản trong danh mục
+ * Pattern A — Financial Data Table / Ledger (KB_UI_UX_REDESIGN §1)
+ *
+ * Base dùng chung: `src/assets/css/pfl-common.css` (marker `.pfl-root`).
+ * File này CHỈ chứa phần đặc thù của màn.
+ */
+
+.pfl-root .pfl002c {
+    gap: 16px;
+}
+
+/* Sort control trong filter toolbar — nằm ngang hàng, override .pfl002c__filter (flex-wrap wrap) */
+.pfl-root .pfl002c__filter.pfl002c__sort-group {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+}
+
+.pfl-root .filter-sort-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: var(--pfl-action-height);
+    padding: 0 12px;
+    border: 1px solid var(--pfl-border);
+    border-radius: var(--pfl-radius-md);
+    background: var(--pfl-surface);
+    color: var(--pfl-text-secondary);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.pfl-root .filter-sort-btn:hover {
+    background: var(--pfl-surface-sunken);
+    border-color: var(--pfl-border-hover);
+}
+
+/* Trạng thái active của nút sort — cho người dùng biết cột đang sắp xếp */
+.pfl-root .filter-sort-btn.active {
+    background: var(--pfl-primary-soft);
+    border-color: var(--pfl-primary);
+    color: var(--pfl-primary-hover);
+}
+
+/* Label trong sort group không được xuống dòng */
+.pfl-root .pfl002c__sort-group .filter-label {
+    white-space: nowrap;
+}
+
+.pfl-root .pfl002c__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: var(--pfl-action-height);
+    padding: 0 12px;
+    border: 1px solid var(--pfl-border);
+    border-radius: var(--pfl-radius-md);
+    background: var(--pfl-surface);
+    color: var(--pfl-text-secondary);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.pfl-root .pfl002c__back:hover { background: var(--pfl-surface-sunken); border-color: var(--pfl-border-hover); }
+
+/* Nút hành động chung trong toolbar (PFL-002c) */
+.pfl-root .pfl002c__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: var(--pfl-action-height);
+    padding: 0 14px;
+    border: 1px solid var(--pfl-border);
+    border-radius: var(--pfl-radius-md);
+    background: var(--pfl-surface);
+    color: var(--pfl-text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.02s ease;
+}
+
+.pfl-root .pfl002c__btn:hover:not(:disabled) {
+    background: var(--pfl-surface-sunken);
+    border-color: var(--pfl-border-hover);
+}
+
+.pfl-root .pfl002c__btn:active:not(:disabled) { transform: translateY(1px); }
+
+.pfl-root .pfl002c__btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Nút primary (PFL-002c) */
+.pfl-root .pfl002c__btn--primary {
+    background: var(--pfl-primary);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 1px 2px rgba(37, 99, 235, 0.25);
+}
+
+.pfl-root .pfl002c__btn--primary:hover:not(:disabled) {
+    background: var(--pfl-primary-hover);
+    border-color: transparent;
+}
+
+/* Nút xóa (PFL-002c) */
+.pfl-root .pfl002c__btn--danger {
+    background: var(--pfl-danger);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 1px 2px rgba(239, 68, 68, 0.25);
+}
+
+.pfl-root .pfl002c__btn--danger:hover:not(:disabled) {
+    background: #dc2626;
+    border-color: transparent;
+}
+
+/* Weight % — cột đặc thù của màn (cột % có thứ tự khác các màn khác) */
+.pfl-root .weight-pct {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-family: var(--pfl-font-mono);
+    font-weight: 600;
+}
+
+/* Per-row action group: checkbox + Edit + Delete buttons */
+.pfl-root .cell-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.pfl-root .row-checkbox {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* Skeleton table wrapper */
+.pfl-root .skeleton-table {
+    overflow: hidden;
+    background: var(--pfl-surface);
+    border: 1px solid var(--pfl-border);
+    border-radius: var(--pfl-radius-lg);
+}
+
+/* Loading state container — PFL-002c */
+.pfl-root .pfl002c__loading {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pfl-gap-md);
+    min-height: 300px;
+    padding: var(--pfl-gap-lg);
+    text-align: center;
+    color: var(--pfl-text-muted);
+    background: var(--pfl-surface);
+    border: 1px dashed var(--pfl-border);
+    border-radius: var(--pfl-radius-lg);
+}

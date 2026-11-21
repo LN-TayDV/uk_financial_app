@@ -1,0 +1,183 @@
+{
+  "sheet": "LT Option ",
+  "nrows": 14,
+  "ncols": 7,
+  "cells_count": 25,
+  "sample": [
+    [
+      "A1",
+      {
+        "v": "VALUING A LONG TERM OPTION - WITH DIVIDEND ADJUSTMENT",
+        "t": "text"
+      }
+    ],
+    [
+      "A2",
+      {
+        "v": "VALUING A LONG TERM OPTION/WARRANT",
+        "t": "text"
+      }
+    ],
+    [
+      "A3",
+      {
+        "v": "Stock Price=",
+        "t": "text"
+      }
+    ],
+    [
+      "C3",
+      {
+        "v": "500.0",
+        "t": "number"
+      }
+    ],
+    [
+      "E3",
+      {
+        "v": "Annualized continuous riskfree rate=",
+        "t": "text"
+      }
+    ],
+    [
+      "G3",
+      {
+        "v": "0.05",
+        "t": "number"
+      }
+    ],
+    [
+      "A4",
+      {
+        "v": "Strike Price=",
+        "t": "text"
+      }
+    ],
+    [
+      "C4",
+      {
+        "v": "600.0",
+        "t": "number"
+      }
+    ],
+    [
+      "E4",
+      {
+        "v": "Variance=",
+        "t": "text"
+      }
+    ],
+    [
+      "G4",
+      {
+        "v": "0.25",
+        "t": "number"
+      }
+    ],
+    [
+      "A5",
+      {
+        "v": "Expiration (in years) =",
+        "t": "text"
+      }
+    ],
+    [
+      "C5",
+      {
+        "v": "15.0",
+        "t": "number"
+      }
+    ],
+    [
+      "E5",
+      {
+        "v": "Annualized dividend yield=",
+        "t": "text"
+      }
+    ],
+    [
+      "B8",
+      {
+        "v": "d1 =",
+        "t": "text"
+      }
+    ],
+    [
+      "C8",
+      {
+        "v": "1.2613937240902497",
+        "t": "number"
+      }
+    ],
+    [
+      "B9",
+      {
+        "v": "N(d1) =",
+        "t": "text"
+      }
+    ],
+    [
+      "C9",
+      {
+        "v": "0.896416485831996",
+        "t": "number"
+      }
+    ],
+    [
+      "B11",
+      {
+        "v": "d2 =",
+        "t": "text"
+      }
+    ],
+    [
+      "C11",
+      {
+        "v": "-0.6750979490134588",
+        "t": "number"
+      }
+    ],
+    [
+      "B12",
+      {
+        "v": "N(d2) =",
+        "t": "text"
+      }
+    ],
+    [
+      "C12",
+      {
+        "v": "0.24980676831305237",
+        "t": "number"
+      }
+    ],
+    [
+      "A14",
+      {
+        "v": "Value of the call = ",
+        "t": "text"
+      }
+    ],
+    [
+      "C14",
+      {
+        "v": "377.40802571635203",
+        "t": "number"
+      }
+    ],
+    [
+      "E14",
+      {
+        "v": "Value of the put =",
+        "t": "text"
+      }
+    ],
+    [
+      "G14",
+      {
+        "v": "160.82795736096085",
+        "t": "number"
+      }
+    ]
+  ]
+}

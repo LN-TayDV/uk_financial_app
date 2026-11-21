@@ -1,0 +1,231 @@
+import {currentLang} from '@/composables/useLanguage'
+
+/**
+ * SYS103 ViewModel — Tài khoản thanh khoản mặc định (Liquidity Default)
+ *
+ * Capability: C6 — `LiquidityDefault` (con trỏ tới 1 trong N tài khoản).
+ * Contract:   `GET/PUT /api/v1/sys/coa-defaults` → `uk.core/fixtures/api_registry/sys-coa-defaults.json`
+ * Master list: CAS-101 (Cấu hình nguồn dữ liệu dòng tiền) — cross-link, KHÔNG phải parent.
+ *
+ * Bằng chứng: `.claude/screens/SYS/SYS_DOMAIN_RESET.md` §3 (C6), §4, §5 (BR-SYS103-01/02)
+ * Thiết kế:   `.claude/screens/SYS/SCREEN_SYSTEM_DESIGN.md` §4.3, §6
+ */
+
+import {computed, reactive, ref} from 'vue'
+import {getCoaDefaults, updateCoaDefaults} from '@/services/sysApi'
+import type {CashAccount} from '@/services/sysFixtures'
+
+// ============ Types ============
+
+export type ScreenState =
+    | 'INITIAL'
+    | 'LOADING'
+    | 'LOADED'
+    | 'DIRTY'
+    | 'SAVING'
+    | 'SAVED'
+    | 'ERROR'
+    | 'EMPTY_ACCOUNTS'
+
+export interface FormErrors {
+    defaultAccountId?: string
+}
+
+// ============ i18n ============
+
+export const i18n = {
+    vi: {
+        'SYS103A_1': 'Tài khoản thanh khoản mặc định',
+        'SYS103A_10': 'Chọn một tài khoản làm mặc định',
+        'SYS103A_11': 'Ngân hàng',
+        'SYS103A_12': 'Số tài khoản',
+        'SYS103A_13': 'TK kế toán',
+        'SYS103A_14': 'Tiền tệ',
+        'SYS103A_15': 'Chưa có tài khoản thanh khoản',
+        'SYS103A_16': 'Chưa có tài khoản nào được liên kết. Hãy cấu hình tài khoản ngân hàng tại CAS-101 trước khi chọn mặc định.',
+        'SYS103A_17': 'Cấu hình tài khoản → CAS-101',
+        'SYS103A_18': 'Đã lưu tài khoản thanh khoản mặc định',
+        'SYS103A_19': 'Không lưu được tài khoản mặc định.',
+        'SYS103A_2': 'Tài khoản hiển thị mặc định trên bảng điều khiển dòng tiền (CAS-001)',
+        'SYS103A_20': 'Bạn có thay đổi chưa lưu. Hủy bỏ?',
+        'SYS103A_21': 'Thử lại',
+        'SYS103A_22': 'Chọn tài khoản nào là nguồn thanh khoản mặc định của dashboard dòng tiền.',
+        'SYS103A_23': 'Vui lòng chọn một tài khoản mặc định.',
+        'SYS103A_24': 'Tài khoản đã chọn không còn tồn tại trong danh sách.',
+        'SYS103A_25': 'Dữ liệu mô phỏng theo contract backend (fixture).',
+        'SYS103A_3': 'Đang tải…',
+        'SYS103A_4': 'Đã xảy ra lỗi',
+        'SYS103A_5': 'Lưu',
+        'SYS103A_6': 'Hủy',
+        'SYS103A_7': 'Cấu hình tài khoản ngân hàng → CAS-101',
+        'SYS103A_8': 'Danh sách tài khoản thanh khoản',
+        'SYS103A_9': 'Tài khoản mặc định'
+    },
+    en: {
+        'SYS103A_1': 'Default liquidity account',
+        'SYS103A_10': 'Select one account as the default',
+        'SYS103A_11': 'Bank',
+        'SYS103A_12': 'Account number',
+        'SYS103A_13': 'GL account',
+        'SYS103A_14': 'Currency',
+        'SYS103A_15': 'No liquidity accounts',
+        'SYS103A_16': 'No bank account is linked yet. Configure bank accounts in CAS-101 before picking a default.',
+        'SYS103A_17': 'Configure accounts → CAS-101',
+        'SYS103A_18': 'Default liquidity account saved',
+        'SYS103A_19': 'Could not save the default account.',
+        'SYS103A_2': 'Account shown by default on the cash-flow dashboard (CAS-001)',
+        'SYS103A_20': 'You have unsaved changes. Discard?',
+        'SYS103A_21': 'Retry',
+        'SYS103A_22': 'Choose which account is the default liquidity source of the cash-flow dashboard.',
+        'SYS103A_23': 'Please select a default account.',
+        'SYS103A_24': 'The selected account no longer exists in the list.',
+        'SYS103A_25': 'Simulated data following the backend contract (fixture).',
+        'SYS103A_3': 'Loading…',
+        'SYS103A_4': 'Something went wrong',
+        'SYS103A_5': 'Save',
+        'SYS103A_6': 'Cancel',
+        'SYS103A_7': 'Configure bank accounts → CAS-101',
+        'SYS103A_8': 'Liquidity accounts',
+        'SYS103A_9': 'Default account'
+    },
+} as const
+
+export type I18nKey = keyof typeof i18n.vi
+
+export function t(key: I18nKey): string {
+    return (i18n[currentLang.value as keyof typeof i18n] as Record<string, string>)[key] || key
+}
+
+// ============ State ============
+
+export const state = ref<ScreenState>('INITIAL')
+export const cashFlowAccounts = ref<CashAccount[]>([])
+export const defaultAccountId = ref<string>('')
+export const originalDefaultAccountId = ref<string>('')
+export const hasChanges = ref(false)
+export const errors = reactive<FormErrors>({})
+export const saveError = ref<string | null>(null)
+export const loadError = ref<string | null>(null)
+
+// ============ Computed ============
+
+export const isLoading = computed((): boolean => state.value === 'LOADING')
+export const isSaving = computed((): boolean => state.value === 'SAVING')
+export const isError = computed((): boolean => state.value === 'ERROR')
+export const isSaved = computed((): boolean => state.value === 'SAVED')
+export const isEmptyAccounts = computed((): boolean => state.value === 'EMPTY_ACCOUNTS')
+export const isDirty = computed((): boolean => state.value === 'DIRTY')
+
+export const canSave = computed((): boolean => {
+    return (
+        (state.value === 'LOADED' || state.value === 'DIRTY') &&
+        !!defaultAccountId.value &&
+        hasChanges.value
+    )
+})
+
+export const showSaveOrCancel = computed((): boolean => hasChanges.value)
+
+export const getStateLabel = computed((): string => {
+    switch (state.value) {
+        case 'LOADING': return t('SYS103_LOADING')
+        case 'ERROR': return saveError.value || loadError.value || t('SYS103_ERROR')
+        case 'SAVED': return t('SYS103_SAVED')
+        case 'EMPTY_ACCOUNTS': return t('SYS103_EMPTY_ACCOUNTS_HINT')
+        default: return ''
+    }
+})
+
+/** Nhãn hiển thị của một tài khoản — dùng cho radio list. */
+export function accountLabel(account: CashAccount): string {
+    return `${account.bank} · ${account.accountId}`
+}
+
+// ============ Validation ============
+
+export function validateForm(): boolean {
+    if (!defaultAccountId.value) {
+        errors.defaultAccountId = t('SYS103_VALIDATION_REQUIRED')
+        return false
+    }
+    const exists = cashFlowAccounts.value.some(a => a.accountId === defaultAccountId.value)
+    if (!exists) {
+        errors.defaultAccountId = t('SYS103_VALIDATION_UNKNOWN')
+        return false
+    }
+    errors.defaultAccountId = undefined
+    return true
+}
+
+// ============ Actions ============
+
+export async function loadData(): Promise<void> {
+    state.value = 'LOADING'
+    loadError.value = null
+    saveError.value = null
+    errors.defaultAccountId = undefined
+
+    try {
+        const res = await getCoaDefaults()
+        cashFlowAccounts.value = res.cashAccounts
+        defaultAccountId.value = res.defaultCf01AccountId
+        originalDefaultAccountId.value = res.defaultCf01AccountId
+        hasChanges.value = false
+        state.value = res.cashAccounts.length === 0 ? 'EMPTY_ACCOUNTS' : 'LOADED'
+    } catch (e) {
+        loadError.value = t('SYS103_ERROR')
+        state.value = 'ERROR'
+    }
+}
+
+export function onAccountChange(accountId: string): void {
+    defaultAccountId.value = accountId
+    hasChanges.value = true
+    errors.defaultAccountId = undefined
+    state.value = 'DIRTY'
+}
+
+export async function onSave(): Promise<boolean> {
+    if (!validateForm()) {
+        state.value = 'ERROR'
+        return false
+    }
+
+    state.value = 'SAVING'
+    saveError.value = null
+
+    try {
+        await updateCoaDefaults({defaultCf01AccountId: defaultAccountId.value})
+        originalDefaultAccountId.value = defaultAccountId.value
+        hasChanges.value = false
+        state.value = 'SAVED'
+
+        setTimeout(() => {
+            if (state.value === 'SAVED') {
+                state.value = 'LOADED'
+            }
+        }, 3000)
+
+        return true
+    } catch (e) {
+        saveError.value = t('SYS103_ERROR_RETRY')
+        state.value = 'ERROR'
+        return false
+    }
+}
+
+export function onCancel(): boolean {
+    if (hasChanges.value) {
+        const confirmed = confirm(t('SYS103_CHANGES_DISCARDED'))
+        if (!confirmed) return false
+    }
+    defaultAccountId.value = originalDefaultAccountId.value
+    hasChanges.value = false
+    errors.defaultAccountId = undefined
+    state.value = 'LOADED'
+    return true
+}
+
+export async function onRetry(): Promise<void> {
+    await loadData()
+}

@@ -1,0 +1,6 @@
+/**
+ * L3 — ghi đè cuối sau khi tải base.css (!important)
+ * injectBaseStyles re-inject common.bundle sau base.css
+ */
+@use 'hr-base-overrides-core';
+@use 'hr-base-overrides-s6';

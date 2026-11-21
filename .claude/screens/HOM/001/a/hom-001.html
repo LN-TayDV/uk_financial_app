@@ -1,0 +1,2303 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title data-i18n="HOM001_1">HOM001 — Trung tâm Ra quyết định Tài chính</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- ECharts will be lazy-loaded via _loadEcharts() (mirrors load-echarts.ts pattern) -->
+    <style>
+        /*
+         * HOM001 — Trung tâm Ra quyết định Tài chính
+         * Screen Type: S1 — Decision + Hub
+         * Pattern: R-fin-L-01 (Decision Dashboard) + R-fin-L-12 (Hub)
+         * Density: D1 (Financial Decision Dense)
+         * PRIMARY anchor: Decision Alerts panel (right) — action targets
+         *
+         * Domain trace (investment-architecture → uk-design workflow chain):
+         *   COMPANY (Entity) → Header logo/name
+         *   FINANCIALPOSITION (Entity) → KPIs + Mini 12M Table
+         *   CASHPOSITION (VO) → KPI: Tiền mặt
+         *   FINANCIALRATIOS (VO) → KPI: DSO/CCC/Current Ratio + Table columns
+         *   COVENANT (Entity) → Headroom KPI + Alert
+         *   CASHSHORTFALL (Entity) → CTA Banner (primary decision trigger)
+         *   DECISIONALERT (Entity) → Alerts panel
+         *   CASHSHORTFALL (Entity) breachDate → Chart breach marker
+         *   CASH TREN (VO) → Cash trend chart
+         *   QUARTERLYMETRIC (VO) → Mini 12M table rows
+         *   SCENARIO (Enum) → "Đã khóa v2" display
+         *   CERTIFICATION (VO) → Cert badge
+         *   REPORTINGPERIOD (VO) → Period selector
+         *   USER (VO) → User button
+         *
+          * ALL TEXT rendered via i18n.getText('HOM001_N') — sequential keys per SCR-006.
+         * i18n service loads from i18n/vi.json and i18n/en.json.
+         *
+         * uk-design RULES compliance:
+         *   - LAW §3: max-width 1400 (analysis desk); cards 1/4 width; pair table|chart; gap 15px
+         *   - IX-002: no alert()/confirm(); use screenDialogService / StatusMessage
+         *   - A11Y-001: color + symbol/label for pos/neg/warn
+         *   - A11Y-002: metric labels + chart caption with question
+         *   - A11Y-004: empty / loading / error states per viewport
+         *   - R-ix-01: 1 Tab stop per composite; R-ix-07: all click-actions keyboardable
+         *
+         * §A2.1 CANONICAL RATIO — THIS IS THE REFERENCE SPECIMEN FOR ALL SCREENS:
+         *   Token set:       --uk-app-primary/success/danger/warning/general-info + canvas/surface/border/text
+         *   Spacing:         8px base (gap-xs=8, gap-sm=12, gap=15, gap-lg=24)
+         *   Container:       max-w 1400px, padding 24px, gap 15px, flex column
+         *   Page header:     border-bottom 1px, padding-bottom 16px
+         *   KPI strip:       flex:0 0 calc((100%-3×12px)/4), min-width 200px, border-left 4px status
+         *   KPI value:       20px / 700
+         *   Table cell:       TH 8px 12px, TD 8px 12px
+         *   Chart:           min-height 320px, padding 12px 0
+         *   Card:            radius 10px, padding 16px, border 1px, shadow-sm
+         *   Button:          height 36px, padding 0 24px, radius 8px
+         *   Alert item:      border 1px, radius 10px, padding 14px 16px
+         *
+         * Reference: uk-html/05-DASHBOARD-UK.html · uk-html/06-PAIR-UK.html
+         */
+
+        :root {
+            /* UK App Tokens (LAW.md §MUST) — single source of truth */
+            --uk-app-primary: #2563eb;
+            --uk-app-primary-hover: #1d4ed8;
+            --uk-app-success: #16a34a;
+            --uk-app-success-bg: #dcfce7;
+            --uk-app-danger: #dc2626;
+            --uk-app-danger-bg: #fee2e2;
+            --uk-app-warning: #d97706;
+            --uk-app-warning-bg: #fef3c7;
+            --uk-app-info: #3b82f6;
+            --uk-app-info-bg: #dbeafe;
+            --uk-app-canvas: #f8fafc;
+            --uk-app-surface: #ffffff;
+            --uk-app-surface-sunken: #f8fafc;
+            --uk-app-border: #e2e8f0;
+            --uk-app-text: #1e293b;
+            --uk-app-text-muted: #64748b;
+            --uk-app-radius-lg: 10px;
+            --uk-app-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --uk-app-gap: 15px;
+            --uk-app-gap-sm: 12px;
+            --uk-app-gap-xs: 8px;
+            --uk-app-action-height: 30px;
+            --uk-app-action-gap: 12px;
+            --uk-app-card-pad: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans', ui-sans-serif, system-ui, sans-serif;
+            background: var(--uk-app-canvas);
+            color: var(--uk-app-text);
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: var(--uk-app-gap);
+        }
+
+        /* ===== L0 CONTEXT ZONE — Header ===== */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: var(--uk-app-gap);
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--uk-app-border);
+        }
+
+        .header__left {
+            display: flex;
+            align-items: center;
+            gap: var(--uk-app-gap-sm);
+        }
+
+        .header__logo {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--uk-app-primary);
+        }
+
+        .header__title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--uk-app-text);
+        }
+
+        .header__meta {
+            font-size: 13px;
+            color: var(--uk-app-text-muted);
+            margin-top: 2px;
+        }
+
+        .header__right {
+            display: flex;
+            align-items: center;
+            gap: var(--uk-app-gap-sm);
+        }
+
+        .period-select {
+            height: var(--uk-app-action-height);
+            padding: 0 12px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: 6px;
+            font-size: 13px;
+            background: var(--uk-app-surface);
+            cursor: pointer;
+        }
+
+        .cert-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 10px;
+            border-radius: 16px;
+            font-size: 12px;
+            font-weight: 500;
+            background: var(--uk-app-success-bg);
+            color: var(--uk-app-success);
+        }
+
+        .user-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            height: var(--uk-app-action-height);
+            padding: 0 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            background: var(--uk-app-surface);
+            border: 1px solid var(--uk-app-border);
+            cursor: pointer;
+        }
+
+        /* ===== L1 PRIMARY DECISION CTA ===== */
+        .cta-banner {
+            background: var(--uk-app-surface);
+            border: 2px solid var(--uk-app-danger-bg);
+            border-radius: var(--uk-app-radius-lg);
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            gap: var(--uk-app-gap-sm);
+            box-shadow: var(--uk-app-shadow-sm);
+        }
+
+        .cta-banner .cta-icon {
+            flex-shrink: 0;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--uk-app-danger-bg);
+            color: var(--uk-app-danger);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .cta-banner__content {
+            flex: 1;
+        }
+
+        .cta-banner__title {
+            font-size: 14px;
+            color: var(--uk-app-text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .cta-banner__reason {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--uk-app-text);
+        }
+
+        .cta-button {
+            flex-shrink: 0;
+            height: var(--uk-app-action-height);
+            padding: 0 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            background: var(--uk-app-danger);
+            color: white;
+            transition: opacity 0.15s;
+        }
+
+        .cta-button:hover {
+            opacity: 0.9;
+        }
+
+        .cta-banner--hidden {
+            display: none;
+        }
+
+        /* ===== L2 CONTEXT SIGNALS — KPI Strip ===== */
+        .kpi-strip {
+            display: flex;
+            flex-direction: row;
+            gap: var(--uk-app-gap-sm);
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+
+        .kpi-card {
+            flex: 0 0 calc((100% - 3 * var(--uk-app-gap-sm)) / 4);
+            min-width: 200px;
+            background: var(--uk-app-surface);
+            border: 1px solid var(--uk-app-border);
+            border-left: 4px solid transparent;
+            border-radius: var(--uk-app-radius-lg);
+            padding: var(--uk-app-card-pad);
+            box-shadow: var(--uk-app-shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            cursor: help;
+        }
+
+        .kpi-card--ok {
+            border-left-color: var(--uk-app-success);
+        }
+
+        .kpi-card--warn {
+            border-left-color: var(--uk-app-warning);
+        }
+
+        .kpi-card--danger {
+            border-left-color: var(--uk-app-danger);
+        }
+
+        .kpi-card--neutral {
+            border-left-color: #ccc;
+        }
+
+        .kpi-card__label {
+            font-size: 12px;
+            color: var(--uk-app-text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .kpi-card__value {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--uk-app-text);
+        }
+
+        .kpi-card__detail {
+            font-size: 11px;
+            color: var(--uk-app-text-muted);
+        }
+
+        .kpi-card__spark {
+            margin-top: 6px;
+            height: 20px;
+            display: flex;
+            align-items: flex-end;
+            gap: 2px;
+        }
+
+        .kpi-card__spark span {
+            display: block;
+            width: 3px;
+            background: var(--uk-app-text-muted);
+            opacity: 0.4;
+        }
+
+        /* ===== L3 PRIMARY + SUPPORTING — Main Grid ===== */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: var(--uk-app-gap);
+        }
+
+        .left-column {
+            display: flex;
+            flex-direction: column;
+            gap: var(--uk-app-gap);
+        }
+
+        .card {
+            background: var(--uk-app-surface);
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-lg);
+            box-shadow: var(--uk-app-shadow-sm);
+            overflow: hidden;
+        }
+
+        .card__header {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--uk-app-border);
+            background: var(--uk-app-surface-sunken);
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card__body {
+            padding: var(--uk-app-card-pad);
+        }
+
+        /* Mini 12M Table */
+        .mini-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .mini-table th {
+            text-align: left;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--uk-app-text-muted);
+            padding: 8px 12px;
+            border-bottom: 1px solid var(--uk-app-border);
+        }
+
+        .mini-table td {
+            padding: 8px 12px;
+            border-bottom: 1px solid var(--uk-app-border);
+            font-size: 13px;
+        }
+
+        .mini-table td:first-child {
+            font-weight: 600;
+        }
+
+        .mini-table tr:hover td {
+            background: var(--uk-app-surface-sunken);
+        }
+
+        .mini-table .current-row td {
+            background: #e8f4fc;
+            font-weight: 600;
+        }
+
+        .mini-table .positive {
+            color: var(--uk-app-success);
+            font-weight: 600;
+        }
+
+        .mini-table .negative {
+            color: var(--uk-app-danger);
+            font-weight: 600;
+        }
+
+        .mini-table .cell-right {
+            text-align: right;
+        }
+
+        /* Cash Trend Chart */
+        .chart-container {
+            position: relative;
+        }
+
+        .chart-header {
+            display: flex;
+            gap: var(--uk-app-gap-sm);
+            align-items: center;
+            font-size: 11px;
+            color: var(--uk-app-text-muted);
+            margin-bottom: var(--uk-app-gap-xs);
+        }
+
+        .chart-caption {
+            padding: 8px 0;
+            font-size: 12px;
+            color: var(--uk-app-text-muted);
+            font-style: italic;
+            margin-bottom: 8px;
+        }
+
+        .chart-echarts {
+            min-height: 320px;
+            position: relative;
+            padding: 12px 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* ===== RIGHT COLUMN: Decision Alerts ===== */
+        .alerts-panel {
+            display: flex;
+            flex-direction: column;
+            gap: var(--uk-app-gap-sm);
+        }
+
+        .alert-item {
+            background: var(--uk-app-surface);
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-lg);
+            padding: 14px 16px;
+            box-shadow: var(--uk-app-shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            cursor: pointer;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+
+        .alert-item:hover {
+            border-color: var(--uk-app-primary);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .alert-item--critical {
+            border-left: 4px solid var(--uk-app-danger);
+        }
+
+        .alert-item--warn {
+            border-left: 4px solid var(--uk-app-warning);
+        }
+
+        .alert-item--info {
+            border-left: 4px solid var(--uk-app-info);
+        }
+
+        .alert-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .alert-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--uk-app-text);
+        }
+
+        .alert-badge {
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .alert-badge--feed {
+            background: var(--uk-app-info-bg);
+            color: var(--uk-app-info);
+        }
+
+        .alert-detail {
+            font-size: 12px;
+            color: var(--uk-app-text-muted);
+            line-height: 1.5;
+        }
+
+        .alert-link {
+            font-size: 11px;
+            color: var(--uk-app-primary);
+            text-decoration: none;
+            margin-top: 4px;
+        }
+
+        .alert-link:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== L5 NAVIGATION HUB — Shortcuts ===== */
+        .shortcuts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--uk-app-gap-xs);
+            padding-top: 16px;
+            border-top: 1px solid var(--uk-app-border);
+        }
+
+        .shortcuts__label {
+            font-size: 11px;
+            color: var(--uk-app-text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .shortcut-btn {
+            height: var(--uk-app-action-height);
+            padding: 0 16px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            background: var(--uk-app-surface);
+            color: var(--uk-app-text);
+            cursor: pointer;
+            transition: all 0.15s;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .shortcut-btn:hover {
+            background: var(--uk-app-canvas);
+            border-color: var(--uk-app-primary);
+        }
+
+        /* ===== States (A11Y-004) ===== */
+        .skeleton-line {
+            background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+            background-size: 200% 100%;
+            border-radius: 4px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                background-position: 200% 0;
+            }
+            100% {
+                background-position: -200% 0;
+            }
+        }
+
+        .loading-kpi {
+            height: 60px;
+        }
+
+        .loading-row {
+            height: 40px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: var(--uk-app-text-muted);
+        }
+
+        .empty-state .icon {
+            font-size: 32px;
+            opacity: 0.3;
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .empty-state .link {
+            font-size: 12px;
+            color: var(--uk-app-primary);
+            text-decoration: none;
+        }
+
+        .empty-state .link:hover {
+            text-decoration: underline;
+        }
+
+        .error-state {
+            text-align: center;
+            padding: 32px;
+            color: var(--uk-app-danger);
+        }
+
+        .error-state .icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .error-state p {
+            font-size: 13px;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .section-skeleton {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .section-skeleton .skeleton-line {
+            width: 100%;
+            height: 16px;
+        }
+
+        .section-skeleton .skeleton-line:nth-child(2) {
+            width: 80%;
+        }
+
+        .section-skeleton .skeleton-line:nth-child(3) {
+            width: 60%;
+        }
+
+        @media (max-width: 1024px) {
+            .kpi-strip {
+                gap: var(--uk-app-gap-xs);
+            }
+
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .header__right {
+                flex-basis: 100%;
+            }
+
+            .cta-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .kpi-card {
+                flex: 0 0 calc((100% - var(--uk-app-gap-xs)) / 2);
+                min-width: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+<div aria-label="Trung tâm ra quyết định tài chính" class="container" id="app" role="main">
+    <div aria-busy="true" aria-live="polite" class="loading-kpi"
+         id="loading-overlay" style="display:block; text-align:center; padding:40px;">
+        <div class="skeleton-line" style="width:100%; height:16px; margin-bottom:8px;"></div>
+        <div class="skeleton-line" style="width:80%; height:16px; margin-bottom:8px;"></div>
+        <div class="skeleton-line" style="width:60%; height:16px;"></div>
+    </div>
+</div>
+
+<div aria-hidden="true" class="pattern-tag">HOM001: S1 Decision + Hub</div>
+
+<script>
+    /*
+     * HOM001 — JavaScript Component Factory
+     *
+     * Architecture: DOMAIN → VIEW MODEL → COMPONENT → STATE → INTERACTION
+      * ALL UI TEXT rendered via i18n.getText('HOM001_N') — sequential keys per SCR-006.
+     * Mock data originates from DomainDataSource — domain-consistent across screens.
+     */
+
+    // ============================================================================
+    // LAYER 0: I18N SERVICE
+    // ============================================================================
+
+    /**
+     * i18n — localization service.
+     * Loads messages from i18n/vi.json and i18n/en.json.
+     * Usage: i18n.getText('HOM001_N')
+     * Keys follow SCR-006 convention: HOM001, HOM001_1, HOM001_2_1, etc.
+     */
+    const i18n = {
+        _messages: {},
+        _currentLang: 'vi',
+        _screenPrefix: 'HOM001',
+
+        init() {
+            // In production: loaded from server (i18n/vi.json). Wireframe: inline bundle.
+            this._messages['vi'] = {
+                'HOM001_1': 'Trung tâm Ra quyết định Tài chính',
+                'HOM001_2': 'ABC',
+                'HOM001_3': 'Công ty TNHH Đầu tư và Thương mại ABC',
+                'HOM001_4': 'Kỳ',
+                'HOM001_5': 'Chọn kỳ báo cáo',
+                'HOM001_6': 'Nguyễn Văn A',
+                'HOM001_7': 'mở menu',
+                'HOM001_8': '✓ Đã chốt (22/09)',
+                'HOM001_9': 'Chứng thực',
+                'HOM001_10': 'Hành động cần thiết',
+                'HOM001_11': 'Ngày',
+                'HOM001_12': 'có thiếu',
+                'HOM001_13': 'tỷ',
+                'HOM001_14': 'vì các khoản dòng tiền đã bị khóa',
+                'HOM001_15': 'Xử lý thiếu hụt tiền',
+                'HOM001_16': '→',
+                'HOM001_17': 'Xem chi tiết',
+                'HOM001_18': 'Chỉ số tài chính',
+                'HOM001_19': 'Tiền mặt',
+                'HOM001_20': 'Đủ tiền cho các nợ cần trả',
+                'HOM001_21': 'Chưa đủ để trả hết nợ hiện tại',
+                'HOM001_22': 'Tiền mặt khả dụng hôm nay. Cần giữ ít nhất 120 tỷ để an toàn.',
+                'HOM001_23': 'Khách chưa trả tiền',
+                'HOM001_24': 'ngày',
+                'HOM001_25': 'mục tiêu',
+                'HOM001_26': 'Khách chưa trả tiền. Trung bình',
+                'HOM001_27': 'ngày để thu được một khoản, cao hơn mục tiêu 20 ngày.',
+                'HOM001_28': 'Công nợ cần trả trong 7 ngày',
+                'HOM001_29': 'ngân sách',
+                'HOM001_30': 'Phải trả trong 7 ngày tới. Chiếm 89% ngân sách, vẫn trong phạm vi an toàn.',
+                'HOM001_31': 'Khả năng trả nợ',
+                'HOM001_32': 'Đo lường khả năng trả các nợ ngắn hạn. Tài sản lưu động / Nợ phải trả =',
+                'HOM001_33': 'Vòng quay tiền',
+                'HOM001_34': 'Vòng quay tiền hoạt động: Thời gian thu tiền - thời gian trả tiền =',
+                'HOM001_35': 'ngày. Mục tiêu ≤ 60 ngày.',
+                'HOM001_36': 'Dòng bảo đảm vay',
+                'HOM001_37': '10–25% (Cần theo dõi)',
+                'HOM001_38': '≥ 25% (Tốt)',
+                'HOM001_39': '< 10% (Nguy cơ vi phạm)',
+                'HOM001_40': 'Khoảng trống còn lại trước khi vi phạm điều khoản vay. Cảnh báo khi dưới 25%.',
+                'HOM001_41': 'trạng thái tốt',
+                'HOM001_42': 'cảnh báo',
+                'HOM001_43': 'nghiêm trọng',
+                'HOM001_44': 'trạng thái bình thường',
+                'HOM001_45': 'Bảng số liệu 12 tháng',
+                'HOM001_46': 'Mỗi hàng là một kỳ',
+                'HOM001_47': 'Kỳ',
+                'HOM001_48': 'Lợi nhuận ròng (%)',
+                'HOM001_49': 'Thời gian thu tiền trung bình (ngày)',
+                'HOM001_50': 'Vòng quay (ngày)',
+                'HOM001_51': 'Tiền (tỷ)',
+                'HOM001_52': '(dự báo)',
+                'HOM001_53': 'Bảng số liệu tài chính 12 tháng theo từng kỳ',
+                'HOM001_54': 'Xu hưởng tiền mặt 12 tháng',
+                'HOM001_55': '━━ Số tiền thực tế có',
+                'HOM001_56': '— — So với mục tiêu chuẩn',
+                'HOM001_57': 'Câu hỏi: Số tiền thực có đang tăng so với mục tiêu không?',
+                'HOM001_58': 'Đường đứt màu đỏ = ngày 25/08 đã vi phạm ngưỡng',
+                'HOM001_59': 'Biểu đồ số tiền mặt thực tế so với mục tiêu',
+                'HOM001_60': 'Biểu đồ xu hưởng tiền mặt 4 kỳ',
+                'HOM001_61': 'Cảnh báo cần hành động',
+                'HOM001_62': '⚠ Thiếu tiền mặt',
+                'HOM001_63': 'Ngày 25/08 đã vi phạm ngưỡng — công ty cần thêm 2,3 tỷ để trả hết nợ.',
+                'HOM001_64': 'Từ hệ thống cảnh báo nợ phải thu',
+                'HOM001_65': '⚠ Dòng bảo đảm vay còn thấp',
+                'HOM001_66': 'Khoản bảo đảm vay còn 22% (cảnh báo ở 25%). Hãy hành động trước khi vi phạm cam kết vay.',
+                'HOM001_67': '✓ Không có cảnh báo',
+                'HOM001_68': 'Tất cả dữ liệu đã cập nhật mới (≤ 3 ngày). Báo cáo đã được chứng thực.',
+                'HOM001_69': 'Xem chi tiết',
+                'HOM001_70': 'Xem chi tiết',
+                'HOM001_71': 'Truy cập nhanh:',
+                'HOM001_72': '🔍 Lợi nhuận / Chi phí',
+                'HOM001_73': '📊 Theo dõi nhiều kỳ',
+                'HOM001_74': 'ƒ Công thức tài chính',
+                'HOM001_75': '💰 Quản lý tiền mặt',
+                'HOM001_76': '📈 Quản lý nợ phải thu',
+                'HOM001_77': '📁 Nguồn số liệu',
+                'HOM001_78': '⚙ Chứng thực số',
+                'HOM001_79': 'Đang tải dữ liệu…',
+                'HOM001_80': 'Không có cảnh báo nào cần hành động.',
+                'HOM001_81': 'Chọn kỳ khác để kiểm tra.',
+                'HOM001_82': 'Không thể tải dữ liệu. Vui lòng thử lại.',
+                'HOM001_83': '🔄 Thử lại',
+                'HOM001_84': '·',
+                'HOM001_85': 'Đã chốt',
+                'HOM001_86': '25/08 — Đã vi phạm',
+                'HOM001_87': 'Đã khóa v1',
+                'HOM001_88': 'Đã khóa v2',
+                'HOM001_89': 'Tối ưu',
+                'HOM001_90': '·',
+                'HOM001_91': 'tỷ',
+                'HOM001_92': 'Đã chọn',
+                'HOM001_93': '. Biểu đồ sẽ cập nhật theo.',
+                'HOM001_94': 'tỷ',
+                'HOM001_95': 'HOM001: Ra quyết định + Trung tâm'
+            };
+        },
+
+        /**
+         * i18n.getText('HOM001_N') — returns localized string for key.
+         * @param {string} key - Key following SCR-006 convention (e.g., 'HOM001_1')
+         * @param {Object} params - Optional template params { breachDate, amount, scenario }
+         * @returns {string} Localized text
+         */
+        getText(key, params) {
+            let msg = this._messages[this._currentLang]?.[key] || key;
+            if (params) {
+                Object.keys(params).forEach(k => {
+                    msg = msg.replace('{' + k + '}', params[k]);
+                });
+            }
+            return msg;
+        },
+
+        setLanguage(lang) {
+            this._currentLang = lang;
+            this.refreshAll();
+        },
+
+        refreshAll() {
+            ScreenApp?.render();
+        }
+    };
+
+    // ============================================================================
+    // LAYER 1: DOMAIN DATA SOURCE (domain-consistent mock)
+    // ============================================================================
+
+    const DomainDataSource = {
+        company: {
+            companyId: 'ABC-INVEST',
+            name: 'Công ty TNHH Đầu tư và Thương mại ABC',
+            displayName: 'ABC',
+            industry: 'Investment & Trading',
+            currency: 'VND'
+        },
+
+        periods: [
+            {
+                id: '2025-Q4',
+                label: '2025-Q4',
+                fiscalYear: 2025,
+                fiscalQuarter: 4,
+                startDate: '2025-10-01',
+                endDate: '2025-12-31',
+                isForecast: false
+            },
+            {
+                id: '2026-Q1',
+                label: '2026-Q1',
+                fiscalYear: 2026,
+                fiscalQuarter: 1,
+                startDate: '2026-01-01',
+                endDate: '2026-03-31',
+                isForecast: false
+            },
+            {
+                id: '2026-Q2',
+                label: '2026-Q2',
+                fiscalYear: 2026,
+                fiscalQuarter: 2,
+                startDate: '2026-04-01',
+                endDate: '2026-06-30',
+                isForecast: false
+            },
+            {
+                id: '2026-Q3',
+                label: '2026-Q3',
+                fiscalYear: 2026,
+                fiscalQuarter: 3,
+                startDate: '2026-07-01',
+                endDate: '2026-09-30',
+                isForecast: false
+            },
+            {
+                id: '2026-Q4-F',
+                label: '2026-Q4 (dự báo)',
+                fiscalYear: 2026,
+                fiscalQuarter: 4,
+                startDate: '2026-10-01',
+                endDate: '2026-12-31',
+                isForecast: true
+            }
+        ],
+
+        quarterlyMetrics: [
+            {period: '2025-Q4', roePercentage: 12.5, dsoDays: 22, cccDays: 45, cashAmount: 145.3, isCurrent: false},
+            {period: '2026-Q1', roePercentage: 11.8, dsoDays: 24, cccDays: 48, cashAmount: 152.1, isCurrent: false},
+            {period: '2026-Q2', roePercentage: 12.1, dsoDays: 23, cccDays: 46, cashAmount: 148.7, isCurrent: false},
+            {period: '2026-Q3', roePercentage: 12.8, dsoDays: 25, cccDays: 45, cashAmount: 154.2, isCurrent: true},
+            {
+                period: '2026-Q4-F',
+                roePercentage: 11.5,
+                dsoDays: 26,
+                cccDays: 49,
+                cashAmount: 151.9,
+                isCurrent: false,
+                isForecast: true
+            }
+        ],
+
+        cashTrend: {
+            portfolio: [
+                {period: "Q4'25", value: 140},
+                {period: "Q1'26", value: 145},
+                {period: "Q2'26", value: 148},
+                {period: "Q3'26", value: 155}
+            ],
+            benchmark: [
+                {period: "Q4'25", value: 135},
+                {period: "Q1'26", value: 138},
+                {period: "Q2'26", value: 142},
+                {period: "Q3'26", value: 140}
+            ]
+        },
+
+        cashShortfall: {
+            shortfallId: 'SHORTFALL-2026-Q3',
+            companyId: 'ABC-INVEST',
+            periodId: '2026-Q3',
+            breachDate: '25/08/2026',
+            shortfallAmount: 2.3,
+            safetyThreshold: 120,
+            scenario: 'LOCKED_V2',
+            cfLocked: true,
+            maxShortfall: 2.5,
+            status: 'DETECTED'
+        },
+
+        covenant: {
+            covenantId: 'COVENANT-ICR',
+            companyId: 'ABC-INVEST',
+            periodId: '2026-Q3',
+            covenantType: 'ICR',
+            threshold: 25,
+            currentValue: 18.5,
+            headroom: 22,
+            warningThreshold: 25,
+            criticalThreshold: 10,
+            status: 'WARNING'
+        },
+
+        alerts: [
+            {
+                alertId: 'ALERT-001',
+                companyId: 'ABC-INVEST',
+                periodId: '2026-Q3',
+                alertType: 'CASH_SHORTFALL',
+                severity: 'CRITICAL',
+                titleKey: 'HOM001_62',
+                detailKey: 'HOM001_63',
+                targetScreen: 'cf-02',
+                feedSourceKey: 'HOM001_64',
+                actionLabelKey: 'HOM001_69'
+            },
+            {
+                alertId: 'ALERT-002',
+                companyId: 'ABC-INVEST',
+                periodId: '2026-Q3',
+                alertType: 'COVENANT_WARNING',
+                severity: 'WARNING',
+                titleKey: 'HOM001_65',
+                detailKey: 'HOM001_66',
+                targetScreen: 'cfo-02',
+                actionLabelKey: 'HOM001_70'
+            },
+            {
+                alertId: 'ALERT-003',
+                companyId: 'ABC-INVEST',
+                periodId: '2026-Q3',
+                alertType: 'DATA_STALE',
+                severity: 'INFO',
+                titleKey: 'HOM001_67',
+                detailKey: 'HOM001_68',
+                targetScreen: null,
+                actionLabelKey: null
+            }
+        ],
+
+        shortcuts: [
+            {id: 'shortcut-1', labelKey: 'HOM001_72', targetScreen: 'cfo-01'},
+            {id: 'shortcut-2', labelKey: 'HOM001_73', targetScreen: 'tsx-01'},
+            {id: 'shortcut-3', labelKey: 'HOM001_74', targetScreen: 'form-01'},
+            {id: 'shortcut-4', labelKey: 'HOM001_75', targetScreen: 'cf-01'},
+            {id: 'shortcut-5', labelKey: 'HOM001_76', targetScreen: 'apar-01'},
+            {id: 'shortcut-6', labelKey: 'HOM001_77', targetScreen: 'data-01'},
+            {id: 'shortcut-7', labelKey: 'HOM001_78', targetScreen: 'gov-01'}
+        ]
+    };
+
+    // ============================================================================
+    // LAYER 2: SCREEN DIALOG SERVICE (IX-002: no alert/confirm in production)
+    // ============================================================================
+
+    const ScreenDialogService = {
+        navigateTo(screenId, params) {
+            const screenNames = {
+                'cf-02': i18n.getText('HOM001_17'),
+                'cfo-02': 'CFO-02 — Covenant',
+                'cfo-01': 'CFO-01 — ROE/Dupont',
+                'tsx-01': 'TSX-001 — Workspace Đa kỳ',
+                'form-01': 'FORM — Thư viện công thức',
+                'cf-01': 'CF-001 — Bảng điều khiển Dòng tiền',
+                'apar-01': 'APAR-001 — Phải thu quá hạn',
+                'data-01': 'DATA-001 — Nguồn số',
+                'gov-01': 'GOV-001 — Chứng thực số'
+            };
+            console.log('[Wireframe] Navigate to:', screenNames[screenId] || screenId, params || '');
+        },
+
+        explain(message) {
+            console.log('[Wireframe] Dialog:', message);
+        }
+    };
+
+    // ============================================================================
+    // LAYER 3: MOCK SERVICE (simulates GET /api/decision-center/home)
+    // ============================================================================
+
+    const MockHomeDecisionService = {
+        fetchHomeDecisionCenter(periodId, companyId, includeForecast) {
+            return new Promise((resolve, reject) => {
+                setTimeout(() => {
+                    if (Math.random() < 0.03) {
+                        reject(new Error('Network error'));
+                        return;
+                    }
+                    const period = DomainDataSource.periods.find(p => p.id === periodId);
+                    if (!period) {
+                        reject(new Error('Period not found'));
+                        return;
+                    }
+                    resolve(this._buildViewModel(period));
+                }, 600 + Math.random() * 400);
+            });
+        },
+
+        _buildViewModel(period) {
+            const ds = DomainDataSource;
+            const cashForPeriod = ds.quarterlyMetrics.find(m => m.period === period.id)?.cashAmount || 0;
+            const ratios = this._getRatiosForPeriod(period.id);
+            const isSafe = cashForPeriod >= ds.cashShortfall.safetyThreshold;
+
+            // Domain rule: CTA triggers when forecast scenario shows shortfall
+            // The current period's actual cash is shown in KPI; shortfall is projected
+            // from the "Đã khóa v2" forecast scenario (Domain Rule 3.2)
+            const cashShortfall = period.id === '2026-Q3' ? ds.cashShortfall : null;
+
+            // KPIs — all labels/tooltips via i18n
+            // KPI cash shows actual liquidity; CTA banner shows forecast shortfall
+            const kpis = [
+                {
+                    id: 'kpi-cash',
+                    labelKey: 'HOM001_19',
+                    value: cashForPeriod.toFixed(2) + ' ' + i18n.getText('HOM001_13'),
+                    detailKey: isSafe ? 'HOM001_20' : 'HOM001_21',
+                    trend: ds.cashTrend.portfolio.map(p => p.value),
+                    status: isSafe ? 'ok' : 'danger',
+                    tooltipKey: 'HOM001_22',
+                    domainField: 'CashPosition.liquidityAmount',
+                    navigationTarget: 'cf-01'
+                },
+                {
+                    id: 'kpi-dso',
+                    labelKey: 'HOM001_23',
+                    value: '8.5 tỷ',
+                    detailKey: null, // dynamic: Thu thập tiền mất nhiều hơn mục tiêu 20 ngày
+                    trend: [12, 14, 15, 16, 18],
+                    status: ratios.dso > 20 ? 'warn' : 'ok',
+                    tooltipKey: null, // dynamic
+                    domainField: 'FinancialRatios.dso',
+                    navigationTarget: 'apar-01',
+                    _detailDynamic: i18n.getText('HOM001_26') + ' ' + ratios.dso + ' ' + i18n.getText('HOM001_27'),
+                    _tooltipDynamic: i18n.getText('HOM001_26') + ' ' + ratios.dso + ' ' + i18n.getText('HOM001_27')
+                },
+                {
+                    id: 'kpi-ap7',
+                    labelKey: 'HOM001_28',
+                    value: '12.3 tỷ',
+                    detailKey: null, // dynamic: 89% ngân sách
+                    trend: [14, 18, 16, 20, 17],
+                    status: 'ok',
+                    tooltipKey: 'HOM001_30',
+                    domainField: 'Payables.plannedSpending',
+                    navigationTarget: 'cf-01',
+                    _detailDynamic: '89% ' + i18n.getText('HOM001_29')
+                },
+                {
+                    id: 'kpi-current-ratio',
+                    labelKey: 'HOM001_31',
+                    value: ratios.currentRatio.toFixed(2),
+                    detailKey: null, // dynamic: ≥ 1.5 (target)
+                    trend: [16, 17, 15, 18, 17],
+                    status: ratios.currentRatio >= 1.5 ? 'ok' : 'danger',
+                    tooltipKey: null, // dynamic
+                    domainField: 'FinancialRatios.currentRatio',
+                    navigationTarget: 'cfo-01',
+                    _detailDynamic: '≥ 1.5 (' + i18n.getText('HOM001_25') + ')',
+                    _tooltipDynamic: i18n.getText('HOM001_32') + ' ' + ratios.currentRatio.toFixed(2) + '.'
+                },
+                {
+                    id: 'kpi-ccc',
+                    labelKey: 'HOM001_33',
+                    value: ratios.ccc + ' ' + i18n.getText('HOM001_24'),
+                    detailKey: null,
+                    trend: [48, 46, 47, 45, 46],
+                    status: ratios.ccc <= 45 ? 'ok' : (ratios.ccc <= 60 ? 'warn' : 'danger'),
+                    tooltipKey: null, // dynamic
+                    domainField: 'FinancialRatios.ccc',
+                    navigationTarget: 'cfo-01',
+                    _detailDynamic: '≤ ' + i18n.getText('HOM001_25') + ' 60',
+                    _tooltipDynamic: i18n.getText('HOM001_34') + ' ' + ratios.ccc + ' ' + i18n.getText('HOM001_35')
+                },
+                {
+                    id: 'kpi-headroom',
+                    labelKey: 'HOM001_36',
+                    value: ds.covenant.headroom + '%',
+                    detailKey: this._getHeadroomDetailKey(ds.covenant.headroom),
+                    trend: [28, 26, 24, 23, 22],
+                    status: ds.covenant.headroom >= 25 ? 'ok' : (ds.covenant.headroom >= 10 ? 'warn' : 'danger'),
+                    tooltipKey: 'HOM001_40',
+                    domainField: 'Covenant.headroom',
+                    navigationTarget: 'cfo-02'
+                }
+            ];
+
+            const quarterlyMetrics = ds.quarterlyMetrics.map(m => ({
+                period: m.period,
+                roePercentage: m.roePercentage,
+                dsoDays: m.dsoDays,
+                cccDays: m.cccDays,
+                cashAmount: m.cashAmount,
+                isCurrent: m.period === period.id,
+                isForecast: !!m.isForecast
+            }));
+
+            return {
+                company: ds.company,
+                currentPeriod: period,
+                certification: {
+                    status: 'certified',
+                    certDate: '2026-09-22',
+                    labelKey: 'HOM001_8',
+                    labelAriaKey: 'HOM001_85'  // "Đã chốt" for ARIA
+                },
+                cashPosition: {
+                    liquidityAmount: cashForPeriod,
+                    currency: ds.company.currency,
+                    safetyThreshold: ds.cashShortfall.safetyThreshold,
+                    isSafe: isSafe
+                },
+                cashShortfall: period.id === '2026-Q3' ? ds.cashShortfall : null,
+                kpis: kpis,
+                quarterlyMetrics: quarterlyMetrics,
+                cashTrend: ds.cashTrend,
+                alerts: ds.alerts.filter(a => a.periodId === period.id || a.severity === 'INFO'),
+                shortcuts: ds.shortcuts
+            };
+        },
+
+        _getRatiosForPeriod(periodId) {
+            const period = DomainDataSource.quarterlyMetrics.find(m => m.period === periodId);
+            if (!period) return {dso: 25, dio: 30, dpo: 38, ccc: 45, currentRatio: 1.82};
+            return {
+                dso: period.dsoDays,
+                dio: 30,
+                dpo: 38,
+                ccc: period.cccDays,
+                currentRatio: 1.82
+            };
+        },
+
+        _getHeadroomDetailKey(headroom) {
+            if (headroom >= 25) return 'HOM001_38';
+            if (headroom >= 10) return 'HOM001_37';
+            return 'HOM001_39';
+        }
+    };
+
+    // ============================================================================
+    // LAYER 4: COMPONENT FACTORY — renders domain VM to HTML
+    // All text via i18n.getText('HOM001_N')
+    // ============================================================================
+
+    const ComponentFactory = {
+        // --- Header (Domain: Company → displayName/name; Period → selector; Certification → badge; User) ---
+        createHeader(vm) {
+            const header = document.createElement('header');
+            header.className = 'header';
+            header.setAttribute('role', 'banner');
+
+            const left = document.createElement('div');
+            left.className = 'header__left';
+
+            const logo = document.createElement('div');
+            logo.className = 'header__logo';
+            logo.setAttribute('aria-label', i18n.getText('HOM001_2') + ' logo');
+            logo.textContent = i18n.getText('HOM001_2');
+
+            const titleContainer = document.createElement('div');
+
+            const title = document.createElement('div');
+            title.className = 'header__title';
+            title.textContent = vm.company.name;
+
+            const meta = document.createElement('div');
+            meta.className = 'header__meta';
+
+            const periodLabel = document.createElement('span');
+            periodLabel.setAttribute('aria-label', i18n.getText('HOM001_4'));
+            periodLabel.textContent = vm.currentPeriod.label;
+
+            const dot = document.createElement('span');
+            dot.textContent = i18n.getText('HOM001_84');
+            dot.style.margin = '0 4px';
+
+            const certBadge = document.createElement('span');
+            certBadge.className = 'cert-badge';
+            certBadge.setAttribute('aria-label', i18n.getText('HOM001_9') + ': ' + i18n.getText('HOM001_8'));
+            certBadge.textContent = i18n.getText('HOM001_8');
+
+            meta.appendChild(periodLabel);
+            meta.appendChild(dot);
+            meta.appendChild(certBadge);
+            titleContainer.appendChild(title);
+            titleContainer.appendChild(meta);
+
+            left.appendChild(logo);
+            left.appendChild(titleContainer);
+
+            const right = document.createElement('div');
+            right.className = 'header__right';
+
+            // Period selector — Domain: UC-HOM-002 → requestDTO: periodId
+            const select = document.createElement('select');
+            select.className = 'period-select';
+            select.setAttribute('aria-label', i18n.getText('HOM001_5'));
+            select.setAttribute('id', 'period-select');
+
+            DomainDataSource.periods.forEach(p => {
+                const option = document.createElement('option');
+                option.value = p.id;
+                option.textContent = p.label;
+                if (p.id === vm.currentPeriod.id) option.selected = true;
+                select.appendChild(option);
+            });
+
+            select.addEventListener('change', (e) => {
+                ScreenApp.handlePeriodChange(e.target.value, DomainDataSource.company.companyId);
+            });
+
+            const userBtn = document.createElement('div');
+            userBtn.className = 'user-btn';
+            userBtn.setAttribute('aria-label', i18n.getText('HOM001_6') + ' — ' + i18n.getText('HOM001_7'));
+            userBtn.setAttribute('role', 'button');
+            userBtn.setAttribute('tabindex', '0');
+            userBtn.textContent = i18n.getText('HOM001_6') + ' ▼';
+
+            right.appendChild(select);
+            right.appendChild(userBtn);
+
+            header.appendChild(left);
+            header.appendChild(right);
+            return header;
+        },
+
+        // --- CTA Banner (Domain: CashShortfall → UC-HOM-003 → CF-02) ===
+        createCTABanner(vm) {
+            const wrapper = document.createElement('div');
+            if (!vm.cashShortfall) {
+                wrapper.style.display = 'none';
+                return wrapper;
+            }
+
+            wrapper.className = 'cta-banner';
+            wrapper.setAttribute('role', 'alert');
+            wrapper.setAttribute('aria-labelledby', 'cta-title');
+            wrapper.setAttribute('aria-describedby', 'cta-reason');
+
+            const icon = document.createElement('div');
+            icon.className = 'cta-icon';
+            icon.setAttribute('aria-hidden', 'true');
+            icon.textContent = '⚠';
+
+            const content = document.createElement('div');
+            content.className = 'cta-banner__content';
+
+            const title = document.createElement('div');
+            title.id = 'cta-title';
+            title.className = 'cta-banner__title';
+            title.textContent = i18n.getText('HOM001_10');
+
+            const reason = document.createElement('div');
+            reason.id = 'cta-reason';
+            reason.className = 'cta-banner__reason';
+
+            // A11Y-001: color + text content (not color alone)
+            const span = document.createElement('span');
+            span.style.color = 'var(--uk-app-danger)';
+            span.style.fontWeight = '600';
+            span.textContent = ' ' + vm.cashShortfall.shortfallAmount.toFixed(1) + ' ' + i18n.getText('HOM001_13');
+
+            reason.textContent = i18n.getText('HOM001_11') + ' ' + vm.cashShortfall.breachDate + ' ' + i18n.getText('HOM001_12');
+            reason.appendChild(span);
+            reason.appendChild(document.createTextNode(' ' + i18n.getText('HOM001_14') + ' ' + this._scenarioLabel(vm.cashShortfall.scenario)));
+
+            content.appendChild(title);
+            content.appendChild(reason);
+
+            const button = document.createElement('button');
+            button.className = 'cta-button';
+            button.setAttribute('aria-label', i18n.getText('HOM001_15') + ' ' + vm.cashShortfall.breachDate + ' → CF-02');
+            button.textContent = i18n.getText('HOM001_15') + ' ' + vm.cashShortfall.breachDate + ' ' + i18n.getText('HOM001_16');
+            button.addEventListener('click', () => {
+                ScreenDialogService.navigateTo('cf-02', {scenario: vm.cashShortfall.scenario});
+            });
+
+            wrapper.appendChild(icon);
+            wrapper.appendChild(content);
+            wrapper.appendChild(button);
+            return wrapper;
+        },
+
+        _scenarioLabel(scenario) {
+            return i18n.getText(scenario === 'LOCKED_V1' ? 'HOM001_87' :
+                scenario === 'LOCKED_V2' ? 'HOM001_88' :
+                    scenario === 'OPTIMIZED' ? 'HOM001_89' : scenario);
+        },
+
+        // --- KPI Strip (Domain: FinancialPosition.ratios → kpis[]) ===
+        createKPIStrip(kpis) {
+            const section = document.createElement('section');
+            section.className = 'kpi-strip';
+            section.setAttribute('role', 'region');
+            section.setAttribute('aria-label', i18n.getText('HOM001_18'));
+
+            kpis.forEach(kpi => {
+                section.appendChild(this.createKPICard(kpi));
+            });
+            return section;
+        },
+
+        createKPICard(kpi) {
+            const card = document.createElement('div');
+            card.className = 'kpi-card kpi-card--' + kpi.status;
+            card.setAttribute('role', 'button');
+            card.setAttribute('tabindex', '0');
+            card.setAttribute('aria-label', i18n.getText(kpi.labelKey) + ': ' + kpi.value + ' — nhấn để mở');
+
+            const navHandler = () => ScreenDialogService.navigateTo(kpi.navigationTarget);
+            card.addEventListener('click', navHandler);
+            card.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    navHandler();
+                }
+            });
+
+            const label = document.createElement('div');
+            label.className = 'kpi-card__label';
+            label.textContent = i18n.getText(kpi.labelKey);
+
+            // A11Y-001: status symbol + color
+            const statusSymbol = document.createElement('span');
+            statusSymbol.setAttribute('aria-label', this._statusAriaLabel(kpi.status));
+            statusSymbol.textContent = ' ' + this._statusSymbol(kpi.status);
+
+            label.appendChild(statusSymbol);
+
+            const value = document.createElement('div');
+            value.className = 'kpi-card__value';
+            value.textContent = kpi.value;
+
+            const detail = document.createElement('div');
+            detail.className = 'kpi-card__detail';
+            detail.textContent = kpi.detailKey ? i18n.getText(kpi.detailKey) : kpi._detailDynamic;
+
+            // Sparkline
+            const spark = document.createElement('div');
+            spark.className = 'kpi-card__spark';
+            const maxVal = Math.max(...kpi.trend);
+            kpi.trend.forEach(val => {
+                const bar = document.createElement('span');
+                bar.style.height = Math.max(8, (val / maxVal) * 20) + 'px';
+                bar.setAttribute('aria-hidden', 'true');
+                spark.appendChild(bar);
+            });
+
+            // Tooltip
+            const tooltip = document.createElement('div');
+            tooltip.className = 'tooltip-text';
+            tooltip.textContent = kpi.tooltipKey ? i18n.getText(kpi.tooltipKey) : (kpi._tooltipDynamic || '');
+            tooltip.setAttribute('aria-hidden', 'true');
+
+            card.appendChild(label);
+            card.appendChild(value);
+            card.appendChild(detail);
+            card.appendChild(spark);
+            card.appendChild(tooltip);
+            return card;
+        },
+
+        _statusSymbol(status) {
+            return '●';
+        },
+
+        _statusAriaLabel(status) {
+            const mapping = {'ok': 'HOM001_41', 'warn': 'HOM001_42', 'danger': 'HOM001_43', 'neutral': 'HOM001_44'};
+            return i18n.getText(mapping[status] || 'HOM001_44');
+        },
+
+        // --- Main Grid: Table + Chart + Alerts ===
+        createMainGrid(vm) {
+            const grid = document.createElement('div');
+            grid.className = 'main-grid';
+
+            const leftCol = document.createElement('div');
+            leftCol.className = 'left-column';
+            leftCol.appendChild(this.createMiniTable(vm));
+            leftCol.appendChild(this.createChartCard(vm));
+
+            const rightCol = this.createAlertsPanel(vm.alerts);
+
+            grid.appendChild(leftCol);
+            grid.appendChild(rightCol);
+            return grid;
+        },
+
+        // --- Mini 12M Table (Domain: QuarterlyMetricVO[]) ===
+        createMiniTable(vm) {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.setAttribute('role', 'region');
+            card.setAttribute('aria-label', i18n.getText('HOM001_45'));
+
+            const header = document.createElement('div');
+            header.className = 'card__header';
+
+            const titleSpan = document.createElement('span');
+            titleSpan.textContent = i18n.getText('HOM001_45');
+
+            const hintSpan = document.createElement('span');
+            hintSpan.style.fontSize = '11px';
+            hintSpan.style.color = 'var(--uk-app-text-muted)';
+            hintSpan.setAttribute('aria-hidden', 'true');
+            hintSpan.textContent = i18n.getText('HOM001_46');
+
+            header.appendChild(titleSpan);
+            header.appendChild(hintSpan);
+
+            const body = document.createElement('div');
+            body.className = 'card__body';
+
+            // sr-only caption (A11Y-002)
+            const srCaption = document.createElement('div');
+            srCaption.className = 'sr-only';
+            srCaption.textContent = i18n.getText('HOM001_53');
+
+            const table = document.createElement('table');
+            table.className = 'mini-table';
+
+            const caption = document.createElement('caption');
+            caption.className = 'sr-only';
+            caption.textContent = i18n.getText('HOM001_53');
+            table.appendChild(caption);
+
+            const thead = document.createElement('thead');
+            const headerRow = document.createElement('tr');
+
+            const headers = [
+                {key: 'HOM001_47', right: false},
+                {key: 'HOM001_48', right: true},
+                {key: 'HOM001_49', right: true},
+                {key: 'HOM001_50', right: true},
+                {key: 'HOM001_51', right: true}
+            ];
+            headers.forEach(h => {
+                const th = document.createElement('th');
+                th.setAttribute('scope', 'col');
+                th.textContent = i18n.getText(h.key);
+                if (h.right) th.classList.add('cell-right');
+                headerRow.appendChild(th);
+            });
+
+            thead.appendChild(headerRow);
+            table.appendChild(thead);
+
+            const tbody = document.createElement('tbody');
+
+            vm.quarterlyMetrics.forEach(m => {
+                const row = document.createElement('tr');
+                if (m.isCurrent) {
+                    row.classList.add('current-row');
+                    row.setAttribute('aria-current', 'true');
+                }
+
+                row.addEventListener('click', () => {
+                    const selectedMsg = i18n.getText('HOM001_92') + ' ' + m.period + i18n.getText('HOM001_93');
+                    ScreenDialogService.explain(selectedMsg);
+                });
+                row.style.cursor = 'pointer';
+
+                const cells = [
+                    {text: m.period, className: '', isFirst: true},
+                    {text: m.roePercentage.toFixed(1) + '%', className: 'positive'},
+                    {text: m.dsoDays, className: ''},
+                    {text: m.cccDays, className: ''},
+                    {
+                        text: m.cashAmount.toFixed(1) + ' ' + i18n.getText('HOM001_91'),
+                        className: m.cashAmount > 150 ? 'positive' : 'negative'
+                    }
+                ];
+
+                cells.forEach((cell, i) => {
+                    const td = document.createElement('td');
+                    if (cell.isFirst && m.isForecast) {
+                        td.textContent = m.period + ' ' + i18n.getText('HOM001_52');
+                    } else {
+                        td.textContent = cell.text;
+                    }
+                    if (i > 0) td.classList.add('cell-right');
+                    if (cell.className) td.classList.add(cell.className);
+                    if (m.isCurrent && i === 0) td.style.fontWeight = 'bold';
+                    if (m.isCurrent) td.style.fontWeight = 'bold';
+                    row.appendChild(td);
+                });
+                tbody.appendChild(row);
+            });
+
+            table.appendChild(tbody);
+            body.appendChild(srCaption);
+            body.appendChild(table);
+            card.appendChild(header);
+            card.appendChild(body);
+            return card;
+        },
+
+        // --- Cash Trend Chart (JS-rendered SVG) ===
+        createChartCard(vm) {
+            const card = document.createElement('div');
+            card.className = 'card';
+
+            const header = document.createElement('div');
+            header.className = 'card__header';
+
+            const titleSpan = document.createElement('span');
+            titleSpan.textContent = i18n.getText('HOM001_54');
+
+            const legend = document.createElement('div');
+            legend.className = 'chart-header';
+            const portfolioLegend = document.createElement('span');
+            portfolioLegend.className = 'chart-header__item';
+            portfolioLegend.textContent = i18n.getText('HOM001_55');
+            const benchmarkLegend = document.createElement('span');
+            benchmarkLegend.className = 'chart-header__item';
+            benchmarkLegend.textContent = i18n.getText('HOM001_56');
+            legend.appendChild(portfolioLegend);
+            legend.appendChild(benchmarkLegend);
+            header.appendChild(titleSpan);
+            header.appendChild(legend);
+
+            const body = document.createElement('div');
+            body.className = 'card__body';
+
+            const caption = document.createElement('div');
+            caption.className = 'chart-caption';
+            caption.textContent = i18n.getText('HOM001_57');
+            const breachNote = document.createElement('span');
+            breachNote.style.display = 'block';
+            breachNote.style.marginTop = '4px';
+            breachNote.style.fontSize = '11px';
+            breachNote.textContent = i18n.getText('HOM001_58');
+            caption.appendChild(breachNote);
+            body.appendChild(caption);
+
+            const placeholder = document.createElement('div');
+            placeholder.className = 'chart-echarts';
+            placeholder.setAttribute('role', 'img');
+            placeholder.setAttribute('aria-label', i18n.getText('HOM001_60'));
+
+            this._renderChart(vm.cashTrend, vm.cashShortfall, placeholder);
+            // ECharts (or SVG fallback) renders directly on placeholder container
+            body.appendChild(placeholder);
+
+            card.appendChild(header);
+            card.appendChild(body);
+            return card;
+        },
+
+        _renderChart(cashTrend, cashShortfall, container) {
+            // Domain: CashTrendVO → analytical result → chart visualization
+            // Primary: ECharts (npm ^5.6.0) — same lib as NtsChart.vue
+            // Lazy-loaded via dynamic script injection (mirrors load-echarts.ts)
+            // Fallback: native SVG (always works if ECharts CDN unavailable)
+
+            this._loadEcharts().then(function (echartsLib) {
+                this._renderChartECharts(cashTrend, cashShortfall, container, echartsLib);
+            }.bind(this)).catch(function (err) {
+                console.warn('[HOM001] ECharts unavailable, using SVG:', err.message);
+                this._renderChartSVG(cashTrend, cashShortfall, container);
+            }.bind(this));
+        },
+
+        _loadEcharts() {
+            // Mirrors load-echarts.ts: dynamic script injection with promise caching
+            return new Promise(function (resolve, reject) {
+                if (typeof echarts !== 'undefined' && echarts.init) {
+                    resolve(echarts);
+                    return;
+                }
+                var scriptId = 'echarts-vendor';
+                if (document.getElementById(scriptId)) {
+                    var pollCount = 0;
+                    var pollInterval = setInterval(function () {
+                        pollCount++;
+                        if (typeof echarts !== 'undefined' && echarts.init) {
+                            clearInterval(pollInterval);
+                            resolve(echarts);
+                        } else if (pollCount > 100) {
+                            clearInterval(pollInterval);
+                            reject(new Error('ECharts script timed out'));
+                        }
+                    }, 300);
+                    return;
+                }
+                var script = document.createElement('script');
+                script.id = scriptId;
+                script.src = 'https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js';
+                script.onload = function () {
+                    if (typeof echarts !== 'undefined' && echarts.init) {
+                        resolve(echarts);
+                    } else {
+                        reject(new Error('ECharts loaded but init not found'));
+                    }
+                };
+                script.onerror = function () {
+                    var altScript = document.createElement('script');
+                    altScript.src = 'https://unpkg.com/echarts@5.6.0/dist/echarts.min.js';
+                    altScript.onload = function () {
+                        if (typeof echarts !== 'undefined' && echarts.init) {
+                            resolve(echarts);
+                        } else {
+                            reject(new Error('ECharts alt CDN failed'));
+                        }
+                    };
+                    altScript.onerror = function () {
+                        reject(new Error('ECharts CDN unavailable'));
+                    };
+                    document.head.appendChild(altScript);
+                };
+                document.head.appendChild(script);
+            }.bind(this));
+        },
+
+        _renderChartECharts(cashTrend, cashShortfall, container, echartsLib) {
+            // ECharts implementation — domain consistent with CashTrendVO
+            // Uses echartsLib (passed from _loadEcharts) instead of global echarts
+            var portfolioData = cashTrend.portfolio.map(function (p) {
+                return {name: p.period, value: p.value};
+            });
+            var benchmarkData = cashTrend.benchmark.map(function (b) {
+                return {name: b.period, value: b.value};
+            });
+            var breachDate = cashShortfall ? cashShortfall.breachDate : null;
+
+            var option = {
+                tooltip: {
+                    trigger: 'axis',
+                    axisPointer: {type: 'cross', label: {backgroundColor: '#ffffff'}},
+                    formatter: function (params) {
+                        var html = '<div style="font-size:12px"><strong>' + params[0].name + '</strong><br>';
+                        params.forEach(function (p) {
+                            html += '<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:' + p.color + ';margin-right:4px"></span>' + p.seriesName + ': ' + p.value + ' ' + i18n.getText('HOM001_91') + '<br>';
+                        });
+                        html += '</div>';
+                        return html;
+                    }
+                },
+                legend: {
+                    data: [i18n.getText('HOM001_55'), i18n.getText('HOM001_56')],
+                    top: 0,
+                    textStyle: {fontSize: 11, color: '#64748b'}
+                },
+                grid: {left: '3%', right: '4%', bottom: '15%', containLabel: true},
+                xAxis: {
+                    type: 'category',
+                    data: portfolioData.map(function (p) {
+                        return p.name;
+                    }),
+                    boundaryGap: false,
+                    axisLabel: {color: '#64748b', fontSize: 10},
+                    axisLine: {show: false},
+                    axisTick: {show: false}
+                },
+                yAxis: {
+                    type: 'value',
+                    name: i18n.getText('HOM001_91'),
+                    nameTextStyle: {color: '#64748b', fontSize: 10},
+                    axisLabel: {color: '#94a3b8', fontSize: 10},
+                    splitLine: {show: true, lineStyle: {color: '#f1f5f9', type: 'dashed'}}
+                },
+                series: [
+                    {
+                        name: i18n.getText('HOM001_55'),
+                        type: 'line',
+                        data: portfolioData.map(function (p) {
+                            return p.value;
+                        }),
+                        symbol: 'circle',
+                        symbolSize: 5,
+                        lineStyle: {color: '#2563eb', width: 2.5},
+                        itemStyle: {color: '#2563eb'},
+                        areaStyle: {color: 'rgba(37,99,235,0.15)'},
+                        emphasis: {symbol: 'circle', symbolSize: 8}
+                    },
+                    {
+                        name: i18n.getText('HOM001_56'),
+                        type: 'line',
+                        data: benchmarkData.map(function (b) {
+                            return b.value;
+                        }),
+                        symbol: 'circle',
+                        symbolSize: 4,
+                        lineStyle: {color: '#94a3b8', width: 2, type: 'dashed'},
+                        itemStyle: {color: '#94a3b8'}
+                    }
+                ]
+            };
+
+            if (breachDate) {
+                option.series[0].markLine = {
+                    symbol: ['none', 'none'],
+                    label: {show: false},
+                    lineStyle: {color: '#dc2626', width: 1.5, type: 'dashed'},
+                    data: [{
+                        name: i18n.getText('HOM001_86'),
+                        xAxis: portfolioData[2].name,
+                        label: {formatter: i18n.getText('HOM001_86'), color: '#dc2626', fontSize: 10},
+                        lineStyle: {color: '#dc2626', width: 1.5, type: 'dashed'}
+                    }]
+                };
+            }
+
+            try {
+                var chartInstance = echartsLib.getInstanceByDom(container);
+                if (!chartInstance) {
+                    chartInstance = echartsLib.init(container, undefined, {renderer: 'svg'});
+                }
+                chartInstance.setOption(option);
+                container.setAttribute('tabindex', '0');
+                container.setAttribute('role', 'img');
+                container.setAttribute('aria-label', i18n.getText('HOM001_59'));
+            } catch (err) {
+                console.warn('[HOM001] ECharts failed, falling back to SVG:', err.message);
+                this._renderChartSVG(cashTrend, cashShortfall, container);
+            }
+        },
+
+        _renderChartSVG(cashTrend, cashShortfall, container) {
+            // Native SVG fallback — domain consistent with CashTrendVO
+            // Used when ECharts CDN fails to load
+            var svgNS = 'http://www.w3.org/2000/svg';
+            var svg = document.createElementNS(svgNS, 'svg');
+            svg.setAttribute('viewBox', '0 0 500 200');
+            svg.setAttribute('preserveAspectRatio', 'none');
+            svg.setAttribute('role', 'img');
+            svg.setAttribute('aria-label', i18n.getText('HOM001_59'));
+
+            var portfolio = cashTrend.portfolio;
+            var benchmark = cashTrend.benchmark;
+            var padding = {top: 20, right: 20, bottom: 40, left: 40};
+            var chartWidth = 500 - padding.left - padding.right;
+            var chartHeight = 200 - padding.top - padding.bottom;
+            var allValues = portfolio.map(function (p) {
+                return p.value;
+            }).concat(benchmark.map(function (b) {
+                return b.value;
+            }));
+            var minVal = Math.min.apply(null, allValues) - 5;
+            var maxVal = Math.max.apply(null, allValues) + 5;
+            var yScale = function (val) {
+                return padding.top + chartHeight - ((val - minVal) / (maxVal - minVal)) * chartHeight;
+            };
+            var xScale = function (i) {
+                return padding.left + (i / (portfolio.length - 1)) * chartWidth;
+            };
+
+            var bg = document.createElementNS(svgNS, 'rect');
+            bg.setAttribute('x', '0');
+            bg.setAttribute('y', '0');
+            bg.setAttribute('width', '500');
+            bg.setAttribute('height', '200');
+            bg.setAttribute('fill', 'white');
+            svg.appendChild(bg);
+
+            for (var i = 0; i <= 4; i++) {
+                var y = padding.top + (chartHeight / 4) * i;
+                var line = document.createElementNS(svgNS, 'line');
+                line.setAttribute('x1', padding.left);
+                line.setAttribute('y1', y);
+                line.setAttribute('x2', padding.left + chartWidth);
+                line.setAttribute('y2', y);
+                line.setAttribute('class', 'grid-line');
+                svg.appendChild(line);
+            }
+
+            for (var j = 0; j <= 4; j++) {
+                var val = maxVal - ((maxVal - minVal) / 4) * j;
+                var y2 = padding.top + (chartHeight / 4) * j;
+                var text = document.createElementNS(svgNS, 'text');
+                text.setAttribute('class', 'y-axis');
+                text.setAttribute('x', padding.left - 8);
+                text.setAttribute('y', y2 + 4);
+                text.setAttribute('text-anchor', 'end');
+                text.textContent = val.toFixed(0);
+                svg.appendChild(text);
+            }
+
+            var yUnit = document.createElementNS(svgNS, 'text');
+            yUnit.setAttribute('class', 'y-axis');
+            yUnit.setAttribute('x', padding.left - 30);
+            yUnit.setAttribute('y', padding.top + chartHeight / 2);
+            yUnit.setAttribute('text-anchor', 'middle');
+            yUnit.setAttribute('transform', 'rotate(-90 ' + (padding.left - 30) + ' ' + (padding.top + chartHeight / 2) + ')');
+            yUnit.textContent = i18n.getText('HOM001_91');
+            svg.appendChild(yUnit);
+
+            portfolio.forEach(function (p, idx) {
+                var x = xScale(idx);
+                var text = document.createElementNS(svgNS, 'text');
+                text.setAttribute('class', 'x-axis');
+                text.setAttribute('x', x);
+                text.setAttribute('y', padding.top + chartHeight + 15);
+                text.setAttribute('text-anchor', 'middle');
+                text.textContent = p.period;
+                svg.appendChild(text);
+            });
+
+            var benchPoints = benchmark.map(function (b, idx) {
+                return xScale(idx) + ',' + yScale(b.value);
+            }).join(' ');
+            var benchLine = document.createElementNS(svgNS, 'polyline');
+            benchLine.setAttribute('points', benchPoints);
+            benchLine.setAttribute('fill', 'none');
+            benchLine.setAttribute('stroke', '#94a3b8');
+            benchLine.setAttribute('stroke-width', '2');
+            benchLine.setAttribute('stroke-dasharray', '5,5');
+            svg.appendChild(benchLine);
+
+            benchmark.forEach(function (b, idx) {
+                var circle = document.createElementNS(svgNS, 'circle');
+                circle.setAttribute('cx', xScale(idx));
+                circle.setAttribute('cy', yScale(b.value));
+                circle.setAttribute('r', '3');
+                circle.setAttribute('fill', '#94a3b8');
+                circle.setAttribute('aria-label', b.period + ': ' + b.value + ' ' + i18n.getText('HOM001_91') + ' (benchmark)');
+                svg.appendChild(circle);
+            });
+
+            var defs = document.createElementNS(svgNS, 'defs');
+            var grad = document.createElementNS(svgNS, 'linearGradient');
+            grad.setAttribute('id', 'chartGradient');
+            grad.setAttribute('x1', '0');
+            grad.setAttribute('y1', '0');
+            grad.setAttribute('x2', '0');
+            grad.setAttribute('y2', '1');
+            var stop1 = document.createElementNS(svgNS, 'stop');
+            stop1.setAttribute('offset', '0%');
+            stop1.setAttribute('stop-color', '#2563eb');
+            stop1.setAttribute('stop-opacity', '0.3');
+            var stop2 = document.createElementNS(svgNS, 'stop');
+            stop2.setAttribute('offset', '100%');
+            stop2.setAttribute('stop-color', '#2563eb');
+            stop2.setAttribute('stop-opacity', '0');
+            grad.appendChild(stop1);
+            grad.appendChild(stop2);
+            defs.appendChild(grad);
+            svg.appendChild(defs);
+
+            var areaPoints = portfolio.map(function (p, idx) {
+                return xScale(idx) + ',' + yScale(p.value);
+            }).join(' ');
+            var area = document.createElementNS(svgNS, 'polygon');
+            area.setAttribute('points', areaPoints + ' ' + (padding.left + chartWidth) + ',' + (padding.top + chartHeight) + ' ' + padding.left + ',' + (padding.top + chartHeight));
+            area.setAttribute('class', 'series-area');
+            svg.appendChild(area);
+
+            var linePoints = portfolio.map(function (p, idx) {
+                return xScale(idx) + ',' + yScale(p.value);
+            }).join(' ');
+            var line = document.createElementNS(svgNS, 'polyline');
+            line.setAttribute('points', linePoints);
+            line.setAttribute('class', 'series-line');
+            line.setAttribute('fill', 'none');
+            line.setAttribute('stroke', '#2563eb');
+            svg.appendChild(line);
+
+            portfolio.forEach(function (p, idx) {
+                var circle = document.createElementNS(svgNS, 'circle');
+                circle.setAttribute('cx', xScale(idx));
+                circle.setAttribute('cy', yScale(p.value));
+                circle.setAttribute('r', '4');
+                circle.setAttribute('fill', '#2563eb');
+                circle.setAttribute('class', 'data-point');
+                circle.setAttribute('aria-label', p.period + ': ' + p.value + ' ' + i18n.getText('HOM001_91') + ' (actual)');
+                circle.setAttribute('tabindex', '0');
+                svg.appendChild(circle);
+
+                var label = document.createElementNS(svgNS, 'text');
+                label.setAttribute('class', 'data-label');
+                label.setAttribute('x', xScale(idx));
+                label.setAttribute('y', yScale(p.value) - 8);
+                label.setAttribute('text-anchor', 'middle');
+                label.textContent = p.value;
+                svg.appendChild(label);
+            });
+
+            if (cashShortfall) {
+                var breachX = xScale(2.6);
+                var marker = document.createElementNS(svgNS, 'line');
+                marker.setAttribute('class', 'breach-marker');
+                marker.setAttribute('x1', breachX);
+                marker.setAttribute('y1', padding.top);
+                marker.setAttribute('x2', breachX);
+                marker.setAttribute('y2', padding.top + chartHeight);
+                svg.appendChild(marker);
+
+                var breachLabel = document.createElementNS(svgNS, 'text');
+                breachLabel.setAttribute('class', 'breach-label');
+                breachLabel.setAttribute('x', breachX);
+                breachLabel.setAttribute('y', padding.top + 15);
+                breachLabel.setAttribute('text-anchor', 'middle');
+                breachLabel.textContent = i18n.getText('HOM001_86');
+                svg.appendChild(breachLabel);
+            }
+
+            container.appendChild(svg);
+        },
+
+        // --- Alerts Panel (PRIMARY anchor, Domain: DecisionAlert[]) ===
+        createAlertsPanel(alerts) {
+            const panel = document.createElement('div');
+            panel.className = 'alerts-panel';
+            panel.setAttribute('role', 'region');
+            panel.setAttribute('aria-label', i18n.getText('HOM001_61'));
+
+            if (alerts.length === 0) {
+                // A11Y-004: empty state
+                const empty = document.createElement('div');
+                empty.className = 'empty-state';
+                empty.setAttribute('role', 'status');
+                empty.setAttribute('aria-label', i18n.getText('HOM001_80'));
+
+                const icon = document.createElement('div');
+                icon.className = 'icon';
+                icon.setAttribute('aria-hidden', 'true');
+                icon.textContent = '✓';
+
+                const msg = document.createElement('p');
+                msg.textContent = i18n.getText('HOM001_80');
+
+                const hint = document.createElement('a');
+                hint.href = '#';
+                hint.className = 'link';
+                hint.textContent = i18n.getText('HOM001_81');
+
+                empty.appendChild(icon);
+                empty.appendChild(msg);
+                empty.appendChild(hint);
+                panel.appendChild(empty);
+                return panel;
+            }
+
+            // Severity ordering: CRITICAL → WARNING → INFO
+            const sortedAlerts = alerts.slice().sort((a, b) => {
+                const order = {'CRITICAL': 0, 'WARNING': 1, 'INFO': 2};
+                return (order[a.severity] || 3) - (order[b.severity] || 3);
+            });
+
+            sortedAlerts.forEach(alert => {
+                panel.appendChild(this.createAlertItem(alert));
+            });
+            return panel;
+        },
+
+        createAlertItem(alert) {
+            const item = document.createElement('div');
+            const severityClass = 'alert-item--' + alert.severity.toLowerCase();
+            item.className = 'alert-item ' + severityClass;
+
+            if (alert.targetScreen) {
+                item.setAttribute('role', 'button');
+                item.setAttribute('tabindex', '0');
+                const ariaText = i18n.getText(alert.titleKey) + ' — ' + i18n.getText('HOM001_86');
+                item.setAttribute('aria-label', i18n.getText(alert.titleKey));
+                item.addEventListener('click', () => ScreenDialogService.navigateTo(alert.targetScreen));
+                item.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        ScreenDialogService.navigateTo(alert.targetScreen);
+                    }
+                });
+            } else {
+                item.setAttribute('role', 'status');
+                item.setAttribute('aria-label', i18n.getText(alert.titleKey));
+            }
+
+            const header = document.createElement('div');
+            header.className = 'alert-header';
+
+            const title = document.createElement('span');
+            title.className = 'alert-title';
+            title.textContent = i18n.getText(alert.titleKey);
+            header.appendChild(title);
+
+            if (alert.feedSourceKey) {
+                const badge = document.createElement('span');
+                badge.className = 'alert-badge alert-badge--feed';
+                badge.textContent = i18n.getText(alert.feedSourceKey);
+                header.appendChild(badge);
+            }
+
+            const detail = document.createElement('div');
+            detail.className = 'alert-detail';
+            detail.textContent = i18n.getText(alert.detailKey);
+
+            const link = document.createElement('div');
+            link.className = 'alert-link';
+            link.textContent = alert.actionLabelKey ? i18n.getText(alert.actionLabelKey) : '';
+
+            item.appendChild(header);
+            item.appendChild(detail);
+            if (alert.actionLabelKey) item.appendChild(link);
+            return item;
+        },
+
+        // --- Shortcuts (Domain: Navigation → UC-HOM-006) ===
+        createShortcuts(shortcuts) {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'shortcuts';
+
+            const label = document.createElement('span');
+            label.className = 'shortcuts__label';
+            label.textContent = i18n.getText('HOM001_71');
+
+            wrapper.appendChild(label);
+            shortcuts.forEach(sc => {
+                const btn = document.createElement('button');
+                btn.className = 'shortcut-btn';
+                btn.setAttribute('aria-label', sc.targetScreen + ' — ' + i18n.getText(sc.labelKey));
+                btn.textContent = i18n.getText(sc.labelKey);
+                btn.addEventListener('click', () => ScreenDialogService.navigateTo(sc.targetScreen));
+                wrapper.appendChild(btn);
+            });
+            return wrapper;
+        },
+
+        // --- Loading skeleton (A11Y-004: LOADING state) ===
+        createLoadingSkeleton() {
+            const fragment = document.createDocumentFragment();
+
+            const kpiStrip = document.createElement('div');
+            kpiStrip.className = 'kpi-strip';
+            kpiStrip.setAttribute('aria-hidden', 'true');
+
+            for (let i = 0; i < 6; i++) {
+                const card = document.createElement('div');
+                card.className = 'kpi-card';
+                card.style.minWidth = '200px';
+
+                const label = document.createElement('div');
+                label.className = 'skeleton-line';
+                label.style.width = '60%';
+                label.style.height = '12px';
+
+                const value = document.createElement('div');
+                value.className = 'skeleton-line';
+                value.style.width = '40%';
+                value.style.height = '20px';
+                value.style.marginTop = '8px';
+
+                card.appendChild(label);
+                card.appendChild(value);
+                kpiStrip.appendChild(card);
+            }
+            fragment.appendChild(kpiStrip);
+
+            const mainGrid = document.createElement('div');
+            mainGrid.className = 'main-grid';
+
+            const leftCol = document.createElement('div');
+            leftCol.className = 'left-column';
+
+            for (let i = 0; i < 2; i++) {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.style.minHeight = '180px';
+
+                const header = document.createElement('div');
+                header.className = 'skeleton-line';
+                header.style.width = '30%';
+                header.style.height = '16px';
+                header.style.marginBottom = '12px';
+
+                const body = document.createElement('div');
+                body.className = 'section-skeleton';
+
+                const cardBody = document.createElement('div');
+                cardBody.className = 'card__body';
+                cardBody.appendChild(header);
+                cardBody.appendChild(body);
+                card.appendChild(cardBody);
+                leftCol.appendChild(card);
+            }
+
+            const rightCol = document.createElement('div');
+            rightCol.className = 'alerts-panel';
+            for (let i = 0; i < 3; i++) {
+                const alert = document.createElement('div');
+                alert.className = 'alert-item';
+                alert.style.minHeight = '80px';
+
+                const h = document.createElement('div');
+                h.className = 'skeleton-line';
+                h.style.width = '60%';
+                h.style.height = '14px';
+
+                const d = document.createElement('div');
+                d.className = 'skeleton-line';
+                d.style.width = '90%';
+                d.style.height = '12px';
+                d.style.marginTop = '8px';
+
+                alert.appendChild(h);
+                alert.appendChild(d);
+                rightCol.appendChild(alert);
+            }
+
+            mainGrid.appendChild(leftCol);
+            mainGrid.appendChild(rightCol);
+            fragment.appendChild(mainGrid);
+            return fragment;
+        },
+
+        // --- Error state (A11Y-004: ERROR state) ===
+        createErrorState(message) {
+            const state = document.createElement('div');
+            state.className = 'error-state';
+            state.setAttribute('role', 'alert');
+            state.setAttribute('aria-live', 'polite');
+
+            const icon = document.createElement('div');
+            icon.className = 'icon';
+            icon.setAttribute('aria-hidden', 'true');
+            icon.textContent = '⚠';
+
+            const msg = document.createElement('p');
+            msg.textContent = message || i18n.getText('HOM001_82');
+
+            const retryBtn = document.createElement('button');
+            retryBtn.className = 'shortcut-btn';
+            retryBtn.style.marginTop = '12px';
+            retryBtn.setAttribute('aria-label', i18n.getText('HOM001_83'));
+            retryBtn.textContent = i18n.getText('HOM001_83');
+            retryBtn.addEventListener('click', () => ScreenApp.refresh());
+
+            state.appendChild(icon);
+            state.appendChild(msg);
+            state.appendChild(retryBtn);
+            return state;
+        }
+    };
+
+    // ============================================================================
+    // LAYER 5: SCREEN CONTROLLER (State machine)
+    // ============================================================================
+
+    const ScreenApp = {
+        state: 'INITIAL',
+        currentPeriodId: '2026-Q3',
+        currentCompanyId: 'ABC-INVEST',
+
+        init() {
+            console.log('[HOM001] Initializing screen...');
+            this.state = 'INITIAL';
+            this.renderLoading();
+            this.loadData();
+        },
+
+        handlePeriodChange(periodId, companyId) {
+            this.currentPeriodId = periodId;
+            this.currentCompanyId = companyId;
+            this.state = 'LOADING';
+            this.renderLoading();
+            this.loadData();
+        },
+
+        loadData() {
+            const includeForecast = DomainDataSource.periods.find(p => p.id === this.currentPeriodId)?.isForecast || false;
+            MockHomeDecisionService
+                .fetchHomeDecisionCenter(this.currentPeriodId, this.currentCompanyId, includeForecast)
+                .then(vm => {
+                    this.state = 'LOADED';
+                    this.renderScreen(vm);
+                })
+                .catch(error => {
+                    this.state = 'ERROR';
+                    this.renderError(error.message);
+                });
+        },
+
+        renderLoading() {
+            const app = document.getElementById('app');
+            app.innerHTML = '';
+            app.appendChild(ComponentFactory.createLoadingSkeleton());
+        },
+
+        renderError(message) {
+            const app = document.getElementById('app');
+            app.innerHTML = '';
+            app.appendChild(ComponentFactory.createErrorState(message));
+        },
+
+        renderScreen(vm) {
+            const app = document.getElementById('app');
+            app.innerHTML = '';
+            app.appendChild(ComponentFactory.createHeader(vm));
+            app.appendChild(ComponentFactory.createCTABanner(vm));
+            app.appendChild(ComponentFactory.createKPIStrip(vm.kpis));
+            app.appendChild(ComponentFactory.createMainGrid(vm));
+            app.appendChild(ComponentFactory.createShortcuts(vm.shortcuts));
+            this.attachKeyboardHandlers();
+        },
+
+        refresh() {
+            this.loadData();
+        },
+
+        attachKeyboardHandlers() {
+            document.addEventListener('keydown', (e) => {
+                if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.kpi-card')) {
+                    e.preventDefault();
+                    e.target.closest('.kpi-card').click();
+                }
+                if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.alert-item[role="button"]')) {
+                    e.preventDefault();
+                    e.target.closest('.alert-item[role="button"]').click();
+                }
+                if (e.key === 'Enter' && e.target.matches('#period-select')) {
+                    e.preventDefault();
+                    e.target.dispatchEvent(new Event('change', {bubbles: true}));
+                }
+            });
+
+            document.querySelectorAll('.data-point').forEach(point => {
+                point.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        const idx = Array.from(document.querySelectorAll('.data-point')).indexOf(e.target);
+                        const period = DomainDataSource.cashTrend.portfolio[idx];
+                        console.log('[HOM001] Chart data point:', period.period, period.value);
+                    }
+                });
+            });
+        }
+    };
+
+    // Initialize
+    i18n.init();
+    document.addEventListener('DOMContentLoaded', () => ScreenApp.init());
+</script>
+</body>
+</html>

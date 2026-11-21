@@ -1,0 +1,218 @@
+{
+  "sheet": "Country equity risk premiums",
+  "nrows": 158,
+  "ncols": 6,
+  "cells_count": 882,
+  "sample": [
+    [
+      "A1",
+      {
+        "v": "Country",
+        "t": "text"
+      }
+    ],
+    [
+      "B1",
+      {
+        "v": "GDP (in billions)",
+        "t": "text"
+      }
+    ],
+    [
+      "C1",
+      {
+        "v": "Adj. Default Spread",
+        "t": "text"
+      }
+    ],
+    [
+      "D1",
+      {
+        "v": "Total Risk Premium",
+        "t": "text"
+      }
+    ],
+    [
+      "E1",
+      {
+        "v": "Country Risk Premium",
+        "t": "text"
+      }
+    ],
+    [
+      "F1",
+      {
+        "v": "Region",
+        "t": "text"
+      }
+    ],
+    [
+      "A2",
+      {
+        "v": "Abu Dhabi",
+        "t": "text"
+      }
+    ],
+    [
+      "B2",
+      {
+        "v": "390.0",
+        "t": "number"
+      }
+    ],
+    [
+      "C2",
+      {
+        "v": "0.005",
+        "t": "number"
+      }
+    ],
+    [
+      "D2",
+      {
+        "v": "0.065",
+        "t": "number"
+      }
+    ],
+    [
+      "E2",
+      {
+        "v": "0.0075",
+        "t": "number"
+      }
+    ],
+    [
+      "F2",
+      {
+        "v": "Middle East",
+        "t": "text"
+      }
+    ],
+    [
+      "A3",
+      {
+        "v": "Albania",
+        "t": "text"
+      }
+    ],
+    [
+      "B3",
+      {
+        "v": "12.9",
+        "t": "number"
+      }
+    ],
+    [
+      "C3",
+      {
+        "v": "0.045",
+        "t": "number"
+      }
+    ],
+    [
+      "D3",
+      {
+        "v": "0.125",
+        "t": "number"
+      }
+    ],
+    [
+      "E3",
+      {
+        "v": "0.0675",
+        "t": "number"
+      }
+    ],
+    [
+      "F3",
+      {
+        "v": "Eastern Europe & Russia",
+        "t": "text"
+      }
+    ],
+    [
+      "A4",
+      {
+        "v": "Andorra (Principality of)",
+        "t": "text"
+      }
+    ],
+    [
+      "B4",
+      {
+        "v": "4.5",
+        "t": "number"
+      }
+    ],
+    [
+      "C4",
+      {
+        "v": "0.016",
+        "t": "number"
+      }
+    ],
+    [
+      "D4",
+      {
+        "v": "0.0815",
+        "t": "number"
+      }
+    ],
+    [
+      "E4",
+      {
+        "v": "0.024",
+        "t": "number"
+      }
+    ],
+    [
+      "F4",
+      {
+        "v": "Western Europe",
+        "t": "text"
+      }
+    ],
+    [
+      "A5",
+      {
+        "v": "Angola",
+        "t": "text"
+      }
+    ],
+    [
+      "B5",
+      {
+        "v": "124.2",
+        "t": "number"
+      }
+    ],
+    [
+      "C5",
+      {
+        "v": "0.03",
+        "t": "number"
+      }
+    ],
+    [
+      "D5",
+      {
+        "v": "0.1025",
+        "t": "number"
+      }
+    ],
+    [
+      "E5",
+      {
+        "v": "0.045",
+        "t": "number"
+      }
+    ],
+    [
+      "F5",
+      {
+        "v": "Africa",
+        "t": "text"
+      }
+    ]
+  ]
+}

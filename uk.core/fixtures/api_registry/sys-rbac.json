@@ -1,0 +1,28 @@
+{
+  "$schema": "fd-api-fixture",
+  "endpoint": "GET /api/v1/sys/rbac",
+  "note": "UI fixture · RBAC matrix — class D policy ops",
+  "asOf": "2026-06-30",
+  "data": {
+    "sourceClass": "D",
+    "source": "Policy ops · role × screen visibility",
+    "how": "GET matrix · QTV column locked Config",
+    "roles": ["KTT", "CFO", "GD", "QTV"],
+    "matrix": [
+      { "screen": "HOME", "KTT": "view", "CFO": "view", "GD": "view", "QTV": "config" },
+      { "screen": "CFO-*", "KTT": "view", "CFO": "config", "GD": "view", "QTV": "config" },
+      { "screen": "FORM", "KTT": "view", "CFO": "config", "GD": "none", "QTV": "config" },
+      { "screen": "CF", "KTT": "view", "CFO": "config", "GD": "view", "QTV": "config" },
+      { "screen": "APAR", "KTT": "view", "CFO": "config", "GD": "view", "QTV": "config" },
+      { "screen": "DATA", "KTT": "config", "CFO": "view", "GD": "none", "QTV": "config" },
+      { "screen": "SET-*", "KTT": "partial", "CFO": "partial-cfo", "GD": "none", "QTV": "config" }
+    ],
+    "links": {
+      "feedsDecision": ["HOME-00"],
+      "setting": ["SET-SYS-04"]
+    }
+  },
+  "errors": [
+    { "code": "ERR_QTV_SELF_LOCK", "fields": ["QTV"] }
+  ]
+}

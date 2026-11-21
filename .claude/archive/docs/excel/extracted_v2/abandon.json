@@ -1,0 +1,107 @@
+{
+  "file": "abandon",
+  "type": "xlsx",
+  "sheets": [
+    {
+      "sheet": "ProjectDelay",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {
+          "1": "VALUING AN OPTION TO ABANDON A PROJECT",
+          "2": "This program calculates the value of an abandonment option.",
+          "13": "VALUING A LONG TERM OPTION/WARRANT",
+          "14": "Stock Price=",
+          "15": "Strike Price=",
+          "16": "Expiration (in years) =",
+          "25": "Value of Option to Abandon ="
+        },
+        "col_labels": {
+          "1": "VALUING AN OPTION TO ABANDON A PROJECT"
+        },
+        "row_label_count": 7,
+        "col_label_count": 1
+      },
+      "formulas": [
+        {
+          "cell": "F5",
+          "formula": "=0.09^0.5",
+          "semantic": "=0.09^0.5"
+        },
+        {
+          "cell": "C14",
+          "formula": "=F4",
+          "semantic": "=F4"
+        },
+        {
+          "cell": "G14",
+          "formula": "=F11",
+          "semantic": "=F11"
+        },
+        {
+          "cell": "C15",
+          "formula": "=F7",
+          "semantic": "=F7"
+        },
+        {
+          "cell": "G15",
+          "formula": "=F5^2",
+          "semantic": "=F5^2"
+        },
+        {
+          "cell": "C16",
+          "formula": "=F8",
+          "semantic": "=F8"
+        },
+        {
+          "cell": "G16",
+          "formula": "=1/F6",
+          "semantic": "=1/F6"
+        },
+        {
+          "cell": "C19",
+          "formula": "=(LN(C14/C15)+(G14-G16+(G15/2))*C16)/(((G15)^(0.5))*(C16^0.5))",
+          "semantic": "=(LN([Stock Price=]/[Strike Price=])+([Stock Price=]-[Expiration (in years) =]+([Strike Price=]/2))*[Expiration (in years) =])/((([Strike Price=])^(0.5))*([Expiration (in years) =]^0.5))"
+        },
+        {
+          "cell": "C20",
+          "formula": "=NORMSDIST(C19)",
+          "semantic": "=NORMSDIST(C19)"
+        },
+        {
+          "cell": "C22",
+          "formula": "=C19-((G15^0.5)*(C16^(0.5)))",
+          "semantic": "=C19-(([Strike Price=]^0.5)*([Expiration (in years) =]^(0.5)))"
+        },
+        {
+          "cell": "C23",
+          "formula": "=NORMSDIST(C22)",
+          "semantic": "=NORMSDIST(C22)"
+        },
+        {
+          "cell": "D25",
+          "formula": "=(EXP((0-G16)*C16))*C14*C20-C15*(EXP((0-G14)*C16))*C23-(EXP((0-G16)*C16))*C14+C15*(EXP((0-G14)*C16))",
+          "semantic": "=(EXP((0-[Expiration (in years) =])*[Expiration (in years) =]))*[Stock Price=]*C20-[Strike Price=]*(EXP((0-[Stock Price=])*[Expiration (in years) =]))*C23-(EXP((0-[Expiration (in years) =])*[Expiration (in years) =]))*[Stock Price=]+[Strike Price=]*(EXP((0-[Stock Price=])*[Expiration (in years) =]))"
+        }
+      ],
+      "semantic_formulas": [
+        {
+          "cell": "C19",
+          "semantic": "=(LN([Stock Price=]/[Strike Price=])+([Stock Price=]-[Expiration (in years) =]+([Strike Price=]/2))*[Expiration (in years) =])/((([Strike Price=])^(0.5))*([Expiration (in years) =]^0.5))"
+        },
+        {
+          "cell": "C22",
+          "semantic": "=C19-(([Strike Price=]^0.5)*([Expiration (in years) =]^(0.5)))"
+        },
+        {
+          "cell": "D25",
+          "semantic": "=(EXP((0-[Expiration (in years) =])*[Expiration (in years) =]))*[Stock Price=]*C20-[Strike Price=]*(EXP((0-[Stock Price=])*[Expiration (in years) =]))*C23-(EXP((0-[Expiration (in years) =])*[Expiration (in years) =]))*[Stock Price=]+[Strike Price=]*(EXP((0-[Stock Price=])*[Expiration (in years) =]))"
+        }
+      ],
+      "formula_count": 12,
+      "semantic_count": 3
+    }
+  ],
+  "total_formulas": 12,
+  "total_semantic": 3
+}

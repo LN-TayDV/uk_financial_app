@@ -1,0 +1,81 @@
+# BR-92-ross13-ch29 — Ross, Westerfield, Jaffe: Corporate Finance 13th Ed — Chapter 29: Mergers, Acquisitions, and Divestitures
+
+**Source:** CF_ROSS13.txt — Ross, Westerfield, Jaffe, 13th Ed.
+**Extraction:** Chapter 29 spans lines ~73981–77216 (pages ~881–919; PART VIII Special Topics)
+**Verification:** DIRECTLY_VERIFIED (read directly from extracted text)
+
+---
+
+## BR-92-ross13-ch29-001 — Forms of Acquisition, Synergy, and Sources of Synergy
+
+| Field | Value |
+|-------|-------|
+| evidence_id | BR-92-ross13-ch29-001 |
+| book | CF_ROSS13.txt — Ross, Westerfield, Jaffe, 13th Ed. |
+| chapter | 29 |
+| section | 29.1 Basic Forms of Acquisitions; 29.2 Synergy; 29.3 Sources of Synergy |
+| page | ~881–890 |
+| content_supported | **29.1 Three basic forms:** (1) merger/consolidation (merger = one firm absorbed by acquirer, acquired firm ceases to exist; consolidation = both terminate, new firm created; both require 2/3 shareholder vote; acquired shareholders have appraisal rights), (2) acquisition of stock (purchase voting stock; no shareholder meeting/vote required; bidder deals directly with shareholders via tender offer; bypasses target management; holdout/minority problem → complete absorption requires merger), (3) acquisition of assets (buy all assets; formal shareholder vote required; avoids holdout problem but requires costly title transfer). **Classification:** horizontal (same industry — Just Eat Takeaway/Grubhub), vertical (different production steps — Visa/Plaid, Salesforce/Vlocity), conglomerate (unrelated — Alphabet's 238+ acquisitions). **Takeovers** (broader than acquisitions) = merger, tender offer, proxy contest, going-private. **29.2 Synergy:** Synergy = V_AB − (V_A + V_B) (Eq 29.2 concept); incremental cash flow ΔCF_t = ΔRev_t − ΔCosts_t − ΔTaxes_t − ΔCapital requirements_t; four sources = revenue enhancement, cost reduction, lower taxes, lower capital requirements. Acquirer gains if synergy > premium; e.g., synergy $30, premium $10 → bidder gain $20. **29.3 Sources:** revenue enhancement (marketing gains, strategic benefits/beachhead like P&G/Charmin, market/monopoly power, cross-selling like BofA/Merrill 2013); cost reduction (economies of scale/spreading overhead, economies of vertical integration — DuPont-Conoco, technology transfer — Google/Android, complementary resources, elimination of inefficient management — RJR Nabisco/Ross Johnson, market for corporate control — Jensen & Ruback); tax gains (use of NOLs — Table 29.1 combined tax $42→$21, unused debt capacity — risk reduction increases debt capacity, surplus funds); reduced capital requirements (duplicate facilities/HQ/R&D consolidation; lower inventory-to-sales and cash-to-sales ratios). |
+| verification_status | DIRECTLY_VERIFIED |
+| linked_domain_usecase | CORP-001 (M&A valuation), CORP-002 (synergy), CORP-003 (acquisition accounting), CORP-004 (corporate restructuring) |
+| linked_test | none-yet |
+| source_file | `BR-92-ross13-ch29.md` |
+
+---
+
+## BR-92-ross13-ch29-002 — Financial Side Effects, Coinsurance Effect, and NPV of a Merger
+
+| Field | Value |
+|-------|-------|
+| evidence_id | BR-92-ross13-ch29-002 |
+| book | CF_ROSS13.txt — Ross, Westerfield, Jaffe, 13th Ed. |
+| chapter | 29 |
+| section | 29.4 Two Financial Side Effects; 29.5 A Cost to Stockholders from Reduction in Risk; 29.6 The NPV of a Merger |
+| page | ~891–896 |
+| content_supported | **29.4 Two side effects (usually do not create value):** (1) **Earnings growth** — Global (PE 25, $25/sh, 100 sh, $2,500) acquires Regional (PE 10, $10/sh, 100 sh, $1,000) via 40-for-100 exchange → combined 140 sh, $200 earnings → EPS $1.43; if market "smart" PE drops to 17.5 (price $25); if market "fooled" PE stays 25 (price $35.71) — "earnings growth magic" unlikely to fool market long run. (2) **Diversification** — shareholders can diversify more cheaply than corporations; conglomerate merger diversification rarely benefits shareholders unless (a) lowers unsystematic risk at lower cost than investors' own portfolios (unlikely), (b) reduces risk → increases debt capacity, or (c) better internal capital/labor allocations. **29.5 Coinsurance effect:** merger reduces combined firm's volatility; bondholders gain because their debt is now "insured" by two firms (mutual guarantee) — at stockholders' expense. Example: Firm A ($80/$20, value $50, debt $30 face→value $25), Firm B ($10/$40, value $25, debt $15 face→value $12.50); post-merger AB ($90/$60, value $75, debt $45 face→value $45). Bondholders gain $7.50 ($45 − $37.50); stockholders lose $7.50 (A loses $5: $20−$25; B loses $2.50: $10−$12.50). **Hedging:** (1) retire debt before merger announcement, reissue after (refinance at low premerger price); (2) issue more debt post-merger (raises distress probability, reduces coinsurance gain). **29.6 NPV of a merger (cash):** Firm A ($500, 25 sh, $20/sh) acquires Firm B ($100, 10 sh, $10/sh); combined AB = $700 (synergy $100); B board will sell for $150 cash. Value of A after = $700 − $150 = $550 (Eq 29.1); NPV to A = $550 − $500 = $50; share price rises $20→$22. **NPV = Synergy − Premium** (Eq 29.2); premium = $150 − $100 = $50; NPV = $100 − $50 = $50. **Caveat:** market price of A may already reflect merger probability (e.g., 60% prob → price $530 = $550×.60 + $500×.40). **NPV (stock):** exchange 7.5 A-shares for 10 B-shares (ratio .75:1); A has 32.5 sh post-merger; B shareholders own 23% (=7.5/32.5) worth $161.54 (=.23×$700); true cost = $161.54 > $150 cash equivalent because A's stock rises post-merger. To give B shareholders $150: α×$700=$150 → α=21.43%; new shares = 6.818; exchange ratio .6818:1. |
+| verification_status | DIRECTLY_VERIFIED |
+| linked_domain_usecase | CORP-002 (synergy NPV), CORP-005 (coinsurance/bondholder-wealth transfer), CORP-006 (merger exchange ratio) |
+| linked_test | none-yet |
+| source_file | `BR-92-ross13-ch29.md` |
+
+---
+
+## BR-92-ross13-ch29-003 — Friendly vs Hostile Takeovers, Defensive Tactics, Empirical Evidence
+
+| Field | Value |
+|-------|-------|
+| evidence_id | BR-92-ross13-ch29-003 |
+| book | CF_ROSS13.txt — Ross, Westerfield, Jaffe, 13th Ed. |
+| chapter | 29 |
+| section | 29.7 Friendly versus Hostile Takeovers; 29.8 Defensive Tactics; 29.9 Have Mergers Added Value? |
+| page | ~898–908 |
+| content_supported | **29.7 Friendly vs hostile:** friendly = target board/managers receptive, shareholder vote; hostile = target resists → bidder buys toehold (≤5% triggers Schedule 13D within 10 days per Williams Act 1968), then tender offer (public offer to target shareholders at premium; must stay open ≥20 days; prorating if oversubscribed; minimum-tender condition); control = majority of board (often <50% enough — working majority); **cleanup merger** (friendly merger after gaining working control to acquire remaining shares); **street sweep** (open-market purchases until control — infrequent, shares can't be returned); **proxy fight** (acquirer nominates slate, hires proxy solicitor, solicits proxies; victor gains board control but no additional shares — reward is share price appreciation; e.g., Jonathan Litt/Taubman Properties 2017–2019). **29.8 Defensive tactics — BEFORE in play:** (1) **corporate charter amendments** — classified/staggered board (only 1/3 elected/year, slows control; S&P 500 usage 53% in 2005 → <10% in 2019), supermajority provisions (>50%, often 2/3; board-out clause exempts board-approved mergers); (2) **golden parachutes** (generous severance for management if takeover occurs — may deter by raising cost, or may increase probability by softening resistance); (3) **poison pill** (Martin Lipton 1980s; Sotheby's 2013 vs Third Point/Dan Loeb — triggered at 10% activist / 20% passive; all shareholders except acquirer buy new shares at half price → massive dilution; Sotheby's 69M sh → 131.1M sh, Third Point 10%→5.3%). **AFTER in play:** (1) **greenmail & standstill** (targeted repurchase — firm buys back stock from bidder at premium with no-repurchase agreement; Torrance 2021 example: Strauss family $51/sh for 2.6M sh); (2) **white knight** (friendly suitor acquires target — UNIZO Holdings 2019: hostile ¥3,100 from H.I.S. → white knight SoftBank ¥4,000 → Chitocea ¥5,100); **white squire** (friendly third party makes significant minority investment, votes with management); (3) **leveraged recapitalization** (issue debt → dividend/repurchase; raises stock price via tax shield if below optimal leverage; increases management voting control; reduces excess cash); (4) **exclusionary self-tender** (firm tenders for own stock excluding target shareholder — Unocal vs Mesa/Pickens: $72/sh tender excluding Mesa, transferring wealth to other shareholders); (5) **asset restructuring** (divest "crown jewels"/scorched earth; or buy unrelated business to pose antitrust problems). **29.9 Empirical evidence:** (1) **Both firms combined** (Table 29.5, Moeller/Schlingemann/Stulz 2005): 1980–2001 abnormal return +1.35% (value creation), but aggregate dollar change −$79B (value destruction from few large mergers); subperiods: 1980–1990 +2.41% (+$12B), 1991–2001 +1.04% (−$90B), 1998–2001 +0.29% (−$134B). (2) **Acquiring firms alone:** abnormal return +1.10% (1980–2001), aggregate −$220B (large mergers lose; Fig 29.3 shows 1998–2001 losses, worst in 2000). (3) **Target firms:** median premium 37.9% (1973–1998); 47.2% (1973–1979), 37.7% (1980–1989), 34.5% (1990–1998); premiums always positive → target stockholders benefit; premium = (acquisition price − pre-acquisition price)/pre-acquisition price. **Managerial agency issues:** acquiring managers gain from size (compensation, prestige, power); equity-based compensation (options) → better acquisitions; free cash flow hypothesis — cash-rich bidders destroy value (−$0.07 per $1 cash reserves); overconfident CEOs (Malmendier & Tate) make more acquisitions, market reacts more negatively; target managers may resist to preserve jobs or bargain for private benefits; mergers of equals (MOEs) — target gets lower % of gains (Wulf). |
+| verification_status | DIRECTLY_VERIFIED |
+| linked_domain_usecase | CORP-004 (corporate restructuring), CORP-007 (takeover defense), CORP-008 (empirical M&A performance), CORP-009 (agency costs) |
+| linked_test | none-yet |
+| source_file | `BR-92-ross13-ch29.md` |
+
+---
+
+## BR-92-ross13-ch29-004 — Tax Forms, Accounting, Going Private/LBOs, and Divestitures
+
+| Field | Value |
+|-------|-------|
+| evidence_id | BR-92-ross13-ch29-004 |
+| book | CF_ROSS13.txt — Ross, Westerfield, Jaffe, 13th Ed. |
+| chapter | 29 |
+| section | 29.10 Tax Forms of Acquisitions; 29.11 Accounting for Acquisitions; 29.12 Going Private and LBOs; 29.13 Divestitures |
+| page | ~909–914 |
+| content_supported | **29.10 Taxable vs tax-free:** taxable — selling shareholders pay capital gains tax immediately (e.g., Samurai/S.A. Steel: Bill Evans contribution $80K, merger price $200K → taxable income $120K); acquirer may elect write-up (increases depreciation but triggers immediate tax on $200K write-up; usually elects NOT to write up because depreciation benefits spread over time vs immediate tax). Tax-free — shareholders defer tax until they sell new shares; no asset write-up allowed. Table 29.6 compares: taxable = immediate tax on seller, potential write-up (usually declined); tax-free = deferred tax on seller, no write-up. **29.11 Purchase accounting:** assets of acquired firm reported at fair market value; **goodwill** = excess of purchase price over sum of FMV of individual assets (e.g., Firm A acquires B: B book value $10M [$8M buildings + $2M cash], FMV $16M [$14M buildings + $2M cash], A pays $19M → goodwill $3M; post-merger balance sheet: A's assets at old book value, B's at FMV, plus $3M goodwill); goodwill assessed annually for impairment (no amortization unless impaired); analysts ignore goodwill (no cash flow consequences). **29.12 Going private/LBO:** going private = private group (usually incumbent management + outside investors) buys all public shares → stock delisted; LBO = going private financed with large amounts of debt; value creation sources: (1) **tax shield** from increased debt (firms with stable earnings and low-to-moderate debt ideal), (2) **increased efficiency** ("carrot" — managers become owners; "stick" — high interest payments force cost control/revenue growth); HCA 2007 LBO example ($33B, $5.3B equity, $4.3B dividend 2010, IPO 2011 raised $3.79B, group received $1B + held $11B stock; 1989 LBO $5.1B → 1992 IPO 800% gain); academic research: LBOs create value (positive premiums, high returns for going-public LBOs, operating performance increases), but unquantifiable due to data bias (private LBOs that fail not observed); risk is huge due to leverage. **29.13 Divestitures:** (1) **Sale** — sell division/business unit/segment to another company (usually cash); reasons: improve corporate focus, provide cash, increase transparency (easier to value), sell unprofitable divisions (but only if value > to buyer); event studies: seller stock price rises on announcement (value creation); Kaplan & Weisbach: >40% of acquisitions later divested (avg ~7 years). (2) **Spin-off** — parent turns division into separate entity, distributes shares to parent stockholders for free; no cash received; five reasons: increase corporate focus, improve transparency (SEC disclosure), better management incentives (divisional stock), relieve debt overhang (separate growth division from troubled firm), tax advantages (vs sale). (3) **Carve-out** — turn division into separate entity, then sell shares to public (IPO); parent usually retains large interest; similar to spin-off but **cash received** (Michaely & Shaw: large profitable firms use carve-outs, small unprofitable use spin-offs); Allen & McConnell: market reacts positively if cash used to reduce debt, neutrally if used for investment (free cash flow concern). (4) **Tracking stock** — parent issues stock that "tracks" performance of specific division (dividends based on division performance); division stays with parent (unlike spin-off); first: EDS/GM; later: Disney, Sony; few issued recently (lack of clearly defined property rights — accounting discretion affects dividends). |
+| verification_status | DIRECTLY_VERIFIED |
+| linked_domain_usecase | CORP-010 (M&A tax/accounting), CORP-011 (LBO valuation), CORP-012 (divestiture analysis) |
+| linked_test | none-yet |
+| source_file | `BR-92-ross13-ch29.md` |
+
+---
+
+## Chapter Summary
+
+Chapter 29 covers mergers, acquisitions, and divestitures: basic forms (merger/consolidation, stock acquisition, asset acquisition; horizontal/vertical/conglomerate classification), synergy (V_AB − V_A − V_B; four sources — revenue enhancement, cost reduction, tax gains, reduced capital requirements), financial side effects (earnings growth illusion, diversification fallacy), coinsurance effect (merger benefits bondholders at stockholders' expense; $7.50 transfer in example), NPV of merger (cash vs stock; NPV = synergy − premium; exchange ratio calculation), friendly vs hostile takeovers (toehold, tender offer, proxy fight, cleanup merger, street sweep), defensive tactics (charter amendments — classified board/supermajority; golden parachutes; poison pills; greenmail/standstill; white knight/squire; leveraged recap; exclusionary self-tender; asset restructuring), empirical evidence (1980–2001: +1.35% abnormal return but −$79B aggregate loss; acquirers +1.10% but −$220B; targets +37.9% median premium; large mergers destroy value; agency costs — free cash flow, overconfidence), tax forms (taxable vs tax-free; write-up election), purchase accounting (goodwill = excess of price over FMV), going private/LBOs (going private = delisting; LBO = high leverage; value from tax shield + efficiency incentives; HCA example; risk huge), divestitures (sale — >40% of acquisitions later divested; spin-off — no cash, five reasons; carve-out — IPO with cash; tracking stock — division performance tracking).
+
+**Related evidence:** BR-86-cfinv5-ch20 (M&A); BR-87-cfinv5-ch21 (corporate restructuring); BR-91-ross13-ch28 (credit/inventory — predecessor in PART VII); BR-93-ross13-ch30 (financial distress — next chapter)

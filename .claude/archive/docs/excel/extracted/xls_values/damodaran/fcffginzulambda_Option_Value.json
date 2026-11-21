@@ -1,0 +1,218 @@
+{
+  "sheet": "Option Value",
+  "nrows": 27,
+  "ncols": 6,
+  "cells_count": 52,
+  "sample": [
+    [
+      "A1",
+      {
+        "v": "Valuing Options or Warrants",
+        "t": "text"
+      }
+    ],
+    [
+      "A2",
+      {
+        "v": "Enter the current stock price =",
+        "t": "text"
+      }
+    ],
+    [
+      "D2",
+      {
+        "v": "365.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A3",
+      {
+        "v": "Enter the strike price on the option =",
+        "t": "text"
+      }
+    ],
+    [
+      "D3",
+      {
+        "v": "13.85",
+        "t": "number"
+      }
+    ],
+    [
+      "A4",
+      {
+        "v": "Enter the expiration of the option =",
+        "t": "text"
+      }
+    ],
+    [
+      "D4",
+      {
+        "v": "1.5",
+        "t": "number"
+      }
+    ],
+    [
+      "A5",
+      {
+        "v": "Enter the standard deviation in stock prices =",
+        "t": "text"
+      }
+    ],
+    [
+      "D5",
+      {
+        "v": "0.3",
+        "t": "number"
+      }
+    ],
+    [
+      "E5",
+      {
+        "v": "(volatility)",
+        "t": "text"
+      }
+    ],
+    [
+      "A6",
+      {
+        "v": "Enter the annualized dividend yield on stock =",
+        "t": "text"
+      }
+    ],
+    [
+      "A7",
+      {
+        "v": "Enter the treasury bond rate =",
+        "t": "text"
+      }
+    ],
+    [
+      "D7",
+      {
+        "v": "0.05",
+        "t": "number"
+      }
+    ],
+    [
+      "A8",
+      {
+        "v": "Enter the number of warrants (options) outstanding =",
+        "t": "text"
+      }
+    ],
+    [
+      "D8",
+      {
+        "v": "2.23",
+        "t": "number"
+      }
+    ],
+    [
+      "A9",
+      {
+        "v": "Enter the number of shares outstanding =",
+        "t": "text"
+      }
+    ],
+    [
+      "D9",
+      {
+        "v": "76.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A11",
+      {
+        "v": "Do not input any numbers below this line",
+        "t": "text"
+      }
+    ],
+    [
+      "A12",
+      {
+        "v": "VALUING WARRANTS WHEN THERE IS DILUTION",
+        "t": "text"
+      }
+    ],
+    [
+      "A13",
+      {
+        "v": "Stock Price=",
+        "t": "text"
+      }
+    ],
+    [
+      "C13",
+      {
+        "v": "365.0",
+        "t": "number"
+      }
+    ],
+    [
+      "D13",
+      {
+        "v": "# Warrants issued=",
+        "t": "text"
+      }
+    ],
+    [
+      "F13",
+      {
+        "v": "2.23",
+        "t": "number"
+      }
+    ],
+    [
+      "A14",
+      {
+        "v": "Strike Price=",
+        "t": "text"
+      }
+    ],
+    [
+      "C14",
+      {
+        "v": "13.85",
+        "t": "number"
+      }
+    ],
+    [
+      "D14",
+      {
+        "v": "# Shares outstanding=",
+        "t": "text"
+      }
+    ],
+    [
+      "F14",
+      {
+        "v": "76.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A15",
+      {
+        "v": "Adjusted S =",
+        "t": "text"
+      }
+    ],
+    [
+      "C15",
+      {
+        "v": "364.62297603359207",
+        "t": "number"
+      }
+    ],
+    [
+      "D15",
+      {
+        "v": "T.Bond rate=",
+        "t": "text"
+      }
+    ]
+  ]
+}

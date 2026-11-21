@@ -1,0 +1,476 @@
+{
+  "sheet": "STAFF_DB",
+  "state": "visible",
+  "sheet_type": "Worksheet",
+  "max_row": 71,
+  "max_column": 102,
+  "cells_count": 342,
+  "formulas_count": 277,
+  "constants_count": 65,
+  "merged_count": 0,
+  "tables": [],
+  "sample_formulas": [
+    [
+      "B4",
+      "=B18+B32+B46+B60"
+    ],
+    [
+      "C4",
+      "=C18+C32+C46+C60"
+    ],
+    [
+      "D4",
+      "=D18+D32+D46+D60"
+    ],
+    [
+      "E4",
+      "=E18+E32+E46+E60"
+    ],
+    [
+      "F4",
+      "=F18+F32+F46+F60"
+    ],
+    [
+      "B5",
+      "=B19+B33+B47+B61"
+    ],
+    [
+      "C5",
+      "=C19+C33+C47+C61"
+    ],
+    [
+      "D5",
+      "=D19+D33+D47+D61"
+    ],
+    [
+      "E5",
+      "=E19+E33+E47+E61"
+    ],
+    [
+      "F5",
+      "=F19+F33+F47+F61"
+    ],
+    [
+      "B6",
+      "=B20+B34+B48+B62"
+    ],
+    [
+      "C6",
+      "=C20+C34+C48+C62"
+    ],
+    [
+      "D6",
+      "=D20+D34+D48+D62"
+    ],
+    [
+      "E6",
+      "=E20+E34+E48+E62"
+    ],
+    [
+      "F6",
+      "=F20+F34+F48+F62"
+    ],
+    [
+      "B7",
+      "=B21+B35+B49+B63"
+    ],
+    [
+      "C7",
+      "=C21+C35+C49+C63"
+    ],
+    [
+      "D7",
+      "=D21+D35+D49+D63"
+    ],
+    [
+      "E7",
+      "=E21+E35+E49+E63"
+    ],
+    [
+      "F7",
+      "=F21+F35+F49+F63"
+    ],
+    [
+      "B8",
+      "=B22+B36+B50+B64"
+    ],
+    [
+      "C8",
+      "=C22+C36+C50+C64"
+    ],
+    [
+      "D8",
+      "=D22+D36+D50+D64"
+    ],
+    [
+      "E8",
+      "=E22+E36+E50+E64"
+    ],
+    [
+      "F8",
+      "=F22+F36+F50+F64"
+    ],
+    [
+      "B9",
+      "=B23+B37+B51+B65"
+    ],
+    [
+      "C9",
+      "=C23+C37+C51+C65"
+    ],
+    [
+      "D9",
+      "=D23+D37+D51+D65"
+    ],
+    [
+      "E9",
+      "=E23+E37+E51+E65"
+    ],
+    [
+      "F9",
+      "=F23+F37+F51+F65"
+    ],
+    [
+      "B10",
+      "=B24+B38+B52+B66"
+    ],
+    [
+      "C10",
+      "=C24+C38+C52+C66"
+    ],
+    [
+      "D10",
+      "=D24+D38+D52+D66"
+    ],
+    [
+      "E10",
+      "=E24+E38+E52+E66"
+    ],
+    [
+      "F10",
+      "=F24+F38+F52+F66"
+    ],
+    [
+      "B11",
+      "=B10/B9"
+    ],
+    [
+      "C11",
+      "=C10/C9"
+    ],
+    [
+      "D11",
+      "=D10/D9"
+    ],
+    [
+      "E11",
+      "=E10/E9"
+    ],
+    [
+      "F11",
+      "=F10/F9"
+    ],
+    [
+      "B12",
+      "=B26+B40+B54+B68"
+    ],
+    [
+      "C12",
+      "=C26+C40+C54+C68"
+    ],
+    [
+      "D12",
+      "=D26+D40+D54+D68"
+    ],
+    [
+      "E12",
+      "=E26+E40+E54+E68"
+    ],
+    [
+      "F12",
+      "=F26+F40+F54+F68"
+    ],
+    [
+      "B13",
+      "=B12/B9"
+    ],
+    [
+      "C13",
+      "=C12/C9"
+    ],
+    [
+      "D13",
+      "=D12/D9"
+    ],
+    [
+      "E13",
+      "=E12/E9"
+    ],
+    [
+      "F13",
+      "=F12/F9"
+    ]
+  ],
+  "sample_constants": [
+    [
+      "B1",
+      "YR 1"
+    ],
+    [
+      "C1",
+      "YR 2"
+    ],
+    [
+      "D1",
+      "YR 3"
+    ],
+    [
+      "E1",
+      "YR 4"
+    ],
+    [
+      "F1",
+      "YR 5"
+    ],
+    [
+      "A2",
+      "COMPANY TOTAL"
+    ],
+    [
+      "A4",
+      "EMPLOYEE FTE"
+    ],
+    [
+      "A5",
+      "CONTRACT FTE"
+    ],
+    [
+      "A6",
+      "TOTAL FTE"
+    ],
+    [
+      "A7",
+      "EMPLOYEE SALARY & WAGES"
+    ],
+    [
+      "A8",
+      "CONTRACT SALARY & WAGES"
+    ],
+    [
+      "A9",
+      "TOTAL SALARY & WAGES"
+    ],
+    [
+      "A10",
+      "TOTAL TAXES"
+    ],
+    [
+      "A11",
+      "TAXES AS % EMPLOYEE WAGES"
+    ],
+    [
+      "A12",
+      "TOTAL BENEFITS"
+    ],
+    [
+      "A13",
+      "BENEFITS AS % EMPLOYEE WAGES"
+    ],
+    [
+      "A14",
+      "TOTAL PAYROLL EXPENSE"
+    ],
+    [
+      "A16",
+      "EXECUTIVE"
+    ],
+    [
+      "A18",
+      "EMPLOYEE FTE"
+    ],
+    [
+      "A19",
+      "CONTRACT FTE"
+    ],
+    [
+      "A20",
+      "TOTAL FTE"
+    ],
+    [
+      "A21",
+      "EMPLOYEE SALARY & WAGES"
+    ],
+    [
+      "A22",
+      "CONTRACT SALARY & WAGES"
+    ],
+    [
+      "A23",
+      "TOTAL SALARY & WAGES"
+    ],
+    [
+      "A24",
+      "TOTAL TAXES"
+    ],
+    [
+      "A25",
+      "TAXES AS % EMPLOYEE WAGES"
+    ],
+    [
+      "A26",
+      "TOTAL BENEFITS"
+    ],
+    [
+      "A27",
+      "BENEFITS AS % EMPLOYEE WAGES"
+    ],
+    [
+      "A28",
+      "TOTAL PAYROLL EXPENSE"
+    ],
+    [
+      "A30",
+      "BUSINESS OPERATIONS"
+    ],
+    [
+      "A32",
+      "EMPLOYEE FTE"
+    ],
+    [
+      "A33",
+      "CONTRACT FTE"
+    ],
+    [
+      "A34",
+      "TOTAL FTE"
+    ],
+    [
+      "A35",
+      "EMPLOYEE SALARY & WAGES"
+    ],
+    [
+      "A36",
+      "CONTRACT SALARY & WAGES"
+    ],
+    [
+      "A37",
+      "TOTAL SALARY & WAGES"
+    ],
+    [
+      "A38",
+      "TOTAL TAXES"
+    ],
+    [
+      "A39",
+      "TAXES AS % EMPLOYEE WAGES"
+    ],
+    [
+      "A40",
+      "TOTAL BENEFITS"
+    ],
+    [
+      "A41",
+      "BENEFITS AS % EMPLOYEE WAGES"
+    ],
+    [
+      "A42",
+      "TOTAL PAYROLL EXPENSE"
+    ],
+    [
+      "A44",
+      "SALES AND MARKETING"
+    ],
+    [
+      "A46",
+      "EMPLOYEE FTE"
+    ],
+    [
+      "A47",
+      "CONTRACT FTE"
+    ],
+    [
+      "A48",
+      "TOTAL FTE"
+    ],
+    [
+      "A49",
+      "EMPLOYEE SALARY & WAGES"
+    ],
+    [
+      "A50",
+      "CONTRACT SALARY & WAGES"
+    ],
+    [
+      "A51",
+      "TOTAL SALARY & WAGES"
+    ],
+    [
+      "A52",
+      "TOTAL TAXES"
+    ],
+    [
+      "A53",
+      "TAXES AS % EMPLOYEE WAGES"
+    ],
+    [
+      "A54",
+      "TOTAL BENEFITS"
+    ],
+    [
+      "A55",
+      "BENEFITS AS % EMPLOYEE WAGES"
+    ],
+    [
+      "A56",
+      "TOTAL PAYROLL EXPENSE"
+    ],
+    [
+      "A58",
+      "TECHNICAL OPERATIONS"
+    ],
+    [
+      "A60",
+      "EMPLOYEE FTE"
+    ],
+    [
+      "A61",
+      "CONTRACT FTE"
+    ],
+    [
+      "A62",
+      "TOTAL FTE"
+    ],
+    [
+      "A63",
+      "EMPLOYEE SALARY & WAGES"
+    ],
+    [
+      "A64",
+      "CONTRACT SALARY & WAGES"
+    ],
+    [
+      "A65",
+      "TOTAL SALARY & WAGES"
+    ],
+    [
+      "A66",
+      "TOTAL TAXES"
+    ],
+    [
+      "A67",
+      "TAXES AS % EMPLOYEE WAGES"
+    ],
+    [
+      "A68",
+      "TOTAL BENEFITS"
+    ],
+    [
+      "A69",
+      "BENEFITS AS % EMPLOYEE WAGES"
+    ],
+    [
+      "A70",
+      "TOTAL PAYROLL EXPENSE"
+    ]
+  ]
+}

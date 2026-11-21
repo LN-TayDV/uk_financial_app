@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYS-105 — Kỳ phân tích</title>
+    <!-- @screen SYS-105 | @pattern R-fin-L-10 Param/Settings + radio list + status strip | @density D2 | @anchor form | @domain SYS — System Configuration | @api GET/PUT /api/v1/sys/period -->
+    <style>
+        :root {
+            --uk-app-primary: #2563eb;
+            --uk-app-primary-hover: #1d4ed8;
+            --uk-app-success: #16a34a;
+            --uk-app-error: #dc2626;
+            --uk-app-bg: #f8fafc;
+            --uk-app-card-bg: #ffffff;
+            --uk-app-border: #e2e8f0;
+            --uk-app-text: #1e293b;
+            --uk-app-text-light: #64748b;
+            --uk-app-radius: 8px;
+            --uk-app-radius-lg: 12px;
+            --uk-app-shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --uk-app-transition: 150ms ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--uk-app-bg);
+            color: var(--uk-app-text);
+            font-size: 14px;
+            min-height: 100vh;
+        }
+
+        /* ===== Z-CMD ===== */
+        .z-cmd {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            background: var(--uk-app-card-bg);
+            border-bottom: 1px solid var(--uk-app-border);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .z-cmd__title { font-size: 22px; font-weight: 700; }
+        .z-cmd__subtitle { font-size: 13px; color: var(--uk-app-text-light); margin-top: 2px; }
+
+        /* ===== Z-WORK ===== */
+        .z-work {
+            padding: 24px;
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .section {
+            background: var(--uk-app-card-bg);
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-lg);
+            padding: 24px;
+        }
+
+        .section__title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--uk-app-border);
+        }
+
+        /* ===== Z-AUX: status strip ===== */
+        .status-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+        }
+
+        .status-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding: 14px 16px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius);
+            background: var(--uk-app-card-bg);
+        }
+
+        .status-item__label {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--uk-app-text-light);
+        }
+
+        .status-item__value { font-size: 18px; font-weight: 700; }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            align-self: flex-start;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .badge--ready { background: #ecfdf5; color: #047857; }
+        .badge--incomplete { background: #fffbeb; color: #b45309; }
+        .badge--stale { background: #fef2f2; color: #b91c1c; }
+        .badge--unknown { background: #f1f5f9; color: var(--uk-app-text-light); }
+
+        /* ===== Radio table ===== */
+        .fieldset { border: none; }
+        .legend { font-size: 13px; color: var(--uk-app-text-light); padding: 0; margin-bottom: 10px; }
+
+        .table {
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius);
+            overflow: hidden;
+        }
+
+        .table-head,
+        .table-row {
+            display: grid;
+            grid-template-columns: 48px 1fr 1fr;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+        }
+
+        .table-head {
+            background: var(--uk-app-bg);
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--uk-app-text-light);
+            border-bottom: 1px solid var(--uk-app-border);
+        }
+
+        .table-row { border-bottom: 1px solid var(--uk-app-border); cursor: pointer; }
+        .table-row:last-child { border-bottom: none; }
+        .table-row:hover { background: rgba(37, 99, 235, 0.04); }
+        .table-row--selected { background: rgba(37, 99, 235, 0.08); }
+        .table-row input[type="radio"] { width: 16px; height: 16px; accent-color: var(--uk-app-primary); }
+
+        /* ===== Z-ACTION ===== */
+        .z-action {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 24px;
+            background: var(--uk-app-card-bg);
+            border-top: 1px solid var(--uk-app-border);
+            position: sticky;
+            bottom: 0;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .action-hint { font-size: 13px; color: var(--uk-app-text-light); }
+
+        /* ===== Buttons ===== */
+        .actions { display: flex; align-items: center; gap: 12px; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: var(--uk-app-radius);
+            font-weight: 500;
+            font-size: 14px;
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            transition: all var(--uk-app-transition);
+            white-space: nowrap;
+        }
+
+        .btn--outline { background: transparent; border: 1px solid var(--uk-app-border); color: var(--uk-app-text); }
+        .btn--outline:hover { background: var(--uk-app-bg); border-color: var(--uk-app-text-light); }
+        .btn--primary { background: var(--uk-app-primary); color: #fff; }
+        .btn--primary:hover { background: var(--uk-app-primary-hover); }
+        .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        /* ===== Empty / Error ===== */
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            padding: 48px 24px;
+            background: var(--uk-app-card-bg);
+            border: 1px dashed var(--uk-app-border);
+            border-radius: var(--uk-app-radius-lg);
+            text-align: center;
+        }
+
+        .empty-icon { font-size: 44px; color: var(--uk-app-text-light); }
+        .empty-message { font-size: 14px; color: var(--uk-app-text-light); max-width: 460px; }
+
+        /* ===== Feedback ===== */
+        .toast {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            z-index: 100;
+            padding: 12px 20px;
+            border-radius: var(--uk-app-radius);
+            font-weight: 500;
+            background: var(--uk-app-success);
+            color: #fff;
+            box-shadow: var(--uk-app-shadow-lg);
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .toast__sub { font-size: 12px; font-weight: 400; opacity: 0.9; }
+        .form-error { display: block; margin: 12px 0 0; font-size: 13px; color: var(--uk-app-error); }
+
+        @media (max-width: 768px) {
+            .z-cmd { flex-direction: column; align-items: flex-start; }
+            .actions { width: 100%; justify-content: flex-end; }
+            .z-work { padding: 16px; }
+            .section { padding: 16px; }
+            .table-head { display: none; }
+            .table-row { grid-template-columns: 32px 1fr; gap: 4px 12px; }
+            .z-action { flex-direction: column; align-items: stretch; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== Z-CMD ===== -->
+    <header class="z-cmd">
+        <div>
+            <h1 class="z-cmd__title">Kỳ phân tích</h1>
+            <p class="z-cmd__subtitle">Kỳ đang xem trên toàn bộ báo cáo và dashboard của hệ thống</p>
+        </div>
+        <div class="actions">
+            <button class="btn btn--outline" type="button">Hủy</button>
+            <button class="btn btn--primary" type="button">Lưu</button>
+        </div>
+    </header>
+
+    <!-- ===== Z-WORK ===== -->
+    <main class="z-work">
+        <!-- Z-AUX: trạng thái dữ liệu của kỳ -->
+        <section class="status-strip" aria-label="data readiness">
+            <div class="status-item">
+                <span class="status-item__label">Kỳ hiện tại</span>
+                <span class="status-item__value">Quý II/2026</span>
+            </div>
+            <div class="status-item">
+                <span class="status-item__label">Ngày chốt dữ liệu</span>
+                <span class="status-item__value">2026-06-30</span>
+            </div>
+            <div class="status-item">
+                <span class="status-item__label">Đã có BCTC</span>
+                <span class="badge badge--ready">Đã có BCTC</span>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section__title">Chọn kỳ phân tích</h2>
+
+            <fieldset class="fieldset">
+                <legend class="legend">Chọn kỳ phân tích</legend>
+
+                <div class="table" role="radiogroup" aria-label="Chọn kỳ phân tích">
+                    <div class="table-head" aria-hidden="true">
+                        <span></span>
+                        <span>Kỳ</span>
+                        <span>Ngày chốt dữ liệu</span>
+                    </div>
+
+                    <label class="table-row">
+                        <span><input type="radio" name="currentPeriod" value="2026-Q1"></span>
+                        <span>Quý I/2026</span>
+                        <span>2026-03-31</span>
+                    </label>
+
+                    <label class="table-row table-row--selected">
+                        <span><input type="radio" name="currentPeriod" value="2026-Q2" checked></span>
+                        <span>Quý II/2026</span>
+                        <span>2026-06-30</span>
+                    </label>
+
+                    <label class="table-row">
+                        <span><input type="radio" name="currentPeriod" value="2026-Q3"></span>
+                        <span>Quý III/2026</span>
+                        <span>2026-09-30</span>
+                    </label>
+
+                    <label class="table-row">
+                        <span><input type="radio" name="currentPeriod" value="2026-06"></span>
+                        <span>Tháng 6/2026</span>
+                        <span>2026-06-30</span>
+                    </label>
+                </div>
+            </fieldset>
+
+            <!-- Biến thể lỗi (BR-SYS105-01 — kỳ không nằm trong danh sách khả dụng): -->
+            <!-- <p class="form-error">Kỳ đã chọn không nằm trong danh sách kỳ khả dụng.</p> -->
+        </section>
+    </main>
+
+    <!-- ===== Z-ACTION ===== -->
+    <footer class="z-action">
+        <p class="action-hint">Đổi kỳ ở đây sẽ áp dụng cho toàn bộ màn hình insight của hệ thống.</p>
+        <div class="actions">
+            <button class="btn btn--outline" type="button">Hủy</button>
+            <button class="btn btn--primary" type="button">Lưu</button>
+        </div>
+    </footer>
+
+    <!-- ===== Z-AUX: toast SAVED (hiển thị khi state = SAVED) ===== -->
+    <!--
+    <div class="toast">
+        ✓ Đã lưu kỳ phân tích
+        <span class="toast__sub">Các màn hình khác sẽ tải lại dữ liệu theo kỳ mới.</span>
+    </div>
+    -->
+
+    <!-- ===== Biến thể EMPTY (chưa có kỳ nào được khởi tạo) ===== -->
+    <!--
+    <main class="z-work">
+        <div class="empty-state" role="status">
+            <span class="empty-icon" aria-hidden="true">∅</span>
+            <p class="empty-message">Chưa có kỳ phân tích nào trong hệ thống. Hãy import BCTC để tạo kỳ.</p>
+        </div>
+    </main>
+    -->
+</body>
+</html>

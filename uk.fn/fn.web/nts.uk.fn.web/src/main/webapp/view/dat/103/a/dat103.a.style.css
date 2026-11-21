@@ -1,0 +1,245 @@
+/* DAT103-A — form cấu hình stale + bảng chẩn đoán. */
+.dat103-a-page {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.dat103-a-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.dat103-cmd {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.dat103-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.dat103-kpi {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px 12px;
+    border: 1px solid var(--uk-app-border, #c8ced6);
+    border-radius: 4px;
+}
+
+.dat103-kpi--alert {
+    border-color: #b00020;
+}
+
+.dat103-kpi__label {
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+.dat103-kpi__value {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.dat103-kpi__value--danger {
+    color: #b00020;
+}
+
+.dat103-state {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+}
+
+.dat103-state__text {
+    margin: 0;
+    font-size: 13px;
+    opacity: 0.75;
+}
+
+.dat103-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.dat103-panel__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.dat103-panel__title {
+    margin: 0;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--uk-app-border, #c8ced6);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.dat103-field-error {
+    display: block;
+    color: #b00020;
+    font-size: 11px;
+}
+
+.dat103-notice {
+    padding: 4px 10px;
+    border-left: 3px solid #b00020;
+    background: rgba(176, 0, 32, 0.08);
+    font-size: 12px;
+}
+
+.dat103-email-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.dat103-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.dat103-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 1px 6px 1px 8px;
+    border: 1px solid var(--uk-app-border, #c8ced6);
+    border-radius: 10px;
+    font-size: 11px;
+}
+
+.dat103-chip--error {
+    color: #b00020;
+    border-color: #b00020;
+}
+
+.dat103-chip__remove {
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    font-size: 13px;
+    line-height: 1;
+    padding: 0 2px;
+    color: inherit;
+}
+
+.dat103-channels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.dat103-channel {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+}
+
+.dat103-grid {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.dat103-grid th,
+.dat103-grid td {
+    padding: 6px 8px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--uk-app-border, #c8ced6);
+}
+
+.dat103-mono {
+    font-family: var(--uk-app-font-mono, ui-monospace, monospace);
+    font-size: 11px;
+}
+
+.dat103-sub {
+    font-size: 11px;
+    opacity: 0.65;
+}
+
+.dat103-badge {
+    display: inline-block;
+    padding: 1px 8px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.dat103-badge--ok {
+    color: #0a6b2d;
+    border-color: #0a6b2d;
+}
+
+.dat103-badge--error {
+    color: #b00020;
+    border-color: #b00020;
+}
+
+.dat103-row--error {
+    background: rgba(176, 0, 32, 0.06);
+}
+
+.dat103-cash {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding-top: 6px;
+    border-top: 1px dashed var(--uk-app-border, #c8ced6);
+}
+
+.cert-badge {
+    padding: 1px 8px;
+    border-radius: 10px;
+    font-size: 12px;
+}
+
+.cert--draft {
+    color: #8a5a00;
+    border: 1px solid #8a5a00;
+}
+
+.cert--certified {
+    color: #0a6b2d;
+    border: 1px solid #0a6b2d;
+}
+
+@media (max-width: 1100px) {
+    .dat103-kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .dat103-kpis {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

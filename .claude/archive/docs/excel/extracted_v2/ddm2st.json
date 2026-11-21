@@ -1,0 +1,604 @@
+{
+  "file": "ddm2st",
+  "type": "xlsx",
+  "sheets": [
+    {
+      "sheet": "ddm2st.xls",
+      "label_map": {
+        "row_label_col": 2,
+        "row_labels": {
+          "1": "Two-Stage Dividend Discount Model",
+          "3": "This model is designed to value the equity in a firm, with two stages of growth, an initial",
+          "4": "period of higher growth and a subsequent period of stable growth.",
+          "6": "Assumptions",
+          "7": "1. The firm is expected to grow at a higher growth rate in the first period.",
+          "8": "2. The growth rate will drop at the end of the first period to the stable growth rate.",
+          "9": "3. The dividend payout ratio is consistent with the expected growth rate.",
+          "11": "The user has to define the following inputs:",
+          "12": "1. Length of high growth period",
+          "13": "2. Expected growth rate in earnings during the high growth period.",
+          "14": "3. Dividend payout ratio during the high growth period.",
+          "15": "4. Expected growth rate in earnings during the stable growth period.",
+          "16": "5. Expected payout ratio during the stable growth period.",
+          "17": "6. Current Earnings per share",
+          "18": "7. Inputs for the Cost of Equity",
+          "20": "Inputs to the model",
+          "21": "Current Earnings per share =",
+          "22": "Current Dividends per share =",
+          "24": "Enter length of extraordinary growth period =",
+          "26": "Do you want to enter cost of equity directly?",
+          "27": "If yes, enter the cost of equity =",
+          "28": "If no, enter the inputs to the cost of equity",
+          "29": "Beta of the stock =",
+          "30": "Riskfree rate=",
+          "31": "Risk Premium=",
+          "33": "Do you want to use the historical growth rate?",
+          "34": "If yes, enter EPS from five years ago =",
+          "36": "Do you have an outside estimate of growth ?",
+          "37": "If yes, enter the estimated growth:",
+          "39": "Do you want to calculate the growth rate from fundamentals?",
+          "40": "If yes, enter the following inputs:",
+          "41": "Net Income Currently =",
+          "42": "Book Value of Equity =",
+          "43": "Tax Rate on Income=",
+          "44": "The following will be the inputs to the fundamental growth formulation:",
+          "45": "ROE =",
+          "46": "Retention =",
+          "47": "Do you want to change any of these inputs for the high growth period?",
+          "48": "If yes, specify the values for these inputs (Please enter all variables)",
+          "49": "ROE =",
+          "50": "Retention =",
+          "51": "Do you want to change any of these inputs for the stable growth period?",
+          "52": "If yes, specify the values for these inputs",
+          "53": "ROE =",
+          "56": "Specify weights to be assigned to each of these growth rates:",
+          "57": "Historical Growth Rate  =",
+          "58": "Outside Prediction of Growth =",
+          "59": "Fundamental Estimate of Growth =",
+          "61": "Enter growth rate in stable growth period?",
+          "63": "Stable payout ratio from fundamentals is =",
+          "64": "Do you want to change this payout ratio?",
+          "65": "If yes, enter the stable payout ratio=",
+          "67": "Will the beta to change in the stable period?",
+          "68": "If yes, enter the beta for stable period =",
+          "70": "Before reviewing the output, check to see if any warnings appear on the next page.",
+          "71": "Warnings",
+          "72": "=IF(D21<0,\"You have entered a negative current EPS. This model will not work\",\" \")",
+          "73": "=IF(E34<0,\"Historical Growth Rate cannot be calculated with negative EPS. Weight it at zero\",\" \")",
+          "74": "=IF(C49<E61,\"The ROC for the high growth period is very low. You will get a very low fundamental growth rate\",\" \")",
+          "75": "=IF(C53>E61,\" \",\"The ROC for the stable period is less (or =) than the stable growth rate. You cannot afford any dividends.\")",
+          "76": "=IF(E57+E58+E59=1,\" \",\"Your weights on the growth rates do not add up to one\")",
+          "77": "=IF(E61>10%,\"This is a high growth rate for a stable period\",\" \")",
+          "79": "Output from the program",
+          "80": "Cost of Equity =",
+          "82": "Current Earnings per share=",
+          "84": "Growth Rate in Earnings per share",
+          "86": "Historical Growth =",
+          "87": "Outside Estimates =",
+          "88": "Fundamental Growth =",
+          "89": "Weighted Average",
+          "91": "Payout Ratio for high growth phase=",
+          "93": "The dividends for the high growth phase are shown below (upto 10 years)",
+          "95": "Dividends",
+          "97": "Growth Rate in Stable Phase =",
+          "98": "Payout Ratio in Stable Phase =",
+          "99": "Cost of Equity in Stable Phase =",
+          "100": "Price at the end of growth phase =",
+          "102": "Present Value of dividends in high growth phase =",
+          "103": "Present Value of Terminal Price =",
+          "104": "Value of the stock =",
+          "107": "Estimating the value of growth",
+          "108": "Value of assets in place =",
+          "109": "Value of stable growth =",
+          "110": "Value of extraordinary growth =",
+          "111": "Value of the stock ="
+        },
+        "row_label_count": 85
+      },
+      "formulas": [
+        {
+          "cell": "D22",
+          "formula": "=0.42*5.49",
+          "semantic": "=0.42*5.49"
+        },
+        {
+          "cell": "C45",
+          "formula": "=D41/E42",
+          "semantic": "=[Net Income Currently =]/[Book Value of Equity =]"
+        },
+        {
+          "cell": "C46",
+          "formula": "=1-D22/D21",
+          "semantic": "=1-[Current Dividends per share =]/[Current Earnings per share =]"
+        },
+        {
+          "cell": "C49",
+          "formula": "=C45",
+          "semantic": "=[ROE =]"
+        },
+        {
+          "cell": "C50",
+          "formula": "=C46",
+          "semantic": "=[Retention =]"
+        },
+        {
+          "cell": "C53",
+          "formula": "=C49",
+          "semantic": "=[ROE =]"
+        },
+        {
+          "cell": "E59",
+          "formula": "=1-E57-E58",
+          "semantic": "=1-[Historical Growth Rate  =]-[Outside Prediction of Growth =]"
+        },
+        {
+          "cell": "E63",
+          "formula": "=1-E61/C53",
+          "semantic": "=1-[Enter growth rate in stable growth period?]/[ROE =]"
+        },
+        {
+          "cell": "B72",
+          "formula": "=IF(D21<0,\"You have entered a negative current EPS. This model will not work\",\" \")",
+          "semantic": "=IF([Current Earnings per share =]<0,\"You have entered a negative current EPS. This model will not work\",\" \")"
+        },
+        {
+          "cell": "B73",
+          "formula": "=IF(E34<0,\"Historical Growth Rate cannot be calculated with negative EPS. Weight it at zero\",\" \")",
+          "semantic": "=IF([If yes, enter EPS from five years ago =]<0,\"Historical Growth Rate cannot be calculated with negative EPS. Weight it at zero\",\" \")"
+        },
+        {
+          "cell": "B74",
+          "formula": "=IF(C49<E61,\"The ROC for the high growth period is very low. You will get a very low fundamental growth rate\",\" \")",
+          "semantic": "=IF([ROE =]<[Enter growth rate in stable growth period?],\"The ROC for the high growth period is very low. You will get a very low fundamental growth rate\",\" \")"
+        },
+        {
+          "cell": "B75",
+          "formula": "=IF(C53>E61,\" \",\"The ROC for the stable period is less (or =) than the stable growth rate. You cannot afford any dividends.\")",
+          "semantic": "=IF([ROE =]>[Enter growth rate in stable growth period?],\" \",\"The ROC for the stable period is less (or =) than the stable growth rate. You cannot afford any dividends.\")"
+        },
+        {
+          "cell": "B76",
+          "formula": "=IF(E57+E58+E59=1,\" \",\"Your weights on the growth rates do not add up to one\")",
+          "semantic": "=IF([Historical Growth Rate  =]+[Outside Prediction of Growth =]+[Fundamental Estimate of Growth =]=1,\" \",\"Your weights on the growth rates do not add up to one\")"
+        },
+        {
+          "cell": "B77",
+          "formula": "=IF(E61>10%,\"This is a high growth rate for a stable period\",\" \")",
+          "semantic": "=IF([Enter growth rate in stable growth period?]>10%,\"This is a high growth rate for a stable period\",\" \")"
+        },
+        {
+          "cell": "D80",
+          "formula": "=IF(E26=\"Yes\",E27,D30+D29*D31)",
+          "semantic": "=IF([Do you want to enter cost of equity directly?]=\"Yes\",[If yes, enter the cost of equity =],[Riskfree rate=]+[Beta of the stock =]*[Risk Premium=])"
+        },
+        {
+          "cell": "D82",
+          "formula": "=D21",
+          "semantic": "=[Current Earnings per share =]"
+        },
+        {
+          "cell": "D86",
+          "formula": "=(D21/E34)^(0.2)-1",
+          "semantic": "=([Current Earnings per share =]/[If yes, enter EPS from five years ago =])^(0.2)-1"
+        },
+        {
+          "cell": "E86",
+          "formula": "=E57",
+          "semantic": "=[Historical Growth Rate  =]"
+        },
+        {
+          "cell": "D87",
+          "formula": "=E37",
+          "semantic": "=[If yes, enter the estimated growth:]"
+        },
+        {
+          "cell": "E87",
+          "formula": "=E58",
+          "semantic": "=[Outside Prediction of Growth =]"
+        },
+        {
+          "cell": "D88",
+          "formula": "=IF(G47=\"No\",C46*C45,C50*C49)",
+          "semantic": "=IF([Do you want to change any of these inputs for the high growth period?]=\"No\",[Retention =]*[ROE =],[Retention =]*[ROE =])"
+        },
+        {
+          "cell": "E88",
+          "formula": "=E59",
+          "semantic": "=[Fundamental Estimate of Growth =]"
+        },
+        {
+          "cell": "D89",
+          "formula": "=D86*E86+D87*E87+D88*E88",
+          "semantic": "=[Historical Growth =]*[Historical Growth =]+[Outside Estimates =]*[Outside Estimates =]+[Fundamental Growth =]*[Fundamental Growth =]"
+        },
+        {
+          "cell": "E91",
+          "formula": "=1-C50",
+          "semantic": "=1-[Retention =]"
+        },
+        {
+          "cell": "C94",
+          "formula": "=IF(E24=0,\" \",1)",
+          "semantic": "=IF([Enter length of extraordinary growth period =]=0,\" \",1)"
+        },
+        {
+          "cell": "D94",
+          "formula": "=IF(E24=1,\" \",2)",
+          "semantic": "=IF([Enter length of extraordinary growth period =]=1,\" \",2)"
+        },
+        {
+          "cell": "E94",
+          "formula": "=IF(E24<3,\" \",3)",
+          "semantic": "=IF([Enter length of extraordinary growth period =]<3,\" \",3)"
+        },
+        {
+          "cell": "F94",
+          "formula": "=IF(E24<4,\" \",4)",
+          "semantic": "=IF([Enter length of extraordinary growth period =]<4,\" \",4)"
+        },
+        {
+          "cell": "G94",
+          "formula": "=IF(E24<5,\" \",5)",
+          "semantic": "=IF([Enter length of extraordinary growth period =]<5,\" \",5)"
+        },
+        {
+          "cell": "H94",
+          "formula": "=IF($E$24<6,\" \",6)",
+          "semantic": "=IF($E$24<6,\" \",6)"
+        },
+        {
+          "cell": "I94",
+          "formula": "=IF($E$24<7,\" \",7)",
+          "semantic": "=IF($E$24<7,\" \",7)"
+        },
+        {
+          "cell": "J94",
+          "formula": "=IF($E$24<8,\" \",8)",
+          "semantic": "=IF($E$24<8,\" \",8)"
+        },
+        {
+          "cell": "K94",
+          "formula": "=IF($E$24<9,\" \",9)",
+          "semantic": "=IF($E$24<9,\" \",9)"
+        },
+        {
+          "cell": "L94",
+          "formula": "=IF($E$24<10,\" \",10)",
+          "semantic": "=IF($E$24<10,\" \",10)"
+        },
+        {
+          "cell": "C95",
+          "formula": "=D82*(1+D89)*E91",
+          "semantic": "=[Current Earnings per share=]*(1+[Weighted Average])*[Payout Ratio for high growth phase=]"
+        },
+        {
+          "cell": "D95",
+          "formula": "=IF($E$24<D94,\" \",C95*(1+$D$89))",
+          "semantic": "=IF($E$24<D94,\" \",[Dividends]*(1+$D$89))"
+        },
+        {
+          "cell": "E95",
+          "formula": "=IF($E$24<E94,\" \",D95*(1+$D$89))",
+          "semantic": "=IF($E$24<E94,\" \",[Dividends]*(1+$D$89))"
+        },
+        {
+          "cell": "F95",
+          "formula": "=IF($E$24<F94,\" \",E95*(1+$D$89))",
+          "semantic": "=IF($E$24<F94,\" \",[Dividends]*(1+$D$89))"
+        },
+        {
+          "cell": "G95",
+          "formula": "=IF($E$24<G94,\" \",F95*(1+$D$89))",
+          "semantic": "=IF($E$24<G94,\" \",[Dividends]*(1+$D$89))"
+        },
+        {
+          "cell": "H95",
+          "formula": "=IF($E$24<H94,\" \",G95*(1+$D$89))",
+          "semantic": "=IF($E$24<H94,\" \",[Dividends]*(1+$D$89))"
+        },
+        {
+          "cell": "I95",
+          "formula": "=IF($E$24<I94,\" \",H95*(1+$D$89))",
+          "semantic": "=IF($E$24<I94,\" \",[Dividends]*(1+$D$89))"
+        },
+        {
+          "cell": "J95",
+          "formula": "=IF($E$24<J94,\" \",I95*(1+$D$89))",
+          "semantic": "=IF($E$24<J94,\" \",[Dividends]*(1+$D$89))"
+        },
+        {
+          "cell": "K95",
+          "formula": "=IF($E$24<K94,\" \",J95*(1+$D$89))",
+          "semantic": "=IF($E$24<K94,\" \",[Dividends]*(1+$D$89))"
+        },
+        {
+          "cell": "L95",
+          "formula": "=IF($E$24<L94,\" \",K95*(1+$D$89))",
+          "semantic": "=IF($E$24<L94,\" \",[Dividends]*(1+$D$89))"
+        },
+        {
+          "cell": "E97",
+          "formula": "=E61",
+          "semantic": "=[Enter growth rate in stable growth period?]"
+        },
+        {
+          "cell": "E98",
+          "formula": "=IF(E64=\"No\",E63,E65)",
+          "semantic": "=IF([Do you want to change this payout ratio?]=\"No\",[Stable payout ratio from fundamentals is =],[If yes, enter the stable payout ratio=])"
+        },
+        {
+          "cell": "E99",
+          "formula": "=IF(E67=\"No\",D30+D29*D31,D30+E68*D31)",
+          "semantic": "=IF([Will the beta to change in the stable period?]=\"No\",[Riskfree rate=]+[Beta of the stock =]*[Risk Premium=],[Riskfree rate=]+[If yes, enter the beta for stable period =]*[Risk Premium=])"
+        },
+        {
+          "cell": "E100",
+          "formula": "=D82*(1+D89)^E24*(1+E97)*E98/(E99-E97)",
+          "semantic": "=[Current Earnings per share=]*(1+[Weighted Average])^[Enter length of extraordinary growth period =]*(1+[Growth Rate in Stable Phase =])*[Payout Ratio in Stable Phase =]/([Cost of Equity in Stable Phase =]-[Growth Rate in Stable Phase =])"
+        },
+        {
+          "cell": "F102",
+          "formula": "=D82*E91*(1+D89)*(1-(1+D89)^E24/(1+D80)^E24)/(D80-D89)",
+          "semantic": "=[Current Earnings per share=]*[Payout Ratio for high growth phase=]*(1+[Weighted Average])*(1-(1+[Weighted Average])^[Enter length of extraordinary growth period =]/(1+[Cost of Equity =])^[Enter length of extraordinary growth period =])/([Cost of Equity =]-[Weighted Average])"
+        },
+        {
+          "cell": "F103",
+          "formula": "=E100/(1+D80)^E24",
+          "semantic": "=[Price at the end of growth phase =]/(1+[Cost of Equity =])^[Enter length of extraordinary growth period =]"
+        },
+        {
+          "cell": "F104",
+          "formula": "=F102+F103",
+          "semantic": "=[Present Value of dividends in high growth phase =]+[Present Value of Terminal Price =]"
+        },
+        {
+          "cell": "E108",
+          "formula": "=D22/E99",
+          "semantic": "=[Current Dividends per share =]/[Cost of Equity in Stable Phase =]"
+        },
+        {
+          "cell": "E109",
+          "formula": "=D22*(1+E97)/(E99-E97)-E108",
+          "semantic": "=[Current Dividends per share =]*(1+[Growth Rate in Stable Phase =])/([Cost of Equity in Stable Phase =]-[Growth Rate in Stable Phase =])-[Value of assets in place =]"
+        },
+        {
+          "cell": "E110",
+          "formula": "=F104-E109-E108",
+          "semantic": "=[Value of the stock =]-[Value of stable growth =]-[Value of assets in place =]"
+        },
+        {
+          "cell": "E111",
+          "formula": "=SUM(E108:E110)",
+          "semantic": "=SUM([Value of assets in place =]:[Value of extraordinary growth =])"
+        },
+        {
+          "cell": "G115",
+          "formula": "=$D$22*(1+$D$89)*(1-(1+$D$89)^F115/(1+$D$80)^F115)/($D$80-$D$89)+$D$21*(1+$D$89)^F115*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^F115)-$E$109-$E$108",
+          "semantic": "=$D$22*(1+$D$89)*(1-(1+$D$89)^F115/(1+$D$80)^F115)/($D$80-$D$89)+$D$21*(1+$D$89)^F115*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^F115)-$E$109-$E$108"
+        },
+        {
+          "cell": "C116",
+          "formula": "=D89-0.1",
+          "semantic": "=[Weighted Average]-0.1"
+        },
+        {
+          "cell": "D116",
+          "formula": "=$D$22*(1+C116)*(1-(1+C116)^$E$24/(1+$D$80)^$E$24)/($D$80-C116)+$D$21*(1+C116)^$E$24*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^$E$24)-$E$109-$E$108",
+          "semantic": "=$D$22*(1+C116)*(1-(1+C116)^$E$24/(1+$D$80)^$E$24)/($D$80-C116)+$D$21*(1+C116)^$E$24*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^$E$24)-$E$109-$E$108"
+        },
+        {
+          "cell": "G116",
+          "formula": "=$D$22*(1+$D$89)*(1-(1+$D$89)^F116/(1+$D$80)^F116)/($D$80-$D$89)+$D$21*(1+$D$89)^F116*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^F116)-$E$109-$E$108",
+          "semantic": "=$D$22*(1+$D$89)*(1-(1+$D$89)^F116/(1+$D$80)^F116)/($D$80-$D$89)+$D$21*(1+$D$89)^F116*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^F116)-$E$109-$E$108"
+        },
+        {
+          "cell": "C117",
+          "formula": "=C116+0.01",
+          "semantic": "=C116+0.01"
+        },
+        {
+          "cell": "D117",
+          "formula": "=$D$22*(1+C117)*(1-(1+C117)^$E$24/(1+$D$80)^$E$24)/($D$80-C117)+$D$21*(1+C117)^$E$24*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^$E$24)-$E$109-$E$108",
+          "semantic": "=$D$22*(1+C117)*(1-(1+C117)^$E$24/(1+$D$80)^$E$24)/($D$80-C117)+$D$21*(1+C117)^$E$24*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^$E$24)-$E$109-$E$108"
+        },
+        {
+          "cell": "G117",
+          "formula": "=$D$22*(1+$D$89)*(1-(1+$D$89)^F117/(1+$D$80)^F117)/($D$80-$D$89)+$D$21*(1+$D$89)^F117*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^F117)-$E$109-$E$108",
+          "semantic": "=$D$22*(1+$D$89)*(1-(1+$D$89)^F117/(1+$D$80)^F117)/($D$80-$D$89)+$D$21*(1+$D$89)^F117*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^F117)-$E$109-$E$108"
+        },
+        {
+          "cell": "C118",
+          "formula": "=C117+0.01",
+          "semantic": "=C117+0.01"
+        },
+        {
+          "cell": "D118",
+          "formula": "=$D$22*(1+C118)*(1-(1+C118)^$E$24/(1+$D$80)^$E$24)/($D$80-C118)+$D$21*(1+C118)^$E$24*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^$E$24)-$E$109-$E$108",
+          "semantic": "=$D$22*(1+C118)*(1-(1+C118)^$E$24/(1+$D$80)^$E$24)/($D$80-C118)+$D$21*(1+C118)^$E$24*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^$E$24)-$E$109-$E$108"
+        },
+        {
+          "cell": "G118",
+          "formula": "=$D$22*(1+$D$89)*(1-(1+$D$89)^F118/(1+$D$80)^F118)/($D$80-$D$89)+$D$21*(1+$D$89)^F118*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^F118)-$E$109-$E$108",
+          "semantic": "=$D$22*(1+$D$89)*(1-(1+$D$89)^F118/(1+$D$80)^F118)/($D$80-$D$89)+$D$21*(1+$D$89)^F118*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^F118)-$E$109-$E$108"
+        },
+        {
+          "cell": "C119",
+          "formula": "=C118+0.01",
+          "semantic": "=C118+0.01"
+        },
+        {
+          "cell": "D119",
+          "formula": "=$D$22*(1+C119)*(1-(1+C119)^$E$24/(1+$D$80)^$E$24)/($D$80-C119)+$D$21*(1+C119)^$E$24*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^$E$24)-$E$109-$E$108",
+          "semantic": "=$D$22*(1+C119)*(1-(1+C119)^$E$24/(1+$D$80)^$E$24)/($D$80-C119)+$D$21*(1+C119)^$E$24*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^$E$24)-$E$109-$E$108"
+        },
+        {
+          "cell": "G119",
+          "formula": "=$D$22*(1+$D$89)*(1-(1+$D$89)^F119/(1+$D$80)^F119)/($D$80-$D$89)+$D$21*(1+$D$89)^F119*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^F119)-$E$109-$E$108",
+          "semantic": "=$D$22*(1+$D$89)*(1-(1+$D$89)^F119/(1+$D$80)^F119)/($D$80-$D$89)+$D$21*(1+$D$89)^F119*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^F119)-$E$109-$E$108"
+        },
+        {
+          "cell": "C120",
+          "formula": "=C119+0.01",
+          "semantic": "=C119+0.01"
+        },
+        {
+          "cell": "D120",
+          "formula": "=$D$22*(1+C120)*(1-(1+C120)^$E$24/(1+$D$80)^$E$24)/($D$80-C120)+$D$21*(1+C120)^$E$24*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^$E$24)-$E$109-$E$108",
+          "semantic": "=$D$22*(1+C120)*(1-(1+C120)^$E$24/(1+$D$80)^$E$24)/($D$80-C120)+$D$21*(1+C120)^$E$24*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^$E$24)-$E$109-$E$108"
+        },
+        {
+          "cell": "G120",
+          "formula": "=$D$22*(1+$D$89)*(1-(1+$D$89)^F120/(1+$D$80)^F120)/($D$80-$D$89)+$D$21*(1+$D$89)^F120*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^F120)-$E$109-$E$108",
+          "semantic": "=$D$22*(1+$D$89)*(1-(1+$D$89)^F120/(1+$D$80)^F120)/($D$80-$D$89)+$D$21*(1+$D$89)^F120*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^F120)-$E$109-$E$108"
+        },
+        {
+          "cell": "C121",
+          "formula": "=C120+0.01",
+          "semantic": "=C120+0.01"
+        },
+        {
+          "cell": "D121",
+          "formula": "=$D$22*(1+C121)*(1-(1+C121)^$E$24/(1+$D$80)^$E$24)/($D$80-C121)+$D$21*(1+C121)^$E$24*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^$E$24)-$E$109-$E$108",
+          "semantic": "=$D$22*(1+C121)*(1-(1+C121)^$E$24/(1+$D$80)^$E$24)/($D$80-C121)+$D$21*(1+C121)^$E$24*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^$E$24)-$E$109-$E$108"
+        },
+        {
+          "cell": "G121",
+          "formula": "=$D$22*(1+$D$89)*(1-(1+$D$89)^F121/(1+$D$80)^F121)/($D$80-$D$89)+$D$21*(1+$D$89)^F121*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^F121)-$E$109-$E$108",
+          "semantic": "=$D$22*(1+$D$89)*(1-(1+$D$89)^F121/(1+$D$80)^F121)/($D$80-$D$89)+$D$21*(1+$D$89)^F121*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^F121)-$E$109-$E$108"
+        },
+        {
+          "cell": "C122",
+          "formula": "=C121+0.01",
+          "semantic": "=C121+0.01"
+        },
+        {
+          "cell": "D122",
+          "formula": "=$D$22*(1+C122)*(1-(1+C122)^$E$24/(1+$D$80)^$E$24)/($D$80-C122)+$D$21*(1+C122)^$E$24*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^$E$24)-$E$109-$E$108",
+          "semantic": "=$D$22*(1+C122)*(1-(1+C122)^$E$24/(1+$D$80)^$E$24)/($D$80-C122)+$D$21*(1+C122)^$E$24*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^$E$24)-$E$109-$E$108"
+        },
+        {
+          "cell": "G122",
+          "formula": "=$D$22*(1+$D$89)*(1-(1+$D$89)^F122/(1+$D$80)^F122)/($D$80-$D$89)+$D$21*(1+$D$89)^F122*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^F122)-$E$109-$E$108",
+          "semantic": "=$D$22*(1+$D$89)*(1-(1+$D$89)^F122/(1+$D$80)^F122)/($D$80-$D$89)+$D$21*(1+$D$89)^F122*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^F122)-$E$109-$E$108"
+        },
+        {
+          "cell": "C123",
+          "formula": "=C122+0.01",
+          "semantic": "=C122+0.01"
+        },
+        {
+          "cell": "D123",
+          "formula": "=$D$22*(1+C123)*(1-(1+C123)^$E$24/(1+$D$80)^$E$24)/($D$80-C123)+$D$21*(1+C123)^$E$24*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^$E$24)-$E$109-$E$108",
+          "semantic": "=$D$22*(1+C123)*(1-(1+C123)^$E$24/(1+$D$80)^$E$24)/($D$80-C123)+$D$21*(1+C123)^$E$24*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^$E$24)-$E$109-$E$108"
+        },
+        {
+          "cell": "G123",
+          "formula": "=$D$22*(1+$D$89)*(1-(1+$D$89)^F123/(1+$D$80)^F123)/($D$80-$D$89)+$D$21*(1+$D$89)^F123*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^F123)-$E$109-$E$108",
+          "semantic": "=$D$22*(1+$D$89)*(1-(1+$D$89)^F123/(1+$D$80)^F123)/($D$80-$D$89)+$D$21*(1+$D$89)^F123*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^F123)-$E$109-$E$108"
+        },
+        {
+          "cell": "C124",
+          "formula": "=C123+0.01",
+          "semantic": "=C123+0.01"
+        },
+        {
+          "cell": "D124",
+          "formula": "=$D$22*(1+C124)*(1-(1+C124)^$E$24/(1+$D$80)^$E$24)/($D$80-C124)+$D$21*(1+C124)^$E$24*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^$E$24)-$E$109-$E$108",
+          "semantic": "=$D$22*(1+C124)*(1-(1+C124)^$E$24/(1+$D$80)^$E$24)/($D$80-C124)+$D$21*(1+C124)^$E$24*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^$E$24)-$E$109-$E$108"
+        },
+        {
+          "cell": "G124",
+          "formula": "=$D$22*(1+$D$89)*(1-(1+$D$89)^F124/(1+$D$80)^F124)/($D$80-$D$89)+$D$21*(1+$D$89)^F124*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^F124)-$E$109-$E$108",
+          "semantic": "=$D$22*(1+$D$89)*(1-(1+$D$89)^F124/(1+$D$80)^F124)/($D$80-$D$89)+$D$21*(1+$D$89)^F124*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^F124)-$E$109-$E$108"
+        },
+        {
+          "cell": "C125",
+          "formula": "=C124+0.01",
+          "semantic": "=C124+0.01"
+        },
+        {
+          "cell": "D125",
+          "formula": "=$D$22*(1+C125)*(1-(1+C125)^$E$24/(1+$D$80)^$E$24)/($D$80-C125)+$D$21*(1+C125)^$E$24*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^$E$24)-$E$109-$E$108",
+          "semantic": "=$D$22*(1+C125)*(1-(1+C125)^$E$24/(1+$D$80)^$E$24)/($D$80-C125)+$D$21*(1+C125)^$E$24*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^$E$24)-$E$109-$E$108"
+        },
+        {
+          "cell": "G125",
+          "formula": "=$D$22*(1+$D$89)*(1-(1+$D$89)^F125/(1+$D$80)^F125)/($D$80-$D$89)+$D$21*(1+$D$89)^F125*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^F125)-$E$109-$E$108",
+          "semantic": "=$D$22*(1+$D$89)*(1-(1+$D$89)^F125/(1+$D$80)^F125)/($D$80-$D$89)+$D$21*(1+$D$89)^F125*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^F125)-$E$109-$E$108"
+        },
+        {
+          "cell": "C126",
+          "formula": "=C125+0.01",
+          "semantic": "=C125+0.01"
+        },
+        {
+          "cell": "D126",
+          "formula": "=$D$22*(1+C126)*(1-(1+C126)^$E$24/(1+$D$80)^$E$24)/($D$80-C126)+$D$21*(1+C126)^$E$24*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^$E$24)-$E$109-$E$108",
+          "semantic": "=$D$22*(1+C126)*(1-(1+C126)^$E$24/(1+$D$80)^$E$24)/($D$80-C126)+$D$21*(1+C126)^$E$24*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^$E$24)-$E$109-$E$108"
+        },
+        {
+          "cell": "C127",
+          "formula": "=C126+0.01",
+          "semantic": "=C126+0.01"
+        },
+        {
+          "cell": "D127",
+          "formula": "=$D$22*(1+C127)*(1-(1+C127)^$E$24/(1+$D$80)^$E$24)/($D$80-C127)+$D$21*(1+C127)^$E$24*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^$E$24)-$E$109-$E$108",
+          "semantic": "=$D$22*(1+C127)*(1-(1+C127)^$E$24/(1+$D$80)^$E$24)/($D$80-C127)+$D$21*(1+C127)^$E$24*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^$E$24)-$E$109-$E$108"
+        },
+        {
+          "cell": "C128",
+          "formula": "=C127+0.01",
+          "semantic": "=C127+0.01"
+        },
+        {
+          "cell": "D128",
+          "formula": "=$D$22*(1+C128)*(1-(1+C128)^$E$24/(1+$D$80)^$E$24)/($D$80-C128)+$D$21*(1+C128)^$E$24*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^$E$24)-$E$109-$E$108",
+          "semantic": "=$D$22*(1+C128)*(1-(1+C128)^$E$24/(1+$D$80)^$E$24)/($D$80-C128)+$D$21*(1+C128)^$E$24*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^$E$24)-$E$109-$E$108"
+        },
+        {
+          "cell": "C129",
+          "formula": "=C128+0.01",
+          "semantic": "=C128+0.01"
+        },
+        {
+          "cell": "D129",
+          "formula": "=$D$22*(1+C129)*(1-(1+C129)^$E$24/(1+$D$80)^$E$24)/($D$80-C129)+$D$21*(1+C129)^$E$24*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^$E$24)-$E$109-$E$108",
+          "semantic": "=$D$22*(1+C129)*(1-(1+C129)^$E$24/(1+$D$80)^$E$24)/($D$80-C129)+$D$21*(1+C129)^$E$24*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^$E$24)-$E$109-$E$108"
+        },
+        {
+          "cell": "C130",
+          "formula": "=C129+0.01",
+          "semantic": "=C129+0.01"
+        },
+        {
+          "cell": "D130",
+          "formula": "=$D$22*(1+C130)*(1-(1+C130)^$E$24/(1+$D$80)^$E$24)/($D$80-C130)+$D$21*(1+C130)^$E$24*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^$E$24)-$E$109-$E$108",
+          "semantic": "=$D$22*(1+C130)*(1-(1+C130)^$E$24/(1+$D$80)^$E$24)/($D$80-C130)+$D$21*(1+C130)^$E$24*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^$E$24)-$E$109-$E$108"
+        },
+        {
+          "cell": "C131",
+          "formula": "=C130+0.01",
+          "semantic": "=C130+0.01"
+        },
+        {
+          "cell": "D131",
+          "formula": "=$D$22*(1+C131)*(1-(1+C131)^$E$24/(1+$D$80)^$E$24)/($D$80-C131)+$D$21*(1+C131)^$E$24*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^$E$24)-$E$109-$E$108",
+          "semantic": "=$D$22*(1+C131)*(1-(1+C131)^$E$24/(1+$D$80)^$E$24)/($D$80-C131)+$D$21*(1+C131)^$E$24*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^$E$24)-$E$109-$E$108"
+        },
+        {
+          "cell": "C132",
+          "formula": "=C131+0.01",
+          "semantic": "=C131+0.01"
+        },
+        {
+          "cell": "D132",
+          "formula": "=$D$22*(1+C132)*(1-(1+C132)^$E$24/(1+$D$80)^$E$24)/($D$80-C132)+$D$21*(1+C132)^$E$24*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^$E$24)-$E$109-$E$108",
+          "semantic": "=$D$22*(1+C132)*(1-(1+C132)^$E$24/(1+$D$80)^$E$24)/($D$80-C132)+$D$21*(1+C132)^$E$24*(1+$E$97)*$E$98/(($E$99-$E$97)*(1+$D$80)^$E$24)-$E$109-$E$108"
+        }
+      ]
+    }
+  ],
+  "total_formulas": 100,
+  "total_labels": 85
+}

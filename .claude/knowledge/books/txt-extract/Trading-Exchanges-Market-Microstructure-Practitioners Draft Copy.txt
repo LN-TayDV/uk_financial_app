@@ -1,0 +1,683 @@
+Professor Larry Harris
+
+Trading and Exchanges
+
+Draft Copy
+
+TRADING AND EXCHANGES:
+Market Microstructure for
+Practitioners
+Larry Harris
+Fred V. Keenan Chair in Finance
+Marshall School of Business
+University of Southern California
+March 5, 2002 Draft
+Forthcoming
+Oxford University Press
+Fall 2002
+
+©2002 Oxford University Press
+
+Draft: March 1, 2002
+
+i
+
+Professor Larry Harris
+
+Trading and Exchanges
+
+Draft Copy
+
+This book is dedicated to
+the memory of
+the victims of the September 11, 2001 terrorist acts in
+New York, Virginia, and Pennsylvania
+and to
+the honor of
+those people whose heroic actions
+on that day saved so many lives.
+
+©2002 Oxford University Press
+
+Draft: March 1, 2002
+
+iii
+
+Professor Larry Harris
+
+Trading and Exchanges
+
+Draft Copy
+
+Acknowledgements
+Many people contributed to the success of this project with their encouragement, advice,
+knowledge, and expertise. I would not have started this project without their interest, and I
+would not have completed it without their support. The book is much better for their
+contributions.
+I received my first encouragement as a graduate student at the University of Chicago, long before
+I knew anything about market microstructure. Professor Arnold Zellner advised me to publish a
+book based on lectures I would give when I became a professor. Although it seemed
+unimaginable to me at the time, I never forgot his advice or his confidence in me. I look forward
+to the time when I will read a book written by one of my students.
+Several publishers suggested that I write this book. I particularly appreciate the interest shown
+by editors Mike Junior, Randall Adams, Maureen Riopelle, Kenneth MacLeod, and Paul
+Donnelly. I have no doubt that they all would have been very helpful in the development of this
+book. I regret that I could not work with them all. Their encouragement, enthusiasm, and vision
+helped kindle and sustain my interest.
+This book would not have been possible without the many insights that I learned from my
+academic colleagues. I especially appreciate the lessons that they taught me, and the strong
+expressions of interest and valuable constructive criticism that they have given me. I wish to
+acknowledge the following colleagues by name:
+Anat Admati
+Yacob Amihud
+Jim Angel
+Gail Belonsky
+Hank Bessembinder
+Bruno Biais
+Fischer Black
+Bernie Black
+Marshall Blume
+Michael Brennan
+Corinne Bronfman
+Mark Carhart
+Henry Cheeseman
+Kal Cohen
+Harry DeAngelo
+Linda DeAngelo
+Ian Domowitz
+Rob Engle
+Wayne Ferson
+Mendy Fygenson
+Steve Figlewski
+Margaret Forster
+Doug Foster
+Jennie France
+
+©2002 Oxford University Press
+
+Bill Freund
+Stuart Gabriel
+Ann Gillette
+Tom Gilligan
+Larry Glosten
+Charles Goodhart
+Sandy Grossman
+Joe Grundfest
+Eitan Gurel
+Yasushi Hamao
+Puneet Handa
+Joel Hasbrouck
+Kaj Hedvall
+Pierre Hillion
+Craig Holden
+Kose John
+Charles Jones
+Avner Kalay
+Eugene Kandel
+Jon Karpoff
+Don Keim
+Laura Kodres
+Pete Kyle
+Josef Lakonishok
+
+Ruben Lee
+Charles Lee
+Bruce Lehmann
+Ken Lehn
+Marc Lipson
+Andy Lo
+Francis Longstaff
+Bob Lucas
+Craig MacKinlay
+Ananth Madhavan
+Steve Manaster
+Terry Marsh
+Tom McInish
+Haim Mendelson
+Morris Mendelson
+Bob Miller
+Mert Miller
+David Modest
+Dale Morse
+Belinda Mucklow
+Harold Mulherin
+Rob Neal
+Anthony Neuberger
+Maureen O’Hara
+
+Draft: March 1, 2002
+
+v
+
+Professor Larry Harris
+
+Trading and Exchanges
+
+J. Peake
+André Perold
+Mitch Petersen
+Paul Pfleiderer
+Avri Ravid
+Mark Ready
+Jay Ritter
+Kevin Rock
+Ailsa Roell
+Tavy Ronen
+Ehud Ronn
+Mark Rubinstein
+Tony Saunders
+Myron Scholes
+Eduardo Schwartz
+
+Bob Schwartz
+Bill Schwert
+Duane Seppi
+Kuldeep Shastri
+Alan Shapiro
+Eric Sirri
+Sy Smidt
+Vernon Smith
+Chester Spatt
+Sanjay Srivastava
+Jim Stancill
+Laura Starks
+Dave Stewart
+Hans Stoll
+René Stulz
+
+Draft Copy
+
+Avanidhar Subrahmanyam
+Sheridan Titman
+Walt Torous
+Anand Vijh
+S. Viswanathan
+Dan Weaver
+Mark Weinstein
+Ivo Welch
+Ingrid Werner
+Randy Westerfield
+Bob Whaley
+David Whitcomb
+Joe Williams
+Bob Wood
+
+This book would not have been creditable were it not for the many practitioners and regulators
+who have shared their time with me to explain what they do. I particularly appreciate the
+generosity and encouragement that following individuals have extended to me:
+Stanley Abel
+Howard Baker
+Frank Baxter
+Brandon Becker
+Gil Beebower
+Jeff Benton
+Dale Berman
+Charles Black
+David Booth
+Harold Bradley
+Kurt Bradshaw
+Pearce Bunting
+Richard Cangelosi
+Jim Cochrane
+David Colker
+Cromwell Coulson
+Larry Cuneo
+David Cushing
+Harry Davidow
+Pina DeSantis
+Mike Edleson
+Tom Fay
+Jim Farrell
+Gene Finn
+Ed Fleischman
+Russ Fogler
+Gifford Fong
+©2002 Oxford University Press
+
+Stuart Fraser
+Dean Furbush
+Jim Gallagher
+Gary Gastineau
+Brian Geary
+Steven Giacoma
+Jim Gilmore
+Phil Ginsberg
+Gary Ginter
+Keith Goggin
+Wendy Gramm
+Dick Grasso
+Bob Greber
+Leo Guzman
+Spence Hilton
+Dave Hirschfeld
+Blair Hull
+Billy Johnson
+Rick Ketchum
+Rick Kilcollin
+Ray Killian
+Howard Kramer
+Ken Kramer
+Arthur Leavitt
+Charlie Lebens
+Marty Leibowitz
+Dave Leinweber
+
+Rich Lindsey
+Evelyn Liszka
+Bob Litterman
+Bill Lupien
+Bernie Madoff
+Peter Madoff
+Steven Malin
+David Malmquist
+Tim McCormick
+Dick McDonald
+Dick Michaud
+Mark Minister
+Nate Most
+Annette Nazareth
+Gene Noser
+Bill Pratt
+Eddie Rabin
+Murali Ramaswami
+Bill Ryan
+Henry Sasser
+Evan Schulman
+Andy Schwarz
+Christina Sciotto
+Jim Scott
+Jim Shapiro
+David Shaw
+Katy Sherrerd
+
+Draft: March 1, 2002
+
+vi
+
+Professor Larry Harris
+
+Trading and Exchanges
+
+Fred Siesel
+Deborah Soesbee
+George Sofianos
+Eric Sorensen
+Olof Stenhammar
+
+Rob Telsar
+Artie Tolendini
+Jack Treynor
+Wayne Wagner
+Jeffery Wecker
+
+Draft Copy
+
+Genie Williams
+Steve Wallman
+Steve Wunsch
+Steve Youngren
+Dorit Zeevi
+
+Four people particularly influenced the development of this book. Wayne Wagner thoroughly
+reviewed an early draft of the manuscript. His suggestions greatly improved every part of the
+book. Craig Holden used early drafts of the text in his trading course at Indiana University. I am
+especially indebted to him for the confidence and vision he expressed to various publishers.
+Ananth Madhavan commented on early drafts of the book and supplied many bibliographic
+references. I have greatly appreciated having him as a colleague at USC. Finally, Jack Treynor
+was instrumental in helping me appreciate the importance of the zero-sum game in trading. Most
+principles of market microstructure somehow involve properties of zero-sum games.
+Several generous sponsors provided financial support for this project. I received “angel
+financing” from the New York Stock Exchange (Dick Grasso, Billy Johnston, Jim Cochrane, and
+George Sofianos), the Jefferies Group (Frank Baxter), Mellon Capital Management Corporation
+(Bill Fouse and Tom Loeb), Bernard L. Madoff Investment Securities (Bernie and Peter Madoff),
+First Canada Securities International (Jim Medlock), Cantor Fitzgerald (Stuart Fraser and Phil
+Ginsberg), and First Quadrant (Rob Arnott). Their early support allowed me to take time off
+from my teaching to start this project. I am also grateful to Oxford University Press who
+provided a developmental grant with which I was able to pay research assistants.
+I appreciate the support provided to me by the USC Marshall School of Business through the
+Fred V. Keenan Chair in Finance. The generosity of our donors has been instrumental to the
+remarkable development of our faculty, School, and University over the last ten years under the
+leadership of Marshall School deans Jack Borsting and Randolph Westerfield and USC president
+Steven B. Sample. Our most important accomplishments appear in the largely unseen influences
+that we have upon our students, and upon the policymakers and business executives who rely
+upon our research when making significant decisions. Our work rarely provides us with suitable
+opportunities to thank everyone who makes it possible. I am grateful for this opportunity to
+thank our donors for their confidence, vision, and support. I am especially pleased to recognize
+Fred Keenan, whose loyalty and generous support to the University have been an inspiration to
+us all.
+Many people at USC helped me with the preparation of the manuscript. I am grateful both for
+their contributions to this book and for teaching me to write better. I gratefully thank my
+research assistants, Namrata Aggarwal, Chris Bandouveris, Claire Yu Cui, Shane Enete, Cynthia
+Lee, Jeff Lin, Jennifer Ly, Anna Nguyen, Venky Panchapagesan, and Jia Ye; and my
+departmental assistants Deborah Jacobs, Marilyn Johnson, Terry Lichvar, and Helen Pitts. I am
+particularly pleased to recognize Cynthia Lee for her very extensive assistance with grammar,
+style, and proofreading.
+Several people were notably helpful with proofreading early drafts. I thank Jennifer Chang,
+Abby Harris, Naftali Harris, Hai Lu, and Joey Engelberg for the careful attention that they paid
+to the manuscript.
+
+©2002 Oxford University Press
+
+Draft: March 1, 2002
+
+vii
+
+Professor Larry Harris
+
+Trading and Exchanges
+
+Draft Copy
+
+My family and friends also contributed to the successful completion of this book in more ways
+that would be appropriate to list here. I particularly appreciate the support given to me by Alex
+Baskin, Jack Birns, Brian Greene, Bernard Harris, Devera Harris, Sam Jason, and Alissa Rimon.
+My wife and children were especially supportive. Without their support, I would not have
+attempted or completed this project.
+My editors at Oxford University Press, Paul Donnelly and <<copy editor>> …
+Finally, I am indebted to the many students at USC who studied with me in my Trading and
+Exchanges course. Their interest in trading encouraged me to first offer the course in 1991. This
+book grew out the lectures that developed to present the course to them. The lessons that I
+learned from my students while teaching Trading and Exchanges greatly influenced the
+organization and presentation of the topics that appear in this book. I believe that I have learned
+more from my students than from anyone else.
+I have inevitably failed to acknowledge many people who richly deserve it. Regrettably, the
+ability to easily remember names is not one of the many gifts that I enjoy. Please forgive me for
+my oversight.
+Thank you to everyone who has helped make this project successful.
+
+©2002 Oxford University Press
+
+Draft: March 1, 2002
+
+viii
+
+Professor Larry Harris
+
+Trading and Exchanges
+
+Draft Copy
+
+Table of Contents
+1
+
+Introduction
+
+2
+
+Trading Stories
+
+Part I
+
+The Structure of Trading
+
+3
+
+The Trading Industry
+
+4
+
+Orders and Order Properties
+
+5
+
+Market Structures
+
+6
+
+Order-driven Markets
+
+7
+
+Brokers
+
+Part II
+
+The Benefits of Trade
+
+8
+
+Why People Trade
+
+9
+
+Good Markets
+
+Part III
+
+Speculators
+
+10
+
+Informed Traders and Market Efficiency
+
+11
+
+Order Anticipators
+
+12
+
+Bluffers and Market Manipulation
+
+Part IV
+
+Liquidity Suppliers
+
+13
+
+Dealers
+
+14
+
+Bid/Ask Spreads
+
+15
+
+Block Traders
+
+16
+
+Value Traders
+
+17
+
+Arbitrageurs
+
+18
+
+Buy Side Traders
+
+Part V
+
+Origins of Liquidity and Volatility
+
+19
+
+Liquidity
+
+20
+
+Volatility
+
+Part VI
+
+Evaluation and Prediction
+
+21
+
+Liquidity and Transaction Cost Measurement
+
+22
+
+Performance Evaluation and Prediction
+
+Part VII
+23
+
+Market Structures
+Index and Portfolio Markets
+
+©2002 Oxford University Press
+
+Draft: March 1, 2002
+
+ix
+
+Professor Larry Harris
+
+Trading and Exchanges
+
+24
+
+Specialists
+
+25
+
+Internalization, Preferencing, and Crossing
+
+26
+
+Competition within and among Markets
+
+27
+
+Floor versus Automated Trading Systems
+
+28
+
+Bubbles, Crashes, and Circuit Breakers
+
+29
+
+Insider Trading
+
+Draft Copy
+
+Bibliography
+
+©2002 Oxford University Press
+
+Draft: March 1, 2002
+
+x
+
+Professor Larry Harris
+
+Trading and Exchanges
+
+Draft Copy
+
+Chapter 1
+Introduction
+Markets are fascinating. They change constantly as prices adjust to new information, as winning
+traders replace losing traders, and as new technologies evolve.
+Highly skilled professional traders employ clever strategies in their search for trading profits.
+They ultimately profit from investors, gamblers, and foolish traders.
+The stakes in some markets are very high. Traders may arrange multimillion-dollar trades in
+seconds. They sometimes make or lose fortunes overnight.
+The prices that traders negotiate ultimately determine how market-based economies allocate their
+scarce resources. Free economies owe much of their wealth to their well functioning markets.
+1.1 Scope of the Book
+This book is about trading, the people who trade securities and contracts, the marketplaces where
+they trade, and the rules that govern trading. You will learn about investors, brokers, dealers,
+arbitrageurs, retail traders, day traders, rogue traders, and gamblers; exchanges, boards of trade,
+dealer networks, ECNs (electronic communications networks), crossing markets, and pink
+sheets; single price auctions, open outcry auctions, and brokered markets; limit orders, market
+orders, and stop orders; program trades, block trades, and short trades; price priority, time
+precedence, public order precedence, and display precedence; insider trading, scalping, and
+bluffing; and investing, speculating, and gambling. This book will teach you the origins of
+liquidity, transaction costs, volatility, informative prices, and trader profits.
+This book is not about the securities and contracts that people trade. We will not consider how
+to value them, who should trade them, how to design them, or how to issue them. Books about
+investments and corporate finance examine these questions.
+Market microstructure is the branch of financial economics that investigates trading and the
+organization of markets. This field of study has substantially grown in size and importance since
+the October 1987 stock market crash.
+This book presents the economics of market microstructure in simple English prose. Although
+some simple mathematics and graphics appear in a few supplementary examples, I fully explain
+all essential concepts in the main text.
+1.2 Objectives
+This book will help you understand how markets work, and how governments and exchanges
+regulate them. You will learn how prices come to reflect information about fundamental values,
+who makes markets liquid, and why some traders consistently profit from trading while others
+lose. You will be able to predict how various trading rules affect price efficiency, liquidity, and
+trading profits. Finally, you will understand the forces that govern regulatory processes.
+With this knowledge, you can improve your trading strategies, and you can better manage the
+brokers who work for you. If you are—or aspire to be—a regulator or an exchange official, this
+knowledge will help you design better markets.
+
+©2002 Oxford University Press
+
+Draft: March 1, 2002
+
+1-1
+
+Professor Larry Harris
+
+Trading and Exchanges
+
+Draft Copy
+
+The primary objectives of this book are to understand the origins of the following characteristics
+of market quality:
+•
+
+Liquidity. Traders and regulators often talk about liquidity, but they are rarely careful about
+what they mean. This book explains what liquidity is, and where it comes from. If you
+intend to offer or take liquidity, you must understand liquidity.
+
+•
+
+Transaction costs. Traders must effectively manage their transaction costs to trade
+successfully. This book explains how to measure and manage transaction costs. If you trade
+actively, you must understand transaction costs.
+
+•
+
+Informative prices. Speculators must understand how and when prices become informative
+to trade successfully. Informative prices are essential to the wealth of our economy. This
+book explains the processes by which prices become informative. If you intend to speculate,
+you must understand price efficiency.
+
+•
+
+Volatility. Traders care about volatility because it can have a significant impact on their
+wealth. This book explains how prices become volatile, and how regulators try to control
+volatility. If risk scares you, you must understand volatility.
+
+•
+
+Trading profits. Trading is a zero-sum game in which some traders win and others lose.
+Traders who do not expect to win should refrain from trading. This book explains why some
+traders consistently win while other traders consistently lose. If trading profits interest you—
+whether you manage your trading yourself or have someone manage it for you—you must
+understand what determines trading profits.
+
+The secondary objective of this book is to understand how market structure—trading rules and
+information systems—affect each of these five market characteristics.
+1.3 Instruments and Markets
+Market microstructure examines organized trading in instruments. Instruments include common
+stocks, preferred stocks, bonds, convertible bonds, warrants, options, futures contracts, forward
+contracts, foreign exchange contracts, swaps, reinsurance contracts, commodities, pollution
+credits, water rights, and even many betting contracts. Most ideas discussed in this book apply
+equally well to trading in all these instruments.
+Legislatures and judges have created numerous legal definitions of the term “security.” These
+definitions often distinguish between instruments that represent ownership of assets like stocks
+and bonds (usually called securities) and instruments that derive their values from commodities
+or from other security values (derivative contracts). They also universally exclude betting
+contracts. We will pay attention to these distinctions only when they affect the markets through
+the regulatory process.
+A market is the place where traders gather to trade instruments. That place may be a physical
+trading floor, or it may be an electronic system in which traders can easily communicate with
+each other. The New York Stock Exchange, the Chicago Mercantile Exchange, and the
+EuroNext Amsterdam Options Exchange are examples of markets where traders meet on trading
+floors. Nasdaq, the Euronext, the Hong Kong Futures Exchange, and the interbank foreign
+exchange market are examples of electronically linked markets. This book considers how
+trading markets are organized, and how their rules affect traders.
+
+©2002 Oxford University Press
+
+Draft: March 1, 2002
+
+1-2
+
+

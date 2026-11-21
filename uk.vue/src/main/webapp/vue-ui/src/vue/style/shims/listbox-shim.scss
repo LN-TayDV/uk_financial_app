@@ -1,0 +1,50 @@
+/**
+ * nts-list-box — legacy-ref/_listbox.scss（màu ở L2 hr-listbox-chrome）
+ */
+@use '../theme/hr-tokens' as hr;
+@use '../theme/hr-mixins' as hr-mixins;
+@use '../shared/grid-tree-table-base' as gtt;
+@use '../shared/grid-cell-padding' as grid-cell;
+
+nts-list-box {
+    @include gtt.gtt-shell-host(nts-list-box, middle);
+}
+
+@include gtt.gtt-iggrid-component-base('.listbox-wrapper .nts-gridlist.ui-iggrid');
+@include grid-cell.grid-cell-padding-x('.listbox-wrapper');
+@include grid-cell.grid-cell-padding-x('.ntsListBox.ui-iggrid-table');
+
+.listbox-wrapper.nts-list-box {
+    @include gtt.gtt-vue-host-inline(middle);
+    box-sizing: border-box;
+    outline: none;
+
+    .ntsListBox.ntsControl {
+        display: table;
+        width: auto;
+        max-width: 100%;
+    }
+
+    .nts-gridlist.ui-iggrid {
+        max-width: 100%;
+        box-sizing: border-box;
+        border-radius: gtt.$gtt-radius;
+
+        > .ui-iggrid-scrolldiv {
+            @include hr-mixins.hr-scrollbar-inset-edge;
+        }
+    }
+
+    &.disabled {
+        pointer-events: none;
+        opacity: 0.65;
+    }
+}
+
+@include gtt.gtt-sibling-spacing(nts-list-box);
+@include gtt.gtt-listbox-table-base('.ntsListBox.ui-iggrid-table');
+
+.listbox-wrapper .ntsListBox.ui-iggrid-table {
+    width: auto;
+    max-width: 100%;
+}

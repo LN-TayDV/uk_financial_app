@@ -1,0 +1,234 @@
+.ticker-badge {
+    min-width: 50px;
+    height: 26px;
+    border-radius: 6px;
+    display: grid;
+    place-items: center;
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.order-id {
+    font-family: monospace;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.num {
+    font-variant-numeric: tabular-nums;
+}
+
+.font-semibold {
+    font-weight: 600;
+}
+
+.pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.pill-green {
+    background: var(--success-bg);
+    color: var(--success);
+}
+
+.pill-amber {
+    background: var(--warning-bg);
+    color: var(--warning);
+}
+
+.pill-red {
+    background: var(--danger-bg);
+    color: var(--danger);
+}
+
+.pill-gray {
+    background: #f0f2f6;
+    color: #687386;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+.select {
+    height: 36px;
+    padding: 0 11px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+/* ============================================================
+   Layout standard: Action Toolbar → Filter Toolbar → Data Table + Detail
+   Per MASTER §18-19 (T05)
+   ============================================================ */
+
+.ord001 {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+    background: #fafafa;
+    min-height: 100%;
+}
+
+.ord001__toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+}
+
+.ord001__toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: #4b5563;
+}
+
+.ord001__toolbar-right {
+    display: flex;
+    gap: 8px;
+}
+
+.ord001__btn {
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: 1px solid #d1d5db;
+    background: #fff;
+    color: #111827;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.ord001__btn--primary {
+    background: #2563eb;
+    color: #fff;
+    border-color: #2563eb;
+}
+
+.ord001__btn:hover {
+    background: #f3f4f6;
+}
+
+.ord001__btn--primary:hover {
+    background: #1d4ed8;
+}
+
+.ord001__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 16px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+}
+
+.ord001__filter {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #374151;
+}
+
+.ord001__filter input,
+.ord001__filter select {
+    padding: 6px 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 13px;
+    min-width: 140px;
+    background: #fff;
+}
+
+.ord001__search {
+    flex: 1 1 200px;
+}
+
+.ord001__main {
+    display: flex;
+    gap: 16px;
+}
+
+.ord001__table-wrap {
+    flex: 1;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+.ord001__empty {
+    padding: 40px 20px;
+    text-align: center;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.ord001__detail {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 16px;
+    position: sticky;
+    top: 16px;
+    width: 320px;
+    flex-shrink: 0;
+}
+
+.ord001__detail-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.ord001__detail-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #111827;
+    margin: 0;
+}
+
+.ord001__detail-grid {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 8px 12px;
+    font-size: 13px;
+}
+
+.ord001__detail-label {
+    color: #6b7280;
+}
+
+.ord001__detail-value {
+    color: #111827;
+    word-break: break-word;
+}
+
+@media (max-width: 1024px) {
+    .ord001__main {
+        flex-direction: column;
+    }
+    .ord001__detail {
+        width: 100%;
+        position: static;
+    }
+}
+
+.ord001 .mock-note{font-size:11px;color:#6b7280;margin:0 0 8px;line-height:1.35}
+.ord001 .ord001__table-wrap table th,.ord001 .ord001__table-wrap table td{font-variant-numeric:tabular-nums}

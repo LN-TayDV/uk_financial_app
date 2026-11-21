@@ -1,0 +1,178 @@
+{
+  "book_id": "BODIE12",
+  "source_file": "Investments-Textbook-12th.pdf",
+  "total_pages": 1041,
+  "total_chapters": 28,
+  "chapters": [
+    {
+      "ch": 1,
+      "title": "The Investment Environment",
+      "start_page": 1,
+      "part": "Part One: Introduction"
+    },
+    {
+      "ch": 2,
+      "title": "Asset Classes and Financial Instruments",
+      "start_page": 29,
+      "part": "Part One: Introduction"
+    },
+    {
+      "ch": 3,
+      "title": "How Securities Are Traded",
+      "start_page": 59,
+      "part": "Part One: Introduction"
+    },
+    {
+      "ch": 4,
+      "title": "Mutual Funds and Other Investment Companies",
+      "start_page": 93,
+      "part": "Part One: Introduction"
+    },
+    {
+      "ch": 5,
+      "title": "Risk, Return, and the Historical Record",
+      "start_page": 119,
+      "part": "Part Two: Portfolio Theory and Practice"
+    },
+    {
+      "ch": 6,
+      "title": "Capital Allocation to Risky Assets",
+      "start_page": 159,
+      "part": "Part Two: Portfolio Theory and Practice"
+    },
+    {
+      "ch": 7,
+      "title": "Efficient Diversification",
+      "start_page": 193,
+      "part": "Part Two: Portfolio Theory and Practice"
+    },
+    {
+      "ch": 8,
+      "title": "Index Models",
+      "start_page": 243,
+      "part": "Part Two: Portfolio Theory and Practice"
+    },
+    {
+      "ch": 9,
+      "title": "The Capital Asset Pricing Model",
+      "start_page": 275,
+      "part": "Part Three: Equilibrium in Capital Markets"
+    },
+    {
+      "ch": 10,
+      "title": "Arbitrage Pricing Theory and Multifactor Models of Risk and Return",
+      "start_page": 307,
+      "part": "Part Three: Equilibrium in Capital Markets"
+    },
+    {
+      "ch": 11,
+      "title": "The Efficient Market Hypothesis",
+      "start_page": 331,
+      "part": "Part Three: Equilibrium in Capital Markets"
+    },
+    {
+      "ch": 12,
+      "title": "Behavioral Finance and Technical Analysis",
+      "start_page": 371,
+      "part": "Part Three: Equilibrium in Capital Markets"
+    },
+    {
+      "ch": 13,
+      "title": "Empirical Evidence on Security Returns",
+      "start_page": 395,
+      "part": "Part Three: Equilibrium in Capital Markets"
+    },
+    {
+      "ch": 14,
+      "title": "Bond Prices and Yields",
+      "start_page": 425,
+      "part": "Part Four: Fixed-Income Securities"
+    },
+    {
+      "ch": 15,
+      "title": "The Term Structure of Interest Rates",
+      "start_page": 467,
+      "part": "Part Four: Fixed-Income Securities"
+    },
+    {
+      "ch": 16,
+      "title": "Managing Bond Portfolios",
+      "start_page": 495,
+      "part": "Part Four: Fixed-Income Securities"
+    },
+    {
+      "ch": 17,
+      "title": "Macroeconomic and Industry Analysis",
+      "start_page": 537,
+      "part": "Part Five: Security Analysis"
+    },
+    {
+      "ch": 18,
+      "title": "Equity Valuation Models",
+      "start_page": 569,
+      "part": "Part Five: Security Analysis"
+    },
+    {
+      "ch": 19,
+      "title": "Financial Statement Analysis",
+      "start_page": 615,
+      "part": "Part Five: Security Analysis"
+    },
+    {
+      "ch": 20,
+      "title": "Options Markets: Introduction",
+      "start_page": 659,
+      "part": "Part Six: Options, Futures, and Other Derivatives"
+    },
+    {
+      "ch": 21,
+      "title": "Option Valuation",
+      "start_page": 701,
+      "part": "Part Six: Options, Futures, and Other Derivatives"
+    },
+    {
+      "ch": 22,
+      "title": "Futures Markets",
+      "start_page": 749,
+      "part": "Part Six: Options, Futures, and Other Derivatives"
+    },
+    {
+      "ch": 23,
+      "title": "Futures, Swaps, and Risk Management",
+      "start_page": 777,
+      "part": "Part Six: Options, Futures, and Other Derivatives"
+    },
+    {
+      "ch": 24,
+      "title": "Portfolio Performance Evaluation",
+      "start_page": 813,
+      "part": "Part Seven: Applied Portfolio Management"
+    },
+    {
+      "ch": 25,
+      "title": "International Diversification",
+      "start_page": 853,
+      "part": "Part Seven: Applied Portfolio Management"
+    },
+    {
+      "ch": 26,
+      "title": "Hedge Funds",
+      "start_page": 881,
+      "part": "Part Seven: Applied Portfolio Management"
+    },
+    {
+      "ch": 27,
+      "title": "The Theory of Active Portfolio Management",
+      "start_page": 905,
+      "part": "Part Seven: Applied Portfolio Management"
+    },
+    {
+      "ch": 28,
+      "title": "Investment Policy and the Framework of the CFA Institute",
+      "start_page": 929,
+      "part": "Part Seven: Applied Portfolio Management"
+    }
+  ],
+  "generated": "2026-11-16",
+  "source": "TOC extraction from PDF text"
+}

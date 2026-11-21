@@ -1,0 +1,298 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="TSX102_TITLE">TSX-102a — Period spine &amp; horizon</title>
+    <!-- @screen TSX-102a | @pattern R-fin-L-10 Settings | @density D2 | @anchor period-table | @domain TSX — Time Series Analytics | @api GET/PUT /api/v1/sys/period + POST /api/v1/insight/periods -->
+    <style>
+        /*
+         * TSX-102a — Period spine & horizon
+         * Screen Type: S1 Analysis | Pattern: R-fin-L-10 Settings | Density: D2 | Anchor: period-table
+         *
+         * Domain trace (xem ../domain/design.md §6.1 — 25 screen items):
+         *   ALGO-TSX102-001: loadHorizonSource → fieldGrain · fieldCompareSpan · availableTable · spineMismatchWarning
+         *   ALGO-TSX102-002: validateHorizon   → grainError · spanError
+         *   ALGO-TSX102-003: saveHorizon       → actionSaveBtn · ownershipNote · ownershipWarning
+         *   ALGO-TSX102-004: discardChanges    → actionCancelBtn
+         *
+         * ⚠ BR-TSX-010 — chỉ ghi `grain` + `compareSpan`; `periodId`/`periodLabel` thuộc SYS-105.
+         * ⚠ BR-TSX-037 — trạng thái kỳ lấy từ `insight/periods`, không dùng `dataStatus`.
+         * ⚠ BR-TSX-038 — spine 4 kỳ ≠ insight 8 kỳ → cảnh báo.
+         */
+        :root {
+            --uk-app-primary: #2563eb;
+            --uk-app-primary-hover: #1d4ed8;
+            --uk-app-success: #16a34a;
+            --uk-app-warning: #b45309;
+            --uk-app-danger: #dc2626;
+            --uk-app-canvas: #f8fafc;
+            --uk-app-surface: #ffffff;
+            --uk-app-border: #e2e8f0;
+            --uk-app-text: #1e293b;
+            --uk-app-text-muted: #64748b;
+            --uk-app-radius: 8px;
+            --uk-app-radius-lg: 12px;
+            --uk-app-shadow: 0 1px 3px rgba(0, 0, 0, .1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--uk-app-canvas);
+            color: var(--uk-app-text);
+            font-size: 14px;
+            min-height: 100vh;
+        }
+
+        /* ===== Z-CMD ===== */
+        .z-cmd {
+            display: flex; justify-content: space-between; align-items: flex-start;
+            gap: 16px; flex-wrap: wrap;
+            padding: 16px 24px; background: var(--uk-app-surface);
+            border-bottom: 1px solid var(--uk-app-border);
+        }
+        .z-cmd__title { font-size: 22px; font-weight: 700; }
+        .z-cmd__subtitle { font-size: 13px; color: var(--uk-app-text-muted); margin-top: 2px; }
+
+        /* ===== Z-WORK ===== */
+        .z-work {
+            padding: 24px; max-width: 1100px; margin: 0 auto;
+            display: flex; flex-direction: column; gap: 20px;
+        }
+        .card {
+            background: var(--uk-app-surface); border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-lg); padding: 18px; box-shadow: var(--uk-app-shadow);
+        }
+        .section__title { font-size: 15px; font-weight: 600; margin-bottom: 14px; }
+        .hint { font-size: 12px; color: var(--uk-app-text-muted); }
+        .mock-notice { color: var(--uk-app-warning); font-style: italic; }
+
+        /* ===== Form ===== */
+        .form-grid { display: flex; gap: 16px; flex-wrap: wrap; }
+        .field { display: flex; flex-direction: column; gap: 2px; }
+        .field__label {
+            font-size: 11px; font-weight: 600; text-transform: uppercase;
+            letter-spacing: .4px; color: var(--uk-app-text-muted);
+        }
+        .select {
+            padding: 6px 10px; border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius); font-size: 13px; font-family: inherit;
+            background: var(--uk-app-surface); color: var(--uk-app-text); min-width: 200px;
+        }
+        .form-error { margin-top: 10px; font-size: 12px; color: var(--uk-app-danger); }
+
+        /* ===== Deflist (read-only) ===== */
+        .deflist { display: flex; flex-direction: column; gap: 8px; }
+        .deflist__row { display: flex; gap: 12px; align-items: baseline; }
+        .deflist__row dt {
+            font-size: 12px; color: var(--uk-app-text-muted); min-width: 140px;
+        }
+        .deflist__row dd { font-size: 13px; font-weight: 600; }
+
+        /* ===== Table ===== */
+        .table-scroll { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td {
+            padding: 9px 12px; font-size: 13px; border-bottom: 1px solid var(--uk-app-border);
+            text-align: left; white-space: nowrap;
+        }
+        thead th {
+            font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .4px;
+            color: var(--uk-app-text-muted); background: var(--uk-app-canvas);
+        }
+        tbody th { font-weight: 500; font-family: 'Noto Sans Mono', monospace; font-size: 12px; }
+
+        .badge {
+            display: inline-block; padding: 2px 8px; border-radius: 999px;
+            font-size: 11px; font-weight: 600;
+        }
+        .badge--ok { background: #dcfce7; color: #15803d; }
+        .badge--warn { background: #fef3c7; color: #b45309; }
+        .badge--muted { background: #f1f5f9; color: var(--uk-app-text-muted); }
+
+        /* ===== Notice ===== */
+        .notice {
+            margin-top: 12px; font-size: 12px; color: var(--uk-app-warning);
+            background: #fffbeb; border: 1px solid #fde68a;
+            border-radius: var(--uk-app-radius); padding: 8px 10px;
+        }
+
+        /* ===== Z-ACTION ===== */
+        .z-action {
+            display: flex; justify-content: space-between; align-items: center; gap: 16px;
+            padding: 14px 24px; background: var(--uk-app-surface); border-top: 1px solid var(--uk-app-border);
+        }
+        .z-action__actions { display: flex; gap: 10px; }
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+            height: 34px; padding: 0 14px; border: none; border-radius: var(--uk-app-radius);
+            font-size: 13px; font-weight: 500; font-family: inherit; cursor: pointer;
+        }
+        .btn--primary { background: var(--uk-app-primary); color: #fff; }
+        .btn--primary:hover { background: var(--uk-app-primary-hover); }
+        .btn--outline { background: transparent; border: 1px solid var(--uk-app-border); color: var(--uk-app-text); }
+        .btn--outline:hover { background: var(--uk-app-canvas); }
+        .btn[disabled] { opacity: .5; cursor: not-allowed; }
+        .btn:focus-visible { outline: 2px solid var(--uk-app-primary); outline-offset: 2px; }
+
+        /* ===== A11y ===== */
+        .sr-only {
+            position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+            overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+        }
+
+        @media (max-width: 900px) {
+            .z-work { padding: 16px; }
+            .z-action { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+<div class="container" id="app" role="main">
+
+    <!-- ===== Z-CMD ===== -->
+    <header class="z-cmd">
+        <div>
+            <h1 class="z-cmd__title" data-i18n="TSX102_TITLE">Period spine &amp; horizon</h1>
+            <p class="z-cmd__subtitle" data-i18n="TSX102_SUBTITLE">Định nghĩa đơn vị thời gian gốc và kỳ so sánh mặc định cho nhóm phân tích</p>
+        </div>
+    </header>
+
+    <!-- ===== Z-WORK ===== -->
+    <main class="z-work">
+
+        <!-- Horizon — 2 field được ghi -->
+        <section class="card" aria-labelledby="tsx102-horizon-heading">
+            <h2 class="section__title" id="tsx102-horizon-heading" data-i18n="TSX102_SECTION_HORIZON">Đơn vị thời gian &amp; kỳ so sánh</h2>
+
+            <div class="form-grid">
+                <label class="field">
+                    <span class="field__label" data-i18n="TSX102_FIELD_GRAIN">Đơn vị thời gian gốc</span>
+                    <select class="select" id="tsx102-grain">
+                        <option data-i18n="TSX102_GRAIN_M">Tháng</option>
+                        <option selected data-i18n="TSX102_GRAIN_Q">Quý</option>
+                        <option data-i18n="TSX102_GRAIN_Y">Năm</option>
+                    </select>
+                </label>
+
+                <label class="field">
+                    <span class="field__label" data-i18n="TSX102_FIELD_COMPARE_SPAN">Kỳ so sánh mặc định</span>
+                    <select class="select" id="tsx102-compare-span">
+                        <option selected data-i18n="TSX102_SPAN_QOQ">Quý so quý trước (QoQ)</option>
+                        <option data-i18n="TSX102_SPAN_YOY">Cùng kỳ năm trước (YoY)</option>
+                        <option data-i18n="TSX102_SPAN_NONE">Không so sánh</option>
+                    </select>
+                </label>
+            </div>
+
+            <p class="form-error" role="alert" data-i18n="TSX102_ERROR_GRAIN">Đơn vị thời gian gốc không hợp lệ.</p>
+            <p class="form-error" role="alert" data-i18n="TSX102_ERROR_SPAN">Kỳ so sánh mặc định không hợp lệ.</p>
+        </section>
+
+        <!-- Current period — READ-ONLY (SYS-105) -->
+        <section class="card" aria-labelledby="tsx102-current-heading">
+            <h2 class="section__title" id="tsx102-current-heading" data-i18n="TSX102_SECTION_CURRENT">Kỳ hiện hành (thuộc SYS-105)</h2>
+
+            <dl class="deflist">
+                <div class="deflist__row">
+                    <dt data-i18n="TSX102_COL_PERIOD">Kỳ</dt>
+                    <dd>2026-Q2</dd>
+                </div>
+                <div class="deflist__row">
+                    <dt data-i18n="TSX102_SECTION_CURRENT">Kỳ hiện hành</dt>
+                    <dd>Quý II/2026</dd>
+                </div>
+            </dl>
+
+            <!-- ⚠ BR-TSX-010 — nói rõ màn này không ghi periodId/periodLabel -->
+            <p class="hint" data-i18n="TSX102_OWNERSHIP_NOTE">Màn này chỉ ghi 2 trường: đơn vị thời gian gốc và kỳ so sánh mặc định. Kỳ hiện hành do SYS-105 quản lý nên không sửa được ở đây.</p>
+        </section>
+
+        <!-- Available periods -->
+        <section class="card" aria-labelledby="tsx102-available-heading">
+            <h2 class="section__title" id="tsx102-available-heading" data-i18n="TSX102_SECTION_AVAILABLE">Các kỳ hiện có</h2>
+
+            <div class="table-scroll">
+                <table>
+                    <caption class="sr-only" data-i18n="TSX102_SECTION_AVAILABLE">Các kỳ hiện có</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col" data-i18n="TSX102_COL_PERIOD">Kỳ</th>
+                            <th scope="col" data-i18n="TSX102_COL_READINESS">Mức sẵn sàng</th>
+                            <th scope="col" data-i18n="TSX102_COL_CERT">Chứng thực</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- ⚠ Nguồn: POST /api/v1/insight/periods (8 kỳ) — KHÔNG dùng dataStatus (GAP-08) -->
+                        <tr>
+                            <th scope="row">2024-Q3</th>
+                            <td>Trống</td>
+                            <td><span class="badge badge--muted">Nháp</span></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">2024-Q4</th>
+                            <td>Đủ</td>
+                            <td><span class="badge badge--ok">Đã chốt</span></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">2025-Q1</th>
+                            <td>Đủ</td>
+                            <td><span class="badge badge--muted">Nháp</span></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">2025-Q2</th>
+                            <td>Đủ</td>
+                            <td><span class="badge badge--muted">Nháp</span></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">2025-Q3</th>
+                            <td>Đủ</td>
+                            <td><span class="badge badge--muted">Nháp</span></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">2025-Q4</th>
+                            <td>Đủ</td>
+                            <td><span class="badge badge--muted">Nháp</span></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">2026-Q1</th>
+                            <td>Thiếu</td>
+                            <td><span class="badge badge--muted">Nháp</span></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">2026-Q2</th>
+                            <td>Đủ</td>
+                            <td><span class="badge badge--muted">Nháp</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- ⚠ BR-TSX-038 — spine có 4 kỳ, insight có 8 kỳ (GAP-09) -->
+            <p class="notice" role="status">⚠ <span data-i18n="TSX102_SPINE_MISMATCH">Danh sách kỳ của period spine khác danh sách kỳ có dữ liệu chỉ tiêu — màn phân tích dùng hợp nhất hai nguồn.</span></p>
+        </section>
+
+        <!-- Ownership -->
+        <section class="card" aria-labelledby="tsx102-ownership-heading">
+            <h2 class="section__title" id="tsx102-ownership-heading" data-i18n="TSX102_SECTION_OWNERSHIP">Phạm vi sở hữu dữ liệu</h2>
+            <!-- ⚠ GAP-02 — 2 writer trên cùng 1 resource -->
+            <p class="notice" role="status">⚠ <span data-i18n="TSX102_OWNERSHIP_WARN">Hai màn dùng chung một tài nguyên — khi lưu, chỉ 2 trường của TSX-102 được ghi, các trường của SYS-105 được giữ nguyên.</span></p>
+        </section>
+    </main>
+
+    <!-- ===== Z-ACTION ===== -->
+    <footer class="z-action">
+        <p class="hint">
+                    <span data-i18n="TSX102_SAVED">Đã lưu đơn vị thời gian gốc và kỳ so sánh</span>
+                    <span class="mock-notice" data-i18n="TSX102_MOCK_NOTICE">Dữ liệu mô phỏng theo contract backend (fixture).</span>
+                </p>
+        <div class="z-action__actions">
+            <button class="btn btn--outline" type="button" data-i18n="TSX102_ACTION_CANCEL">Hủy</button>
+            <button class="btn btn--primary" type="button" data-i18n="TSX102_ACTION_SAVE">Lưu</button>
+        </div>
+    </footer>
+</div>
+</body>
+</html>

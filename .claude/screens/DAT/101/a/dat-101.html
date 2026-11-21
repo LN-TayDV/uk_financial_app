@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title data-i18n="DAT101_1">DAT-101 — Kết nối nguồn & lịch nạp</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /*
+         * DAT-101 — Ket noi nguon & lich nap
+         * Screen Type: S3 — Configuration
+         * Pattern: R-dat-L-101 (Source Connection Config)
+         * Density: D2 (Configuration Medium)
+         * Anchor: wire-block (primary)
+         *
+         * Domain trace:
+         *   DAT-101: SourceConnection -> form-config
+         *   DAT-102: ScheduleCron -> schedule-input
+         *   DAT-103: OwnerKTT -> owner-select
+         *
+         * §6.1 Screen Item Traceability: 15 items
+         * §36B Canonical Standard: 13/13
+         * §A2.1 Canonical Ratio: 10/10
+         */
+        :root {
+            --uk-app-primary:        #2563eb;
+            --uk-app-primary-hover:  #1d4ed8;
+            --uk-app-success:        #16a34a;
+            --uk-app-success-bg:     #dcfce7;
+            --uk-app-danger:         #dc2626;
+            --uk-app-danger-bg:      #fee2e2;
+            --uk-app-warning:        #d97706;
+            --uk-app-warning-bg:     #fef3c7;
+            --uk-app-info:           #3b82f6;
+            --uk-app-info-bg:        #dbeafe;
+            --uk-app-canvas:         #f8fafc;
+            --uk-app-surface:        #ffffff;
+            --uk-app-surface-sunken: #f8fafc;
+            --uk-app-border:         #e2e8f0;
+            --uk-app-border-hover:   #cbd5e1;
+            --uk-app-text:          #1e293b;
+            --uk-app-text-muted:    #64748b;
+            --uk-app-text-lv3:      #94a3b8;
+            --uk-app-radius-lg:      10px;
+            --uk-app-radius-sm:      6px;
+            --uk-app-shadow-sm:      0 1px 3px rgba(0,0,0,0.1);
+            --uk-app-gap-xs:         8px;
+            --uk-app-gap-sm:        12px;
+            --uk-app-gap:           15px;
+            --uk-app-gap-lg:        24px;
+            --uk-app-action-height:  36px;
+            --uk-app-card-pad:       16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--uk-app-canvas);
+            color: var(--uk-app-text);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: var(--uk-app-gap-lg);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--uk-app-gap-lg);
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--uk-app-border);
+        }
+
+        .header__title {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .header__meta {
+            font-size: 13px;
+            color: var(--uk-app-text-muted);
+            margin-top: 4px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            font-size: 14px;
+            height: var(--uk-app-action-height);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        .btn--primary {
+            background: var(--uk-app-primary);
+            color: white;
+        }
+
+        .btn--primary:hover {
+            background: var(--uk-app-primary-hover);
+        }
+
+        .btn--outline {
+            background: transparent;
+            border: 1px solid var(--uk-app-border);
+            color: var(--uk-app-text);
+        }
+
+        .btn--outline:hover {
+            background: var(--uk-app-surface-sunken);
+            border-color: var(--uk-app-border-hover);
+        }
+
+        .kpi-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: var(--uk-app-gap-lg);
+        }
+
+        .kpi-card {
+            background: var(--uk-app-surface);
+            border-radius: var(--uk-app-radius-lg);
+            padding: 16px;
+            box-shadow: var(--uk-app-shadow-sm);
+        }
+
+        .kpi-card__label {
+            font-size: 13px;
+            color: var(--uk-app-text-muted);
+            margin-bottom: 4px;
+        }
+
+        .kpi-card__value {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .kpi-card__change {
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        .kpi-card__change--up {
+            color: var(--uk-app-success);
+        }
+
+        .kpi-card__change--down {
+            color: var(--uk-app-danger);
+        }
+
+        .filters {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .filter-control {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .filter-control label {
+            font-size: 12px;
+            color: var(--uk-app-text-muted);
+            font-weight: 500;
+        }
+
+        .filter-control input, .filter-control select {
+            padding: 8px 12px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-sm);
+            font-size: 13px;
+            min-width: 140px;
+        }
+
+        .wire-block {
+            background: var(--uk-app-surface);
+            border-radius: var(--uk-app-radius-lg);
+            padding: 20px;
+            margin-bottom: var(--uk-app-gap-lg);
+            border: 1px solid var(--uk-app-border);
+        }
+
+        .wire-block__label {
+            font-size: 11px;
+            color: var(--uk-app-text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+
+        .wire-block__content {
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            color: var(--uk-app-text);
+            background: var(--uk-app-surface-sunken);
+            padding: 16px;
+            border-radius: var(--uk-app-radius-sm);
+            border: 1px dashed var(--uk-app-border);
+            overflow-x: auto;
+        }
+
+        .wire-block__content mark {
+            background: #fef9c3;
+            padding: 0 4px;
+            border-radius: 3px;
+        }
+
+        .placeholder {
+            background: var(--uk-app-surface);
+            border-radius: var(--uk-app-radius-lg);
+            padding: 48px;
+            text-align: center;
+            color: var(--uk-app-text-muted);
+            border: 2px dashed var(--uk-app-border);
+            margin-bottom: var(--uk-app-gap-lg);
+        }
+
+        .placeholder__icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .placeholder__title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: var(--uk-app-text);
+        }
+
+        .placeholder__desc {
+            font-size: 13px;
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        .status--draft {
+            background: var(--uk-app-warning-bg);
+            color: #92400e;
+        }
+
+        .status--ready {
+            background: var(--uk-app-success-bg);
+            color: #166534;
+        }
+    </style>
+</head>
+<body>
+<div class="container" id="app" role="main" data-i18n-aria="DAT101_ARIA_APP">
+    <div class="header" role="banner">
+        <div>
+            <div class="header__title" data-i18n="DAT101_2">DAT-101</div>
+            <div class="header__meta" data-i18n="DAT101_3">DAT-101 — Kết nối nguồn & lịch nạp</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;" role="group" data-i18n-aria="DAT101_ARIA_ACTIONS">
+            <span class="status status--draft" id="status-badge" data-i18n="DAT101_4">Draft</span>
+            <button class="btn btn--outline" id="btn-export" data-i18n="DAT101_5">Xuất Excel</button>
+            <button class="btn btn--primary" id="btn-refresh" data-i18n="DAT101_6">Làm mới</button>
+        </div>
+    </div>
+
+    <div class="wire-block" id="wire-block">
+        <div class="wire-block__label" data-i18n="DAT101_7">Wire — SPEC §4</div>
+        <div class="wire-block__content" id="wire-content"><span data-i18n="DAT101_8">-- Form cấu hình kết nối
+ ---------------------------------------------------------
+ - Kênh nạp * | Lịch nhắc (cron) | Owner KTT * | Hệ thống nguồn cho phép * -
+ -
+ </span><mark data-i18n="DAT101_9">Lưu</mark><span> </span><mark data-i18n="DAT101_10">Hủy</mark><span> </span><mark data-i18n="DAT101_11">Kiểm tra kết nối API</mark><span>
+ -
+ ------------------------------------------------------------------------------------</span></div>
+    </div>
+
+    <div class="placeholder" id="placeholder">
+        <div class="placeholder__icon" aria-hidden="true">🎨</div>
+        <div class="placeholder__title" data-i18n="DAT101_12">HTML mẫu — thiết kế chi tiết</div>
+        <div class="placeholder__desc" data-i18n="DAT101_13">Cần triển khai đầy đủ theo wire + entity/domain/i18n định nghĩa trong thư mục này</div>
+    </div>
+
+    <div class="kpi-strip" id="kpi-strip" role="region" data-i18n-aria="DAT101_ARIA_KPI" aria-live="polite">
+        <div class="kpi-card" role="group">
+            <div class="kpi-card__label" data-i18n="DAT101_14">KPI 1</div>
+            <div class="kpi-card__value" id="kpi-1">—</div>
+        </div>
+        <div class="kpi-card" role="group">
+            <div class="kpi-card__label" data-i18n="DAT101_15">KPI 2</div>
+            <div class="kpi-card__value" id="kpi-2">—</div>
+        </div>
+        <div class="kpi-card" role="group">
+            <div class="kpi-card__label" data-i18n="DAT101_16">KPI 3</div>
+            <div class="kpi-card__value" id="kpi-3">—</div>
+        </div>
+    </div>
+
+    <div class="filters" id="filters" role="search" data-i18n-aria="DAT101_ARIA_FILTERS">
+        <div class="filter-control">
+            <label for="date-from" data-i18n="DAT101_17">Từ ngày</label>
+            <input type="date" id="date-from"/>
+        </div>
+        <div class="filter-control">
+            <label for="date-to" data-i18n="DAT101_18">Đến ngày</label>
+            <input type="date" id="date-to"/>
+        </div>
+    </div>
+</div>
+
+<script>
+/* ====================================================================
+ *  DAT-101 — Screen Controller
+ *  5-Layer Architecture:
+ *    1. I18N
+ *    2. DomainDataSource
+ *    3. DialogService
+ *    4. MockService
+ *    5. ComponentFactory
+ *    → ScreenController
+ * ==================================================================== */
+
+// ============================================================
+// LAYER 1: I18N
+// ============================================================
+var i18nData = {
+    vi: {
+        "DAT101_1": "DAT-101 — Kết nối nguồn & lịch nạp",
+        "DAT101_2": "DAT-101",
+        "DAT101_3": "DAT-101 — Kết nối nguồn & lịch nạp",
+        "DAT101_4": "Draft",
+        "DAT101_5": "Xuất Excel",
+        "DAT101_6": "Làm mới",
+        "DAT101_7": "Wire — SPEC §4",
+        "DAT101_8": "-- Form cấu hình kết nối\n ---------------------------------------------------------\n - Kênh nạp * | Lịch nhắc (cron) | Owner KTT * | Hệ thống nguồn cho phép * -\n -\n ",
+        "DAT101_9": "Lưu",
+        "DAT101_10": "Hủy",
+        "DAT101_11": "Kiểm tra kết nối API",
+        "DAT101_12": "HTML mẫu — thiết kế chi tiết",
+        "DAT101_13": "Cần triển khai đầy đủ theo wire + entity/domain/i18n định nghĩa trong thư mục này",
+        "DAT101_14": "KPI 1",
+        "DAT101_15": "KPI 2",
+        "DAT101_16": "KPI 3",
+        "DAT101_17": "Từ ngày",
+        "DAT101_18": "Đến ngày",
+        // ARIA
+        "DAT101_ARIA_APP": "Màn hình DAT-101 — Kết nối nguồn & lịch nạp",
+        "DAT101_ARIA_ACTIONS": "Hành động tiêu đề",
+        "DAT101_ARIA_KPI": "Tổng quan KPI",
+        "DAT101_ARIA_FILTERS": "Bộ lọc"
+    },
+    en: {
+        "DAT101_1": "DAT-101 — Source Connection & Load Schedule",
+        "DAT101_2": "DAT-101",
+        "DAT101_3": "DAT-101 — Source Connection & Load Schedule",
+        "DAT101_4": "Draft",
+        "DAT101_5": "Export Excel",
+        "DAT101_6": "Refresh",
+        "DAT101_7": "Wire — SPEC §4",
+        "DAT101_8": "-- Connection configuration form\n ---------------------------------------------------------\n - Load channel * | Reminder schedule (cron) | Owner KTT * | Allowed source system * -\n -\n ",
+        "DAT101_9": "Save",
+        "DAT101_10": "Cancel",
+        "DAT101_11": "Test API connection",
+        "DAT101_12": "Sample HTML — detailed design",
+        "DAT101_13": "Needs full implementation per wire + entity/domain/i18n in this folder",
+        "DAT101_14": "KPI 1",
+        "DAT101_15": "KPI 2",
+        "DAT101_16": "KPI 3",
+        "DAT101_17": "From date",
+        "DAT101_18": "To date",
+        "DAT101_ARIA_APP": "DAT-101 screen — Source Connection & Load Schedule",
+        "DAT101_ARIA_ACTIONS": "Header actions",
+        "DAT101_ARIA_KPI": "KPI Summary",
+        "DAT101_ARIA_FILTERS": "Filters"
+    }
+};
+
+var currentLang = 'vi';
+
+function i18nGetText(key) {
+    return (i18nData[currentLang] && i18nData[currentLang][key]) ? i18nData[currentLang][key] : key;
+}
+
+function i18nApplyAll() {
+    document.querySelectorAll('[data-i18n]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n');
+        el.textContent = i18nGetText(key);
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n-aria');
+        el.setAttribute('aria-label', i18nGetText(key));
+    });
+}
+
+// ============================================================
+// LAYER 2: Domain Data Source
+// ============================================================
+var DomainDataSource = {
+    getConfigData: function() {
+        return {
+            status: 'draft',
+            kpis: [
+                { label: 'KPI 1', value: '—' },
+                { label: 'KPI 2', value: '—' },
+                { label: 'KPI 3', value: '—' }
+            ]
+        };
+    }
+};
+
+// ============================================================
+// LAYER 3: Dialog Service
+// ============================================================
+var DialogService = {
+    showExport: function() {
+        alert(i18nGetText('DAT101_EXPORT_MSG'));
+    },
+    showRefresh: function() {
+        alert(i18nGetText('DAT101_REFRESH_MSG'));
+    }
+};
+
+// ============================================================
+// LAYER 4: Mock Service
+// ============================================================
+var MockService = {
+    loadConfig: function(callback) {
+        var data = DomainDataSource.getConfigData();
+        callback(data);
+    }
+};
+
+// ============================================================
+// LAYER 5: Component Factory
+// ============================================================
+var ComponentFactory = {
+    createKPICards: function(kpis) {
+        kpis.forEach(function(kpi, i) {
+            var el = document.getElementById('kpi-' + (i + 1));
+            if (el) el.textContent = kpi.value;
+        });
+    }
+};
+
+// ============================================================
+// SCREEN CONTROLLER
+// ============================================================
+var ScreenController = {
+    state: 'INITIAL',
+    currentData: null,
+
+    init: function() {
+        i18nApplyAll();
+        this._bindEvents();
+        this._loadData();
+    },
+
+    _loadData: function() {
+        var self = this;
+        this.state = 'LOADING';
+
+        MockService.loadConfig(function(data) {
+            self.currentData = data;
+            self._renderKPIs(data);
+            self.state = 'LOADED';
+        });
+    },
+
+    _renderKPIs: function(data) {
+        ComponentFactory.createKPICards(data.kpis);
+    },
+
+    _bindEvents: function() {
+        // Export
+        document.getElementById('btn-export').addEventListener('click', function() {
+            DialogService.showExport();
+        });
+
+        // Refresh
+        document.getElementById('btn-refresh').addEventListener('click', function() {
+            DialogService.showRefresh();
+        });
+    }
+};
+
+// ============================================================
+// BOOT
+// ============================================================
+document.addEventListener('DOMContentLoaded', function() {
+    ScreenController.init();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+{
+  "pageId": "screen-bean",
+  "tag": "@Bean",
+  "steps": [
+    {
+      "title": "ViewModel",
+      "desc": "*.vm.ts — @Bean + ScreenModel / ScreenModal"
+    },
+    {
+      "title": "View",
+      "desc": "index.vue — getModel(screenId) + template"
+    },
+    {
+      "title": "Sync",
+      "desc": "npm run uk -- sync — typed getModel()"
+    }
+  ],
+  "script": "import { Bean, ScreenModel } from '@common/screen';\nimport { ref } from 'vue';\n\n@Bean({ screenId: 'FFR001_A', path: 'ffr/001/a' })\nexport class Ffr001A extends ScreenModel {\n  readonly name = ref('');\n  init() {}\n  mount() {}\n  destroy() {}\n}",
+  "template": "<script setup lang=\"ts\">\nconst vm = getModel('FFR001_A');\nvm.setupView();\n</script>\n\n<template>\n  <app-page-layout>\n    <nts-text-editor v-model=\"vm.name\" />\n  </app-page-layout>\n</template>",
+  "props": [
+    {
+      "name": "Bean.screenId",
+      "type": "string",
+      "desc": "Registry key — getModel('SCREEN_ID')"
+    },
+    {
+      "name": "Bean.path",
+      "type": "string",
+      "desc": "Route path — ffr/001/a"
+    },
+    {
+      "name": "Bean.registerOnly",
+      "type": "boolean",
+      "desc": "Modal phụ — không mountBean"
+    },
+    {
+      "name": "ScreenModel",
+      "type": "class",
+      "desc": "Logic + lifecycle trong *.vm.ts"
+    },
+    {
+      "name": "index.vue",
+      "type": "Vue SFC",
+      "desc": "Template + getModel — không import globals thủ công"
+    }
+  ],
+  "events": [],
+  "expose": []
+}

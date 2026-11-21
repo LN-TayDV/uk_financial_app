@@ -1,0 +1,187 @@
+{
+  "file": "ddmst",
+  "type": "xlsx",
+  "sheets": [
+    {
+      "sheet": "ddmst.xls",
+      "label_map": {
+        "row_label_col": 2,
+        "row_labels": {
+          "1": "GORDON GROWTH MODEL",
+          "3": "This model is designed to value the equity in a stable firm paying",
+          "4": "dividends, which are roughly equal to Free Cashflows to",
+          "5": "Equity.",
+          "7": "Assumptions in the model:",
+          "8": "1. The firm is in steady state and will grow at a stable rate forever.",
+          "9": "2. The firm pays out what it can afford to in dividends, i.e., Dividends = FCFE.",
+          "11": "User defined inputs",
+          "12": "The user has to define the following inputs to the model:",
+          "13": "1. Current Earnings per share and Payout ratio (Dividends/Earnings)",
+          "14": "2. Cost of Equity or Inputs to the CAPM (Beta, Riskfree rate, Risk Premium)",
+          "15": "3. Expected Growth Rate in Earnings and dividends forever.",
+          "17": "Please enter inputs to the model:",
+          "18": "Current Earnings per share =",
+          "19": "Current Payout Ratio =",
+          "21": "Are you directly entering the cost of equity? (Yes or No)",
+          "22": "If yes, enter cost of equity =",
+          "23": "If no, enter the inputs for the CAPM",
+          "24": "Beta of the stock =",
+          "25": "Riskfree rate =",
+          "26": "Risk Premium=",
+          "28": "Expected Growth Rate =",
+          "33": "Warnings:",
+          "37": "This is the output from the Gordon Growth Model",
+          "38": "Firm Details: from inputs on prior page",
+          "39": "Current Dividends per share =",
+          "41": "Cost of Equity =",
+          "42": "Expected Growth rate =",
+          "47": "Growth rate",
+          "48": "=D42+2%",
+          "49": "=D42+1%",
+          "50": "=D42",
+          "51": "=D42-1%",
+          "52": "=D42-2%",
+          "53": "=D42-3%",
+          "54": "=D42-4%",
+          "55": "=D42-5%",
+          "56": "=D42-6%"
+        },
+        "row_label_count": 38
+      },
+      "formulas": [
+        {
+          "cell": "C33",
+          "formula": "=IF(D28>10%,\"This is high for a stable growth rate\",\"\")",
+          "semantic": "=IF([Expected Growth Rate =]>10%,\"This is high for a stable growth rate\",\"\")"
+        },
+        {
+          "cell": "C34",
+          "formula": "=IF(D24>1.5,\"This Beta is high for a stable firm\",\" \")",
+          "semantic": "=IF([Beta of the stock =]>1.5,\"This Beta is high for a stable firm\",\" \")"
+        },
+        {
+          "cell": "C35",
+          "formula": "=IF(D19<0.2,\"Payout ratio is low for a stable firm\",\" \")",
+          "semantic": "=IF([Current Payout Ratio =]<0.2,\"Payout ratio is low for a stable firm\",\" \")"
+        },
+        {
+          "cell": "D39",
+          "formula": "=D18*D19",
+          "semantic": "=[Current Earnings per share =]*[Current Payout Ratio =]"
+        },
+        {
+          "cell": "D41",
+          "formula": "=IF(F21=\"Yes\",D22,D25+D24*D26)",
+          "semantic": "=IF([Are you directly entering the cost of equity? (Yes or No)]=\"Yes\",[If yes, enter cost of equity =],[Riskfree rate =]+[Beta of the stock =]*[Risk Premium=])"
+        },
+        {
+          "cell": "D42",
+          "formula": "=D28",
+          "semantic": "=[Expected Growth Rate =]"
+        },
+        {
+          "cell": "E42",
+          "formula": "=IF(D42>0.1,\"This is high for an infinite growth rate. Check it\",\" \")",
+          "semantic": "=IF([Expected Growth rate =]>0.1,\"This is high for an infinite growth rate. Check it\",\" \")"
+        },
+        {
+          "cell": "F44",
+          "formula": "=D39*(1+D42)/(D41-D42)",
+          "semantic": "=[Current Dividends per share =]*(1+[Expected Growth rate =])/([Cost of Equity =]-[Expected Growth rate =])"
+        },
+        {
+          "cell": "B48",
+          "formula": "=D42+2%",
+          "semantic": "=[Expected Growth rate =]+2%"
+        },
+        {
+          "cell": "C48",
+          "formula": "=$D$39*(1+B48)/($D$41-B48)",
+          "semantic": "=$D$39*(1+[=D42+2%])/($D$41-[=D42+2%])"
+        },
+        {
+          "cell": "B49",
+          "formula": "=D42+1%",
+          "semantic": "=[Expected Growth rate =]+1%"
+        },
+        {
+          "cell": "C49",
+          "formula": "=$D$39*(1+B49)/($D$41-B49)",
+          "semantic": "=$D$39*(1+[=D42+1%])/($D$41-[=D42+1%])"
+        },
+        {
+          "cell": "B50",
+          "formula": "=D42",
+          "semantic": "=[Expected Growth rate =]"
+        },
+        {
+          "cell": "C50",
+          "formula": "=$D$39*(1+B50)/($D$41-B50)",
+          "semantic": "=$D$39*(1+[=D42])/($D$41-[=D42])"
+        },
+        {
+          "cell": "B51",
+          "formula": "=D42-1%",
+          "semantic": "=[Expected Growth rate =]-1%"
+        },
+        {
+          "cell": "C51",
+          "formula": "=$D$39*(1+B51)/($D$41-B51)",
+          "semantic": "=$D$39*(1+[=D42-1%])/($D$41-[=D42-1%])"
+        },
+        {
+          "cell": "B52",
+          "formula": "=D42-2%",
+          "semantic": "=[Expected Growth rate =]-2%"
+        },
+        {
+          "cell": "C52",
+          "formula": "=$D$39*(1+B52)/($D$41-B52)",
+          "semantic": "=$D$39*(1+[=D42-2%])/($D$41-[=D42-2%])"
+        },
+        {
+          "cell": "B53",
+          "formula": "=D42-3%",
+          "semantic": "=[Expected Growth rate =]-3%"
+        },
+        {
+          "cell": "C53",
+          "formula": "=$D$39*(1+B53)/($D$41-B53)",
+          "semantic": "=$D$39*(1+[=D42-3%])/($D$41-[=D42-3%])"
+        },
+        {
+          "cell": "B54",
+          "formula": "=D42-4%",
+          "semantic": "=[Expected Growth rate =]-4%"
+        },
+        {
+          "cell": "C54",
+          "formula": "=$D$39*(1+B54)/($D$41-B54)",
+          "semantic": "=$D$39*(1+[=D42-4%])/($D$41-[=D42-4%])"
+        },
+        {
+          "cell": "B55",
+          "formula": "=D42-5%",
+          "semantic": "=[Expected Growth rate =]-5%"
+        },
+        {
+          "cell": "C55",
+          "formula": "=$D$39*(1+B55)/($D$41-B55)",
+          "semantic": "=$D$39*(1+[=D42-5%])/($D$41-[=D42-5%])"
+        },
+        {
+          "cell": "B56",
+          "formula": "=D42-6%",
+          "semantic": "=[Expected Growth rate =]-6%"
+        },
+        {
+          "cell": "C56",
+          "formula": "=$D$39*(1+B56)/($D$41-B56)",
+          "semantic": "=$D$39*(1+[=D42-6%])/($D$41-[=D42-6%])"
+        }
+      ]
+    }
+  ],
+  "total_formulas": 26,
+  "total_labels": 38
+}

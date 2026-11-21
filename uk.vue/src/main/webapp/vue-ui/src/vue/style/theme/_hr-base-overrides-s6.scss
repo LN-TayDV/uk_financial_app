@@ -1,0 +1,134 @@
+/**
+ * L3 S6 — cho partial gỡ khỏi base-lite (chiến lỗ hổng L0 bằng !important)
+ * khi dùng base-lite có thể loại khỏi bundle bằng HR_L3_LITE=1
+ */
+@use 'hr-tokens' as t;
+@use 'hr-mixins' as hr;
+@use '../shared/grid-rowselector-column' as grid-rs;
+
+.ui-dialog:not(.ui-dialog-error) {
+    @include hr.hr-dialog-chrome;
+}
+
+.ui-dialog.ui-dialog-error {
+    @include hr.hr-dialog-chrome;
+    @include hr.hr-dialog-error-chrome;
+}
+
+.ui-dialog:not(.ui-dialog-error) > .ui-dialog-titlebar {
+    background-color: var(--hr-dialog-header-bg, #{t.$hr-dialog-header-bg}) !important;
+    color: t.$hr-dialog-header-fg !important;
+
+    > .ui-dialog-title {
+        color: t.$hr-dialog-header-fg !important;
+    }
+}
+
+.ui-dialog.ui-dialog-error > .ui-dialog-titlebar {
+    background-color: var(--hr-dialog-error-header-bg, #{t.$hr-dialog-error-header-bg}) !important;
+    border: none !important;
+
+    > .ui-dialog-title {
+        color: t.$hr-dialog-header-fg !important;
+    }
+}
+
+.ui-dialog > .ui-dialog-buttonpane {
+    text-align: end !important;
+}
+
+.nts-tab-rounded .tab-list li.active {
+    background: t.$hr-tab-active-bg !important;
+    color: t.$hr-bg-surface !important;
+}
+
+@include hr.hr-tab-panel-active-underline(true);
+@include hr.hr-wizard-chrome(true);
+@include hr.hr-sidebar-chrome(true);
+@include hr.hr-swaplist-search-icon(true);
+@include hr.hr-swaplist-move-icons(true);
+
+/* SwapList — nút chuyển proceed (theme), không outline trắng */
+.ntsSwapList .ntsMoveDataArea .move-button:not(:disabled) {
+    background-color: var(--hr-proceed-bg, #{t.$hr-proceed-bg}) !important;
+    color: #{t.$hr-bg-surface} !important;
+    border-color: transparent !important;
+}
+
+.ntsSwapList .ntsMoveDataArea .move-button:not(:disabled):hover,
+.ntsSwapList .ntsMoveDataArea .move-button:not(:disabled):focus,
+.ntsSwapList .ntsMoveDataArea .move-button:not(:disabled):focus-visible {
+    background-color: var(--hr-proceed-hover, #{t.$hr-proceed-hover}) !important;
+    color: #{t.$hr-bg-surface} !important;
+}
+
+.ntsSwapList .ntsMoveDataArea .move-button:not(:disabled):active {
+    background-color: var(--hr-proceed-active, #{t.$hr-proceed-active}) !important;
+}
+
+@include hr.hr-tree-node-selection(true);
+@include hr.hr-combo-wrapper-focus(true);
+@include hr.hr-header-shell(true);
+@include hr.hr-header-pg-chrome(true);
+@include hr.hr-header-menu-chrome(true);
+@include hr.hr-functions-bottom-bar(true);
+@include hr.hr-tab-panel-chrome(true);
+@include hr.hr-listbox-chrome(true);
+@include hr.hr-listbox-hiring-chrome(true);
+@include hr.hr-editor-error-chrome(true);
+@include hr.hr-tree-row-disabled(true);
+
+/* Grid / Table チェックボックス列 — 常に中央（base-lite 左寄せ上書き） */
+@include grid-rs.grid-checkbox-column-global(true);
+
+.ui-accordion .status,
+.ntsAccordion .status {
+    background: t.$hr-bg-muted !important;
+    color: t.$hr-text-secondary !important;
+    border: 1px solid t.$hr-border-pale !important;
+}
+
+.nts-gridlist.ui-iggrid .ui-igcheckbox-normal[data-chk='on'],
+.ntsSwapList .ui-igcheckbox-normal[data-chk='on'] {
+    background-color: var(--hr-checkbox-checked, #{t.$hr-checkbox-checked}) !important;
+}
+
+.ui-igcombo-dropdown .ui-igcombo-listitem.ui-state-default {
+    background-color: var(--hr-combo-item-default-bg, #{t.$hr-combo-item-default-bg}) !important;
+    color: t.$hr-text-primary !important;
+}
+
+.ui-igcombo-dropdown .ui-igcombo-listitem.ui-state-active,
+.ui-igcombo-listitemholder .ui-igcombo-listitem.ui-state-active,
+.ui-igcombo-listitemholder li.ui-state-active {
+    background-color: var(--hr-combo-item-active-bg, #{t.$hr-combo-item-active-bg}) !important;
+    background-image: none !important;
+    color: var(--hr-combo-item-active-color, #{t.$hr-text-primary}) !important;
+}
+
+.ui-igcombo-dropdown .ui-igcombo-listitem.ui-state-hover:not(.ui-state-active),
+.ui-igcombo-listitemholder .ui-igcombo-listitem.ui-state-hover:not(.ui-state-active),
+.ui-igcombo-listitemholder li.ui-state-hover:not(.ui-state-active) {
+    background-color: var(--hr-combo-item-hover-bg, #{t.$hr-combo-item-hover-bg}) !important;
+    background-image: none !important;
+    color: t.$hr-text-primary !important;
+}
+
+.mcombo-listitemholder .mcombo-listitem.selecteditem {
+    background-color: var(--hr-combo-item-active-bg, #{t.$hr-combo-item-active-bg}) !important;
+    background-image: none !important;
+    color: var(--hr-combo-item-active-color, #{t.$hr-text-primary}) !important;
+    box-shadow: t.$hr-selected-shadow !important;
+}
+
+.mcombo-listitemholder .mcombo-listitem:not(.selecteditem):hover {
+    background-color: var(--hr-combo-item-hover-bg, #{t.$hr-combo-item-hover-bg}) !important;
+    background-image: none !important;
+    color: t.$hr-text-primary !important;
+}
+
+.ui-igcombo-wrapper:focus-within > .ui-igcombo,
+.ui-igcombo-wrapper > .ui-igcombo.ui-state-active {
+    border-color: t.$hr-focus-input !important;
+    box-shadow: 0 0 0 2px t.$hr-focus-input-ring !important;
+}

@@ -1,0 +1,218 @@
+{
+  "sheet": "Sheet1",
+  "nrows": 38,
+  "ncols": 5,
+  "cells_count": 99,
+  "sample": [
+    [
+      "A1",
+      {
+        "v": "Inputs",
+        "t": "text"
+      }
+    ],
+    [
+      "A2",
+      {
+        "v": "Current riskfree rate =",
+        "t": "text"
+      }
+    ],
+    [
+      "B2",
+      {
+        "v": "0.0425",
+        "t": "number"
+      }
+    ],
+    [
+      "A3",
+      {
+        "v": "Risk Premium =",
+        "t": "text"
+      }
+    ],
+    [
+      "B3",
+      {
+        "v": "0.04",
+        "t": "number"
+      }
+    ],
+    [
+      "A4",
+      {
+        "v": "I will assume that there are zero excess returns beyond your high growth phase and that stable growth rate = riskfree rate.",
+        "t": "text"
+      }
+    ],
+    [
+      "B6",
+      {
+        "v": "Acquiring firm",
+        "t": "text"
+      }
+    ],
+    [
+      "C6",
+      {
+        "v": "Target Firm",
+        "t": "text"
+      }
+    ],
+    [
+      "D6",
+      {
+        "v": "After merger",
+        "t": "text"
+      }
+    ],
+    [
+      "E6",
+      {
+        "v": "In terminal year",
+        "t": "text"
+      }
+    ],
+    [
+      "A7",
+      {
+        "v": "Beta",
+        "t": "text"
+      }
+    ],
+    [
+      "B7",
+      {
+        "v": "1.2",
+        "t": "number"
+      }
+    ],
+    [
+      "C7",
+      {
+        "v": "0.9",
+        "t": "number"
+      }
+    ],
+    [
+      "D7",
+      {
+        "v": "1.0883775312683641",
+        "t": "number"
+      }
+    ],
+    [
+      "E7",
+      {
+        "v": "1.0907395498392283",
+        "t": "number"
+      }
+    ],
+    [
+      "A8",
+      {
+        "v": "Pre-tax cost of debt",
+        "t": "text"
+      }
+    ],
+    [
+      "B8",
+      {
+        "v": "0.05",
+        "t": "number"
+      }
+    ],
+    [
+      "C8",
+      {
+        "v": "0.05",
+        "t": "number"
+      }
+    ],
+    [
+      "D8",
+      {
+        "v": "0.05",
+        "t": "number"
+      }
+    ],
+    [
+      "A9",
+      {
+        "v": "Tax rate",
+        "t": "text"
+      }
+    ],
+    [
+      "B9",
+      {
+        "v": "0.3",
+        "t": "number"
+      }
+    ],
+    [
+      "C9",
+      {
+        "v": "0.3",
+        "t": "number"
+      }
+    ],
+    [
+      "D9",
+      {
+        "v": "0.3",
+        "t": "number"
+      }
+    ],
+    [
+      "A10",
+      {
+        "v": "Debt to Capital Ratio",
+        "t": "text"
+      }
+    ],
+    [
+      "B10",
+      {
+        "v": "0.1",
+        "t": "number"
+      }
+    ],
+    [
+      "C10",
+      {
+        "v": "0.1",
+        "t": "number"
+      }
+    ],
+    [
+      "D10",
+      {
+        "v": "0.1",
+        "t": "number"
+      }
+    ],
+    [
+      "A12",
+      {
+        "v": "Revenues",
+        "t": "text"
+      }
+    ],
+    [
+      "B12",
+      {
+        "v": "1000.0",
+        "t": "number"
+      }
+    ],
+    [
+      "C12",
+      {
+        "v": "500.0",
+        "t": "number"
+      }
+    ]
+  ]
+}

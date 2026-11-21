@@ -1,0 +1,322 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="TSX101_TITLE">TSX-101a — Metric yêu thích &amp; dải kỳ mặc định</title>
+    <!-- @screen TSX-101a | @pattern R-fin-L-10 Settings | @density D2 | @anchor metric-table | @domain TSX — Time Series Analytics | @api POST /api/v1/formulas/catalog + GET /api/v1/sys/period -->
+    <style>
+        /*
+         * TSX-101a — Metric yêu thích & dải kỳ mặc định
+         * Screen Type: S1 Analysis | Pattern: R-fin-L-10 Settings | Density: D2 | Anchor: metric-table
+         *
+         * Domain trace (xem ../domain/design.md §6.1 — 26 screen items):
+         *   ALGO-TSX101-001: loadSelectionSource → metricsTable · metricCodeCell · fieldFrom · fieldTo
+         *   ALGO-TSX101-002: applySelection     → metricCheckbox · metricsCountLabel · metricsError · rangeError
+         *   ALGO-TSX101-003: saveLocalView      → actionSaveBtn · storageNote · storageKey · toastMessage
+         *   ALGO-TSX101-004: restoreLocalView   → actionCancelBtn · actionResetBtn
+         *
+         * ⚠ BR-TSX-001/002 — chỉ metric `status = "active"` mới được chọn.
+         * ⚠ BR-TSX-012/032 — tối đa 8 chỉ tiêu; vượt ngưỡng → từ chối ngay khi toggle.
+         * ⚠ BR-TSX-033 — KHÔNG có endpoint saved view → lưu client-side, UI nói rõ.
+         */
+        :root {
+            --uk-app-primary: #2563eb;
+            --uk-app-primary-hover: #1d4ed8;
+            --uk-app-success: #16a34a;
+            --uk-app-warning: #b45309;
+            --uk-app-danger: #dc2626;
+            --uk-app-canvas: #f8fafc;
+            --uk-app-surface: #ffffff;
+            --uk-app-border: #e2e8f0;
+            --uk-app-text: #1e293b;
+            --uk-app-text-muted: #64748b;
+            --uk-app-radius: 8px;
+            --uk-app-radius-lg: 12px;
+            --uk-app-shadow: 0 1px 3px rgba(0, 0, 0, .1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--uk-app-canvas);
+            color: var(--uk-app-text);
+            font-size: 14px;
+            min-height: 100vh;
+        }
+
+        /* ===== Z-CMD ===== */
+        .z-cmd {
+            display: flex; justify-content: space-between; align-items: flex-start;
+            gap: 16px; flex-wrap: wrap;
+            padding: 16px 24px; background: var(--uk-app-surface);
+            border-bottom: 1px solid var(--uk-app-border);
+        }
+        .z-cmd__title { font-size: 22px; font-weight: 700; }
+        .z-cmd__subtitle { font-size: 13px; color: var(--uk-app-text-muted); margin-top: 2px; }
+
+        /* ===== Z-WORK ===== */
+        .z-work {
+            padding: 24px; max-width: 1100px; margin: 0 auto;
+            display: flex; flex-direction: column; gap: 20px;
+        }
+        .card {
+            background: var(--uk-app-surface); border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-lg); padding: 18px; box-shadow: var(--uk-app-shadow);
+        }
+        .section__title { font-size: 15px; font-weight: 600; margin-bottom: 14px; }
+        .section__hint { font-size: 12px; color: var(--uk-app-text-muted); margin-top: -8px; margin-bottom: 12px; }
+        .muted { font-size: 13px; color: var(--uk-app-text-muted); }
+        .hint { font-size: 12px; color: var(--uk-app-text-muted); }
+        .mock-notice { color: var(--uk-app-warning); font-style: italic; }
+        .hint code {
+            font-family: 'Noto Sans Mono', monospace; font-size: 11px;
+            background: var(--uk-app-canvas); padding: 1px 5px; border-radius: 4px;
+        }
+
+        /* ===== Table ===== */
+        .table-scroll { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td {
+            padding: 9px 12px; font-size: 13px; border-bottom: 1px solid var(--uk-app-border);
+            text-align: left; white-space: nowrap;
+        }
+        thead th {
+            font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .4px;
+            color: var(--uk-app-text-muted); background: var(--uk-app-canvas);
+        }
+        tbody th { font-weight: 500; }
+        .metric-code {
+            font-family: 'Noto Sans Mono', monospace; font-size: 11px; color: var(--uk-app-text-muted);
+        }
+        .is-disabled { color: var(--uk-app-text-muted); }
+        input[type="checkbox"] { width: 15px; height: 15px; cursor: pointer; }
+        input[type="checkbox"]:disabled { cursor: not-allowed; }
+
+        .badge {
+            display: inline-block; padding: 2px 8px; border-radius: 999px;
+            font-size: 11px; font-weight: 600;
+        }
+        .badge--ok { background: #dcfce7; color: #15803d; }
+        .badge--warn { background: #fef3c7; color: #b45309; }
+
+        /* ===== Form ===== */
+        .range-row { display: flex; gap: 16px; flex-wrap: wrap; }
+        .field { display: flex; flex-direction: column; gap: 2px; }
+        .field__label {
+            font-size: 11px; font-weight: 600; text-transform: uppercase;
+            letter-spacing: .4px; color: var(--uk-app-text-muted);
+        }
+        .select {
+            padding: 6px 10px; border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius); font-size: 13px; font-family: inherit;
+            background: var(--uk-app-surface); color: var(--uk-app-text); min-width: 130px;
+        }
+
+        /* ===== Feedback ===== */
+        .form-error { margin-top: 10px; font-size: 12px; color: var(--uk-app-danger); }
+        .notice {
+            margin-top: 10px; font-size: 12px; color: var(--uk-app-warning);
+            background: #fffbeb; border: 1px solid #fde68a;
+            border-radius: var(--uk-app-radius); padding: 8px 10px;
+        }
+
+        /* ===== Z-ACTION ===== */
+        .z-action {
+            display: flex; justify-content: space-between; align-items: center; gap: 16px;
+            padding: 14px 24px; background: var(--uk-app-surface); border-top: 1px solid var(--uk-app-border);
+        }
+        .z-action__actions { display: flex; gap: 10px; }
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+            height: 34px; padding: 0 14px; border: none; border-radius: var(--uk-app-radius);
+            font-size: 13px; font-weight: 500; font-family: inherit; cursor: pointer;
+        }
+        .btn--primary { background: var(--uk-app-primary); color: #fff; }
+        .btn--primary:hover { background: var(--uk-app-primary-hover); }
+        .btn--outline { background: transparent; border: 1px solid var(--uk-app-border); color: var(--uk-app-text); }
+        .btn--outline:hover { background: var(--uk-app-canvas); }
+        .btn--ghost { background: transparent; color: var(--uk-app-text-muted); }
+        .btn--ghost:hover { color: var(--uk-app-text); }
+        .btn[disabled] { opacity: .5; cursor: not-allowed; }
+        .btn:focus-visible { outline: 2px solid var(--uk-app-primary); outline-offset: 2px; }
+
+        /* ===== Toast ===== */
+        .toast {
+            position: fixed; right: 24px; bottom: 88px;
+            background: var(--uk-app-success); color: #fff;
+            padding: 10px 16px; border-radius: var(--uk-app-radius);
+            font-size: 13px; box-shadow: var(--uk-app-shadow);
+        }
+
+        /* ===== A11y ===== */
+        .sr-only {
+            position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+            overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+        }
+
+        @media (max-width: 900px) {
+            .z-work { padding: 16px; }
+            .z-action { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+<div class="container" id="app" role="main">
+
+    <!-- ===== Z-CMD ===== -->
+    <header class="z-cmd">
+        <div>
+            <h1 class="z-cmd__title" data-i18n="TSX101_TITLE">Metric yêu thích &amp; dải kỳ mặc định</h1>
+            <p class="z-cmd__subtitle" data-i18n="TSX101_SUBTITLE">Chọn chỉ tiêu và khoảng kỳ mặc định cho Workspace đa kỳ</p>
+        </div>
+    </header>
+
+    <!-- ===== Z-WORK ===== -->
+    <main class="z-work">
+
+        <!-- Metrics -->
+        <section class="card" aria-labelledby="tsx101-metrics-heading">
+            <h2 class="section__title" id="tsx101-metrics-heading" data-i18n="TSX101_SECTION_METRICS">Chỉ tiêu khả dụng</h2>
+            <p class="section__hint" data-i18n="TSX101_COUNT">Đã chọn 3/8 chỉ tiêu</p>
+
+            <div class="table-scroll">
+                <table>
+                    <caption class="sr-only" data-i18n="TSX101_SECTION_METRICS">Chỉ tiêu khả dụng</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col"><span class="sr-only">—</span></th>
+                            <th scope="col" data-i18n="TSX101_COL_CODE">Mã</th>
+                            <th scope="col" data-i18n="TSX101_COL_NAME">Tên chỉ tiêu</th>
+                            <th scope="col" data-i18n="TSX101_COL_GROUP">Nhóm</th>
+                            <th scope="col" data-i18n="TSX101_COL_PHASE">Phase</th>
+                            <th scope="col" data-i18n="TSX101_COL_STATUS">Trạng thái</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><input type="checkbox" checked aria-label="ROE (DuPont)"></td>
+                            <th scope="row"><span class="metric-code">#30</span></th>
+                            <td>ROE (DuPont)</td>
+                            <td>BCTC &amp; Ross</td>
+                            <td>P1</td>
+                            <td><span class="badge badge--ok" data-i18n="TSX101_STATUS_ACTIVE">Đang dùng</span></td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox" checked aria-label="ROIC"></td>
+                            <th scope="row"><span class="metric-code">#234</span></th>
+                            <td>ROIC</td>
+                            <td>Vốn</td>
+                            <td>P1</td>
+                            <td><span class="badge badge--ok" data-i18n="TSX101_STATUS_ACTIVE">Đang dùng</span></td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox" checked aria-label="Spread ROIC−WACC"></td>
+                            <th scope="row"><span class="metric-code">#233</span></th>
+                            <td>Spread ROIC−WACC</td>
+                            <td>Vốn</td>
+                            <td>P1</td>
+                            <td><span class="badge badge--ok" data-i18n="TSX101_STATUS_ACTIVE">Đang dùng</span></td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox" aria-label="EVA"></td>
+                            <th scope="row"><span class="metric-code">#141</span></th>
+                            <td>EVA</td>
+                            <td>Vốn</td>
+                            <td>P1</td>
+                            <td><span class="badge badge--ok" data-i18n="TSX101_STATUS_ACTIVE">Đang dùng</span></td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox" aria-label="NWC — Vốn lưu động ròng"></td>
+                            <th scope="row"><span class="metric-code">#1</span></th>
+                            <td>NWC — Vốn lưu động ròng</td>
+                            <td>Vốn lưu động</td>
+                            <td>P1</td>
+                            <td><span class="badge badge--ok" data-i18n="TSX101_STATUS_ACTIVE">Đang dùng</span></td>
+                        </tr>
+                        <!-- ⚠ BR-TSX-002 — frozen / draft: disabled + lý do ở title -->
+                        <tr class="is-disabled">
+                            <td><input type="checkbox" disabled title="Chỉ tiêu đã khoá — không dùng được cho phân tích." aria-label="WACC"></td>
+                            <th scope="row"><span class="metric-code">#88</span></th>
+                            <td>WACC</td>
+                            <td>Vốn</td>
+                            <td>P2</td>
+                            <td><span class="badge badge--warn" data-i18n="TSX101_STATUS_FROZEN">Đã khoá</span></td>
+                        </tr>
+                        <tr class="is-disabled">
+                            <td><input type="checkbox" disabled title="Chỉ tiêu còn bản nháp — chưa dùng được cho phân tích." aria-label="ROE nội bộ (điều chỉnh)"></td>
+                            <th scope="row"><span class="metric-code">#530</span></th>
+                            <td>ROE nội bộ (điều chỉnh)</td>
+                            <td>BCTC &amp; Ross</td>
+                            <td>P2</td>
+                            <td><span class="badge badge--warn" data-i18n="TSX101_STATUS_DRAFT">Bản nháp</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Hiện khi validate lỗi (ALGO-TSX101-002) -->
+            <p class="form-error" role="alert" data-i18n="TSX101_ERROR_MAX">Chỉ chọn tối đa 8 chỉ tiêu.</p>
+        </section>
+
+        <!-- Default range -->
+        <section class="card" aria-labelledby="tsx101-range-heading">
+            <h2 class="section__title" id="tsx101-range-heading" data-i18n="TSX101_SECTION_RANGE">Dải kỳ mặc định</h2>
+
+            <div class="range-row">
+                <label class="field">
+                    <span class="field__label" data-i18n="TSX101_FIELD_FROM">Từ kỳ</span>
+                    <select class="select" id="tsx101-from">
+                        <!-- ⚠ lấy từ sys/period.availablePeriods -->
+                        <option selected>2026-Q1</option>
+                        <option>2026-Q2</option>
+                        <option>2026-Q3</option>
+                        <option>2026-06</option>
+                    </select>
+                </label>
+
+                <label class="field">
+                    <span class="field__label" data-i18n="TSX101_FIELD_TO">Đến kỳ</span>
+                    <select class="select" id="tsx101-to">
+                        <option>2026-Q1</option>
+                        <option>2026-Q2</option>
+                        <option>2026-Q3</option>
+                        <option selected>2026-06</option>
+                    </select>
+                </label>
+            </div>
+
+            <p class="form-error" role="alert" data-i18n="TSX101_ERROR_RANGE">Dải kỳ không hợp lệ — kỳ bắt đầu phải trước kỳ kết thúc.</p>
+        </section>
+
+        <!-- Storage notice -->
+        <section class="card" aria-labelledby="tsx101-storage-heading">
+            <h2 class="section__title" id="tsx101-storage-heading" data-i18n="TSX101_SECTION_STORAGE">Nơi lưu</h2>
+            <!-- ⚠ BR-TSX-033 — không có máy chủ lưu view; phải nói rõ trên UI -->
+            <p class="muted" data-i18n="TSX101_STORAGE_NOTE">Lưu trên máy này (không có máy chủ lưu view).</p>
+            <p class="hint"><span data-i18n="TSX101_STORAGE_KEY">Khoá lưu trên máy: finora.tsx.views</span></p>
+            <div class="notice">
+                ⚠ <span data-i18n="TSX101_ERROR_FORMAT">Dữ liệu lưu trên máy bị lỗi — đã đặt lại về mặc định.</span>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== Z-ACTION ===== -->
+    <footer class="z-action">
+        <p class="hint">
+                    <span data-i18n="TSX101_SAVED">Đã lưu lựa chọn trên máy này</span>
+                    <span class="mock-notice" data-i18n="TSX101_MOCK_NOTICE">Dữ liệu mô phỏng theo contract backend (fixture).</span>
+                </p>
+        <div class="z-action__actions">
+            <button class="btn btn--ghost" type="button" data-i18n="TSX101_ACTION_RESET">Đặt lại</button>
+            <button class="btn btn--outline" type="button" data-i18n="TSX101_ACTION_CANCEL">Hủy</button>
+            <button class="btn btn--primary" type="button" data-i18n="TSX101_ACTION_SAVE">Lưu</button>
+        </div>
+    </footer>
+
+    <!-- Toast (tự ẩn sau 3s) -->
+    <div class="toast" role="status" data-i18n="TSX101_SAVED">Đã lưu lựa chọn trên máy này</div>
+</div>
+</body>
+</html>

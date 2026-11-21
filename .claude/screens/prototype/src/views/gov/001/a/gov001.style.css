@@ -1,0 +1,699 @@
+/*
+ * GOV001 — Chốt kỳ báo cáo
+ * Styles — SDL-A rút gọn / T2 + wizard S9, D1 density, zones Z-CMD / Z-SUB / Z-WORK
+ */
+.gov001 {
+    --uk-app-primary: #2563eb;
+    --uk-app-success: #16a34a;
+    --uk-app-danger: #dc2626;
+    --uk-app-warning: #d97706;
+    --uk-app-canvas: #f8fafc;
+    --uk-app-surface: #ffffff;
+    --uk-app-border: #e2e8f0;
+    --uk-app-text: #1e293b;
+    --uk-app-text-muted: #64748b;
+    --uk-app-radius-lg: 10px;
+    --uk-app-radius-sm: 6px;
+    --uk-app-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.gov001 {
+    font-family: 'Noto Sans', sans-serif;
+    color: var(--uk-app-text);
+    background: var(--uk-app-canvas);
+}
+
+/* ===== Toast ===== */
+.gov001 .toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    z-index: 9999;
+    animation: fadeIn 0.3s;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+.gov001 .toast--success { background: var(--uk-app-success); }
+.gov001 .toast--error { background: var(--uk-app-danger); }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Z-CMD: Command bar ===== */
+.gov001 .z-cmd {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px 20px;
+    background: var(--uk-app-surface);
+    border-radius: var(--uk-app-radius-lg);
+    box-shadow: var(--uk-app-shadow-sm);
+    border: 1px solid var(--uk-app-border);
+}
+
+.gov001 .tab-strip {
+    display: flex;
+    gap: 0;
+    background: #f1f5f9;
+    border-radius: var(--uk-app-radius-sm);
+}
+
+.gov001 .tab {
+    padding: 10px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--uk-app-text-muted);
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    border-radius: 0;
+    transition: all 0.15s;
+}
+
+.gov001 .tab:hover {
+    color: var(--uk-app-text);
+    background: #e2e8f0;
+}
+
+.gov001 .tab--active {
+    background: var(--uk-app-surface);
+    color: var(--uk-app-primary);
+    box-shadow: 0 -2px 4px -2px var(--uk-app-primary);
+    position: relative;
+}
+
+.gov001 .tab--active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--uk-app-primary);
+}
+
+.gov001 .cmd-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.gov001 .cmd-btn {
+    height: 34px;
+    padding: 0 14px;
+    border-radius: var(--uk-app-radius-sm);
+    border: 1px solid var(--uk-app-border);
+    background: var(--uk-app-surface);
+    color: var(--uk-app-text);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: inherit;
+}
+
+.gov001 .cmd-btn:hover {
+    background: #f8fafc;
+}
+
+.gov001 .cmd-btn--outline {
+    background: transparent;
+}
+
+/* ===== Z-SUB: Period chips ===== */
+.gov001 .z-sub {
+    padding: 0 20px 16px 20px;
+}
+
+.gov001 .chip-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.gov001 .chip-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--uk-app-text-muted);
+}
+
+.gov001 .period-chip {
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--uk-app-border);
+    background: transparent;
+    color: var(--uk-app-text-muted);
+    font-size: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+}
+
+.gov001 .period-chip:hover {
+    border-color: var(--uk-app-primary);
+    color: var(--uk-app-primary);
+}
+
+.gov001 .period-chip--selected {
+    background: var(--uk-app-primary);
+    border-color: var(--uk-app-primary);
+    color: #fff;
+}
+
+.gov001 .period-chip--certified {
+    border-color: var(--uk-app-success);
+    color: var(--uk-app-success);
+}
+
+/* ===== Z-WORK ===== */
+.gov001 .z-work {
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.gov001 .single-mode,
+.gov001 .wizard-mode {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* ===== Readiness Checklist Card ===== */
+.gov001 .readiness-card {
+    background: var(--uk-app-surface);
+    border-radius: var(--uk-app-radius-lg);
+    box-shadow: var(--uk-app-shadow-sm);
+    border: 1px solid var(--uk-app-border);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.gov001 .readiness-header {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--uk-app-border);
+    background: #f8fafc;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.gov001 .readiness-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--uk-app-text);
+    margin: 0;
+}
+
+.gov001 .readiness-summary {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 12px;
+}
+
+.gov001 .readiness-summary--ok {
+    background: #dcfce7;
+    color: var(--uk-app-success);
+}
+
+.gov001 .readiness-summary--blocker {
+    background: #fecaca;
+    color: var(--uk-app-danger);
+}
+
+.gov001 .readiness-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border-top: 1px solid var(--uk-app-border);
+}
+
+.gov001 .readiness-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--uk-app-border);
+    font-size: 13px;
+}
+
+.gov001 .readiness-item:last-child {
+    border-bottom: none;
+}
+
+.gov001 .readiness-item.compact {
+    padding: 8px 16px;
+}
+
+.gov001 .readiness-icon {
+    font-size: 16px;
+    width: 24px;
+    text-align: center;
+}
+
+.gov001 .readiness-label {
+    flex: 1;
+    margin: 0 12px;
+    color: var(--uk-app-text);
+}
+
+.gov001 .readiness-detail {
+    font-size: 11px;
+    color: var(--uk-app-text-muted);
+    margin-right: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 200px;
+}
+
+.gov001 .readiness-status {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    white-space: nowrap;
+}
+
+.gov001 .readiness--ok { background: #dcfce7; color: var(--uk-app-success); }
+.gov001 .readiness--warning { background: #fef3c7; color: #92400e; }
+.gov001 .readiness--blocker { background: #fecaca; color: var(--uk-app-danger); }
+
+.gov001 .readiness-link {
+    color: var(--uk-app-primary);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+    margin-left: 8px;
+}
+
+.gov001 .readiness-link:hover { text-decoration: underline; }
+
+.gov001 .readiness-legend {
+    padding: 10px 16px;
+    font-size: 11px;
+    color: var(--uk-app-text-muted);
+    background: #f8fafc;
+    border-top: 1px solid var(--uk-app-border);
+}
+
+/* ===== Certification Panel ===== */
+.gov001 .cert-panel {
+    background: var(--uk-app-surface);
+    border-radius: var(--uk-app-radius-lg);
+    box-shadow: var(--uk-app-shadow-sm);
+    border: 1px solid var(--uk-app-border);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.gov001 .cert-header {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--uk-app-border);
+    background: #f8fafc;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.gov001 .cert-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--uk-app-text);
+    margin: 0;
+}
+
+.gov001 .cert-badge {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    padding: 4px 10px;
+    border-radius: 12px;
+}
+
+.gov001 .cert-badge--draft {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.gov001 .cert-badge--certified {
+    background: #dcfce7;
+    color: var(--uk-app-success);
+}
+
+.gov001 .cert-badge--reopened {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.gov001 .cert-body {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.gov001 .cert-row {
+    display: flex;
+    font-size: 13px;
+}
+
+.gov001 .cert-label {
+    width: 140px;
+    font-weight: 600;
+    color: var(--uk-app-text-muted);
+}
+
+.gov001 .cert-value {
+    flex: 1;
+    color: var(--uk-app-text);
+    font-family: 'Noto Sans Mono', monospace;
+    font-size: 12px;
+}
+
+.gov001 .cert-hash {
+    opacity: 0.8;
+}
+
+.gov001 .cert-actions {
+    display: flex;
+    gap: 8px;
+    padding: 14px 16px;
+    background: #f8fafc;
+    border-top: 1px solid var(--uk-app-border);
+    justify-content: flex-end;
+}
+
+.gov001 .cert-btn {
+    height: 34px;
+    padding: 0 16px;
+    border-radius: var(--uk-app-radius-sm);
+    border: 1px solid var(--uk-app-border);
+    background: var(--uk-app-surface);
+    color: var(--uk-app-text);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: inherit;
+}
+
+.gov001 .cert-btn:hover:not(:disabled) {
+    background: #f8fafc;
+}
+
+.gov001 .cert-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.gov001 .cert-btn--primary {
+    background: var(--uk-app-primary);
+    color: #fff;
+    border-color: var(--uk-app-primary);
+}
+
+.gov001 .cert-btn--primary:hover:not(:disabled) {
+    background: #1d4ed8;
+}
+
+.gov001 .cert-btn--secondary {
+    background: transparent;
+    color: var(--uk-app-text);
+}
+
+.gov001 .cert-btn--outline {
+    background: transparent;
+}
+
+/* ===== Blocker state ===== */
+.gov001 .blocker-state {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: var(--uk-app-radius-sm);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.gov001 .blocker-icon {
+    font-size: 20px;
+}
+
+.gov001 .blocker-list {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 13px;
+    color: var(--uk-app-text);
+}
+
+/* ===== States ===== */
+.gov001 .state-loading,
+.gov001 .state-error,
+.gov001 .state-certified {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 24px;
+    text-align: center;
+    color: var(--uk-app-text-muted);
+}
+
+.gov001 .loading-spinner {
+    width: 32px;
+    height: 32px;
+    border: 3px solid var(--uk-app-border);
+    border-top-color: var(--uk-app-primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin-bottom: 12px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.gov001 .state-error .cmd-btn {
+    margin-top: 12px;
+}
+
+.gov001 .state-certified .certified-icon {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.gov001 .state-certified .certified-msg {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--uk-app-success);
+}
+
+/* ===== Wizard Mode ===== */
+.gov001 .wizard-stepper {
+    display: flex;
+    gap: 4px;
+    padding: 16px 20px;
+    background: #f1f5f9;
+    border-radius: var(--uk-app-radius-sm);
+}
+
+.gov001 .wizard-step {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--uk-app-text-muted);
+}
+
+.gov001 .wizard-step--active {
+    color: var(--uk-app-primary);
+}
+
+.gov001 .wizard-step--done {
+    color: var(--uk-app-success);
+}
+
+.gov001 .wizard-step-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.gov001 .wizard-step--active .wizard-step-num {
+    background: var(--uk-app-primary);
+    color: #fff;
+}
+
+.gov001 .wizard-step--done .wizard-step-num {
+    background: var(--uk-app-success);
+    color: #fff;
+}
+
+.gov001 .wizard-step-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 0 20px 16px 20px;
+}
+
+.gov001 .wizard-card {
+    background: var(--uk-app-surface);
+    border-radius: var(--uk-app-radius-lg);
+    box-shadow: var(--uk-app-shadow-sm);
+    border: 1px solid var(--uk-app-border);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.gov001 .wizard-card__body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.gov001 .wizard-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--uk-app-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.gov001 .wizard-range-select {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.gov001 .wizard-select {
+    height: 34px;
+    padding: 0 12px;
+    border-radius: var(--uk-app-radius-sm);
+    border: 1px solid var(--uk-app-border);
+    font-size: 13px;
+    background: var(--uk-app-surface);
+    cursor: pointer;
+    min-width: 110px;
+}
+
+.gov001 .wizard-arrow {
+    font-size: 14px;
+    color: var(--uk-app-text-muted);
+    font-weight: 600;
+}
+
+.gov001 .wizard-error {
+    font-size: 12px;
+    color: var(--uk-app-danger);
+    margin-top: 8px;
+}
+
+.gov001 .wizard-card__actions {
+    display: flex;
+    gap: 8px;
+    padding: 14px 16px;
+    background: #f8fafc;
+    border-top: 1px solid var(--uk-app-border);
+    justify-content: flex-end;
+}
+
+.gov001 .wizard-btn {
+    height: 34px;
+    padding: 0 16px;
+    border-radius: var(--uk-app-radius-sm);
+    border: 1px solid var(--uk-app-border);
+    background: var(--uk-app-surface);
+    color: var(--uk-app-text);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: inherit;
+}
+
+.gov001 .wizard-btn:hover:not(:disabled) {
+    background: #f8fafc;
+}
+
+.gov001 .wizard-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.gov001 .wizard-btn--primary {
+    background: var(--uk-app-primary);
+    color: #fff;
+    border-color: var(--uk-app-primary);
+}
+
+.gov001 .wizard-btn--primary:hover:not(:disabled) {
+    background: #1d4ed8;
+}
+
+.gov001 .wizard-btn--outline {
+    background: transparent;
+}
+
+.gov001 .wizard-confirm-summary {
+    display: flex;
+    gap: 16px;
+    margin-top: 8px;
+    padding: 12px;
+    background: #f8fafc;
+    border-radius: var(--uk-app-radius-sm);
+    font-size: 13px;
+}
+
+.gov001 .confirm-range {
+    font-weight: 600;
+    color: var(--uk-app-text);
+}
+
+.gov001 .confirm-status {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.gov001 .confirm-status {
+    color: var(--uk-app-success);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+    .gov001 .z-work {
+        padding: 0 12px;
+    }
+    .gov001 .z-cmd {
+        padding: 12px 16px;
+    }
+    .gov001 .cert-actions {
+        flex-direction: column;
+    }
+    .gov001 .wizard-card__actions {
+        flex-direction: column;
+    }
+}

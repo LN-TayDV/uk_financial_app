@@ -1,0 +1,239 @@
+Analysis of Financial Time Series
+Second Edition
+
+RUEY S. TSAY
+University of Chicago
+Graduate School of Business
+
+A JOHN WILEY & SONS, INC., PUBLICATION
+
+Analysis of Financial Time Series
+
+WILEY SERIES IN PROBABILITY AND STATISTICS
+Established by WALTER A. SHEWHART and SAMUEL S. WILKS
+Editors: David J. Balding, Noel A. C. Cressie, Nicholas I. Fisher,
+Iain M. Johnstone, J. B. Kadane, Geert Molenberghs, Louise M. Ryan,
+David W. Scott, Adrian F. M. Smith, Jozef L. Teugels
+Editors Emeriti: Vic Barnett, J. Stuart Hunter, David G. Kendall
+A complete list of the titles in this series appears at the end of this volume.
+
+Analysis of Financial Time Series
+Second Edition
+
+RUEY S. TSAY
+University of Chicago
+Graduate School of Business
+
+A JOHN WILEY & SONS, INC., PUBLICATION
+
+Copyright  2005 by John Wiley & Sons, Inc. All rights reserved.
+Published by John Wiley & Sons, Inc., Hoboken, New Jersey.
+Published simultaneously in Canada.
+No part of this publication may be reproduced, stored in a retrieval system, or transmitted in any form
+or by any means, electronic, mechanical, photocopying, recording, scanning, or otherwise, except as
+permitted under Section 107 or 108 of the 1976 United States Copyright Act, without either the prior
+written permission of the Publisher, or authorization through payment of the appropriate per-copy fee
+to the Copyright Clearance Center, Inc., 222 Rosewood Drive, Danvers, MA 01923, (978) 750-8400,
+fax (978) 750-4470, or on the web at www.copyright.com. Requests to the Publisher for permission
+should be addressed to the Permissions Department, John Wiley & Sons, Inc., 111 River Street,
+Hoboken, NJ 07030, (201) 748-6011, fax (201) 748-6008, or online at
+http://www.wiley.com/go/permission.
+Limit of Liability/Disclaimer of Warranty: While the publisher and author have used their best efforts
+in preparing this book, they make no representations or warranties with respect to the accuracy or
+completeness of the contents of this book and speciﬁcally disclaim any implied warranties of
+merchantability or ﬁtness for a particular purpose. No warranty may be created or extended by sales
+representatives or written sales materials. The advice and strategies contained herein may not be
+suitable for your situation. You should consult with a professional where appropriate. Neither the
+publisher nor author shall be liable for any loss of proﬁt or any other commercial damages, including
+but not limited to special, incidental, consequential, or other damages.
+For general information on our other products and services or for technical support, please contact our
+Customer Care Department within the United States at (800) 762-2974, outside the United States at
+(317) 572-3993 or fax (317) 572-4002.
+Wiley also publishes its books in a variety of electronic formats. Some content that appears in print
+may not be available in electronic formats. For more information about Wiley products, visit our web
+site at www.wiley.com.
+Library of Congress Cataloging-in-Publication Data:
+Tsay, Ruey S., 1951–
+Analysis of ﬁnancial time series/Ruey S. Tsay.—2nd ed.
+p. cm.
+“Wiley-Interscience.”
+Includes bibliographical references and index.
+ISBN-13 978-0-471-69074-0
+ISBN-10 0-471-69074-0 (cloth)
+1. Time-series analysis. 2. Econometrics. 3. Risk management. I. Title.
+HA30.3T76
+2005
+332 .01 51955—dc22
+2005047030
+Printed in the United States of America.
+10 9 8 7 6 5 4 3 2 1
+
+To my parents and Teresa
+
+Contents
+
+Preface
+
+xvii
+
+Preface to First Edition
+
+xix
+
+1.
+
+Financial Time Series and Their Characteristics
+
+1
+
+1.1
+1.2
+
+Asset Returns, 2
+Distributional Properties of Returns, 7
+1.2.1 Review of Statistical Distributions and Their Moments, 7
+1.2.2 Distributions of Returns, 13
+1.2.3 Multivariate Returns, 16
+1.2.4 Likelihood Function of Returns, 17
+1.2.5 Empirical Properties of Returns, 17
+1.3
+Processes Considered, 20
+Exercises, 22
+References, 23
+2.
+
+Linear Time Series Analysis and Its Applications
+2.1
+2.2
+2.3
+2.4
+
+24
+
+Stationarity, 25
+Correlation and Autocorrelation Function, 25
+White Noise and Linear Time Series, 31
+Simple Autoregressive Models, 32
+2.4.1 Properties of AR Models, 33
+2.4.2 Identifying AR Models in Practice, 40
+2.4.3 Goodness of Fit, 46
+2.4.4 Forecasting, 47
+
+vii
+
+viii
+
+CONTENTS
+
+2.5
+
+Simple Moving-Average Models, 50
+2.5.1 Properties of MA Models, 51
+2.5.2 Identifying MA Order, 52
+2.5.3 Estimation, 53
+2.5.4 Forecasting Using MA Models, 54
+2.6
+Simple ARMA Models, 56
+2.6.1 Properties of ARMA(1,1) Models, 57
+2.6.2 General ARMA Models, 58
+2.6.3 Identifying ARMA Models, 59
+2.6.4 Forecasting Using an ARMA Model, 61
+2.6.5 Three Model Representations for an ARMA Model, 62
+2.7
+Unit-Root Nonstationarity, 64
+2.7.1 Random Walk, 64
+2.7.2 Random Walk with Drift, 65
+2.7.3 Trend-Stationary Time Series, 67
+2.7.4 General Unit-Root Nonstationary Models, 67
+2.7.5 Unit-Root Test, 68
+2.8
+Seasonal Models, 72
+2.8.1 Seasonal Differencing, 73
+2.8.2 Multiplicative Seasonal Models, 75
+2.9
+Regression Models with Time Series Errors, 80
+2.10 Consistent Covariance Matrix Estimation, 86
+2.11 Long-Memory Models, 89
+Appendix: Some SCA Commands, 91
+Exercises, 93
+References, 96
+3.
+
+Conditional Heteroscedastic Models
+3.1
+3.2
+3.3
+3.4
+
+3.5
+
+Characteristics of Volatility, 98
+Structure of a Model, 99
+Model Building, 101
+3.3.1 Testing for ARCH Effect, 101
+The ARCH Model, 102
+3.4.1 Properties of ARCH Models, 104
+3.4.2 Weaknesses of ARCH Models, 106
+3.4.3 Building an ARCH Model, 106
+3.4.4 Some Examples, 109
+The GARCH Model, 113
+3.5.1 An Illustrative Example, 116
+
+97
+
+ix
+
+CONTENTS
+
+3.5.2 Forecasting Evaluation, 121
+3.5.3 A Two-Pass Estimation Method, 121
+3.6
+The Integrated GARCH Model, 122
+3.7
+The GARCH-M Model, 123
+3.8
+The Exponential GARCH Model, 124
+3.8.1 An Alternative Model Form, 125
+3.8.2 An Illustrative Example, 126
+3.8.3 Second Example, 126
+3.8.4 Forecasting Using an EGARCH Model, 128
+3.9
+The Threshold GARCH Model, 130
+3.10 The CHARMA Model, 131
+3.10.1 Effects of Explanatory Variables, 133
+3.11 Random Coefﬁcient Autoregressive Models, 133
+3.12 The Stochastic Volatility Model, 134
+3.13 The Long-Memory Stochastic Volatility Model, 134
+3.14 Application, 136
+3.15 Alternative Approaches, 140
+3.15.1 Use of High-Frequency Data, 140
+3.15.2 Use of Daily Open, High, Low, and Close Prices, 143
+3.16 Kurtosis of GARCH Models, 145
+Appendix: Some RATS Programs for Estimating Volatility Models, 147
+Exercises, 148
+References, 151
+4.
+
+Nonlinear Models and Their Applications
+4.1
+
+4.2
+
+Nonlinear Models, 156
+4.1.1 Bilinear Model, 156
+4.1.2 Threshold Autoregressive (TAR) Model, 157
+4.1.3 Smooth Transition AR (STAR) Model, 163
+4.1.4 Markov Switching Model, 164
+4.1.5 Nonparametric Methods, 167
+4.1.6 Functional Coefﬁcient AR Model, 175
+4.1.7 Nonlinear Additive AR Model, 176
+4.1.8 Nonlinear State-Space Model, 176
+4.1.9 Neural Networks, 177
+Nonlinearity Tests, 183
+4.2.1 Nonparametric Tests, 183
+4.2.2 Parametric Tests, 186
+4.2.3 Applications, 190
+
+154
+
+

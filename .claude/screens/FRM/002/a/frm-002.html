@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title data-i18n="FRM002_1">FRM-002 — Soạn thảo Công thức</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /*
+         * FRM-002 — Soan thao Cong thuc
+         * Screen Type: S3 — Form (Formula Editor)
+         * Pattern: R-fin-F-02 (Form with Variable Picker)
+         * Density: D2 (Operational Dense)
+         * Anchor: editorArea (primary)
+         *
+         * Domain trace:
+         *   FRM-ALGO-002: FormulaEditorVM -> variable picker + expression editor
+         *
+         * §36B Canonical Standard: Tier 1 upgrade
+         */
+        :root {
+            --uk-app-primary:        #2563eb;
+            --uk-app-primary-hover:  #1d4ed8;
+            --uk-app-success:        #16a34a;
+            --uk-app-success-bg:     #dcfce7;
+            --uk-app-danger:         #dc2626;
+            --uk-app-canvas:         #f8fafc;
+            --uk-app-surface:        #ffffff;
+            --uk-app-surface-sunken: #f8fafc;
+            --uk-app-border:         #e2e8f0;
+            --uk-app-border-hover:   #cbd5e1;
+            --uk-app-text:          #1e293b;
+            --uk-app-text-muted:    #64748b;
+            --uk-app-radius-lg:      10px;
+            --uk-app-radius-sm:      6px;
+            --uk-app-gap-xs:         8px;
+            --uk-app-gap-sm:        12px;
+            --uk-app-gap:           15px;
+            --uk-app-gap-lg:        24px;
+            --uk-app-action-height:  36px;
+            --uk-app-card-pad:       16px;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background: var(--uk-app-canvas);
+            color: var(--uk-app-text);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: var(--uk-app-gap-lg);
+        }
+
+        .card {
+            background: var(--uk-app-surface);
+            border-radius: var(--uk-app-radius-lg);
+            box-shadow: var(--uk-app-shadow-sm);
+            overflow: hidden;
+            margin-bottom: var(--uk-app-gap);
+        }
+
+        .card__header {
+            padding: 12px var(--uk-app-card-pad);
+            border-bottom: 1px solid var(--uk-app-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card__title {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .card__body {
+            padding: var(--uk-app-card-pad);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: var(--uk-app-gap);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--uk-app-gap-sm);
+        }
+
+        .form-group {}
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .form-label .required {
+            color: var(--uk-app-danger);
+        }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-sm);
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        .form-input:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--uk-app-primary);
+        }
+
+        .editor-area {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: var(--uk-app-card-pad);
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            min-height: 120px;
+        }
+
+        .variable-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--uk-app-gap-xs);
+        }
+
+        .variable-item {
+            background: #f0f9ff;
+            padding: 8px 12px;
+            border-radius: var(--uk-app-radius-sm);
+            font-size: 13px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .variable-item:hover {
+            background: #e0f2fe;
+        }
+
+        .action-bar {
+            display: flex;
+            justify-content: flex-end;
+            gap: var(--uk-app-gap-sm);
+            margin-top: var(--uk-app-gap);
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: var(--uk-app-radius-sm);
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            font-size: 14px;
+        }
+
+        .btn--primary {
+            background: var(--uk-app-primary);
+            color: white;
+        }
+
+        .btn--outline {
+            background: transparent;
+            border: 1px solid var(--uk-app-border);
+            color: var(--uk-app-text);
+        }
+
+        .btn--success {
+            background: var(--uk-app-success);
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container" id="app" role="main" data-i18n-aria="FRM002_ARIA_APP">
+    <h1 style="font-size: 24px; font-weight: 700; margin-bottom: 24px;" data-i18n="FRM002_2">Soạn thảo Công thức</h1>
+
+    <div class="card">
+        <div class="card__body">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label" data-i18n="FRM002_3">Tên công thức <span class="required">*</span></label>
+                    <input class="form-input" id="formula-name" type="text" value="ROE Custom">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" data-i18n="FRM002_4">Mã</label>
+                    <input class="form-input" id="formula-code" type="text" value="CUST-001">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" data-i18n="FRM002_5">Nhóm <span class="required">*</span></label>
+                    <select class="form-select" id="formula-group">
+                        <option data-i18n="FRM002_15">Khả năng sinh lời</option>
+                        <option data-i18n="FRM002_16">Thanh khoản</option>
+                        <option data-i18n="FRM002_17">Rủi ro & Vốn</option>
+                        <option data-i18n="FRM002_18">BCTC & Ross</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" data-i18n="FRM002_6">Trạng thái</label>
+                    <select class="form-select" id="formula-status">
+                        <option data-i18n="FRM002_7">Nháp</option>
+                        <option data-i18n="FRM002_8">Hoạt động</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid-2">
+        <div class="card">
+            <div class="card__header">
+                <h2 class="card__title" data-i18n="FRM002_9">Thư viện biến</h2>
+            </div>
+            <div class="card__body">
+                <div class="variable-list" id="variable-list">
+                    <div class="variable-item" data-var="DoanhThu">
+                        <span>DoanhThu</span>
+                        <span class="var-code">B01</span>
+                    </div>
+                    <div class="variable-item" data-var="LNST">
+                        <span>LNST</span>
+                        <span class="var-code">B02</span>
+                    </div>
+                    <div class="variable-item" data-var="VCSH">
+                        <span>VCSH</span>
+                        <span class="var-code">B01</span>
+                    </div>
+                    <div class="variable-item" data-var="TS">
+                        <span>TS</span>
+                        <span class="var-code">B01</span>
+                    </div>
+                    <div class="variable-item" data-var="NO">
+                        <span>NO</span>
+                        <span class="var-code">B01</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card__header">
+                <h2 class="card__title" data-i18n="FRM002_10">Biểu thức</h2>
+                <button class="btn btn--outline" id="btn-validate" style="padding: 6px 12px; font-size: 13px;" data-i18n="FRM002_11">Kiểm tra cú pháp</button>
+            </div>
+            <div class="card__body">
+                <div class="editor-area" id="editor-area" contenteditable="true">ROE = LNST / VCSH × 100</div>
+                <div class="form-group" style="margin-top: 16px;">
+                    <label class="form-label" data-i18n="FRM002_12">Mô tả nghiệp vụ</label>
+                    <textarea class="form-textarea" id="formula-description" rows="3">Tỷ suất lợi nhuận trên vốn chủ sở hữu — đo lường khả năng sinh lời từ vốn cổ phần.</textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="action-bar">
+        <button class="btn btn--outline" id="btn-cancel" data-i18n="FRM002_13">Hủy</button>
+        <button class="btn btn--outline" id="btn-save-draft" data-i18n="FRM002_14">Lưu nháp</button>
+        <button class="btn btn--success" id="btn-save-activate" data-i18n="FRM002_19">Lưu & Kích hoạt</button>
+        <button class="btn btn--primary" id="btn-test" data-i18n="FRM002_20">Chạy thử</button>
+    </div>
+</div>
+
+<script>
+/* ====================================================================
+ *  FRM-002 — Screen Controller
+ *  5-Layer Architecture:
+ *    1. I18N
+ *    2. DomainDataSource (MockService)
+ *    3. DialogService
+ *    4. MockService
+ *    5. ComponentFactory
+ *    → ScreenController
+ * ==================================================================== */
+
+// ============================================================
+// LAYER 1: I18N — Inline bundle (I18N-LOCAL-001)
+// ============================================================
+var i18nData = {
+    vi: {
+        "FRM002_1": "FRM-002 — Soạn thảo Công thức",
+        "FRM002_2": "Soạn thảo Công thức",
+        "FRM002_3": "Tên công thức *",
+        "FRM002_4": "Mã",
+        "FRM002_5": "Nhóm *",
+        "FRM002_6": "Trạng thái",
+        "FRM002_7": "Nháp",
+        "FRM002_8": "Hoạt động",
+        "FRM002_9": "Thư viện biến",
+        "FRM002_10": "Biểu thức",
+        "FRM002_11": "Kiểm tra cú pháp",
+        "FRM002_12": "Mô tả nghiệp vụ",
+        "FRM002_13": "Hủy",
+        "FRM002_14": "Lưu nháp",
+        "FRM002_15": "Khả năng sinh lời",
+        "FRM002_16": "Thanh khoản",
+        "FRM002_17": "Rủi ro & Vốn",
+        "FRM002_18": "BCTC & Ross",
+        "FRM002_19": "Lưu & Kích hoạt",
+        "FRM002_20": "Chạy thử",
+        "FRM002_ARIA_APP": "Màn hình FRM-002 — Soạn thảo Công thức"
+    },
+    en: {
+        "FRM002_1": "FRM-002 — Formula Editor",
+        "FRM002_2": "Formula Editor",
+        "FRM002_3": "Formula name *",
+        "FRM002_4": "Code",
+        "FRM002_5": "Group *",
+        "FRM002_6": "Status",
+        "FRM002_7": "Draft",
+        "FRM002_8": "Active",
+        "FRM002_9": "Variable Library",
+        "FRM002_10": "Expression",
+        "FRM002_11": "Validate Syntax",
+        "FRM002_12": "Business Description",
+        "FRM002_13": "Cancel",
+        "FRM002_14": "Save Draft",
+        "FRM002_15": "Profitability",
+        "FRM002_16": "Liquidity",
+        "FRM002_17": "Risk & Capital",
+        "FRM002_18": "Financial Statements & Ross",
+        "FRM002_19": "Save & Activate",
+        "FRM002_20": "Test Run",
+        "FRM002_ARIA_APP": "FRM-002 screen — Formula Editor"
+    }
+};
+
+var currentLang = 'vi';
+
+function i18nGetText(key) {
+    return (i18nData[currentLang] && i18nData[currentLang][key]) ? i18nData[currentLang][key] : key;
+}
+
+function i18nApplyAll() {
+    document.querySelectorAll('[data-i18n]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n');
+        el.textContent = i18nGetText(key);
+    });
+    document.querySelectorAll('[data-i18n-title]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n-title');
+        el.setAttribute('title', i18nGetText(key));
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n-aria');
+        el.setAttribute('aria-label', i18nGetText(key));
+    });
+}
+
+// ============================================================
+// LAYER 2: Domain Data Source
+// ============================================================
+var DomainDataSource = {
+    getVariables: function() {
+        return [
+            { code: 'DoanhThu', name: 'Doanh thu', source: 'B01' },
+            { code: 'LNST', name: 'Lợi nhuận sau thuế', source: 'B02' },
+            { code: 'VCSH', name: 'Vốn chủ sở hữu', source: 'B01' },
+            { code: 'TS', name: 'Tổng tài sản', source: 'B01' },
+            { code: 'NO', name: 'Nợ phải trả', source: 'B01' }
+        ];
+    },
+
+    validateFormula: function(expression) {
+        return { valid: true, errors: [] };
+    }
+};
+
+// ============================================================
+// LAYER 3: Dialog Service
+// ============================================================
+var DialogService = {
+    showValidationResult: function(result) {
+        alert(result.valid ? 'Công thức hợp lệ!' : 'Lỗi: ' + result.errors.join(', '));
+    },
+    showSaveConfirm: function() {
+        return confirm('Bạn có muốn lưu công thức này?');
+    }
+};
+
+// ============================================================
+// LAYER 4: Mock Service
+// ============================================================
+var MockService = {
+    saveFormula: function(formula, callback) {
+        console.log('Saving formula:', formula);
+        callback({ success: true });
+    },
+    validateSyntax: function(expression, callback) {
+        var result = DomainDataSource.validateFormula(expression);
+        callback(result);
+    }
+};
+
+// ============================================================
+// LAYER 5: Component Factory
+// ============================================================
+var ComponentFactory = {
+    createVariableItems: function(variables) {
+        var container = document.getElementById('variable-list');
+        if (!container) return;
+        container.innerHTML = '';
+
+        variables.forEach(function(v) {
+            var div = document.createElement('div');
+            div.className = 'variable-item';
+            div.setAttribute('data-var', v.code);
+            div.innerHTML = '<span>' + v.code + '</span><span class="var-code" style="color: var(--uk-app-text-muted); font-size: 12px;">' + v.source + '</span>';
+            container.appendChild(div);
+        });
+    }
+};
+
+// ============================================================
+// SCREEN CONTROLLER
+// ============================================================
+var ScreenController = {
+    state: 'INITIAL',
+    currentFormula: null,
+
+    init: function() {
+        i18nApplyAll();
+        this._bindEvents();
+        this._loadVariables();
+    },
+
+    _loadVariables: function() {
+        var vars = DomainDataSource.getVariables();
+        ComponentFactory.createVariableItems(vars);
+    },
+
+    _bindEvents: function() {
+        var self = this;
+
+        // Variable click -> insert into editor
+        document.getElementById('variable-list').addEventListener('click', function(e) {
+            var item = e.target.closest('.variable-item');
+            if (item) {
+                var varCode = item.getAttribute('data-var');
+                var editor = document.getElementById('editor-area');
+                editor.textContent += ' ' + varCode;
+                editor.focus();
+            }
+        });
+
+        // Validate
+        document.getElementById('btn-validate').addEventListener('click', function() {
+            var expr = document.getElementById('editor-area').textContent;
+            MockService.validateSyntax(expr, function(result) {
+                DialogService.showValidationResult(result);
+            });
+        });
+
+        // Cancel
+        document.getElementById('btn-cancel').addEventListener('click', function() {
+            if (confirm('Hủy thay đổi?')) {
+                window.history.back();
+            }
+        });
+
+        // Save draft
+        document.getElementById('btn-save-draft').addEventListener('click', function() {
+            self._saveFormula('draft');
+        });
+
+        // Save & activate
+        document.getElementById('btn-save-activate').addEventListener('click', function() {
+            self._saveFormula('active');
+        });
+
+        // Test run
+        document.getElementById('btn-test').addEventListener('click', function() {
+            alert('Chạy thử công thức: ' + document.getElementById('editor-area').textContent);
+        });
+    },
+
+    _saveFormula: function(status) {
+        var formula = {
+            name: document.getElementById('formula-name').value,
+            code: document.getElementById('formula-code').value,
+            group: document.getElementById('formula-group').value,
+            expression: document.getElementById('editor-area').textContent,
+            description: document.getElementById('formula-description').value,
+            status: status
+        };
+        MockService.saveFormula(formula, function(result) {
+            if (result.success) {
+                alert('Lưu thành công!');
+            }
+        });
+    }
+};
+
+// BOOT
+document.addEventListener('DOMContentLoaded', function() {
+    ScreenController.init();
+});
+</script>
+</body>
+</html>

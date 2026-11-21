@@ -1,0 +1,616 @@
+{
+  "sheet": "OPEX-M_CWS",
+  "state": "visible",
+  "sheet_type": "Worksheet",
+  "max_row": 41,
+  "max_column": 66,
+  "cells_count": 1444,
+  "formulas_count": 1272,
+  "constants_count": 172,
+  "merged_count": 5,
+  "tables": [],
+  "sample_formulas": [
+    [
+      "E6",
+      "='OPEX _CWS '!C43"
+    ],
+    [
+      "F6",
+      "='OPEX _CWS '!D43"
+    ],
+    [
+      "G6",
+      "='OPEX _CWS '!E43"
+    ],
+    [
+      "H6",
+      "='OPEX _CWS '!F43"
+    ],
+    [
+      "I6",
+      "='OPEX _CWS '!G43"
+    ],
+    [
+      "J6",
+      "='OPEX _CWS '!H43"
+    ],
+    [
+      "K6",
+      "='OPEX _CWS '!I43"
+    ],
+    [
+      "L6",
+      "='OPEX _CWS '!J43"
+    ],
+    [
+      "M6",
+      "='OPEX _CWS '!K43"
+    ],
+    [
+      "N6",
+      "='OPEX _CWS '!L43"
+    ],
+    [
+      "O6",
+      "='OPEX _CWS '!M43"
+    ],
+    [
+      "P6",
+      "='OPEX _CWS '!N43"
+    ],
+    [
+      "Q6",
+      "='OPEX _CWS '!O43"
+    ],
+    [
+      "R6",
+      "='OPEX _CWS '!P43"
+    ],
+    [
+      "S6",
+      "='OPEX _CWS '!Q43"
+    ],
+    [
+      "T6",
+      "='OPEX _CWS '!R43"
+    ],
+    [
+      "U6",
+      "='OPEX _CWS '!S43"
+    ],
+    [
+      "V6",
+      "='OPEX _CWS '!T43"
+    ],
+    [
+      "W6",
+      "='OPEX _CWS '!U43"
+    ],
+    [
+      "X6",
+      "='OPEX _CWS '!V43"
+    ],
+    [
+      "Y6",
+      "='OPEX _CWS '!W43"
+    ],
+    [
+      "Z6",
+      "='OPEX _CWS '!X43"
+    ],
+    [
+      "AA6",
+      "='OPEX _CWS '!Y43"
+    ],
+    [
+      "AB6",
+      "='OPEX _CWS '!Z43"
+    ],
+    [
+      "AC6",
+      "='OPEX _CWS '!AA43"
+    ],
+    [
+      "AD6",
+      "='OPEX _CWS '!AB43"
+    ],
+    [
+      "AE6",
+      "='OPEX _CWS '!AC43"
+    ],
+    [
+      "AF6",
+      "='OPEX _CWS '!AD43"
+    ],
+    [
+      "AG6",
+      "='OPEX _CWS '!AE43"
+    ],
+    [
+      "AH6",
+      "='OPEX _CWS '!AF43"
+    ],
+    [
+      "AI6",
+      "='OPEX _CWS '!AG43"
+    ],
+    [
+      "AJ6",
+      "='OPEX _CWS '!AH43"
+    ],
+    [
+      "AK6",
+      "='OPEX _CWS '!AI43"
+    ],
+    [
+      "AL6",
+      "='OPEX _CWS '!AJ43"
+    ],
+    [
+      "AM6",
+      "='OPEX _CWS '!AK43"
+    ],
+    [
+      "AN6",
+      "='OPEX _CWS '!AL43"
+    ],
+    [
+      "AO6",
+      "='OPEX _CWS '!AM43"
+    ],
+    [
+      "AP6",
+      "='OPEX _CWS '!AN43"
+    ],
+    [
+      "AQ6",
+      "='OPEX _CWS '!AO43"
+    ],
+    [
+      "AR6",
+      "='OPEX _CWS '!AP43"
+    ],
+    [
+      "AS6",
+      "='OPEX _CWS '!AQ43"
+    ],
+    [
+      "AT6",
+      "='OPEX _CWS '!AR43"
+    ],
+    [
+      "AU6",
+      "='OPEX _CWS '!AS43"
+    ],
+    [
+      "AV6",
+      "='OPEX _CWS '!AT43"
+    ],
+    [
+      "AW6",
+      "='OPEX _CWS '!AU43"
+    ],
+    [
+      "AX6",
+      "='OPEX _CWS '!AV43"
+    ],
+    [
+      "AY6",
+      "='OPEX _CWS '!AW43"
+    ],
+    [
+      "AZ6",
+      "='OPEX _CWS '!AX43"
+    ],
+    [
+      "BA6",
+      "='OPEX _CWS '!AY43"
+    ],
+    [
+      "BB6",
+      "='OPEX _CWS '!AZ43"
+    ]
+  ],
+  "sample_constants": [
+    [
+      "F1",
+      "YR 1"
+    ],
+    [
+      "R1",
+      "YR 2"
+    ],
+    [
+      "AD1",
+      "YR 3"
+    ],
+    [
+      "AP1",
+      "YR 4"
+    ],
+    [
+      "BB1",
+      "YR 5"
+    ],
+    [
+      "B2",
+      "Notes"
+    ],
+    [
+      "C2",
+      "Month Est"
+    ],
+    [
+      "D2",
+      "YR-Growth %"
+    ],
+    [
+      "E2",
+      "YR 0"
+    ],
+    [
+      "F2",
+      "Jan"
+    ],
+    [
+      "G2",
+      "Feb"
+    ],
+    [
+      "H2",
+      "Mar"
+    ],
+    [
+      "I2",
+      "Apr"
+    ],
+    [
+      "J2",
+      "May"
+    ],
+    [
+      "K2",
+      "Jun"
+    ],
+    [
+      "L2",
+      "Jul"
+    ],
+    [
+      "M2",
+      "Aug"
+    ],
+    [
+      "N2",
+      "Sep"
+    ],
+    [
+      "O2",
+      "Oct"
+    ],
+    [
+      "P2",
+      "Nov"
+    ],
+    [
+      "Q2",
+      "Dec"
+    ],
+    [
+      "R2",
+      "Jan"
+    ],
+    [
+      "S2",
+      "Feb"
+    ],
+    [
+      "T2",
+      "Mar"
+    ],
+    [
+      "U2",
+      "Apr"
+    ],
+    [
+      "V2",
+      "May"
+    ],
+    [
+      "W2",
+      "Jun"
+    ],
+    [
+      "X2",
+      "Jul"
+    ],
+    [
+      "Y2",
+      "Aug"
+    ],
+    [
+      "Z2",
+      "Sep"
+    ],
+    [
+      "AA2",
+      "Oct"
+    ],
+    [
+      "AB2",
+      "Nov"
+    ],
+    [
+      "AC2",
+      "Dec"
+    ],
+    [
+      "AD2",
+      "Jan"
+    ],
+    [
+      "AE2",
+      "Feb"
+    ],
+    [
+      "AF2",
+      "Mar"
+    ],
+    [
+      "AG2",
+      "Apr"
+    ],
+    [
+      "AH2",
+      "May"
+    ],
+    [
+      "AI2",
+      "Jun"
+    ],
+    [
+      "AJ2",
+      "Jul"
+    ],
+    [
+      "AK2",
+      "Aug"
+    ],
+    [
+      "AL2",
+      "Sep"
+    ],
+    [
+      "AM2",
+      "Oct"
+    ],
+    [
+      "AN2",
+      "Nov"
+    ],
+    [
+      "AO2",
+      "Dec"
+    ],
+    [
+      "AP2",
+      "Jan"
+    ],
+    [
+      "AQ2",
+      "Feb"
+    ],
+    [
+      "AR2",
+      "Mar"
+    ],
+    [
+      "AS2",
+      "Apr"
+    ],
+    [
+      "AT2",
+      "May"
+    ],
+    [
+      "AU2",
+      "Jun"
+    ],
+    [
+      "AV2",
+      "Jul"
+    ],
+    [
+      "AW2",
+      "Aug"
+    ],
+    [
+      "AX2",
+      "Sep"
+    ],
+    [
+      "AY2",
+      "Oct"
+    ],
+    [
+      "AZ2",
+      "Nov"
+    ],
+    [
+      "BA2",
+      "Dec"
+    ],
+    [
+      "BB2",
+      "Jan"
+    ],
+    [
+      "BC2",
+      "Feb"
+    ],
+    [
+      "BD2",
+      "Mar"
+    ],
+    [
+      "BE2",
+      "Apr"
+    ],
+    [
+      "BF2",
+      "May"
+    ],
+    [
+      "BG2",
+      "Jun"
+    ],
+    [
+      "BH2",
+      "Jul"
+    ],
+    [
+      "BI2",
+      "Aug"
+    ],
+    [
+      "BJ2",
+      "Sep"
+    ],
+    [
+      "BK2",
+      "Oct"
+    ],
+    [
+      "BL2",
+      "Nov"
+    ],
+    [
+      "BM2",
+      "Dec"
+    ],
+    [
+      "BN2",
+      "Math"
+    ],
+    [
+      "A4",
+      "Office and Admin"
+    ],
+    [
+      "A6",
+      "Rent"
+    ],
+    [
+      "B6",
+      "From OPEX _CWS"
+    ],
+    [
+      "C6",
+      "na"
+    ],
+    [
+      "D6",
+      "na"
+    ],
+    [
+      "A8",
+      "Phone"
+    ],
+    [
+      "A9",
+      "Local Service"
+    ],
+    [
+      "B9",
+      "Monthly est w/increase"
+    ],
+    [
+      "C9",
+      "90"
+    ],
+    [
+      "D9",
+      "0.05"
+    ],
+    [
+      "A10",
+      "Long Distance"
+    ],
+    [
+      "B10",
+      "Monthly est w/increase"
+    ],
+    [
+      "C10",
+      "250"
+    ],
+    [
+      "D10",
+      "0.025"
+    ],
+    [
+      "E10",
+      "2255"
+    ],
+    [
+      "A11",
+      "800 Service"
+    ],
+    [
+      "B11",
+      "Monthly est w/increase"
+    ],
+    [
+      "C11",
+      "350"
+    ],
+    [
+      "D11",
+      "0.15"
+    ],
+    [
+      "E11",
+      ""
+    ],
+    [
+      "A12",
+      "Cell Phones"
+    ],
+    [
+      "B12",
+      "From OPEX _CWS"
+    ],
+    [
+      "C12",
+      "na"
+    ],
+    [
+      "D12",
+      "na"
+    ],
+    [
+      "A13",
+      "Total Phone"
+    ],
+    [
+      "A15",
+      "Office & Admin"
+    ],
+    [
+      "A16",
+      "Postage"
+    ],
+    [
+      "B16",
+      "Monthly est w/increase"
+    ],
+    [
+      "C16",
+      "50"
+    ],
+    [
+      "D16",
+      "0.025"
+    ]
+  ]
+}

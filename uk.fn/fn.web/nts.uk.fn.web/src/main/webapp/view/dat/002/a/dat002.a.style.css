@@ -1,0 +1,116 @@
+/* DAT002-A — bảng chỉ tiêu BCTC + tab statement/version; bảng dùng .app-fin-table. */
+.dat002-a-page {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.dat002-a-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.dat002-cmd {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.dat002-tabs {
+    display: flex;
+    gap: 4px;
+    width: 100%;
+    border-bottom: 1px solid var(--uk-app-border, #c8ced6);
+}
+
+.dat002-tab {
+    padding: 6px 14px;
+    border: none;
+    border-bottom: 2px solid transparent;
+    background: none;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.dat002-tab--active {
+    border-bottom-color: var(--uk-app-primary, #1f5fbf);
+    font-weight: 600;
+}
+
+.dat002-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.dat002-panel__title {
+    margin: 0;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--uk-app-border, #c8ced6);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.dat002-items,
+.dat002-versions {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.dat002-items th,
+.dat002-items td,
+.dat002-versions th,
+.dat002-versions td {
+    padding: 6px 8px;
+    text-align: left;
+    border-bottom: 1px solid var(--uk-app-border, #c8ced6);
+}
+
+.dat002-state {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+}
+
+.dat002-state__text {
+    margin: 0;
+    font-size: 13px;
+    opacity: 0.75;
+}
+
+.dat002-error {
+    font-size: 12px;
+    color: #b00020;
+}
+
+.dat002-banner {
+    padding: 8px 12px;
+    border: 1px solid #8a5a00;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+.cert-badge {
+    padding: 1px 8px;
+    border-radius: 10px;
+    font-size: 12px;
+}
+
+.cert--draft {
+    color: #8a5a00;
+    border: 1px solid #8a5a00;
+}
+
+.cert--certified {
+    color: #0a6b2d;
+    border: 1px solid #0a6b2d;
+}

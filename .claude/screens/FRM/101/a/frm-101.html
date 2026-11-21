@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title data-i18n="FRM101_1">FRM-101 — Quản lý Biến số</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /*
+         * FRM-101 — Quan ly Bien so
+         * Screen Type: S3 — Master Data (Variable Manager)
+         * Pattern: R-fin-L-01 (Data Table)
+         * Density: D2 (Operational Dense)
+         * Anchor: variableTable (primary)
+         *
+         * Domain trace:
+         *   FRM-ALGO-003: VariableManagerVM -> variable CRUD
+         *
+         * §36B Canonical Standard: Tier 1 upgrade
+         */
+        :root {
+            --uk-app-primary:        #2563eb;
+            --uk-app-primary-hover:  #1d4ed8;
+            --uk-app-danger:         #dc2626;
+            --uk-app-canvas:         #f8fafc;
+            --uk-app-surface:        #ffffff;
+            --uk-app-surface-sunken: #f8fafc;
+            --uk-app-border:         #e2e8f0;
+            --uk-app-border-hover:   #cbd5e1;
+            --uk-app-text:          #1e293b;
+            --uk-app-text-muted:    #64748b;
+            --uk-app-radius-lg:      10px;
+            --uk-app-radius-sm:      6px;
+            --uk-app-gap-xs:         8px;
+            --uk-app-gap-sm:        12px;
+            --uk-app-gap:           15px;
+            --uk-app-gap-lg:        24px;
+            --uk-app-action-height:  36px;
+            --uk-app-card-pad:       16px;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background: var(--uk-app-canvas);
+            color: var(--uk-app-text);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: var(--uk-app-gap-lg);
+        }
+
+        .card {
+            background: var(--uk-app-surface);
+            border-radius: var(--uk-app-radius-lg);
+            box-shadow: var(--uk-app-shadow-sm);
+            overflow: hidden;
+            margin-bottom: var(--uk-app-gap);
+        }
+
+        .card__header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--uk-app-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card__title {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .card__body {
+            padding: 0;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th, .data-table td {
+            text-align: left;
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--uk-app-border);
+        }
+
+        .data-table th {
+            font-size: 12px;
+            color: var(--uk-app-text-muted);
+            font-weight: 500;
+            background: var(--uk-app-surface-sunken);
+            text-transform: uppercase;
+        }
+
+        .data-table td {
+            font-size: 14px;
+        }
+
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--uk-app-gap-sm);
+            padding: 20px;
+        }
+
+        .form-group {}
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .form-label .required {
+            color: var(--uk-app-danger);
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-sm);
+            font-size: 14px;
+        }
+
+        .action-bar {
+            display: flex;
+            justify-content: flex-end;
+            gap: var(--uk-app-gap-sm);
+            padding: var(--uk-app-card-pad) 20px;
+            border-top: 1px solid var(--uk-app-border);
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: var(--uk-app-radius-sm);
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            font-size: 14px;
+        }
+
+        .btn--primary {
+            background: var(--uk-app-primary);
+            color: white;
+        }
+
+        .btn--outline {
+            background: transparent;
+            border: 1px solid var(--uk-app-border);
+            color: var(--uk-app-text);
+        }
+
+        .btn--sm {
+            padding: 4px 8px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container" id="app" role="main" data-i18n-aria="FRM101_ARIA_APP">
+    <h1 style="font-size: 24px; font-weight: 700; margin-bottom: 24px;" data-i18n="FRM101_2">Quản lý Biến số Hệ thống</h1>
+
+    <div class="card">
+        <div class="card__header">
+            <h2 class="card__title" data-i18n="FRM101_3">Danh sách biến số</h2>
+            <button class="btn btn--primary" id="btn-add-variable" data-i18n="FRM101_4">+ Thêm biến</button>
+        </div>
+        <table class="data-table" id="variable-table">
+            <thead>
+            <tr>
+                <th data-i18n="FRM101_5">Mã</th>
+                <th data-i18n="FRM101_6">Tên hiển thị</th>
+                <th data-i18n="FRM101_7">Kiểu</th>
+                <th data-i18n="FRM101_8">Nguồn</th>
+                <th data-i18n="FRM101_9">Chỉ tiêu BCTC</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody id="variable-table-body">
+            <tr>
+                <td><code>{DoanhThu}</code></td>
+                <td data-i18n="FRM101_20">Doanh thu thuần</td>
+                <td data-i18n="FRM101_21">Tiền</td>
+                <td data-i18n="FRM101_22">BCTC</td>
+                <td>DT (B02)</td>
+                <td>
+                    <button class="btn btn--outline btn--sm" data-i18n="FRM101_10">Sửa</button>
+                </td>
+            </tr>
+            <tr>
+                <td><code>{LNST}</code></td>
+                <td data-i18n="FRM101_23">Lợi nhuận sau thuế</td>
+                <td data-i18n="FRM101_21">Tiền</td>
+                <td data-i18n="FRM101_22">BCTC</td>
+                <td>LNST (B02)</td>
+                <td>
+                    <button class="btn btn--outline btn--sm" data-i18n="FRM101_10">Sửa</button>
+                </td>
+            </tr>
+            <tr>
+                <td><code>{VCSH}</code></td>
+                <td data-i18n="FRM101_24">Vốn chủ sở hữu</td>
+                <td data-i18n="FRM101_21">Tiền</td>
+                <td data-i18n="FRM101_22">BCTC</td>
+                <td>VCSH (B01)</td>
+                <td>
+                    <button class="btn btn--outline btn--sm" data-i18n="FRM101_10">Sửa</button>
+                </td>
+            </tr>
+            <tr>
+                <td><code>{TS}</code></td>
+                <td data-i18n="FRM101_25">Tổng tài sản</td>
+                <td data-i18n="FRM101_21">Tiền</td>
+                <td data-i18n="FRM101_22">BCTC</td>
+                <td>TS (B01)</td>
+                <td>
+                    <button class="btn btn--outline btn--sm" data-i18n="FRM101_10">Sửa</button>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Add/Edit Form -->
+    <div class="card">
+        <div class="card__header">
+            <h2 class="card__title" data-i18n="FRM101_11">Thêm/Sửa biến số</h2>
+        </div>
+        <div class="form-grid">
+            <div class="form-group">
+                <label class="form-label" data-i18n="FRM101_12">Mã biến <span class="required">*</span></label>
+                <input class="form-input" id="var-code" placeholder="{TenBien}" type="text">
+            </div>
+            <div class="form-group">
+                <label class="form-label" data-i18n="FRM101_13">Tên hiển thị <span class="required">*</span></label>
+                <input class="form-input" id="var-name" placeholder="Mô tả tên biến" type="text">
+            </div>
+            <div class="form-group">
+                <label class="form-label" data-i18n="FRM101_14">Kiểu dữ liệu <span class="required">*</span></label>
+                <select class="form-select" id="var-type">
+                    <option data-i18n="FRM101_21">Tiền</option>
+                    <option data-i18n="FRM101_26">Tỷ lệ</option>
+                    <option data-i18n="FRM101_27">Số nguyên</option>
+                    <option data-i18n="FRM101_28">Ngày</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label" data-i18n="FRM101_15">Nguồn <span class="required">*</span></label>
+                <select class="form-select" id="var-source">
+                    <option data-i18n="FRM101_22">BCTC</option>
+                    <option data-i18n="FRM101_29">Nhập tay</option>
+                    <option data-i18n="FRM101_30">Tính toán</option>
+                </select>
+            </div>
+            <div class="form-group" style="grid-column: span 2;">
+                <label class="form-label" data-i18n="FRM101_16">Chỉ tiêu BCTC</label>
+                <input class="form-input" id="var-bctc" placeholder="VD: DT (B02), LNST (B02)" type="text">
+            </div>
+        </div>
+        <div class="action-bar">
+            <button class="btn btn--outline" id="btn-cancel" data-i18n="FRM101_17">Hủy</button>
+            <button class="btn btn--primary" id="btn-save" data-i18n="FRM101_18">Lưu</button>
+        </div>
+    </div>
+</div>
+
+<script>
+/* ====================================================================
+ *  FRM-101 — Screen Controller
+ *  5-Layer Architecture:
+ *    1. I18N
+ *    2. DomainDataSource (MockService)
+ *    3. DialogService
+ *    4. MockService
+ *    5. ComponentFactory
+ *    → ScreenController
+ * ==================================================================== */
+
+// ============================================================
+// LAYER 1: I18N — Inline bundle (I18N-LOCAL-001)
+// ============================================================
+var i18nData = {
+    vi: {
+        "FRM101_1": "FRM-101 — Quản lý Biến số",
+        "FRM101_2": "Quản lý Biến số Hệ thống",
+        "FRM101_3": "Danh sách biến số",
+        "FRM101_4": "+ Thêm biến",
+        "FRM101_5": "Mã",
+        "FRM101_6": "Tên hiển thị",
+        "FRM101_7": "Kiểu",
+        "FRM101_8": "Nguồn",
+        "FRM101_9": "Chỉ tiêu BCTC",
+        "FRM101_10": "Sửa",
+        "FRM101_11": "Thêm/Sửa biến số",
+        "FRM101_12": "Mã biến *",
+        "FRM101_13": "Tên hiển thị *",
+        "FRM101_14": "Kiểu dữ liệu *",
+        "FRM101_15": "Nguồn *",
+        "FRM101_16": "Chỉ tiêu BCTC",
+        "FRM101_17": "Hủy",
+        "FRM101_18": "Lưu",
+        "FRM101_20": "Doanh thu thuần",
+        "FRM101_21": "Tiền",
+        "FRM101_22": "BCTC",
+        "FRM101_23": "Lợi nhuận sau thuế",
+        "FRM101_24": "Vốn chủ sở hữu",
+        "FRM101_25": "Tổng tài sản",
+        "FRM101_26": "Tỷ lệ",
+        "FRM101_27": "Số nguyên",
+        "FRM101_28": "Ngày",
+        "FRM101_29": "Nhập tay",
+        "FRM101_30": "Tính toán",
+        "FRM101_ARIA_APP": "Màn hình FRM-101 — Quản lý Biến số"
+    },
+    en: {
+        "FRM101_1": "FRM-101 — Variable Manager",
+        "FRM101_2": "System Variable Manager",
+        "FRM101_3": "Variable List",
+        "FRM101_4": "+ Add Variable",
+        "FRM101_5": "Code",
+        "FRM101_6": "Display Name",
+        "FRM101_7": "Type",
+        "FRM101_8": "Source",
+        "FRM101_9": "Financial Statement Item",
+        "FRM101_10": "Edit",
+        "FRM101_11": "Add/Edit Variable",
+        "FRM101_12": "Variable Code *",
+        "FRM101_13": "Display Name *",
+        "FRM101_14": "Data Type *",
+        "FRM101_15": "Source *",
+        "FRM101_16": "Financial Statement Item",
+        "FRM101_17": "Cancel",
+        "FRM101_18": "Save",
+        "FRM101_20": "Net Revenue",
+        "FRM101_21": "Money",
+        "FRM101_22": "Financial Statement",
+        "FRM101_23": "Net Profit After Tax",
+        "FRM101_24": "Shareholders' Equity",
+        "FRM101_25": "Total Assets",
+        "FRM101_26": "Ratio",
+        "FRM101_27": "Integer",
+        "FRM101_28": "Date",
+        "FRM101_29": "Manual Entry",
+        "FRM101_30": "Calculated",
+        "FRM101_ARIA_APP": "FRM-101 screen — Variable Manager"
+    }
+};
+
+var currentLang = 'vi';
+
+function i18nGetText(key) {
+    return (i18nData[currentLang] && i18nData[currentLang][key]) ? i18nData[currentLang][key] : key;
+}
+
+function i18nApplyAll() {
+    document.querySelectorAll('[data-i18n]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n');
+        el.textContent = i18nGetText(key);
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n-aria');
+        el.setAttribute('aria-label', i18nGetText(key));
+    });
+}
+
+// ============================================================
+// LAYER 2: Domain Data Source
+// ============================================================
+var DomainDataSource = {
+    getVariables: function() {
+        return [
+            { code: 'DoanhThu', name: 'Doanh thu thuần', type: 'Tiền', source: 'BCTC', bctc: 'DT (B02)' },
+            { code: 'LNST', name: 'Lợi nhuận sau thuế', type: 'Tiền', source: 'BCTC', bctc: 'LNST (B02)' },
+            { code: 'VCSH', name: 'Vốn chủ sở hữu', type: 'Tiền', source: 'BCTC', bctc: 'VCSH (B01)' },
+            { code: 'TS', name: 'Tổng tài sản', type: 'Tiền', source: 'BCTC', bctc: 'TS (B01)' }
+        ];
+    },
+
+    saveVariable: function(variable) {
+        return { success: true, variable: variable };
+    }
+};
+
+// ============================================================
+// LAYER 3: Dialog Service
+// ============================================================
+var DialogService = {
+    showEditDialog: function(variable) {
+        alert('Edit variable: ' + variable.code);
+    }
+};
+
+// ============================================================
+// LAYER 4: Mock Service
+// ============================================================
+var MockService = {
+    loadVariables: function(callback) {
+        var vars = DomainDataSource.getVariables();
+        callback({ variables: vars });
+    },
+    saveVariable: function(variable, callback) {
+        var result = DomainDataSource.saveVariable(variable);
+        callback(result);
+    }
+};
+
+// ============================================================
+// LAYER 5: Component Factory
+// ============================================================
+var ComponentFactory = {
+    createVariableRows: function(variables) {
+        var tbody = document.getElementById('variable-table-body');
+        if (!tbody) return;
+        tbody.innerHTML = '';
+
+        variables.forEach(function(v) {
+            var tr = document.createElement('tr');
+            tr.innerHTML = '<td><code>{' + v.code + '}</code></td>' +
+                '<td>' + v.name + '</td>' +
+                '<td>' + v.type + '</td>' +
+                '<td>' + v.source + '</td>' +
+                '<td>' + v.bctc + '</td>' +
+                '<td><button class="btn btn--outline btn--sm">' + i18nGetText('FRM101_10') + '</button></td>';
+            tbody.appendChild(tr);
+        });
+    }
+};
+
+// ============================================================
+// SCREEN CONTROLLER
+// ============================================================
+var ScreenController = {
+    state: 'INITIAL',
+    currentData: null,
+
+    init: function() {
+        i18nApplyAll();
+        this._bindEvents();
+        this._loadData();
+    },
+
+    _loadData: function() {
+        var self = this;
+        MockService.loadVariables(function(data) {
+            self.currentData = data;
+            self.state = 'LOADED';
+        });
+    },
+
+    _bindEvents: function() {
+        // Add variable
+        document.getElementById('btn-add-variable').addEventListener('click', function() {
+            alert('Add new variable');
+        });
+
+        // Edit buttons
+        document.querySelectorAll('.btn--sm').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                DialogService.showEditDialog({ code: 'sample' });
+            });
+        });
+
+        // Save
+        document.getElementById('btn-save').addEventListener('click', function() {
+            var variable = {
+                code: document.getElementById('var-code').value,
+                name: document.getElementById('var-name').value,
+                type: document.getElementById('var-type').value,
+                source: document.getElementById('var-source').value,
+                bctc: document.getElementById('var-bctc').value
+            };
+            MockService.saveVariable(variable, function(result) {
+                if (result.success) alert('Lưu thành công!');
+            });
+        });
+
+        // Cancel
+        document.getElementById('btn-cancel').addEventListener('click', function() {
+            document.getElementById('var-code').value = '';
+            document.getElementById('var-name').value = '';
+            document.getElementById('var-bctc').value = '';
+        });
+    }
+};
+
+// BOOT
+document.addEventListener('DOMContentLoaded', function() {
+    ScreenController.init();
+});
+</script>
+</body>
+</html>

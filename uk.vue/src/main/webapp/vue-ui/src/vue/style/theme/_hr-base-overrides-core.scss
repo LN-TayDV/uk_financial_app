@@ -1,0 +1,449 @@
+/**
+ * L3 core — cho partial còn trong base-lite (button/forms/grid/combobox v.v.)
+ */
+@use 'hr-tokens' as t;
+@use 'hr-mixins' as hr;
+@use '../shared/error-feedback' as err;
+
+/* proceed */
+button.proceed,
+button.green,
+span.button.proceed,
+span.button.green {
+    background-color: var(--hr-proceed-bg, #{t.$hr-proceed-bg}) !important;
+    color: t.$hr-bg-surface !important;
+
+    &:not(:disabled):hover {
+        background-color: var(--hr-proceed-hover, #{t.$hr-proceed-hover}) !important;
+    }
+
+    &:not(:disabled):active,
+    &.selected:not(:disabled) {
+        background-color: var(--hr-proceed-active, #{t.$hr-proceed-active}) !important;
+    }
+}
+
+button.proceed.schedule:not(:disabled):focus,
+button.proceed.schedule:not(:disabled):hover {
+    background-color: t.$hr-schedule-hover-bg !important;
+    color: t.$hr-text-body !important;
+}
+
+button.proceed.schedule:not(:disabled):active,
+button.proceed.schedule.selected:not(:disabled) {
+    background-color: t.$hr-accent !important;
+    color: t.$hr-bg-surface !important;
+}
+
+/* dialog footer — .yes = proceed（base.css 未ロード時も L3 で固定） */
+.ui-dialog > .ui-dialog-buttonpane button.yes,
+.ui-dialog > .ui-dialog-buttonpane span.button.yes,
+.mgrid-col-filter-content .mgrid-filter-container .filter-buttons button.proceed {
+    background-color: var(--hr-proceed-bg, #{t.$hr-proceed-bg}) !important;
+    color: t.$hr-bg-surface !important;
+    min-width: 80px !important;
+    border-radius: var(--hr-radius-button, 8px) !important;
+
+    &:not(:disabled):hover {
+        background-color: var(--hr-proceed-hover, #{t.$hr-proceed-hover}) !important;
+    }
+
+    &:not(:disabled):active,
+    &.selected:not(:disabled) {
+        background-color: var(--hr-proceed-active, #{t.$hr-proceed-active}) !important;
+    }
+}
+
+.ui-dialog > .ui-dialog-buttonpane button.no,
+.ui-dialog > .ui-dialog-buttonpane span.button.no,
+.ui-dialog > .ui-dialog-buttonpane button:not(.yes):not(.proceed):not(.green):not(.red):not(.danger),
+.ui-dialog > .ui-dialog-buttonpane span.button:not(.yes):not(.proceed):not(.green):not(.red):not(.danger),
+.mgrid-col-filter-content .mgrid-filter-container .filter-buttons button.normal {
+    background-color: var(--hr-button-neutral-bg, #cfcfcf) !important;
+    color: var(--hr-text-body, #545454) !important;
+    min-width: 80px !important;
+    border-radius: var(--hr-radius-button, 8px) !important;
+
+    &:not(:disabled):hover {
+        background-color: var(--hr-button-neutral-hover, #eae8e8) !important;
+        color: var(--hr-text-body, #545454) !important;
+    }
+
+    &:not(:disabled):active,
+    &.selected:not(:disabled) {
+        background-color: var(--hr-button-neutral-active, #b7b7b7) !important;
+        color: var(--hr-text-body, #545454) !important;
+    }
+}
+
+/* dialog — gỡ viền shell + jQuery UI ui-widget-header khi có titlebar (góc trắng) */
+.ui-dialog.ui-widget.ui-widget-content:has(> .ui-dialog-titlebar) {
+    border: none !important;
+}
+
+.ui-dialog > .ui-dialog-titlebar.ui-widget-header {
+    background-image: none !important;
+    border: none !important;
+    border-bottom: 1px solid var(--hr-border-frame, #767171) !important;
+}
+
+/* nts-error-dialog — legacy #error-board margin:-20px を無効化 */
+.ui-dialog.ui-dialog-error > .ui-dialog-content {
+    padding: 0 !important;
+}
+
+.ui-dialog.ui-dialog-error #error-board {
+    margin: 0 !important;
+}
+
+/* nts-error-dialog — 閉じるは neutral（confirm の .yes 緑とは別） */
+.ui-dialog.ui-dialog-error > .ui-dialog-titlebar {
+    min-height: 34px !important;
+    padding: 0 10px !important;
+
+    > .ui-dialog-title {
+        line-height: 34px !important;
+        font-size: 13px !important;
+    }
+}
+
+.ui-dialog.ui-dialog-error > .ui-dialog-buttonpane {
+    min-height: 34px !important;
+    padding: 4px 10px !important;
+}
+
+.ui-dialog.ui-dialog-error > .ui-dialog-buttonpane button {
+    background-color: var(--hr-button-neutral-bg, #cfcfcf) !important;
+    color: var(--hr-text-body, #545454) !important;
+    min-width: 72px !important;
+    height: 25px !important;
+    min-height: 25px !important;
+    padding: 0 10px !important;
+    font-size: 12px !important;
+    border-radius: var(--hr-radius-button, 8px) !important;
+
+    &:not(:disabled):hover {
+        background-color: var(--hr-button-neutral-hover, #eae8e8) !important;
+        color: var(--hr-text-body, #545454) !important;
+    }
+
+    &:not(:disabled):active {
+        background-color: var(--hr-button-neutral-active, #b7b7b7) !important;
+    }
+}
+
+/* link — 通常はグレー（UK %btn-default）、押下時のみアクセント */
+button.link:not(.large):not(:disabled):not(:active):not(.selected),
+span.button.link:not(.large):not(:disabled):not(:active):not(.selected) {
+    background-color: #cfcfcf !important;
+    color: #545454 !important;
+    border-color: transparent !important;
+}
+
+button.link:not(.large):not(:disabled):not(:active):not(.selected):hover,
+button.link:not(.large):not(:disabled):not(:active):not(.selected):focus,
+span.button.link:not(.large):not(:disabled):not(:active):not(.selected):hover,
+span.button.link:not(.large):not(:disabled):not(:active):not(.selected):focus {
+    background-color: #eae8e8 !important;
+    color: #545454 !important;
+    border-color: transparent !important;
+}
+
+/* link テキスト — L2 neutral を維持（押下時に accent へ化けない） */
+button.link:not(.icon):not(.large):not(:disabled):active,
+button.link:not(.icon):not(.large).selected:not(:disabled) {
+    background-color: #b7b7b7 !important;
+    color: #545454 !important;
+    border-color: transparent !important;
+}
+
+/* link icon タイル — 選択時のみアクセント */
+button.link.icon:not(.large):not(:disabled):active,
+button.link.icon:not(.large).selected {
+    background-color: t.$hr-accent !important;
+    color: t.$hr-bg-surface !important;
+    border-color: t.$hr-accent !important;
+}
+
+button.link.large > span {
+    color: t.$hr-accent !important;
+}
+
+/* checkbox / radio */
+label.checkbox-wrapper input[type='checkbox']:checked + span::before,
+label.radio-wrapper input[type='radio']:checked + span::before,
+.checkbox-wrapper input[type='checkbox']:checked + span::before,
+.radio-wrapper input[type='radio']:checked + span::before,
+label.ntsCheckBox input[type='checkbox']:checked + span.box,
+.ntsCheckBox input[type='checkbox']:checked + span.box {
+    background-color: var(--hr-checkbox-checked, #{t.$hr-checkbox-checked}) !important;
+    border-color: var(--hr-checkbox-checked, #{t.$hr-checkbox-checked}) !important;
+}
+
+label.checkbox-wrapper input[type='checkbox']:checked + span::after,
+.checkbox-wrapper input[type='checkbox']:checked + span::after {
+    content: '' !important;
+    display: block !important;
+    box-sizing: border-box !important;
+    width: 11px !important;
+    height: 6px !important;
+    top: 11px !important;
+    left: 7px !important;
+    transform: rotate(-59deg) !important;
+    border: 2px solid t.$hr-bg-surface !important;
+    border-top: none !important;
+    border-right: none !important;
+    background: transparent !important;
+}
+
+/* form-label — base-lite L0 の（必須）::after を ẩn; Vue dùng .required-mark */
+label.form-label.required > span.text::after,
+div.form-label.required > span.text::after,
+label.ntsLabel.required > span.text::after,
+div.ntsLabel.required > span.text::after {
+    content: none !important;
+    display: none !important;
+}
+
+label.form-label:not(.required) > svg,
+div.form-label:not(.required) > svg,
+label.ntsLabel:not(.required) > svg,
+div.ntsLabel:not(.required) > svg {
+    display: none !important;
+}
+
+label.form-label.required span.text > sub.required-mark,
+div.form-label.required span.text > sub.required-mark,
+label.ntsLabel.required span.text > sub.required-mark,
+div.ntsLabel.required span.text > sub.required-mark,
+html.uk-vue-app label.form-label.required span.text > sub.required-mark,
+html.uk-vue-app div.form-label.required span.text > sub.required-mark {
+    display: inline !important;
+    color: #db4f51 !important;
+    font-size: 11px !important;
+    font-weight: 400 !important;
+    line-height: 1 !important;
+    letter-spacing: 0.02em !important;
+    vertical-align: baseline !important;
+    position: relative !important;
+    top: 0.38em !important;
+    cursor: default !important;
+    pointer-events: none !important;
+    text-decoration: none !important;
+    -webkit-font-smoothing: antialiased !important;
+}
+
+/* form-label — L0 widget #6a6a6a より後勝ち（widget-title 白文字は対象外） */
+label.form-label > span.text,
+div.form-label > span.text,
+label.ntsLabel > span.text,
+div.ntsLabel > span.text,
+.widget-container > .widget-content td label.form-label > span.text,
+.widget-container > .widget-content td div.form-label > span.text {
+    color: #1a1a1a !important;
+    font-weight: 700 !important;
+    -webkit-font-smoothing: auto;
+}
+
+/* Nhãn chính — không kế thừa đậm/đen sang chỉ số bắt buộc */
+label.form-label > span.text > .text-body,
+div.form-label > span.text > .text-body,
+label.ntsLabel > span.text > .text-body,
+div.ntsLabel > span.text > .text-body {
+    color: inherit;
+    font-weight: inherit;
+    font-size: inherit;
+}
+
+label.radio-wrapper input[type='radio']:checked + span::after,
+.radio-wrapper input[type='radio']:checked + span::after {
+    content: none !important;
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    border: none !important;
+    background: none !important;
+}
+
+label.ntsCheckBox span.box.checked,
+.ntsCheckBox span.box.checked {
+    background-color: var(--hr-checkbox-checked, #{t.$hr-checkbox-checked}) !important;
+    border-color: var(--hr-checkbox-checked, #{t.$hr-checkbox-checked}) !important;
+}
+
+/* header grid / phân trang */
+.mgrid,
+.ntsgrid,
+.hr-ntsgrid {
+    .ui-iggrid div.ui-widget-header,
+    .mgrid-header {
+        background-color: t.$hr-bg-muted !important;
+        border-color: t.$hr-border-grid !important;
+    }
+
+    .ui-iggrid-pagecurrent,
+    .mgrid-paging .ui-state-active {
+        background-color: t.$hr-primary-outline !important;
+        color: t.$hr-bg-surface !important;
+    }
+}
+
+.ui-iggrid-selectedcell,
+td.ui-iggrid-selectedcell.ui-state-active,
+.mgrid table tr td.cell-selected:not(.nts-control),
+.nts-gridlist.ui-iggrid table tr td.ui-iggrid-selectedcell {
+    color: t.$hr-selected-color !important;
+    background: t.$hr-selected-row-bg !important;
+    box-shadow: t.$hr-selected-shadow !important;
+}
+
+/* focus input */
+.ntsControl input.nts-input:focus,
+.ntsControl input.nts-editor:focus,
+.ntsControl textarea.nts-input:focus,
+.nts-input:not(.checkbox-wrapper):not(.radio-wrapper):not(.checkbox-wrappers):not(.radio-wrappers):focus,
+.nts-editor:focus,
+input.nts-input:not([type='checkbox']):not([type='radio']):focus,
+textarea.nts-input:focus {
+    border-color: t.$hr-focus-input !important;
+    box-shadow: 0 0 0 2px t.$hr-focus-input-ring !important;
+}
+
+label.checkbox-wrapper.nts-input,
+label.radio-wrapper.nts-input,
+.nts-input.checkbox-wrapper,
+.nts-input.radio-wrapper {
+    @include hr.hr-choice-nts-input-reset;
+    padding: 5px 10px 5px 30px !important;
+}
+
+.checkbox-wrappers.nts-input,
+.radio-wrappers.nts-input,
+.nts-input.checkbox-wrappers,
+.nts-input.radio-wrappers {
+    @include hr.hr-choice-nts-input-reset;
+    padding: 0 !important;
+    display: inline-flex !important;
+}
+
+.mgrid-filter-detail-header {
+    background-color: t.$hr-proceed-bg !important;
+    color: t.$hr-bg-surface !important;
+}
+
+button:not(:disabled),
+span.button:not(:disabled),
+.ntsSwapList .move-button:not(:disabled),
+.custom-switch-item:not(:disabled) {
+    &:focus,
+    &:active,
+    &:focus-visible {
+        outline: none !important;
+        box-shadow: none !important;
+    }
+}
+
+.switchbox-wrappers.radio-wrappers label input:focus + span,
+.switchbox-wrappers.radio-wrappers label input:active + span,
+.switchbox-wrappers.radio-wrappers label input:focus-visible + span {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.switchbox-wrappers.radio-wrappers label input:checked + span {
+    background-color: var(--hr-primary, #{t.$hr-primary}) !important;
+    color: t.$hr-bg-surface !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.custom-switch-item.active {
+    background-color: var(--hr-primary, #{t.$hr-primary}) !important;
+    color: t.$hr-bg-surface !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* L3 — master-content giữ hidden（scroll は contents-area 子のみ） */
+div#master-content,
+#master-content.master-content {
+    overflow: hidden !important;
+}
+
+/* L3 — header pg-name 左寄せ（誤って workspace 列幅に合わせない） */
+html.uk-vue-app div#header > .pg-area,
+html.uk-vue-app div#header.header > .pg-area {
+    display: block !important;
+    justify-content: flex-start !important;
+    padding-inline: 0 !important;
+    text-align: left !important;
+}
+
+html.uk-vue-app div#header > .pg-area > .pg-name,
+html.uk-vue-app div#header.header > .pg-area > .pg-name {
+    width: auto !important;
+    max-width: none !important;
+    margin-inline: 0 !important;
+    padding-left: 10px !important;
+    text-align: left !important;
+}
+
+/* uk-app shell canvas — Tier 2 uk-app-shell.scss + L4 uk-app-l0-leaks.ts（ここでは重複しない） */
+
+/* scrollbar / overflow-y-auto — L4 post-base-inline-css.ts（nguồn duy nhất） */
+
+/* L3 — triệt chiều rộng datepicker hẹp base.css / base-lite (85px/60px) */
+.nts-datepicker-wrapper .ntsDatepicker.nts-input {
+    box-sizing: border-box !important;
+    min-width: 102px !important;
+    width: 102px !important;
+
+    &.yearmonth-picker {
+        min-width: 80px !important;
+        width: 80px !important;
+    }
+
+    &.year-only-picker {
+        min-width: 88px !important;
+        width: 88px !important;
+    }
+
+    &.year-only-picker.fiscal-year-picker {
+        min-width: 168px !important;
+        width: 168px !important;
+    }
+
+    &.short-day {
+        min-width: 134px !important;
+        width: 134px !important;
+    }
+
+    &.long-day {
+        min-width: 164px !important;
+        width: 164px !important;
+    }
+}
+
+/* TimeEditor year/fiscal — cố định width giống datepicker */
+.nts-editor-wrapped.ntsControl.symbol.symbol-left .nts-input.year-only-picker {
+    box-sizing: border-box !important;
+    min-width: 88px !important;
+    width: 88px !important;
+
+    &.fiscal-year-picker {
+        min-width: 168px !important;
+        width: 168px !important;
+    }
+}
+
+/* c-error — base.css button.small.danger より優先（feedback-shim と同一 chrome） */
+button.btn-error,
+.functions-area > button.btn-error,
+.ui-screen-error-popup .btn-error {
+    @include err.error-button-pill-l3-force;
+}
+
+.functions-area--modal > button.btn-error,
+.functions-area--modal.functions-area-bottom > button.btn-error {
+    @include err.error-button-pill-l3-force-compact;
+}

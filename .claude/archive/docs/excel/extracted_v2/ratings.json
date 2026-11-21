@@ -1,0 +1,626 @@
+{
+  "file": "ratings",
+  "type": "xlsx",
+  "sheets": [
+    {
+      "sheet": "Start here Ratings sheet",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {
+          "1": "Inputs for synthetic rating estimation",
+          "2": "Please read the special cases worksheet (see below) before you use this spreadsheet.",
+          "3": "Before you use this spreadsheet, make sure that the iteration box (under calculation options in excel) is checked.",
+          "4": "Enter the type of firm =",
+          "5": "Do you have any operating lease or rental commitments?",
+          "6": "Enter current Earnings before interest and taxes (EBIT) =",
+          "7": "Enter current interest expenses =",
+          "8": "Enter current long term government bond rate =",
+          "9": "Output",
+          "10": "Interest  coverage ratio =",
+          "11": "Estimated Bond Rating =",
+          "12": "Estimated Default Spread =",
+          "13": "Estimated Cost of Debt =",
+          "15": "If you want to update the spreads listed below, please visit http://www.bondsonline.com",
+          "16": "For large non-financial service firms",
+          "17": "If interest coverage ratio is",
+          "18": ">",
+          "19": "-100000",
+          "20": "0.2",
+          "21": "0.65",
+          "22": "0.8",
+          "23": "1.25",
+          "24": "1.5",
+          "25": "1.75",
+          "26": "2",
+          "27": "2.25",
+          "28": "2.5",
+          "29": "3",
+          "30": "4.25",
+          "31": "5.5",
+          "32": "6.5",
+          "33": "8.5",
+          "35": "For smaller and riskier firms",
+          "36": "If interest coverage ratio is",
+          "37": "greater than",
+          "38": "-100000",
+          "39": "0.5",
+          "40": "0.8",
+          "41": "1.25",
+          "42": "1.5",
+          "43": "2",
+          "44": "2.5",
+          "45": "3",
+          "46": "3.5",
+          "47": "4",
+          "48": "4.5",
+          "49": "6",
+          "50": "7.5",
+          "51": "9.5",
+          "52": "12.5"
+        },
+        "col_labels": {
+          "1": "Inputs for synthetic rating estimation",
+          "15": "Yes",
+          "16": "1"
+        },
+        "row_label_count": 50,
+        "col_label_count": 3
+      },
+      "formulas": [
+        {
+          "cell": "D10",
+          "formula": "=IF(F5=\"Yes\",'Operating Leases'!F32/('Start here Ratings sheet'!F7+'Operating Leases'!C29*'Start here Ratings sheet'!D13),IF('Start here Ratings sheet'!F7>0,'Start here Ratings sheet'!F6/'Start here Ratings sheet'!F7,100000))",
+          "semantic": "=IF([Do you have any operating lease or rental commitments?]=\"Yes\",[Operating Income with Operating leases reclassified as debt = × @Operating Leases]/([Enter current interest expenses = × @Start here Ratings sheet]+[Debt Value of leases = × @Operating Leases]*[Estimated Cost of Debt = × @Start here Ratings sheet]),IF([Enter current interest expenses = × @Start here Ratings sheet]>0,[Enter current Earnings before interest and taxes (EBIT) = × @Start here Ratings sheet]/[Enter current interest expenses = × @Start here Ratings sheet],100000))"
+        },
+        {
+          "cell": "D11",
+          "formula": "=IF(C4=1,VLOOKUP(D10,A19:D33,3),(IF(C4=2,VLOOKUP(D10,A38:D52,3),VLOOKUP(D10,F19:I33,3))))",
+          "semantic": "=IF([Enter the type of firm =]=1,VLOOKUP([Interest  coverage ratio =],[Inputs for synthetic rating estimation × -100000]:[8.5],3),(IF([Enter the type of firm =]=2,VLOOKUP([Interest  coverage ratio =],[Inputs for synthetic rating estimation × -100000]:[12.5],3),VLOOKUP([Interest  coverage ratio =],[-100000]:[8.5],3))))"
+        },
+        {
+          "cell": "D12",
+          "formula": "=IF(C4=1,VLOOKUP(D10,A19:D33,4),(IF(C4=2,VLOOKUP(D10,A38:D52,4),VLOOKUP(D10,F19:I33,4))))",
+          "semantic": "=IF([Enter the type of firm =]=1,VLOOKUP([Interest  coverage ratio =],[Inputs for synthetic rating estimation × -100000]:[8.5],4),(IF([Enter the type of firm =]=2,VLOOKUP([Interest  coverage ratio =],[Inputs for synthetic rating estimation × -100000]:[12.5],4),VLOOKUP([Interest  coverage ratio =],[-100000]:[8.5],4))))"
+        },
+        {
+          "cell": "D13",
+          "formula": "=F8+D12",
+          "semantic": "=[Enter current long term government bond rate =]+[Estimated Default Spread =]"
+        }
+      ],
+      "semantic_formulas": [
+        {
+          "cell": "D10",
+          "semantic": "=IF([Do you have any operating lease or rental commitments?]=\"Yes\",[Operating Income with Operating leases reclassified as debt = × @Operating Leases]/([Enter current interest expenses = × @Start here Ratings sheet]+[Debt Value of leases = × @Operating Leases]*[Estimated Cost of Debt = × @Start here Ratings sheet]),IF([Enter current interest expenses = × @Start here Ratings sheet]>0,[Enter current Earnings before interest and taxes (EBIT) = × @Start here Ratings sheet]/[Enter current interest expenses = × @Start here Ratings sheet],100000))"
+        },
+        {
+          "cell": "D11",
+          "semantic": "=IF([Enter the type of firm =]=1,VLOOKUP([Interest  coverage ratio =],[Inputs for synthetic rating estimation × -100000]:[8.5],3),(IF([Enter the type of firm =]=2,VLOOKUP([Interest  coverage ratio =],[Inputs for synthetic rating estimation × -100000]:[12.5],3),VLOOKUP([Interest  coverage ratio =],[-100000]:[8.5],3))))"
+        },
+        {
+          "cell": "D12",
+          "semantic": "=IF([Enter the type of firm =]=1,VLOOKUP([Interest  coverage ratio =],[Inputs for synthetic rating estimation × -100000]:[8.5],4),(IF([Enter the type of firm =]=2,VLOOKUP([Interest  coverage ratio =],[Inputs for synthetic rating estimation × -100000]:[12.5],4),VLOOKUP([Interest  coverage ratio =],[-100000]:[8.5],4))))"
+        },
+        {
+          "cell": "D13",
+          "semantic": "=[Enter current long term government bond rate =]+[Estimated Default Spread =]"
+        }
+      ],
+      "formula_count": 4,
+      "semantic_count": 4
+    },
+    {
+      "sheet": "Operating Leases",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {
+          "1": "Operating lease inputs",
+          "2": "Operating lease expense in current year =",
+          "3": "Operating Lease Commitments (From footnote to financials)",
+          "4": "Year",
+          "5": "1",
+          "6": "2",
+          "7": "3",
+          "8": "4",
+          "9": "5",
+          "10": "6 and beyond",
+          "12": "Pre-tax Cost of Debt =",
+          "14": "From the current financial statements, enter the following",
+          "15": "Reported Operating Income (EBIT) =",
+          "16": "Reported Debt =",
+          "17": "Reported Interest Expenses =",
+          "18": "Output",
+          "19": "Number of years embedded in yr 6 estimate =",
+          "21": "Converting Operating Leases into debt",
+          "22": "Year",
+          "23": "=A5",
+          "24": "=A6",
+          "25": "=A7",
+          "26": "=A8",
+          "27": "=A9",
+          "28": "=A10",
+          "29": "Debt Value of leases =",
+          "31": "Restated Financials",
+          "32": "Operating Income with Operating leases reclassified as debt =",
+          "33": "Debt with Operating leases reclassified as debt =",
+          "36": "Full Operating lease adjustment",
+          "37": "Reported Operating income =",
+          "38": "+ Current year's operating lease expense =",
+          "39": "- Depreciation on leased asset =",
+          "40": "Adjusted Operating Income"
+        },
+        "col_labels": {
+          "1": "Operating lease inputs"
+        },
+        "row_label_count": 34,
+        "col_label_count": 1
+      },
+      "formulas": [
+        {
+          "cell": "C12",
+          "formula": "='Start here Ratings sheet'!D13",
+          "semantic": "=[Estimated Cost of Debt = × @Start here Ratings sheet]"
+        },
+        {
+          "cell": "D15",
+          "formula": "='Start here Ratings sheet'!F6",
+          "semantic": "=[Enter current Earnings before interest and taxes (EBIT) = × @Start here Ratings sheet]"
+        },
+        {
+          "cell": "D17",
+          "formula": "='Start here Ratings sheet'!F7",
+          "semantic": "=[Enter current interest expenses = × @Start here Ratings sheet]"
+        },
+        {
+          "cell": "D19",
+          "formula": "=ROUND(B10/AVERAGE(B5:B9),0)",
+          "semantic": "=ROUND([6 and beyond]/AVERAGE([1]:[5]),0)"
+        },
+        {
+          "cell": "A23",
+          "formula": "=A5",
+          "semantic": "=[Operating lease inputs × 1]"
+        },
+        {
+          "cell": "B23",
+          "formula": "=B5",
+          "semantic": "=[1]"
+        },
+        {
+          "cell": "C23",
+          "formula": "=B23/(1+$C$12)^A23",
+          "semantic": "=[=A5]/(1+[Pre-tax Cost of Debt =])^[Operating lease inputs × =A5]"
+        },
+        {
+          "cell": "A24",
+          "formula": "=A6",
+          "semantic": "=[Operating lease inputs × 2]"
+        },
+        {
+          "cell": "B24",
+          "formula": "=B6",
+          "semantic": "=[2]"
+        },
+        {
+          "cell": "C24",
+          "formula": "=B24/(1+$C$12)^A24",
+          "semantic": "=[=A6]/(1+[Pre-tax Cost of Debt =])^[Operating lease inputs × =A6]"
+        },
+        {
+          "cell": "A25",
+          "formula": "=A7",
+          "semantic": "=[Operating lease inputs × 3]"
+        },
+        {
+          "cell": "B25",
+          "formula": "=B7",
+          "semantic": "=[3]"
+        },
+        {
+          "cell": "C25",
+          "formula": "=B25/(1+$C$12)^A25",
+          "semantic": "=[=A7]/(1+[Pre-tax Cost of Debt =])^[Operating lease inputs × =A7]"
+        },
+        {
+          "cell": "A26",
+          "formula": "=A8",
+          "semantic": "=[Operating lease inputs × 4]"
+        },
+        {
+          "cell": "B26",
+          "formula": "=B8",
+          "semantic": "=[4]"
+        },
+        {
+          "cell": "C26",
+          "formula": "=B26/(1+$C$12)^A26",
+          "semantic": "=[=A8]/(1+[Pre-tax Cost of Debt =])^[Operating lease inputs × =A8]"
+        },
+        {
+          "cell": "A27",
+          "formula": "=A9",
+          "semantic": "=[Operating lease inputs × 5]"
+        },
+        {
+          "cell": "B27",
+          "formula": "=B9",
+          "semantic": "=[5]"
+        },
+        {
+          "cell": "C27",
+          "formula": "=B27/(1+$C$12)^A27",
+          "semantic": "=[=A9]/(1+[Pre-tax Cost of Debt =])^[Operating lease inputs × =A9]"
+        },
+        {
+          "cell": "A28",
+          "formula": "=A10",
+          "semantic": "=[Operating lease inputs × 6 and beyond]"
+        },
+        {
+          "cell": "B28",
+          "formula": "=IF(B10>0,IF(D19>1,B10/D19,B10),0)",
+          "semantic": "=IF([6 and beyond]>0,IF([Number of years embedded in yr 6 estimate =]>1,[6 and beyond]/[Number of years embedded in yr 6 estimate =],[6 and beyond]),0)"
+        },
+        {
+          "cell": "C28",
+          "formula": "=IF(D19>0,(B28*(1-(1+C12)^(-D19))/C12)/(1+$C$12)^5,B28/(1+C12)^6)",
+          "semantic": "=IF([Number of years embedded in yr 6 estimate =]>0,([=A10]*(1-(1+[Pre-tax Cost of Debt =])^(-[Number of years embedded in yr 6 estimate =]))/[Pre-tax Cost of Debt =])/(1+[Pre-tax Cost of Debt =])^5,[=A10]/(1+[Pre-tax Cost of Debt =])^6)"
+        },
+        {
+          "cell": "C29",
+          "formula": "=SUM(C23:C28)",
+          "semantic": "=SUM([=A5]:[=A10])"
+        },
+        {
+          "cell": "F32",
+          "formula": "=D15+E2-C29/(5+D19)",
+          "semantic": "=[Reported Operating Income (EBIT) =]+[Operating lease expense in current year =]-[Debt Value of leases =]/(5+[Number of years embedded in yr 6 estimate =])"
+        },
+        {
+          "cell": "F33",
+          "formula": "=D16+C29",
+          "semantic": "=[Reported Debt =]+[Debt Value of leases =]"
+        },
+        {
+          "cell": "D37",
+          "formula": "=D15",
+          "semantic": "=[Reported Operating Income (EBIT) =]"
+        },
+        {
+          "cell": "D38",
+          "formula": "=E2",
+          "semantic": "=[Operating lease expense in current year =]"
+        },
+        {
+          "cell": "D39",
+          "formula": "=C29/(5+D19)",
+          "semantic": "=[Debt Value of leases =]/(5+[Number of years embedded in yr 6 estimate =])"
+        },
+        {
+          "cell": "D40",
+          "formula": "=D37+D38-D39",
+          "semantic": "=[Reported Operating income =]+[+ Current year's operating lease expense =]-[- Depreciation on leased asset =]"
+        }
+      ],
+      "semantic_formulas": [
+        {
+          "cell": "C12",
+          "semantic": "=[Estimated Cost of Debt = × @Start here Ratings sheet]"
+        },
+        {
+          "cell": "D15",
+          "semantic": "=[Enter current Earnings before interest and taxes (EBIT) = × @Start here Ratings sheet]"
+        },
+        {
+          "cell": "D17",
+          "semantic": "=[Enter current interest expenses = × @Start here Ratings sheet]"
+        },
+        {
+          "cell": "D19",
+          "semantic": "=ROUND([6 and beyond]/AVERAGE([1]:[5]),0)"
+        },
+        {
+          "cell": "A23",
+          "semantic": "=[Operating lease inputs × 1]"
+        },
+        {
+          "cell": "B23",
+          "semantic": "=[1]"
+        },
+        {
+          "cell": "C23",
+          "semantic": "=[=A5]/(1+[Pre-tax Cost of Debt =])^[Operating lease inputs × =A5]"
+        },
+        {
+          "cell": "A24",
+          "semantic": "=[Operating lease inputs × 2]"
+        },
+        {
+          "cell": "B24",
+          "semantic": "=[2]"
+        },
+        {
+          "cell": "C24",
+          "semantic": "=[=A6]/(1+[Pre-tax Cost of Debt =])^[Operating lease inputs × =A6]"
+        },
+        {
+          "cell": "A25",
+          "semantic": "=[Operating lease inputs × 3]"
+        },
+        {
+          "cell": "B25",
+          "semantic": "=[3]"
+        },
+        {
+          "cell": "C25",
+          "semantic": "=[=A7]/(1+[Pre-tax Cost of Debt =])^[Operating lease inputs × =A7]"
+        },
+        {
+          "cell": "A26",
+          "semantic": "=[Operating lease inputs × 4]"
+        },
+        {
+          "cell": "B26",
+          "semantic": "=[4]"
+        },
+        {
+          "cell": "C26",
+          "semantic": "=[=A8]/(1+[Pre-tax Cost of Debt =])^[Operating lease inputs × =A8]"
+        },
+        {
+          "cell": "A27",
+          "semantic": "=[Operating lease inputs × 5]"
+        },
+        {
+          "cell": "B27",
+          "semantic": "=[5]"
+        },
+        {
+          "cell": "C27",
+          "semantic": "=[=A9]/(1+[Pre-tax Cost of Debt =])^[Operating lease inputs × =A9]"
+        },
+        {
+          "cell": "A28",
+          "semantic": "=[Operating lease inputs × 6 and beyond]"
+        },
+        {
+          "cell": "B28",
+          "semantic": "=IF([6 and beyond]>0,IF([Number of years embedded in yr 6 estimate =]>1,[6 and beyond]/[Number of years embedded in yr 6 estimate =],[6 and beyond]),0)"
+        },
+        {
+          "cell": "C28",
+          "semantic": "=IF([Number of years embedded in yr 6 estimate =]>0,([=A10]*(1-(1+[Pre-tax Cost of Debt =])^(-[Number of years embedded in yr 6 estimate =]))/[Pre-tax Cost of Debt =])/(1+[Pre-tax Cost of Debt =])^5,[=A10]/(1+[Pre-tax Cost of Debt =])^6)"
+        },
+        {
+          "cell": "C29",
+          "semantic": "=SUM([=A5]:[=A10])"
+        },
+        {
+          "cell": "F32",
+          "semantic": "=[Reported Operating Income (EBIT) =]+[Operating lease expense in current year =]-[Debt Value of leases =]/(5+[Number of years embedded in yr 6 estimate =])"
+        },
+        {
+          "cell": "F33",
+          "semantic": "=[Reported Debt =]+[Debt Value of leases =]"
+        },
+        {
+          "cell": "D37",
+          "semantic": "=[Reported Operating Income (EBIT) =]"
+        },
+        {
+          "cell": "D38",
+          "semantic": "=[Operating lease expense in current year =]"
+        },
+        {
+          "cell": "D39",
+          "semantic": "=[Debt Value of leases =]/(5+[Number of years embedded in yr 6 estimate =])"
+        },
+        {
+          "cell": "D40",
+          "semantic": "=[Reported Operating income =]+[+ Current year's operating lease expense =]-[- Depreciation on leased asset =]"
+        }
+      ],
+      "formula_count": 29,
+      "semantic_count": 29
+    },
+    {
+      "sheet": "Sheet4",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet5",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet6",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet7",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet8",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet9",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet10",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet11",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet12",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet13",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet14",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet15",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet16",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    }
+  ],
+  "total_formulas": 33,
+  "total_semantic": 33
+}

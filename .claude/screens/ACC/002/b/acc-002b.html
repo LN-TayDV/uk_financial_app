@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title data-i18n="ACC002B_1">ACC-002b — Nạp tiền</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /*
+         * ACC-002b — Nạp tiền Modal
+         * Screen Type: Modal (set-modal)
+         * Pattern: R-fin-L-10 (Form Modal — Deposit)
+         * Density: D2 (Analytical)
+         *
+         * Domain trace:
+         *   DepositRequest (Command VO) → form fields
+         *   Transaction (Result entity) → submit response
+         *   Account (Aggregate) → pre-filled account display
+         */
+        :root {
+            --uk-color-primary: #2563eb;
+            --uk-color-primary-hover: #1d4ed8;
+            --uk-color-success: #16a34a;
+            --uk-color-success-bg: #dcfce7;
+            --uk-color-danger: #dc2626;
+            --uk-color-danger-bg: #fee2e2;
+            --uk-color-warning-bg: #fef3c7;
+            --uk-color-warning-text: #92400e;
+            --uk-color-bg: #f8fafc;
+            --uk-color-bg-card: #ffffff;
+            --uk-color-border: #e2e8f0;
+            --uk-color-text: #1e293b;
+            --uk-color-text-muted: #64748b;
+            --uk-color-border-radius: 12px;
+            --uk-color-border-radius-sm: 8px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Noto Sans', sans-serif;
+            background: var(--uk-color-bg);
+            color: var(--uk-color-text);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        /* ===== Modal Shell ===== */
+        .modal-shell {
+            background: var(--uk-color-bg-card);
+            border-radius: var(--uk-color-border-radius);
+            width: 100%;
+            max-width: 480px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ===== Header ===== */
+        .modal-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--uk-color-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header__title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--uk-color-text-muted);
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            padding: 0;
+        }
+
+        .modal-close:hover {
+            background: var(--uk-color-bg);
+        }
+
+        .modal-close:focus-visible {
+            outline: 2px solid var(--uk-color-primary);
+            outline-offset: 2px;
+        }
+
+        /* ===== Body ===== */
+        .modal-body {
+            padding: 20px 24px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 6px;
+            color: var(--uk-color-text);
+        }
+
+        .form-label .required {
+            color: var(--uk-color-danger);
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid var(--uk-color-border);
+            border-radius: var(--uk-color-border-radius-sm);
+            font-size: 14px;
+            color: var(--uk-color-text);
+            background: var(--uk-color-bg-card);
+            transition: border-color 0.2s;
+        }
+
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--uk-color-primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-input:disabled {
+            background: var(--uk-color-bg);
+            color: var(--uk-color-text-muted);
+            cursor: not-allowed;
+        }
+
+        .form-input.is-invalid {
+            border-color: var(--uk-color-danger);
+        }
+
+        .form-error {
+            font-size: 12px;
+            color: var(--uk-color-danger);
+            margin-top: 4px;
+            display: none;
+        }
+
+        .form-error.is-visible {
+            display: block;
+        }
+
+        /* Amount input with currency prefix */
+        .input-group {
+            position: relative;
+        }
+
+        .input-prefix {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--uk-color-text-muted);
+            font-size: 14px;
+            pointer-events: none;
+        }
+
+        .input-with-prefix {
+            padding-left: 36px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        /* Info box */
+        .info-box {
+            background: var(--uk-color-bg);
+            border-radius: var(--uk-color-border-radius-sm);
+            padding: 16px;
+            margin-top: 4px;
+        }
+
+        .info-box__title {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--uk-color-text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 12px;
+        }
+
+        .info-box__row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+
+        .info-box__row:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-box__label {
+            color: var(--uk-color-text-muted);
+        }
+
+        .info-box__value {
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .copy-btn {
+            padding: 2px 6px;
+            background: var(--uk-color-bg-card);
+            border: 1px solid var(--uk-color-border);
+            border-radius: 4px;
+            font-size: 11px;
+            cursor: pointer;
+            color: var(--uk-color-text-muted);
+            transition: all 0.15s;
+        }
+
+        .copy-btn:hover {
+            background: var(--uk-color-border);
+            color: var(--uk-color-text);
+        }
+
+        .copy-btn:focus-visible {
+            outline: 2px solid var(--uk-color-primary);
+            outline-offset: 1px;
+        }
+
+        /* Note */
+        .note {
+            margin-top: 16px;
+            padding: 12px;
+            background: var(--uk-color-warning-bg);
+            border-radius: var(--uk-color-border-radius-sm);
+            font-size: 12px;
+            color: var(--uk-color-warning-text);
+        }
+
+        .note strong {
+            font-weight: 600;
+        }
+
+        /* ===== Footer ===== */
+        .modal-footer {
+            padding: 16px 24px 20px;
+            border-top: 1px solid var(--uk-color-border);
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: var(--uk-color-border-radius-sm);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-height: 36px;
+        }
+
+        .btn:focus-visible {
+            outline: 2px solid var(--uk-color-primary);
+            outline-offset: 2px;
+        }
+
+        .btn--outline {
+            background: transparent;
+            border: 1px solid var(--uk-color-border);
+            color: var(--uk-color-text);
+        }
+
+        .btn--outline:hover:not(:disabled) {
+            background: var(--uk-color-bg);
+        }
+
+        .btn--success {
+            background: var(--uk-color-success);
+            color: white;
+        }
+
+        .btn--success:hover:not(:disabled) {
+            background: #15803d;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn .spinner {
+            width: 14px;
+            height: 14px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ===== Success State ===== */
+        .success-state {
+            text-align: center;
+            padding: 32px 24px;
+        }
+
+        .success-state__icon {
+            width: 56px;
+            height: 56px;
+            background: var(--uk-color-success-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 28px;
+        }
+
+        .success-state__title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .success-state__body {
+            font-size: 13px;
+            color: var(--uk-color-text-muted);
+            margin-bottom: 20px;
+        }
+
+        .success-state__detail {
+            background: var(--uk-color-bg);
+            border-radius: var(--uk-color-border-radius-sm);
+            padding: 16px;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        .success-state__detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .success-state__detail-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .success-state__detail-label {
+            color: var(--uk-color-text-muted);
+        }
+
+        .success-state__detail-value {
+            font-weight: 500;
+        }
+
+        /* ===== Loading Overlay ===== */
+        .loading-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--uk-color-border-radius);
+            z-index: 10;
+        }
+
+        .loading-overlay .spinner {
+            width: 24px;
+            height: 24px;
+            border: 3px solid var(--uk-color-border);
+            border-top-color: var(--uk-color-primary);
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+        }
+
+        /* ===== Error Toast ===== */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            padding: 12px 20px;
+            background: var(--uk-color-danger-bg);
+            color: var(--uk-color-danger);
+            border-radius: var(--uk-color-border-radius-sm);
+            font-size: 13px;
+            font-weight: 500;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+
+        .toast.is-visible {
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+    // ============================================================
+    // ACC-002b — Nạp tiền Modal
+    // Component Factory Pattern
+    // Domain: Account Management — Deposit sub-flow
+    // ============================================================
+
+    // ---- i18n (inline bundle, synchronous — matches i18n/vi.json + en.json) ----
+    const i18n = {
+        locale: 'vi',
+        getText: function (key) {
+            const bundle = {
+                "ACC002B_1": "Nạp tiền",
+                "ACC002B_2": "Tài khoản",
+                "ACC002B_3": "Số tài khoản",
+                "ACC002B_4": "Số tiền nạp",
+                "ACC002B_5": "Phương thức thanh toán",
+                "ACC002B_6": "Nội dung chuyển khoản",
+                "ACC002B_7": "Thông tin chuyển khoản",
+                "ACC002B_8": "Ngân hàng",
+                "ACC002B_9": "Số tài khoản",
+                "ACC002B_10": "Nội dung",
+                "ACC002B_11": "Xác nhận nạp",
+                "ACC002B_12": "Hủy",
+                "ACC002B_13": "Số tiền phải lớn hơn 0",
+                "ACC002B_14": "Số tiền vượt quá hạn mức",
+                "ACC002B_15": "Vui lòng chọn phương thức",
+                "ACC002B_16": "Nạp tiền thành công",
+                "ACC002B_17": "Đã xảy ra lỗi khi nạp tiền",
+                "ACC002B_18": "Đang xử lý...",
+                "ACC002B_19": "Đóng",
+                "ACC002B_20": "Số dư khả dụng",
+                "ACC002B_21": "Nạp tối thiểu",
+                "ACC002B_22": "Nạp tối đa",
+                "ACC002B_23": "Đang xác thực...",
+                "ACC002B_24": "Tài khoản nhận",
+                "ACC002B_25": "Lưu ý",
+                "ACC002B_26": "Vui lòng ghi đúng nội dung chuyển khoản để hệ thống tự động xử lý.",
+                "ACC002B_27": "Copy",
+                "ACC002B_28": "Số dư sau nạp",
+                "ACC002B_29": "Mã giao dịch",
+                "ACC002B_30": "Ngày giờ"
+            };
+            return bundle[key] || key;
+        }
+    };
+
+    // ---- Mock Data (domain-consistent with ACC-002/a) ----
+    const mockData = {
+        // Pre-filled from ACC-002a route param
+        account: {
+            id: 'acc-001-abc',
+            accountNumber: '1234567890',
+            bankName: 'VietinBank',
+            bankAccountName: 'Công ty TNHH Đầu tư ABC',
+            availableBalance: 50000000,
+            dailyDepositLimit: 500000000,
+            dailyDepositUsed: 0
+        }
+    };
+
+    // ---- State Machine ----
+    const FormState = {
+        INITIAL: 'INITIAL',
+        SUBMITTING: 'SUBMITTING',
+        SUCCESS: 'SUCCESS',
+        ERROR: 'ERROR'
+    };
+
+    // ---- Screen Application ----
+    const ScreenApp = {
+        state: FormState.INITIAL,
+        form: {
+            amount: '',
+            paymentMethod: 'BANK_TRANSFER'
+        },
+        errors: {},
+
+        init: function () {
+            this.render();
+            this.bindEvents();
+        },
+
+        generateReference: function () {
+            const ts = Date.now();
+            const rand = Math.floor(1000 + Math.random() * 9000);
+            return 'NAP_' + ts + '_' + rand;
+        },
+
+        validate: function () {
+            this.errors = {};
+            const amount = parseInt(this.form.amount.replace(/[^\d]/g, '')) || 0;
+            const limit = mockData.account.dailyDepositLimit - mockData.account.dailyDepositUsed;
+
+            if (!amount || amount <= 0) {
+                this.errors.amount = i18n.getText('ACC002B_13');
+            } else if (amount > limit) {
+                this.errors.amount = i18n.getText('ACC002B_14');
+            }
+
+            return Object.keys(this.errors).length === 0;
+        },
+
+        render: function () {
+            const app = document.getElementById('app');
+            app.innerHTML = '';
+
+            const shell = document.createElement('div');
+            shell.className = 'modal-shell';
+            shell.style.position = 'relative';
+
+            if (this.state === FormState.SUBMITTING) {
+                const overlay = document.createElement('div');
+                overlay.className = 'loading-overlay';
+                overlay.setAttribute('role', 'status');
+                overlay.setAttribute('aria-label', i18n.getText('ACC002B_18'));
+                const spinner = document.createElement('div');
+                spinner.className = 'spinner';
+                overlay.appendChild(spinner);
+                shell.appendChild(overlay);
+                shell.appendChild(this.renderForm());
+                app.appendChild(shell);
+                return;
+            }
+
+            if (this.state === FormState.SUCCESS) {
+                app.appendChild(this.renderSuccess());
+                return;
+            }
+
+            app.appendChild(this.renderForm());
+        },
+
+        renderForm: function () {
+            const shell = document.createElement('div');
+            shell.className = 'modal-shell';
+
+            // Header
+            const header = document.createElement('div');
+            header.className = 'modal-header';
+            const title = document.createElement('h2');
+            title.className = 'modal-header__title';
+            title.setAttribute('role', 'heading');
+            title.setAttribute('aria-level', '1');
+            title.textContent = i18n.getText('ACC002B_1');
+            header.appendChild(title);
+            const closeBtn = document.createElement('button');
+            closeBtn.className = 'modal-close';
+            closeBtn.setAttribute('aria-label', i18n.getText('ACC002B_19'));
+            closeBtn.setAttribute('data-action', 'close');
+            closeBtn.innerHTML = '&times;';
+            header.appendChild(closeBtn);
+            shell.appendChild(header);
+
+            // Body
+            const body = document.createElement('div');
+            body.className = 'modal-body';
+
+            // Account display
+            const accGroup = document.createElement('div');
+            accGroup.className = 'form-group';
+            const accLabel = document.createElement('label');
+            accLabel.className = 'form-label';
+            accLabel.textContent = i18n.getText('ACC002B_24');
+            accGroup.appendChild(accLabel);
+            const accInput = document.createElement('input');
+            accInput.className = 'form-input';
+            accInput.type = 'text';
+            accInput.disabled = true;
+            accInput.value = mockData.account.accountNumber + ' — ' + mockData.account.bankName;
+            accInput.setAttribute('aria-label', i18n.getText('ACC002B_24'));
+            accGroup.appendChild(accInput);
+            body.appendChild(accGroup);
+
+            // Amount
+            const amtGroup = document.createElement('div');
+            amtGroup.className = 'form-group';
+            const amtLabel = document.createElement('label');
+            amtLabel.className = 'form-label';
+            amtLabel.htmlFor = 'amountInput';
+            amtLabel.innerHTML = i18n.getText('ACC002B_4') + ' <span class="required">*</span>';
+            amtGroup.appendChild(amtLabel);
+            const amtWrapper = document.createElement('div');
+            amtWrapper.className = 'input-group';
+            const amtPrefix = document.createElement('span');
+            amtPrefix.className = 'input-prefix';
+            amtPrefix.textContent = 'đ';
+            amtWrapper.appendChild(amtPrefix);
+            const amtInput = document.createElement('input');
+            amtInput.className = 'form-input input-with-prefix';
+            amtInput.id = 'amountInput';
+            amtInput.type = 'text';
+            amtInput.inputMode = 'numeric';
+            amtInput.value = this.form.amount;
+            amtInput.setAttribute('aria-label', i18n.getText('ACC002B_4'));
+            amtInput.setAttribute('aria-describedby', 'amount-error amount-hint');
+            amtInput.setAttribute('data-field', 'amount');
+            if (this.errors.amount) amtInput.classList.add('is-invalid');
+            const hint = document.createElement('div');
+            hint.id = 'amount-hint';
+            hint.style.cssText = 'font-size:11px;color:var(--uk-color-text-muted);margin-top:4px';
+            const limit = mockData.account.dailyDepositLimit - mockData.account.dailyDepositUsed;
+            hint.textContent = i18n.getText('ACC002B_22') + ': ' + limit.toLocaleString('vi-VN') + ' đ';
+            amtWrapper.appendChild(amtInput);
+            amtGroup.appendChild(amtWrapper);
+            const amtErr = document.createElement('div');
+            amtErr.id = 'amount-error';
+            amtErr.className = 'form-error';
+            if (this.errors.amount) amtErr.classList.add('is-visible');
+            amtErr.textContent = this.errors.amount || '';
+            amtGroup.appendChild(hint);
+            amtGroup.appendChild(amtErr);
+            body.appendChild(amtGroup);
+
+            // Payment Method
+            const pmGroup = document.createElement('div');
+            pmGroup.className = 'form-group';
+            const pmLabel = document.createElement('label');
+            pmLabel.className = 'form-label';
+            pmLabel.htmlFor = 'paymentMethod';
+            pmLabel.innerHTML = i18n.getText('ACC002B_5') + ' <span class="required">*</span>';
+            pmGroup.appendChild(pmLabel);
+            const pmSelect = document.createElement('select');
+            pmSelect.className = 'form-select';
+            pmSelect.id = 'paymentMethod';
+            pmSelect.setAttribute('aria-label', i18n.getText('ACC002B_5'));
+            pmSelect.setAttribute('data-field', 'paymentMethod');
+            const pmOptions = [
+                {value: 'BANK_TRANSFER', label: 'Chuyển khoản ngân hàng'},
+                {value: 'CARD', label: 'Thẻ ATM'}
+            ];
+            pmOptions.forEach(function (opt) {
+                const optEl = document.createElement('option');
+                optEl.value = opt.value;
+                optEl.textContent = opt.label;
+                if (opt.value === this.form.paymentMethod) optEl.selected = true;
+                pmSelect.appendChild(optEl);
+            }.bind(this));
+            pmGroup.appendChild(pmSelect);
+            body.appendChild(pmGroup);
+
+            // Transfer Info
+            const infoBox = document.createElement('div');
+            infoBox.className = 'info-box';
+            infoBox.setAttribute('aria-label', i18n.getText('ACC002B_7'));
+
+            const infoTitle = document.createElement('div');
+            infoTitle.className = 'info-box__title';
+            infoTitle.textContent = i18n.getText('ACC002B_7');
+            infoBox.appendChild(infoTitle);
+
+            const refCode = this.generateReference();
+
+            var rows = [
+                {label: i18n.getText('ACC002B_8'), value: mockData.account.bankName},
+                {label: i18n.getText('ACC002B_9'), value: mockData.account.accountNumber, copy: true},
+                {label: 'Tên TK', value: mockData.account.bankAccountName},
+                {label: i18n.getText('ACC002B_10'), value: refCode, copy: true, id: 'refCodeDisplay'}
+            ];
+
+            rows.forEach(function (row) {
+                var div = document.createElement('div');
+                div.className = 'info-box__row';
+                var lbl = document.createElement('span');
+                lbl.className = 'info-box__label';
+                lbl.textContent = row.label;
+                div.appendChild(lbl);
+                var val = document.createElement('span');
+                val.className = 'info-box__value';
+                val.textContent = row.value;
+                if (row.copy) {
+                    var copyBtn = document.createElement('button');
+                    copyBtn.className = 'copy-btn';
+                    copyBtn.setAttribute('aria-label', i18n.getText('ACC002B_27') + ' ' + row.value);
+                    copyBtn.textContent = i18n.getText('ACC002B_27');
+                    copyBtn.setAttribute('data-copy', row.value);
+                    val.appendChild(copyBtn);
+                }
+                div.appendChild(val);
+                infoBox.appendChild(div);
+            });
+
+            body.appendChild(infoBox);
+
+            // Note
+            const note = document.createElement('div');
+            note.className = 'note';
+            note.setAttribute('role', 'note');
+            note.innerHTML = '<strong>' + i18n.getText('ACC002B_25') + ':</strong> ' + i18n.getText('ACC002B_26');
+            body.appendChild(note);
+
+            shell.appendChild(header);
+            shell.appendChild(body);
+
+            // Footer
+            const footer = document.createElement('div');
+            footer.className = 'modal-footer';
+            const cancelBtn = document.createElement('button');
+            cancelBtn.className = 'btn btn--outline';
+            cancelBtn.setAttribute('data-action', 'cancel');
+            cancelBtn.textContent = i18n.getText('ACC002B_12');
+            footer.appendChild(cancelBtn);
+            const submitBtn = document.createElement('button');
+            submitBtn.className = 'btn btn--success';
+            submitBtn.setAttribute('data-action', 'submit');
+            submitBtn.disabled = this.state === FormState.SUBMITTING;
+            submitBtn.innerHTML = (this.state === FormState.SUBMITTING
+                ? '<span class="spinner"></span> ' + i18n.getText('ACC002B_18')
+                : i18n.getText('ACC002B_11'));
+            footer.appendChild(submitBtn);
+            shell.appendChild(footer);
+
+            return shell;
+        },
+
+        renderSuccess: function () {
+            const shell = document.createElement('div');
+            shell.className = 'modal-shell';
+
+            // Header
+            const header = document.createElement('div');
+            header.className = 'modal-header';
+            const title = document.createElement('h2');
+            title.className = 'modal-header__title';
+            title.setAttribute('role', 'heading');
+            title.setAttribute('aria-level', '1');
+            title.textContent = i18n.getText('ACC002B_16');
+            header.appendChild(title);
+            shell.appendChild(header);
+
+            // Body
+            const body = document.createElement('div');
+            body.className = 'modal-body';
+
+            const state = document.createElement('div');
+            state.className = 'success-state';
+
+            const icon = document.createElement('div');
+            icon.className = 'success-state__icon';
+            icon.setAttribute('aria-hidden', 'true');
+            icon.textContent = '✓';
+            state.appendChild(icon);
+
+            const msg = document.createElement('p');
+            msg.className = 'success-state__title';
+            msg.textContent = i18n.getText('ACC002B_16');
+            state.appendChild(msg);
+
+            const sub = document.createElement('p');
+            sub.className = 'success-state__body';
+            sub.textContent = i18n.getText('ACC002B_26');
+            state.appendChild(sub);
+
+            const detail = document.createElement('div');
+            detail.className = 'success-state__detail';
+            var amount = parseInt(this.form.amount.replace(/[^\d]/g, '')) || 0;
+            var rows = [
+                {label: i18n.getText('ACC002B_4'), value: amount.toLocaleString('vi-VN') + ' đ'},
+                {label: i18n.getText('ACC002B_9'), value: mockData.account.accountNumber},
+                {label: i18n.getText('ACC002B_28'), value: (mockData.account.availableBalance + amount).toLocaleString('vi-VN') + ' đ'},
+                {label: i18n.getText('ACC002B_30'), value: new Date().toLocaleString('vi-VN')}
+            ];
+            rows.forEach(function (r) {
+                var div = document.createElement('div');
+                div.className = 'success-state__detail-row';
+                var lbl = document.createElement('span');
+                lbl.className = 'success-state__detail-label';
+                lbl.textContent = r.label;
+                div.appendChild(lbl);
+                var val = document.createElement('span');
+                val.className = 'success-state__detail-value';
+                val.textContent = r.value;
+                div.appendChild(val);
+                detail.appendChild(div);
+            });
+            state.appendChild(detail);
+            body.appendChild(state);
+            shell.appendChild(header);
+            shell.appendChild(body);
+
+            // Footer
+            const footer = document.createElement('div');
+            footer.className = 'modal-footer';
+            const closeBtn = document.createElement('button');
+            closeBtn.className = 'btn btn--outline';
+            closeBtn.setAttribute('data-action', 'close');
+            closeBtn.textContent = i18n.getText('ACC002B_19');
+            footer.appendChild(closeBtn);
+            shell.appendChild(footer);
+
+            return shell;
+        },
+
+        showToast: function (message) {
+            var existing = document.querySelector('.toast');
+            if (existing) existing.remove();
+            var toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.setAttribute('role', 'alert');
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            requestAnimationFrame(function () {
+                toast.classList.add('is-visible');
+            });
+            setTimeout(function () {
+                toast.classList.remove('is-visible');
+                setTimeout(function () { toast.remove(); }, 300);
+            }, 3000);
+        },
+
+        bindEvents: function () {
+            var self = this;
+
+            // Amount input formatting
+            var amtInput = document.getElementById('amountInput');
+            if (amtInput) {
+                amtInput.addEventListener('input', function () {
+                    var raw = amtInput.value.replace(/[^\d]/g, '');
+                    self.form.amount = raw ? parseInt(raw).toLocaleString('vi-VN') : '';
+                    // Format while typing
+                    var cursor = amtInput.selectionStart;
+                    var oldLen = amtInput.value.length;
+                    var formatted = self.form.amount;
+                    amtInput.value = formatted;
+                    // Adjust cursor
+                    var diff = formatted.length - oldLen;
+                    amtInput.setSelectionRange(cursor + diff, cursor + diff);
+                    self.form.amount = formatted;
+                });
+                amtInput.addEventListener('blur', function () {
+                    if (amtInput.value) {
+                        var raw = parseInt(amtInput.value.replace(/[^\d]/g, '')) || 0;
+                        self.form.amount = raw.toLocaleString('vi-VN');
+                        amtInput.value = self.form.amount;
+                    }
+                });
+            }
+
+            // Payment method
+            var pmSelect = document.getElementById('paymentMethod');
+            if (pmSelect) {
+                pmSelect.addEventListener('change', function () {
+                    self.form.paymentMethod = pmSelect.value;
+                });
+            }
+
+            // Copy buttons
+            document.querySelectorAll('[data-copy]').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var text = btn.getAttribute('data-copy');
+                    navigator.clipboard.writeText(text).then(function () {
+                        self.showToast(i18n.getText('ACC002B_27') + ': ' + text);
+                    });
+                });
+            });
+
+            // Close
+            document.querySelector('[data-action="close"]').addEventListener('click', function () {
+                console.log('[ACC002b] Modal closed — UC-ACC-002b cancelled');
+            });
+
+            // Cancel
+            var cancelBtn = document.querySelector('[data-action="cancel"]');
+            if (cancelBtn) {
+                cancelBtn.addEventListener('click', function () {
+                    console.log('[ACC002b] Cancel — UC-ACC-002b cancelled');
+                });
+            }
+
+            // Submit
+            var submitBtn = document.querySelector('[data-action="submit"]');
+            if (submitBtn) {
+                submitBtn.addEventListener('click', function () {
+                    if (!self.validate()) {
+                        self.render();
+                        self.bindEvents();
+                        return;
+                    }
+                    self.state = FormState.SUBMITTING;
+                    self.render();
+                    self.bindEvents();
+
+                    // Simulate API call
+                    setTimeout(function () {
+                        self.state = FormState.SUCCESS;
+                        self.render();
+                        self.bindEvents();
+                        console.log('[ACC002b] Deposit submitted — DepositRequested event fired');
+                    }, 1500);
+                });
+            }
+
+            // Keyboard: Enter to submit
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' && self.state === FormState.INITIAL) {
+                    var submitBtn = document.querySelector('[data-action="submit"]');
+                    if (submitBtn && !submitBtn.disabled) {
+                        submitBtn.click();
+                    }
+                }
+            });
+        }
+    };
+
+    // ---- Init ----
+    ScreenApp.init();
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+/**
+ * TSX001C Styles — Xuất dữ liệu (Data export)
+ * R-fin-L-11 Form → job → status
+ * Base dùng chung: `../../tsx.shared.css` (class `tsx-shared-*`)
+ * Không hardcode màu — tất cả dùng biến CSS từ shared.
+ */
+
+/* Không cần class bổ sung — tất cả style đã có trong tsx.shared.css:
+   .tsx-shared-grid-2, .tsx-shared-fieldset, .tsx-shared-range,
+   .tsx-shared-progress, .tsx-shared-progress__bar, .tsx-shared-badge--error
+ */

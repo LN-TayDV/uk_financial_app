@@ -1,0 +1,25 @@
+/**
+ * ui-function-bar — function-bar 内 pg-name 下線を全幅に（one-panel padding 補正）
+ */
+@use './layout-vars' as layout;
+
+div#master-wrapper div#master-content {
+    > div.one-panel,
+    > div.once-panel,
+    > div.single-panel {
+        div[id^='functions-area'] .pg-name,
+        .functions-area .pg-name {
+            margin-left: -#{layout.$uk_panel_h_padding};
+            margin-right: -#{layout.$uk_panel_h_padding};
+            padding-left: layout.$uk_panel_h_padding;
+
+            &.navigator {
+                padding-left: layout.$uk_panel_h_padding + 30px;
+
+                > svg {
+                    left: layout.$uk_panel_h_padding;
+                }
+            }
+        }
+    }
+}

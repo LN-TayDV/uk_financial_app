@@ -1,0 +1,2679 @@
+{
+ "APM.txt": {
+  "title": "Active Portfolio Management (Grinold & Kahn, notes by Zhipeng Yan)",
+  "nlines": 1588,
+  "chapters": [
+   {
+    "line": 200,
+    "no": "4",
+    "title": "Exceptional Return, Benchmarks, and"
+   },
+   {
+    "line": 400,
+    "no": "1",
+    "title": "One way to get alpha is to start with expected returns and then go through the"
+   },
+   {
+    "line": 504,
+    "no": "3",
+    "title": "The strongest assumption behind the law is that the manager will accurately"
+   },
+   {
+    "line": 524,
+    "no": "7",
+    "title": "Expected Returns and the Arbitrage"
+   },
+   {
+    "line": 646,
+    "no": "9",
+    "title": "Valuation in Practice"
+   },
+   {
+    "line": 692,
+    "no": "10",
+    "title": "Forecasting"
+   },
+   {
+    "line": 768,
+    "no": "11",
+    "title": "Information Analysis"
+   },
+   {
+    "line": 900,
+    "no": "12",
+    "title": "Portfolio Construction"
+   },
+   {
+    "line": 976,
+    "no": "2",
+    "title": "Scale the alphas"
+   },
+   {
+    "line": 1027,
+    "no": "2",
+    "title": "We can capture the impact of new info, and decide whether to trade, by"
+   },
+   {
+    "line": 1108,
+    "no": "13",
+    "title": "Transactions Costs, Turnover, and"
+   },
+   {
+    "line": 1231,
+    "no": "14",
+    "title": "Performance Analysis"
+   },
+   {
+    "line": 1298,
+    "no": "5",
+    "title": "Geometric average return is compounded annually, while the average log"
+   }
+  ]
+ },
+ "AFML.txt": {
+  "title": "Advances in Financial Machine Learning (López de Prado, Wiley 2018)",
+  "nlines": 16699,
+  "chapters": [
+   {
+    "line": 197,
+    "no": "2",
+    "title": "Financial Data Structures 23"
+   },
+   {
+    "line": 306,
+    "no": "9",
+    "title": "Hyper-Parameter Tuning with Cross-Validation 129"
+   },
+   {
+    "line": 421,
+    "no": "17",
+    "title": "Structural Breaks 249"
+   },
+   {
+    "line": 455,
+    "no": "19",
+    "title": "Microstructural Features 281"
+   },
+   {
+    "line": 861,
+    "no": "10",
+    "title": "FINANCIAL MACHINE LEARNING AS A DISTINCT SUBJECT"
+   },
+   {
+    "line": 991,
+    "no": "1",
+    "title": "Epistemological The Sisyphus paradigm The meta-strategy"
+   },
+   {
+    "line": 994,
+    "no": "2",
+    "title": "Epistemological Research through"
+   },
+   {
+    "line": 999,
+    "no": "3",
+    "title": "Data processing Chronological"
+   },
+   {
+    "line": 1002,
+    "no": "4",
+    "title": "Data processing Integer differentiation Fractional"
+   },
+   {
+    "line": 1005,
+    "no": "5",
+    "title": "Classification Fixed-time horizon"
+   },
+   {
+    "line": 1013,
+    "no": "7",
+    "title": "Classification Weighting of non-IID"
+   },
+   {
+    "line": 2587,
+    "no": "2",
+    "title": "Fit your model again on the same training set, but this time using the meta-"
+   },
+   {
+    "line": 5059,
+    "no": "3",
+    "title": "UnlikeMDIandMDA,nosubstitutioneffectstakeplace,sinceonlyonefeature"
+   },
+   {
+    "line": 5061,
+    "no": "4",
+    "title": "Like MDA, it can conclude that all features are unimportant, because perfor-"
+   }
+  ]
+ },
+ "CHAN.txt": {
+  "title": "Algorithmic Trading (Ernie Chan, Wiley 2013)",
+  "nlines": 7756,
+  "chapters": [
+   {
+    "line": 84,
+    "no": "8",
+    "title": "Risk Management 169"
+   },
+   {
+    "line": 947,
+    "no": "4",
+    "title": "Based on this null hypothesis probability distribution, we compute the"
+   }
+  ]
+ },
+ "TSAY638.txt": {
+  "title": "Analysis of Financial Time Series 2nd Ed (Tsay, 638p)",
+  "nlines": 42780,
+  "chapters": [
+   {
+    "line": 52,
+    "no": "1",
+    "title": "Financial Time Series and Their Characteristics"
+   },
+   {
+    "line": 59,
+    "no": "2",
+    "title": "Linear Time Series Analysis and Its Applications"
+   },
+   {
+    "line": 78,
+    "no": "3",
+    "title": "Conditional Heteroscedastic Models"
+   },
+   {
+    "line": 92,
+    "no": "4",
+    "title": "Nonlinear Models and Their Applications"
+   },
+   {
+    "line": 120,
+    "no": "7",
+    "title": "Extreme Values, Quantile Estimation, and Value at Risk"
+   },
+   {
+    "line": 134,
+    "no": "8",
+    "title": "Multivariate Time Series Analysis and Its Applications"
+   },
+   {
+    "line": 151,
+    "no": "9",
+    "title": "Principal Component Analysis and Factor Models"
+   },
+   {
+    "line": 158,
+    "no": "10",
+    "title": "Multivariate Volatility Models and Their Applications"
+   },
+   {
+    "line": 171,
+    "no": "11",
+    "title": "State-Space Models and Kalman Filter"
+   },
+   {
+    "line": 183,
+    "no": "12",
+    "title": "Markov Chain Monte Carlo Methods with Applications"
+   },
+   {
+    "line": 19724,
+    "no": "90",
+    "title": "Strikin 8 g 0"
+   }
+  ]
+ },
+ "TSAY2002.txt": {
+  "title": "Analysis of Financial Time Series (Tsay, Wiley PS&S 2002, 458p)",
+  "nlines": 25047,
+  "chapters": [
+   {
+    "line": 5339,
+    "no": "92",
+    "title": "CONDITIONAL HETEROSCEDASTIC MODELS"
+   },
+   {
+    "line": 5462,
+    "no": "94",
+    "title": "CONDITIONAL HETEROSCEDASTIC MODELS"
+   },
+   {
+    "line": 9722,
+    "no": "2",
+    "title": "Suppose that the monthly log returns of GE stock, measured in percentages, fol-"
+   }
+  ]
+ },
+ "CORPFIN.txt": {
+  "title": "Corporate Finance 13th Ed (Ross, Westerfield, Jaffe, Jordan)",
+  "nlines": 58598,
+  "chapters": [
+   {
+    "line": 663,
+    "no": "2",
+    "title": "Using a spreadsheet for time value of money calculations"
+   },
+   {
+    "line": 866,
+    "no": "4",
+    "title": "Discounted Cash Flow Valuation"
+   },
+   {
+    "line": 3016,
+    "no": "10",
+    "title": "Goal of Financial Management Why is the goal of financial management to maximize"
+   },
+   {
+    "line": 5809,
+    "no": "50",
+    "title": "Projected"
+   },
+   {
+    "line": 6241,
+    "no": "11",
+    "title": "Product Sales Do you think the company would have suffered the same fate if its"
+   },
+   {
+    "line": 7413,
+    "no": "2",
+    "title": "Using a spreadsheet for time value of money calculations"
+   },
+   {
+    "line": 8200,
+    "no": "2",
+    "title": "Using a spreadsheet to find the present value of an annuity"
+   },
+   {
+    "line": 8644,
+    "no": "2",
+    "title": "Using a spreadsheet to amortize a loan"
+   },
+   {
+    "line": 8665,
+    "no": "23",
+    "title": "Balance           Payment            Paid           Paid           Balance"
+   },
+   {
+    "line": 8766,
+    "no": "2",
+    "title": "Using a spreadsheet to value multiple future cash flows"
+   },
+   {
+    "line": 8773,
+    "no": "9",
+    "title": "Year    Cash flows         Present values             Formula used"
+   },
+   {
+    "line": 9653,
+    "no": "2",
+    "title": "Using a spreadsheet to calculate net present values"
+   },
+   {
+    "line": 10021,
+    "no": "2",
+    "title": "Using a spreadsheet to calculate internal rates of return"
+   },
+   {
+    "line": 10026,
+    "no": "7",
+    "title": "Year       Cash flow"
+   },
+   {
+    "line": 15481,
+    "no": "2",
+    "title": "Using a spreadsheet to calculate bond values"
+   },
+   {
+    "line": 15499,
+    "no": "2",
+    "title": "Using a spreadsheet to calculate bond yields"
+   },
+   {
+    "line": 21767,
+    "no": "25",
+    "title": "I               Characteristic line"
+   },
+   {
+    "line": 27458,
+    "no": "2",
+    "title": "THE TIMING DECISION"
+   },
+   {
+    "line": 29514,
+    "no": "2",
+    "title": "Break-even point"
+   },
+   {
+    "line": 38250,
+    "no": "4",
+    "title": "The firm must not have violated the Securities Exchange Act of 1934 in the past"
+   },
+   {
+    "line": 50168,
+    "no": "40",
+    "title": "B Group"
+   },
+   {
+    "line": 53098,
+    "no": "3",
+    "title": "Suppose Birdie is unwilling to pay cash for the merger but will consider a stock"
+   },
+   {
+    "line": 53101,
+    "no": "4",
+    "title": "What is the highest exchange ratio Birdie would be willing to pay and still"
+   }
+  ]
+ },
+ "CFINV.txt": {
+  "title": "Corporate Finance and Investment",
+  "nlines": 48587,
+  "chapters": [
+   {
+    "line": 375,
+    "no": "10",
+    "title": "Chapter 12"
+   },
+   {
+    "line": 1047,
+    "no": "12",
+    "title": "Identifying and valuing options                 296"
+   },
+   {
+    "line": 2865,
+    "no": "2",
+    "title": "The financial environment   25"
+   },
+   {
+    "line": 5118,
+    "no": "60",
+    "title": "Part I A framework for financial decisions"
+   },
+   {
+    "line": 5675,
+    "no": "3",
+    "title": "Present values and financial arithmetic   69"
+   },
+   {
+    "line": 6888,
+    "no": "88",
+    "title": "Part I A framework for financial decisions"
+   },
+   {
+    "line": 9210,
+    "no": "5",
+    "title": "Investment appraisal methods         127"
+   },
+   {
+    "line": 11335,
+    "no": "1",
+    "title": "PB estimates DCF return"
+   },
+   {
+    "line": 20336,
+    "no": "50",
+    "title": "Out of the money                  In the money"
+   },
+   {
+    "line": 22443,
+    "no": "30",
+    "title": "Aggressive"
+   },
+   {
+    "line": 30960,
+    "no": "18",
+    "title": "Capital structure and the required return   479"
+   },
+   {
+    "line": 31606,
+    "no": "20",
+    "title": "Scenario C"
+   }
+  ]
+ },
+ "DDD.txt": {
+  "title": "Learning Domain-Driven Design (Vlad Khononov)",
+  "nlines": 11914,
+  "chapters": []
+ },
+ "CHENG.txt": {
+  "title": "Excel eBook (CFI)",
+  "nlines": 3614,
+  "chapters": []
+ },
+ "EXCELANALYSIS.txt": {
+  "title": "Financial Analysis with Microsoft Excel 7th Ed (Mayes & Shank)",
+  "nlines": 10671,
+  "chapters": []
+ },
+ "BENNINGA.txt": {
+  "title": "Financial Modeling 4th Ed (Benninga, MIT 2014)",
+  "nlines": 61131,
+  "chapters": [
+   {
+    "line": 64,
+    "no": "1",
+    "title": "Basic Financial Calculations 13"
+   },
+   {
+    "line": 75,
+    "no": "2",
+    "title": "Corporate Valuation Overview 53"
+   },
+   {
+    "line": 112,
+    "no": "4",
+    "title": "Valuation Based on the Consolidated Statement of Cash Flows 117"
+   },
+   {
+    "line": 122,
+    "no": "5",
+    "title": "Pro Forma Financial Statement Modeling 127"
+   },
+   {
+    "line": 146,
+    "no": "7",
+    "title": "Financial Analysis of Leasing 179"
+   },
+   {
+    "line": 160,
+    "no": "8",
+    "title": "Portfolio Models—Introduction 197"
+   },
+   {
+    "line": 171,
+    "no": "9",
+    "title": "Calculating Efficient Portfolios 221"
+   },
+   {
+    "line": 183,
+    "no": "10",
+    "title": "Calculating the Variance-Covariance Matrix 251"
+   },
+   {
+    "line": 201,
+    "no": "11",
+    "title": "Estimating Betas and the Security Market Line 273"
+   },
+   {
+    "line": 211,
+    "no": "12",
+    "title": "Efficient Portfolios Without Short Sales 291"
+   },
+   {
+    "line": 220,
+    "no": "13",
+    "title": "The Black-Litterman Approach to Portfolio Optimization 305"
+   },
+   {
+    "line": 232,
+    "no": "14",
+    "title": "Event Studies 331"
+   },
+   {
+    "line": 243,
+    "no": "15",
+    "title": "Introduction to Options 361"
+   },
+   {
+    "line": 253,
+    "no": "16",
+    "title": "The Binomial Option Pricing Model 383"
+   },
+   {
+    "line": 268,
+    "no": "17",
+    "title": "The Black-Scholes Model 425"
+   },
+   {
+    "line": 281,
+    "no": "18",
+    "title": "Option Greeks 467"
+   },
+   {
+    "line": 289,
+    "no": "19",
+    "title": "Real Options 493"
+   },
+   {
+    "line": 298,
+    "no": "20",
+    "title": "Duration 517"
+   },
+   {
+    "line": 309,
+    "no": "21",
+    "title": "Immunization Strategies 539"
+   },
+   {
+    "line": 318,
+    "no": "22",
+    "title": "Modeling the Term Structure 553"
+   },
+   {
+    "line": 329,
+    "no": "23",
+    "title": "Calculating Default-Adjusted Expected Bond Returns 579"
+   },
+   {
+    "line": 344,
+    "no": "24",
+    "title": "Generatin g and Using Random Numbers 607"
+   },
+   {
+    "line": 359,
+    "no": "25",
+    "title": "An Introduct ion to Monte Carlo Methods 655"
+   },
+   {
+    "line": 367,
+    "no": "26",
+    "title": "Simulating Stock Prices 675"
+   },
+   {
+    "line": 380,
+    "no": "27",
+    "title": "Monte Carlo Simulations for Investments 699"
+   },
+   {
+    "line": 398,
+    "no": "29",
+    "title": "Simulating Options and Option Strategies 745"
+   },
+   {
+    "line": 409,
+    "no": "30",
+    "title": "Using Monte Carlo Methods for Option Pricing 775"
+   },
+   {
+    "line": 423,
+    "no": "31",
+    "title": "Data Tables 823"
+   },
+   {
+    "line": 433,
+    "no": "32",
+    "title": "Matrices 839"
+   },
+   {
+    "line": 442,
+    "no": "33",
+    "title": "Excel Functions 855"
+   },
+   {
+    "line": 454,
+    "no": "34",
+    "title": "Array Functions 899"
+   },
+   {
+    "line": 460,
+    "no": "35",
+    "title": "Some Excel Hints 913"
+   },
+   {
+    "line": 480,
+    "no": "36",
+    "title": "User-Defined Functions with VBA 945"
+   },
+   {
+    "line": 495,
+    "no": "37",
+    "title": "Variables and Arrays 989"
+   },
+   {
+    "line": 508,
+    "no": "38",
+    "title": "Subroutines and User Interaction 1023"
+   },
+   {
+    "line": 518,
+    "no": "39",
+    "title": "Objects and Add-Ins 1047"
+   },
+   {
+    "line": 782,
+    "no": "2",
+    "title": "Chapter 0"
+   },
+   {
+    "line": 786,
+    "no": "3",
+    "title": "Before All Else"
+   },
+   {
+    "line": 860,
+    "no": "2",
+    "title": "Now go to your spreadsheet and use  Getformula , pointing to the cell to"
+   },
+   {
+    "line": 1215,
+    "no": "18",
+    "title": "Chapter 1"
+   },
+   {
+    "line": 1508,
+    "no": "22",
+    "title": "Chapter 1"
+   },
+   {
+    "line": 1536,
+    "no": "23",
+    "title": "Basic Financial Calculations"
+   },
+   {
+    "line": 1654,
+    "no": "25",
+    "title": "Basic Financial Calculations"
+   },
+   {
+    "line": 1692,
+    "no": "26",
+    "title": "Chapter 1"
+   },
+   {
+    "line": 1738,
+    "no": "27",
+    "title": "Basic Financial Calculations"
+   },
+   {
+    "line": 1817,
+    "no": "28",
+    "title": "Chapter 1"
+   },
+   {
+    "line": 1952,
+    "no": "31",
+    "title": "Basic Financial Calculations"
+   },
+   {
+    "line": 2009,
+    "no": "32",
+    "title": "Chapter 1"
+   },
+   {
+    "line": 2192,
+    "no": "36",
+    "title": "Chapter 1"
+   },
+   {
+    "line": 2196,
+    "no": "37",
+    "title": "Basic Financial Calculations"
+   },
+   {
+    "line": 2361,
+    "no": "39",
+    "title": "Basic Financial Calculations"
+   },
+   {
+    "line": 2505,
+    "no": "41",
+    "title": "Basic Financial Calculations"
+   },
+   {
+    "line": 2597,
+    "no": "43",
+    "title": "Basic Financial Calculations"
+   },
+   {
+    "line": 2636,
+    "no": "44",
+    "title": "Chapter 1"
+   },
+   {
+    "line": 2744,
+    "no": "45",
+    "title": "Basic Financial Calculations"
+   },
+   {
+    "line": 2794,
+    "no": "46",
+    "title": "Chapter 1"
+   },
+   {
+    "line": 2852,
+    "no": "47",
+    "title": "Basic Financial Calculations"
+   },
+   {
+    "line": 2941,
+    "no": "49",
+    "title": "Basic Financial Calculations"
+   },
+   {
+    "line": 3049,
+    "no": "51",
+    "title": "Basic Financial Calculations"
+   },
+   {
+    "line": 3118,
+    "no": "52",
+    "title": "Chapter 1"
+   },
+   {
+    "line": 3735,
+    "no": "65",
+    "title": "Corporate Valuation Overview"
+   },
+   {
+    "line": 3817,
+    "no": "66",
+    "title": "Chapter 2"
+   },
+   {
+    "line": 3901,
+    "no": "67",
+    "title": "Corporate Valuation Overview"
+   },
+   {
+    "line": 3942,
+    "no": "68",
+    "title": "Chapter 2"
+   },
+   {
+    "line": 4020,
+    "no": "69",
+    "title": "Corporate Valuation Overview"
+   },
+   {
+    "line": 4313,
+    "no": "76",
+    "title": "Chapter 3"
+   },
+   {
+    "line": 4749,
+    "no": "84",
+    "title": "Chapter 3"
+   },
+   {
+    "line": 5053,
+    "no": "88",
+    "title": "Chapter 3"
+   },
+   {
+    "line": 30066,
+    "no": "2",
+    "title": "The state prices give the same NPV for the project as that calculated by the"
+   },
+   {
+    "line": 31946,
+    "no": "6",
+    "title": "On 23 January 1987, the market price of a West Jefferson Development Bond was"
+   },
+   {
+    "line": 38978,
+    "no": "971693993751",
+    "title": "One of the end-of-chapter problems shows you a quick way of computing this"
+   },
+   {
+    "line": 39556,
+    "no": "6",
+    "title": "The great Indian mathematical genius Ramanujan showed that"
+   },
+   {
+    "line": 39724,
+    "no": "5",
+    "title": "That the standard deviation over all plausible lines is greater the farther out"
+   },
+   {
+    "line": 48193,
+    "no": "48",
+    "title": "MCBarrierIn, Varying the Number of Runs"
+   },
+   {
+    "line": 48667,
+    "no": "10",
+    "title": "RANDOM NUMBERS"
+   },
+   {
+    "line": 48730,
+    "no": "10",
+    "title": "RANDOM NUMBERS"
+   },
+   {
+    "line": 54355,
+    "no": "2",
+    "title": "Now go to the  Home  tab, mark an area of the spreadsheet, and go through"
+   },
+   {
+    "line": 55228,
+    "no": "10",
+    "title": "End If"
+   },
+   {
+    "line": 55229,
+    "no": "11",
+    "title": "End Function"
+   },
+   {
+    "line": 56367,
+    "no": "22",
+    "title": "End If"
+   },
+   {
+    "line": 56368,
+    "no": "23",
+    "title": "End Function"
+   },
+   {
+    "line": 56807,
+    "no": "5",
+    "title": "At this point you have the option to name the subroutine as well as all sorts"
+   }
+  ]
+ },
+ "BENNINGA5.txt": {
+  "title": "Financial Modeling 5th Ed (Benninga & Mofkadi)",
+  "nlines": 69790,
+  "chapters": [
+   {
+    "line": 420,
+    "no": "2",
+    "title": "Two Examples"
+   },
+   {
+    "line": 27472,
+    "no": "4",
+    "title": "HEEAHHEAA AEH AAR AA AHA AAA HART AHH REF"
+   },
+   {
+    "line": 28716,
+    "no": "4",
+    "title": "This is a direct consequence of Propositions"
+   },
+   {
+    "line": 29739,
+    "no": "1",
+    "title": "Apple"
+   },
+   {
+    "line": 29753,
+    "no": "6",
+    "title": "Merck"
+   },
+   {
+    "line": 29835,
+    "no": "10",
+    "title": "STOCKS AND SP500"
+   },
+   {
+    "line": 44316,
+    "no": "1",
+    "title": "PRODUCE A LIST OF RANDOM NUMBERS"
+   },
+   {
+    "line": 49449,
+    "no": "10",
+    "title": "LOGNORMAL PRICE PATHS"
+   },
+   {
+    "line": 50538,
+    "no": "48",
+    "title": "Expected return"
+   },
+   {
+    "line": 57463,
+    "no": "40",
+    "title": "MCAsianCall Simulations, Varying the Runs"
+   },
+   {
+    "line": 65123,
+    "no": "3",
+    "title": "La 4 ae"
+   },
+   {
+    "line": 66101,
+    "no": "2",
+    "title": "Initial stock price"
+   }
+  ]
+ },
+ "ELTON9.txt": {
+  "title": "Modern Portfolio Theory and Investment Analysis 9th Ed (Elton et al.)",
+  "nlines": 30033,
+  "chapters": [
+   {
+    "line": 158,
+    "no": "7",
+    "title": "THE CORRELATION STRUCTURE OF SECURITY RETURNS--THE SINGLE-INDEX MODEL 126"
+   },
+   {
+    "line": 179,
+    "no": "11",
+    "title": "HOW TO SELECT AMONG THE PORTFOLIOS IN THE OPPORTUNITY SET 220"
+   },
+   {
+    "line": 252,
+    "no": "21",
+    "title": "INTEREST RATE THEORY AND THE PRICING OF BONDS 517"
+   },
+   {
+    "line": 316,
+    "no": "1",
+    "title": "INTRODUCTION"
+   },
+   {
+    "line": 354,
+    "no": "1",
+    "title": "INTRODUCTION"
+   },
+   {
+    "line": 412,
+    "no": "1",
+    "title": "INTRODUCTION"
+   },
+   {
+    "line": 475,
+    "no": "1",
+    "title": "INTRODUCTION"
+   },
+   {
+    "line": 546,
+    "no": "2",
+    "title": "FINANCIAL SECURITIES"
+   },
+   {
+    "line": 580,
+    "no": "2",
+    "title": "FINANCIAL SECURITIES"
+   },
+   {
+    "line": 611,
+    "no": "2",
+    "title": "FINANCIAL SECURITIES"
+   },
+   {
+    "line": 641,
+    "no": "2",
+    "title": "FINANCIAL SECURITIES"
+   },
+   {
+    "line": 722,
+    "no": "2",
+    "title": "FINANCIAL SECURITIES"
+   },
+   {
+    "line": 753,
+    "no": "2",
+    "title": "FINANCIAL SECURITIES"
+   },
+   {
+    "line": 773,
+    "no": "3",
+    "title": "FINANCIAL MARKETS"
+   },
+   {
+    "line": 801,
+    "no": "3",
+    "title": "FINANCIAL MARKETS"
+   },
+   {
+    "line": 891,
+    "no": "3",
+    "title": "FINANCIAL MARKETS"
+   },
+   {
+    "line": 974,
+    "no": "3",
+    "title": "FINANCIAL MARKETS"
+   },
+   {
+    "line": 1004,
+    "no": "3",
+    "title": "FINANCIAL MARKETS"
+   },
+   {
+    "line": 1029,
+    "no": "3",
+    "title": "FINANCIAL MARKETS"
+   },
+   {
+    "line": 1061,
+    "no": "3",
+    "title": "FINANCIAL MARKETS"
+   },
+   {
+    "line": 1103,
+    "no": "4",
+    "title": "THE CHARACTERISTICS OF THE OPPORTUNITY SET UNDER RISK"
+   },
+   {
+    "line": 1247,
+    "no": "4",
+    "title": "THE CHARACTERISTICS OF THE OPPORTUNITY SET UNDER RISK"
+   },
+   {
+    "line": 1423,
+    "no": "4",
+    "title": "THE CHARACTERISTICS OF THE OPPORTUNITY SET UNDER RISK"
+   },
+   {
+    "line": 1566,
+    "no": "4",
+    "title": "THE CHARACTERISTICS OF THE OPPORTUNITY SET UNDER RISK"
+   },
+   {
+    "line": 1703,
+    "no": "4",
+    "title": "THE CHARACTERISTICS OF THE OPPORTUNITY SET UNDER RISK"
+   },
+   {
+    "line": 1974,
+    "no": "4",
+    "title": "THE CHARACTERISTICS OF THE OPPORTUNITY SET UNDER RISK"
+   },
+   {
+    "line": 2236,
+    "no": "2",
+    "title": "X2 X3 23"
+   },
+   {
+    "line": 2240,
+    "no": "4",
+    "title": "THE CHARACTERISTICS OF THE OPPORTUNITY SET UNDER RISK"
+   },
+   {
+    "line": 2459,
+    "no": "4",
+    "title": "THE CHARACTERISTICS OF THE OPPORTUNITY SET UNDER RISK"
+   },
+   {
+    "line": 2521,
+    "no": "4",
+    "title": "THE CHARACTERISTICS OF THE OPPORTUNITY SET UNDER RISK"
+   },
+   {
+    "line": 2672,
+    "no": "6",
+    "title": "Bonds"
+   },
+   {
+    "line": 2699,
+    "no": "4",
+    "title": "THE CHARACTERISTICS OF THE OPPORTUNITY SET UNDER RISK"
+   },
+   {
+    "line": 2795,
+    "no": "10",
+    "title": "International stocks"
+   },
+   {
+    "line": 2876,
+    "no": "4",
+    "title": "THE CHARACTERISTICS OF THE OPPORTUNITY SET UNDER RISK"
+   },
+   {
+    "line": 3157,
+    "no": "2",
+    "title": "XA XB"
+   },
+   {
+    "line": 3187,
+    "no": "5",
+    "title": "DELINEATING EFFICIENT PORTFOLIOS"
+   },
+   {
+    "line": 3365,
+    "no": "5",
+    "title": "DELINEATING EFFICIENT PORTFOLIOS"
+   },
+   {
+    "line": 3676,
+    "no": "5",
+    "title": "DELINEATING EFFICIENT PORTFOLIOS"
+   },
+   {
+    "line": 3858,
+    "no": "5",
+    "title": "DELINEATING EFFICIENT PORTFOLIOS"
+   },
+   {
+    "line": 3986,
+    "no": "5",
+    "title": "DELINEATING EFFICIENT PORTFOLIOS"
+   },
+   {
+    "line": 4046,
+    "no": "5",
+    "title": "DELINEATING EFFICIENT PORTFOLIOS"
+   },
+   {
+    "line": 4078,
+    "no": "5",
+    "title": "DELINEATING EFFICIENT PORTFOLIOS"
+   },
+   {
+    "line": 4172,
+    "no": "5",
+    "title": "DELINEATING EFFICIENT PORTFOLIOS"
+   },
+   {
+    "line": 4251,
+    "no": "5",
+    "title": "DELINEATING EFFICIENT PORTFOLIOS"
+   },
+   {
+    "line": 4306,
+    "no": "5",
+    "title": "DELINEATING EFFICIENT PORTFOLIOS"
+   },
+   {
+    "line": 4406,
+    "no": "5",
+    "title": "DELINEATING EFFICIENT PORTFOLIOS"
+   },
+   {
+    "line": 4516,
+    "no": "5",
+    "title": "DELINEATING EFFICIENT PORTFOLIOS"
+   },
+   {
+    "line": 4553,
+    "no": "12",
+    "title": "Stocks"
+   },
+   {
+    "line": 4626,
+    "no": "5",
+    "title": "DELINEATING EFFICIENT PORTFOLIOS"
+   },
+   {
+    "line": 4632,
+    "no": "12",
+    "title": "Stocks"
+   },
+   {
+    "line": 4633,
+    "no": "10",
+    "title": "Bonds"
+   },
+   {
+    "line": 4669,
+    "no": "10",
+    "title": "International stocks"
+   },
+   {
+    "line": 4722,
+    "no": "5",
+    "title": "DELINEATING EFFICIENT PORTFOLIOS"
+   },
+   {
+    "line": 4835,
+    "no": "6",
+    "title": "TECHNIQUES FOR CALCULATING THE EFFICIENT FRONTIER"
+   },
+   {
+    "line": 4977,
+    "no": "6",
+    "title": "TECHNIQUES FOR CALCULATING THE EFFICIENT FRONTIER"
+   },
+   {
+    "line": 5091,
+    "no": "6",
+    "title": "TECHNIQUES FOR CALCULATING THE EFFICIENT FRONTIER"
+   },
+   {
+    "line": 5172,
+    "no": "6",
+    "title": "TECHNIQUES FOR CALCULATING THE EFFICIENT FRONTIER"
+   },
+   {
+    "line": 5237,
+    "no": "10",
+    "title": "Bonds"
+   },
+   {
+    "line": 5274,
+    "no": "6",
+    "title": "TECHNIQUES FOR CALCULATING THE EFFICIENT FRONTIER"
+   },
+   {
+    "line": 5282,
+    "no": "16",
+    "title": "Small stock Emerging"
+   },
+   {
+    "line": 5284,
+    "no": "14",
+    "title": "Japan market"
+   },
+   {
+    "line": 5286,
+    "no": "12",
+    "title": "Europe"
+   },
+   {
+    "line": 5399,
+    "no": "6",
+    "title": "TECHNIQUES FOR CALCULATING THE EFFICIENT FRONTIER"
+   },
+   {
+    "line": 5712,
+    "no": "6",
+    "title": "TECHNIQUES FOR CALCULATING THE EFFICIENT FRONTIER"
+   },
+   {
+    "line": 6210,
+    "no": "6",
+    "title": "TECHNIQUES FOR CALCULATING THE EFFICIENT FRONTIER"
+   },
+   {
+    "line": 6499,
+    "no": "6",
+    "title": "TECHNIQUES FOR CALCULATING THE EFFICIENT FRONTIER"
+   },
+   {
+    "line": 6762,
+    "no": "6",
+    "title": "TECHNIQUES FOR CALCULATING THE EFFICIENT FRONTIER"
+   },
+   {
+    "line": 7003,
+    "no": "6",
+    "title": "TECHNIQUES FOR CALCULATING THE EFFICIENT FRONTIER Zi"
+   },
+   {
+    "line": 7069,
+    "no": "6",
+    "title": "TECHNIQUES FOR CALCULATING THE EFFICIENT FRONTIER"
+   },
+   {
+    "line": 7284,
+    "no": "6",
+    "title": "TECHNIQUES FOR CALCULATING THE EFFICIENT FRONTIER"
+   },
+   {
+    "line": 7320,
+    "no": "7",
+    "title": "THE CORRELATION STRUCTURE OF SECURITY RETURNS"
+   },
+   {
+    "line": 7411,
+    "no": "7",
+    "title": "THE CORRELATION STRUCTURE OF SECURITY RETURNS"
+   },
+   {
+    "line": 7640,
+    "no": "7",
+    "title": "THE CORRELATION STRUCTURE OF SECURITY RETURNS"
+   },
+   {
+    "line": 7711,
+    "no": "2",
+    "title": "Return on Market"
+   },
+   {
+    "line": 7888,
+    "no": "7",
+    "title": "THE CORRELATION STRUCTURE OF SECURITY RETURNS"
+   },
+   {
+    "line": 8080,
+    "no": "7",
+    "title": "THE CORRELATION STRUCTURE OF SECURITY RETURNS"
+   },
+   {
+    "line": 8124,
+    "no": "7",
+    "title": "THE CORRELATION STRUCTURE OF SECURITY RETURNS"
+   },
+   {
+    "line": 8292,
+    "no": "7",
+    "title": "THE CORRELATION STRUCTURE OF SECURITY RETURNS"
+   },
+   {
+    "line": 8397,
+    "no": "7",
+    "title": "THE CORRELATION STRUCTURE OF SECURITY RETURNS"
+   },
+   {
+    "line": 8527,
+    "no": "7",
+    "title": "THE CORRELATION STRUCTURE OF SECURITY RETURNS"
+   },
+   {
+    "line": 8573,
+    "no": "7",
+    "title": "THE CORRELATION STRUCTURE OF SECURITY RETURNS"
+   },
+   {
+    "line": 8653,
+    "no": "7",
+    "title": "THE CORRELATION STRUCTURE OF SECURITY RETURNS"
+   },
+   {
+    "line": 8701,
+    "no": "7",
+    "title": "THE CORRELATION STRUCTURE OF SECURITY RETURNS"
+   },
+   {
+    "line": 8713,
+    "no": "1",
+    "title": "Small stock"
+   },
+   {
+    "line": 8717,
+    "no": "2",
+    "title": "Value"
+   },
+   {
+    "line": 8850,
+    "no": "7",
+    "title": "THE CORRELATION STRUCTURE OF SECURITY RETURNS"
+   },
+   {
+    "line": 9012,
+    "no": "7",
+    "title": "THE CORRELATION STRUCTURE OF SECURITY RETURNS"
+   },
+   {
+    "line": 9128,
+    "no": "8",
+    "title": "THE CORRELATION STRUCTURE OF SECURITY RETURNS"
+   },
+   {
+    "line": 9179,
+    "no": "2",
+    "title": "Variance of return is"
+   },
+   {
+    "line": 9382,
+    "no": "8",
+    "title": "THE CORRELATION STRUCTURE OF SECURITY RETURNS"
+   },
+   {
+    "line": 9419,
+    "no": "8",
+    "title": "THE CORRELATION STRUCTURE OF SECURITY RETURNS"
+   },
+   {
+    "line": 9448,
+    "no": "8",
+    "title": "THE CORRELATION STRUCTURE OF SECURITY RETURNS"
+   },
+   {
+    "line": 9483,
+    "no": "8",
+    "title": "THE CORRELATION STRUCTURE OF SECURITY RETURNS"
+   },
+   {
+    "line": 9521,
+    "no": "8",
+    "title": "THE CORRELATION STRUCTURE OF SECURITY RETURNS"
+   },
+   {
+    "line": 9671,
+    "no": "8",
+    "title": "THE CORRELATION STRUCTURE OF SECURITY RETURNS"
+   },
+   {
+    "line": 9823,
+    "no": "8",
+    "title": "THE CORRELATION STRUCTURE OF SECURITY RETURNS"
+   },
+   {
+    "line": 9949,
+    "no": "8",
+    "title": "THE CORRELATION STRUCTURE OF SECURITY RETURNS"
+   },
+   {
+    "line": 10056,
+    "no": "8",
+    "title": "THE CORRELATION STRUCTURE OF SECURITY RETURNS"
+   },
+   {
+    "line": 10088,
+    "no": "9",
+    "title": "SIMPLE TECHNIQUES FOR DETERMINING THE EFFICIENT FRONTIER"
+   },
+   {
+    "line": 10136,
+    "no": "9",
+    "title": "SIMPLE TECHNIQUES FOR DETERMINING THE EFFICIENT FRONTIER"
+   },
+   {
+    "line": 10489,
+    "no": "9",
+    "title": "SIMPLE TECHNIQUES FOR DETERMINING THE EFFICIENT FRONTIER"
+   },
+   {
+    "line": 10517,
+    "no": "9",
+    "title": "SIMPLE TECHNIQUES FOR DETERMINING THE EFFICIENT FRONTIER"
+   },
+   {
+    "line": 11106,
+    "no": "9",
+    "title": "SIMPLE TECHNIQUES FOR DETERMINING THE EFFICIENT FRONTIER"
+   },
+   {
+    "line": 11135,
+    "no": "9",
+    "title": "SIMPLE TECHNIQUES FOR DETERMINING THE EFFICIENT FRONTIER"
+   },
+   {
+    "line": 11196,
+    "no": "9",
+    "title": "SIMPLE TECHNIQUES FOR DETERMINING THE EFFICIENT FRONTIER"
+   },
+   {
+    "line": 11254,
+    "no": "9",
+    "title": "SIMPLE TECHNIQUES FOR DETERMINING THE EFFICIENT FRONTIER"
+   },
+   {
+    "line": 11507,
+    "no": "1",
+    "title": "Small stock"
+   },
+   {
+    "line": 11517,
+    "no": "9",
+    "title": "SIMPLE TECHNIQUES FOR DETERMINING THE EFFICIENT FRONTIER"
+   },
+   {
+    "line": 11521,
+    "no": "2",
+    "title": "Value"
+   },
+   {
+    "line": 11529,
+    "no": "3",
+    "title": "Growth"
+   },
+   {
+    "line": 11537,
+    "no": "4",
+    "title": "Large capitalization"
+   },
+   {
+    "line": 11545,
+    "no": "5",
+    "title": "Special situation"
+   },
+   {
+    "line": 11594,
+    "no": "9",
+    "title": "SIMPLE TECHNIQUES FOR DETERMINING THE EFFICIENT FRONTIER"
+   },
+   {
+    "line": 11632,
+    "no": "9",
+    "title": "SIMPLE TECHNIQUES FOR DETERMINING THE EFFICIENT FRONTIER"
+   },
+   {
+    "line": 11739,
+    "no": "9",
+    "title": "SIMPLE TECHNIQUES FOR DETERMINING THE EFFICIENT FRONTIER"
+   },
+   {
+    "line": 11924,
+    "no": "9",
+    "title": "SIMPLE TECHNIQUES FOR DETERMINING THE EFFICIENT FRONTIER"
+   },
+   {
+    "line": 11952,
+    "no": "10",
+    "title": "ESTIMATING EXPECTED RETURNS"
+   },
+   {
+    "line": 11997,
+    "no": "10",
+    "title": "ESTIMATING EXPECTED RETURNS"
+   },
+   {
+    "line": 12027,
+    "no": "10",
+    "title": "ESTIMATING EXPECTED RETURNS"
+   },
+   {
+    "line": 12111,
+    "no": "10",
+    "title": "ESTIMATING EXPECTED RETURNS"
+   },
+   {
+    "line": 12148,
+    "no": "10",
+    "title": "ESTIMATING EXPECTED RETURNS"
+   },
+   {
+    "line": 12199,
+    "no": "10",
+    "title": "ESTIMATING EXPECTED RETURNS"
+   },
+   {
+    "line": 12269,
+    "no": "10",
+    "title": "ESTIMATING EXPECTED RETURNS"
+   },
+   {
+    "line": 12342,
+    "no": "11",
+    "title": "HOW TO SELECT AMONG THE PORTFOLIOS IN THE OPPORTUNITY SET Probability"
+   },
+   {
+    "line": 12438,
+    "no": "11",
+    "title": "HOW TO SELECT AMONG THE PORTFOLIOS IN THE OPPORTUNITY SET"
+   },
+   {
+    "line": 12628,
+    "no": "11",
+    "title": "HOW TO SELECT AMONG THE PORTFOLIOS IN THE OPPORTUNITY SET"
+   },
+   {
+    "line": 12797,
+    "no": "11",
+    "title": "HOW TO SELECT AMONG THE PORTFOLIOS IN THE OPPORTUNITY SET"
+   },
+   {
+    "line": 12853,
+    "no": "11",
+    "title": "HOW TO SELECT AMONG THE PORTFOLIOS IN THE OPPORTUNITY SET"
+   },
+   {
+    "line": 12893,
+    "no": "11",
+    "title": "HOW TO SELECT AMONG THE PORTFOLIOS IN THE OPPORTUNITY SET"
+   },
+   {
+    "line": 12974,
+    "no": "11",
+    "title": "HOW TO SELECT AMONG THE PORTFOLIOS IN THE OPPORTUNITY SET"
+   },
+   {
+    "line": 13008,
+    "no": "11",
+    "title": "HOW TO SELECT AMONG THE PORTFOLIOS IN THE OPPORTUNITY SET"
+   },
+   {
+    "line": 13041,
+    "no": "11",
+    "title": "HOW TO SELECT AMONG THE PORTFOLIOS IN THE OPPORTUNITY SET"
+   },
+   {
+    "line": 13097,
+    "no": "11",
+    "title": "HOW TO SELECT AMONG THE PORTFOLIOS IN THE OPPORTUNITY SET"
+   },
+   {
+    "line": 13132,
+    "no": "11",
+    "title": "HOW TO SELECT AMONG THE PORTFOLIOS IN THE OPPORTUNITY SET"
+   },
+   {
+    "line": 13166,
+    "no": "11",
+    "title": "HOW TO SELECT AMONG THE PORTFOLIOS IN THE OPPORTUNITY SET"
+   },
+   {
+    "line": 13191,
+    "no": "11",
+    "title": "HOW TO SELECT AMONG THE PORTFOLIOS IN THE OPPORTUNITY SET"
+   },
+   {
+    "line": 13310,
+    "no": "11",
+    "title": "HOW TO SELECT AMONG THE PORTFOLIOS IN THE OPPORTUNITY SET"
+   },
+   {
+    "line": 13504,
+    "no": "11",
+    "title": "HOW TO SELECT AMONG THE PORTFOLIOS IN THE OPPORTUNITY SET"
+   },
+   {
+    "line": 13556,
+    "no": "11",
+    "title": "HOW TO SELECT AMONG THE PORTFOLIOS IN THE OPPORTUNITY SET"
+   },
+   {
+    "line": 13584,
+    "no": "12",
+    "title": "INTERNATIONAL DIVERSIFICATION"
+   },
+   {
+    "line": 13637,
+    "no": "12",
+    "title": "INTERNATIONAL DIVERSIFICATION"
+   },
+   {
+    "line": 13657,
+    "no": "12",
+    "title": "INTERNATIONAL DIVERSIFICATION"
+   },
+   {
+    "line": 13700,
+    "no": "12",
+    "title": "INTERNATIONAL DIVERSIFICATION"
+   },
+   {
+    "line": 13837,
+    "no": "12",
+    "title": "INTERNATIONAL DIVERSIFICATION"
+   },
+   {
+    "line": 13958,
+    "no": "12",
+    "title": "INTERNATIONAL DIVERSIFICATION"
+   },
+   {
+    "line": 14029,
+    "no": "12",
+    "title": "INTERNATIONAL DIVERSIFICATION"
+   },
+   {
+    "line": 14201,
+    "no": "12",
+    "title": "INTERNATIONAL DIVERSIFICATION"
+   },
+   {
+    "line": 14517,
+    "no": "12",
+    "title": "INTERNATIONAL DIVERSIFICATION"
+   },
+   {
+    "line": 14679,
+    "no": "12",
+    "title": "INTERNATIONAL DIVERSIFICATION"
+   },
+   {
+    "line": 14778,
+    "no": "12",
+    "title": "INTERNATIONAL DIVERSIFICATION"
+   },
+   {
+    "line": 14932,
+    "no": "12",
+    "title": "INTERNATIONAL DIVERSIFICATION"
+   },
+   {
+    "line": 14980,
+    "no": "12",
+    "title": "INTERNATIONAL DIVERSIFICATION"
+   },
+   {
+    "line": 15035,
+    "no": "13",
+    "title": "THE STANDARD CAPITAL ASSET PRICING MODEL"
+   },
+   {
+    "line": 15077,
+    "no": "13",
+    "title": "THE STANDARD CAPITAL ASSET PRICING MODEL"
+   },
+   {
+    "line": 15243,
+    "no": "13",
+    "title": "THE STANDARD CAPITAL ASSET PRICING MODEL"
+   },
+   {
+    "line": 15338,
+    "no": "13",
+    "title": "THE STANDARD CAPITAL ASSET PRICING MODEL"
+   },
+   {
+    "line": 15434,
+    "no": "13",
+    "title": "THE STANDARD CAPITAL ASSET PRICING MODEL"
+   },
+   {
+    "line": 15538,
+    "no": "13",
+    "title": "THE STANDARD CAPITAL ASSET PRICING MODEL"
+   },
+   {
+    "line": 15747,
+    "no": "13",
+    "title": "THE STANDARD CAPITAL ASSET PRICING MODEL"
+   },
+   {
+    "line": 15831,
+    "no": "14",
+    "title": "NONSTANDARD FORMS OF CAPITAL ASSET PRICING MODELS"
+   },
+   {
+    "line": 15875,
+    "no": "14",
+    "title": "NONSTANDARD FORMS OF CAPITAL ASSET PRICING MODELS R M"
+   },
+   {
+    "line": 15922,
+    "no": "14",
+    "title": "NONSTANDARD FORMS OF CAPITAL ASSET PRICING MODELS"
+   },
+   {
+    "line": 16087,
+    "no": "14",
+    "title": "NONSTANDARD FORMS OF CAPITAL ASSET PRICING MODELS"
+   },
+   {
+    "line": 16162,
+    "no": "14",
+    "title": "NONSTANDARD FORMS OF CAPITAL ASSET PRICING MODELS"
+   },
+   {
+    "line": 16195,
+    "no": "14",
+    "title": "NONSTANDARD FORMS OF CAPITAL ASSET PRICING MODELS"
+   },
+   {
+    "line": 16317,
+    "no": "14",
+    "title": "NONSTANDARD FORMS OF CAPITAL ASSET PRICING MODELS"
+   },
+   {
+    "line": 16358,
+    "no": "14",
+    "title": "NONSTANDARD FORMS OF CAPITAL ASSET PRICING MODELS"
+   },
+   {
+    "line": 16527,
+    "no": "14",
+    "title": "NONSTANDARD FORMS OF CAPITAL ASSET PRICING MODELS"
+   },
+   {
+    "line": 16565,
+    "no": "14",
+    "title": "NONSTANDARD FORMS OF CAPITAL ASSET PRICING MODELS"
+   },
+   {
+    "line": 16601,
+    "no": "14",
+    "title": "NONSTANDARD FORMS OF CAPITAL ASSET PRICING MODELS"
+   },
+   {
+    "line": 16633,
+    "no": "14",
+    "title": "NONSTANDARD FORMS OF CAPITAL ASSET PRICING MODELS"
+   },
+   {
+    "line": 16683,
+    "no": "14",
+    "title": "NONSTANDARD FORMS OF CAPITAL ASSET PRICING MODELS"
+   },
+   {
+    "line": 16717,
+    "no": "15",
+    "title": "EMPIRICAL TESTS OF EQUILIBRIUM MODELS"
+   },
+   {
+    "line": 16897,
+    "no": "15",
+    "title": "EMPIRICAL TESTS OF EQUILIBRIUM MODELS"
+   },
+   {
+    "line": 16988,
+    "no": "15",
+    "title": "EMPIRICAL TESTS OF EQUILIBRIUM MODELS"
+   },
+   {
+    "line": 17130,
+    "no": "15",
+    "title": "EMPIRICAL TESTS OF EQUILIBRIUM MODELS"
+   },
+   {
+    "line": 17156,
+    "no": "15",
+    "title": "EMPIRICAL TESTS OF EQUILIBRIUM MODELS"
+   },
+   {
+    "line": 17195,
+    "no": "15",
+    "title": "EMPIRICAL TESTS OF EQUILIBRIUM MODELS"
+   },
+   {
+    "line": 17279,
+    "no": "15",
+    "title": "EMPIRICAL TESTS OF EQUILIBRIUM MODELS"
+   },
+   {
+    "line": 17465,
+    "no": "15",
+    "title": "EMPIRICAL TESTS OF EQUILIBRIUM MODELS"
+   },
+   {
+    "line": 17510,
+    "no": "15",
+    "title": "EMPIRICAL TESTS OF EQUILIBRIUM MODELS"
+   },
+   {
+    "line": 17565,
+    "no": "15",
+    "title": "EMPIRICAL TESTS OF EQUILIBRIUM MODELS"
+   },
+   {
+    "line": 18742,
+    "no": "17",
+    "title": "EFFICIENT MARKETS"
+   },
+   {
+    "line": 18773,
+    "no": "17",
+    "title": "EFFICIENT MARKETS"
+   },
+   {
+    "line": 18800,
+    "no": "17",
+    "title": "EFFICIENT MARKETS"
+   },
+   {
+    "line": 18831,
+    "no": "17",
+    "title": "EFFICIENT MARKETS"
+   },
+   {
+    "line": 19132,
+    "no": "17",
+    "title": "EFFICIENT MARKETS"
+   },
+   {
+    "line": 19263,
+    "no": "17",
+    "title": "EFFICIENT MARKETS"
+   },
+   {
+    "line": 19308,
+    "no": "17",
+    "title": "EFFICIENT MARKETS"
+   },
+   {
+    "line": 19534,
+    "no": "17",
+    "title": "EFFICIENT MARKETS"
+   },
+   {
+    "line": 19566,
+    "no": "17",
+    "title": "EFFICIENT MARKETS"
+   },
+   {
+    "line": 19607,
+    "no": "17",
+    "title": "EFFICIENT MARKETS"
+   },
+   {
+    "line": 19643,
+    "no": "17",
+    "title": "EFFICIENT MARKETS"
+   },
+   {
+    "line": 19697,
+    "no": "17",
+    "title": "EFFICIENT MARKETS"
+   },
+   {
+    "line": 19793,
+    "no": "17",
+    "title": "EFFICIENT MARKETS"
+   },
+   {
+    "line": 19824,
+    "no": "17",
+    "title": "EFFICIENT MARKETS"
+   },
+   {
+    "line": 19858,
+    "no": "17",
+    "title": "EFFICIENT MARKETS"
+   },
+   {
+    "line": 19901,
+    "no": "17",
+    "title": "EFFICIENT MARKETS"
+   },
+   {
+    "line": 19949,
+    "no": "17",
+    "title": "EFFICIENT MARKETS"
+   },
+   {
+    "line": 20001,
+    "no": "17",
+    "title": "EFFICIENT MARKETS"
+   },
+   {
+    "line": 20066,
+    "no": "17",
+    "title": "EFFICIENT MARKETS"
+   },
+   {
+    "line": 20127,
+    "no": "17",
+    "title": "EFFICIENT MARKETS"
+   },
+   {
+    "line": 20192,
+    "no": "17",
+    "title": "EFFICIENT MARKETS"
+   },
+   {
+    "line": 20217,
+    "no": "18",
+    "title": "THE VALUATION PROCESS"
+   },
+   {
+    "line": 20257,
+    "no": "18",
+    "title": "THE VALUATION PROCESS"
+   },
+   {
+    "line": 20295,
+    "no": "18",
+    "title": "THE VALUATION PROCESS"
+   },
+   {
+    "line": 20336,
+    "no": "18",
+    "title": "THE VALUATION PROCESS"
+   },
+   {
+    "line": 20369,
+    "no": "18",
+    "title": "THE VALUATION PROCESS"
+   },
+   {
+    "line": 20639,
+    "no": "18",
+    "title": "THE VALUATION PROCESS"
+   },
+   {
+    "line": 20684,
+    "no": "18",
+    "title": "THE VALUATION PROCESS"
+   },
+   {
+    "line": 20750,
+    "no": "18",
+    "title": "THE VALUATION PROCESS"
+   },
+   {
+    "line": 20790,
+    "no": "18",
+    "title": "THE VALUATION PROCESS"
+   },
+   {
+    "line": 21003,
+    "no": "18",
+    "title": "THE VALUATION PROCESS"
+   },
+   {
+    "line": 21042,
+    "no": "18",
+    "title": "THE VALUATION PROCESS"
+   },
+   {
+    "line": 21102,
+    "no": "18",
+    "title": "THE VALUATION PROCESS"
+   },
+   {
+    "line": 21186,
+    "no": "19",
+    "title": "EARNINGS ESTIMATION"
+   },
+   {
+    "line": 21257,
+    "no": "19",
+    "title": "EARNINGS ESTIMATION"
+   },
+   {
+    "line": 21281,
+    "no": "19",
+    "title": "EARNINGS ESTIMATION"
+   },
+   {
+    "line": 21495,
+    "no": "19",
+    "title": "EARNINGS ESTIMATION"
+   },
+   {
+    "line": 21596,
+    "no": "19",
+    "title": "EARNINGS ESTIMATION"
+   },
+   {
+    "line": 21667,
+    "no": "19",
+    "title": "EARNINGS ESTIMATION"
+   },
+   {
+    "line": 21715,
+    "no": "19",
+    "title": "EARNINGS ESTIMATION"
+   },
+   {
+    "line": 21781,
+    "no": "20",
+    "title": "BEHAVIORAL FINANCE, INVESTOR DECISION MAKING, AND ASSET PRICES"
+   },
+   {
+    "line": 21815,
+    "no": "20",
+    "title": "BEHAVIORAL FINANCE, INVESTOR DECISION MAKING, AND ASSET PRICES"
+   },
+   {
+    "line": 21839,
+    "no": "20",
+    "title": "BEHAVIORAL FINANCE, INVESTOR DECISION MAKING, AND ASSET PRICES"
+   },
+   {
+    "line": 21868,
+    "no": "20",
+    "title": "BEHAVIORAL FINANCE, INVESTOR DECISION MAKING, AND ASSET PRICES"
+   },
+   {
+    "line": 21899,
+    "no": "20",
+    "title": "BEHAVIORAL FINANCE, INVESTOR DECISION MAKING, AND ASSET PRICES"
+   },
+   {
+    "line": 21933,
+    "no": "20",
+    "title": "BEHAVIORAL FINANCE, INVESTOR DECISION MAKING, AND ASSET PRICES"
+   },
+   {
+    "line": 21958,
+    "no": "20",
+    "title": "BEHAVIORAL FINANCE, INVESTOR DECISION MAKING, AND ASSET PRICES"
+   },
+   {
+    "line": 22006,
+    "no": "20",
+    "title": "BEHAVIORAL FINANCE, INVESTOR DECISION MAKING, AND ASSET PRICES"
+   },
+   {
+    "line": 22086,
+    "no": "21",
+    "title": "INTEREST RATE THEORY AND THE PRICING OF BONDS"
+   },
+   {
+    "line": 22122,
+    "no": "21",
+    "title": "INTEREST RATE THEORY AND THE PRICING OF BONDS"
+   },
+   {
+    "line": 22166,
+    "no": "21",
+    "title": "INTEREST RATE THEORY AND THE PRICING OF BONDS"
+   },
+   {
+    "line": 22273,
+    "no": "21",
+    "title": "INTEREST RATE THEORY AND THE PRICING OF BONDS"
+   },
+   {
+    "line": 22505,
+    "no": "21",
+    "title": "INTEREST RATE THEORY AND THE PRICING OF BONDS"
+   },
+   {
+    "line": 22829,
+    "no": "21",
+    "title": "INTEREST RATE THEORY AND THE PRICING OF BONDS"
+   },
+   {
+    "line": 22971,
+    "no": "21",
+    "title": "INTEREST RATE THEORY AND THE PRICING OF BONDS"
+   },
+   {
+    "line": 23004,
+    "no": "21",
+    "title": "INTEREST RATE THEORY AND THE PRICING OF BONDS"
+   },
+   {
+    "line": 23136,
+    "no": "21",
+    "title": "INTEREST RATE THEORY AND THE PRICING OF BONDS"
+   },
+   {
+    "line": 23333,
+    "no": "21",
+    "title": "INTEREST RATE THEORY AND THE PRICING OF BONDS"
+   },
+   {
+    "line": 23368,
+    "no": "21",
+    "title": "INTEREST RATE THEORY AND THE PRICING OF BONDS"
+   },
+   {
+    "line": 23494,
+    "no": "21",
+    "title": "INTEREST RATE THEORY AND THE PRICING OF BONDS"
+   },
+   {
+    "line": 23601,
+    "no": "21",
+    "title": "INTEREST RATE THEORY AND THE PRICING OF BONDS"
+   },
+   {
+    "line": 23740,
+    "no": "21",
+    "title": "INTEREST RATE THEORY AND THE PRICING OF BONDS"
+   },
+   {
+    "line": 23747,
+    "no": "8",
+    "title": "Tax Default"
+   },
+   {
+    "line": 23774,
+    "no": "21",
+    "title": "INTEREST RATE THEORY AND THE PRICING OF BONDS"
+   },
+   {
+    "line": 23807,
+    "no": "21",
+    "title": "INTEREST RATE THEORY AND THE PRICING OF BONDS"
+   },
+   {
+    "line": 23850,
+    "no": "21",
+    "title": "INTEREST RATE THEORY AND THE PRICING OF BONDS"
+   },
+   {
+    "line": 24036,
+    "no": "21",
+    "title": "INTEREST RATE THEORY AND THE PRICING OF BONDS"
+   },
+   {
+    "line": 24129,
+    "no": "21",
+    "title": "INTEREST RATE THEORY AND THE PRICING OF BONDS"
+   },
+   {
+    "line": 24205,
+    "no": "22",
+    "title": "THE MANAGEMENT OF BOND PORTFOLIOS"
+   },
+   {
+    "line": 24268,
+    "no": "22",
+    "title": "THE MANAGEMENT OF BOND PORTFOLIOS"
+   },
+   {
+    "line": 24428,
+    "no": "22",
+    "title": "THE MANAGEMENT OF BOND PORTFOLIOS"
+   },
+   {
+    "line": 24499,
+    "no": "22",
+    "title": "THE MANAGEMENT OF BOND PORTFOLIOS"
+   },
+   {
+    "line": 24612,
+    "no": "22",
+    "title": "THE MANAGEMENT OF BOND PORTFOLIOS"
+   },
+   {
+    "line": 24646,
+    "no": "22",
+    "title": "THE MANAGEMENT OF BOND PORTFOLIOS"
+   },
+   {
+    "line": 24812,
+    "no": "22",
+    "title": "THE MANAGEMENT OF BOND PORTFOLIOS"
+   },
+   {
+    "line": 24904,
+    "no": "22",
+    "title": "THE MANAGEMENT OF BOND PORTFOLIOS"
+   },
+   {
+    "line": 24998,
+    "no": "22",
+    "title": "THE MANAGEMENT OF BOND PORTFOLIOS"
+   },
+   {
+    "line": 25031,
+    "no": "22",
+    "title": "THE MANAGEMENT OF BOND PORTFOLIOS"
+   },
+   {
+    "line": 25120,
+    "no": "22",
+    "title": "THE MANAGEMENT OF BOND PORTFOLIOS"
+   },
+   {
+    "line": 25150,
+    "no": "22",
+    "title": "THE MANAGEMENT OF BOND PORTFOLIOS"
+   },
+   {
+    "line": 25215,
+    "no": "22",
+    "title": "THE MANAGEMENT OF BOND PORTFOLIOS"
+   },
+   {
+    "line": 25264,
+    "no": "22",
+    "title": "THE MANAGEMENT OF BOND PORTFOLIOS"
+   },
+   {
+    "line": 25324,
+    "no": "22",
+    "title": "THE MANAGEMENT OF BOND PORTFOLIOS"
+   },
+   {
+    "line": 25397,
+    "no": "22",
+    "title": "THE MANAGEMENT OF BOND PORTFOLIOS"
+   },
+   {
+    "line": 25420,
+    "no": "23",
+    "title": "OPTION PRICING THEORY"
+   },
+   {
+    "line": 25538,
+    "no": "23",
+    "title": "OPTION PRICING THEORY"
+   },
+   {
+    "line": 25587,
+    "no": "23",
+    "title": "OPTION PRICING THEORY"
+   },
+   {
+    "line": 25662,
+    "no": "23",
+    "title": "OPTION PRICING THEORY"
+   },
+   {
+    "line": 25715,
+    "no": "23",
+    "title": "OPTION PRICING THEORY"
+   },
+   {
+    "line": 25804,
+    "no": "23",
+    "title": "OPTION PRICING THEORY"
+   },
+   {
+    "line": 25894,
+    "no": "23",
+    "title": "OPTION PRICING THEORY"
+   },
+   {
+    "line": 25951,
+    "no": "23",
+    "title": "OPTION PRICING THEORY"
+   },
+   {
+    "line": 25984,
+    "no": "23",
+    "title": "OPTION PRICING THEORY"
+   },
+   {
+    "line": 26021,
+    "no": "23",
+    "title": "OPTION PRICING THEORY"
+   },
+   {
+    "line": 26049,
+    "no": "23",
+    "title": "OPTION PRICING THEORY"
+   },
+   {
+    "line": 26111,
+    "no": "23",
+    "title": "OPTION PRICING THEORY Probability"
+   },
+   {
+    "line": 26149,
+    "no": "23",
+    "title": "OPTION PRICING THEORY"
+   },
+   {
+    "line": 26228,
+    "no": "23",
+    "title": "OPTION PRICING THEORY"
+   },
+   {
+    "line": 26271,
+    "no": "23",
+    "title": "OPTION PRICING THEORY"
+   },
+   {
+    "line": 26331,
+    "no": "23",
+    "title": "OPTION PRICING THEORY"
+   },
+   {
+    "line": 26394,
+    "no": "23",
+    "title": "OPTION PRICING THEORY"
+   },
+   {
+    "line": 26460,
+    "no": "23",
+    "title": "OPTION PRICING THEORY"
+   },
+   {
+    "line": 26479,
+    "no": "24",
+    "title": "THE VALUATION AND USES OF FINANCIAL FUTURES"
+   },
+   {
+    "line": 26592,
+    "no": "24",
+    "title": "THE VALUATION AND USES OF FINANCIAL FUTURES"
+   },
+   {
+    "line": 26622,
+    "no": "24",
+    "title": "THE VALUATION AND USES OF FINANCIAL FUTURES"
+   },
+   {
+    "line": 26738,
+    "no": "24",
+    "title": "THE VALUATION AND USES OF FINANCIAL FUTURES"
+   },
+   {
+    "line": 26843,
+    "no": "24",
+    "title": "THE VALUATION AND USES OF FINANCIAL FUTURES"
+   },
+   {
+    "line": 26956,
+    "no": "24",
+    "title": "THE VALUATION AND USES OF FINANCIAL FUTURES"
+   },
+   {
+    "line": 26989,
+    "no": "24",
+    "title": "THE VALUATION AND USES OF FINANCIAL FUTURES"
+   },
+   {
+    "line": 27117,
+    "no": "24",
+    "title": "THE VALUATION AND USES OF FINANCIAL FUTURES"
+   },
+   {
+    "line": 27189,
+    "no": "25",
+    "title": "Mutual Funds"
+   },
+   {
+    "line": 27466,
+    "no": "25",
+    "title": "Mutual Funds"
+   },
+   {
+    "line": 27554,
+    "no": "25",
+    "title": "Mutual Funds"
+   },
+   {
+    "line": 27585,
+    "no": "25",
+    "title": "Mutual Funds"
+   },
+   {
+    "line": 27621,
+    "no": "25",
+    "title": "Mutual Funds"
+   },
+   {
+    "line": 27672,
+    "no": "25",
+    "title": "Mutual Funds"
+   },
+   {
+    "line": 27716,
+    "no": "26",
+    "title": "EVALUATION OF PORTFOLIO PERFORMANCE"
+   },
+   {
+    "line": 27821,
+    "no": "26",
+    "title": "EVALUATION OF PORTFOLIO PERFORMANCE"
+   },
+   {
+    "line": 28051,
+    "no": "26",
+    "title": "EVALUATION OF PORTFOLIO PERFORMANCE"
+   },
+   {
+    "line": 28088,
+    "no": "26",
+    "title": "EVALUATION OF PORTFOLIO PERFORMANCE"
+   },
+   {
+    "line": 28157,
+    "no": "26",
+    "title": "EVALUATION OF PORTFOLIO PERFORMANCE"
+   },
+   {
+    "line": 28272,
+    "no": "26",
+    "title": "EVALUATION OF PORTFOLIO PERFORMANCE"
+   },
+   {
+    "line": 28315,
+    "no": "26",
+    "title": "EVALUATION OF PORTFOLIO PERFORMANCE Ri"
+   },
+   {
+    "line": 28402,
+    "no": "26",
+    "title": "EVALUATION OF PORTFOLIO PERFORMANCE"
+   },
+   {
+    "line": 28439,
+    "no": "26",
+    "title": "EVALUATION OF PORTFOLIO PERFORMANCE"
+   },
+   {
+    "line": 28487,
+    "no": "26",
+    "title": "EVALUATION OF PORTFOLIO PERFORMANCE"
+   },
+   {
+    "line": 28527,
+    "no": "26",
+    "title": "EVALUATION OF PORTFOLIO PERFORMANCE"
+   },
+   {
+    "line": 28742,
+    "no": "26",
+    "title": "EVALUATION OF PORTFOLIO PERFORMANCE"
+   },
+   {
+    "line": 28768,
+    "no": "26",
+    "title": "EVALUATION OF PORTFOLIO PERFORMANCE"
+   },
+   {
+    "line": 28832,
+    "no": "26",
+    "title": "EVALUATION OF PORTFOLIO PERFORMANCE"
+   },
+   {
+    "line": 28940,
+    "no": "26",
+    "title": "EVALUATION OF PORTFOLIO PERFORMANCE"
+   },
+   {
+    "line": 29002,
+    "no": "26",
+    "title": "EVALUATION OF PORTFOLIO PERFORMANCE"
+   },
+   {
+    "line": 29091,
+    "no": "27",
+    "title": "EVALUATION OF SECURITY ANALYSIS"
+   },
+   {
+    "line": 29128,
+    "no": "27",
+    "title": "EVALUATION OF SECURITY ANALYSIS"
+   },
+   {
+    "line": 29174,
+    "no": "27",
+    "title": "EVALUATION OF SECURITY ANALYSIS"
+   },
+   {
+    "line": 29223,
+    "no": "27",
+    "title": "EVALUATION OF SECURITY ANALYSIS"
+   },
+   {
+    "line": 29311,
+    "no": "27",
+    "title": "EVALUATION OF SECURITY ANALYSIS"
+   },
+   {
+    "line": 29346,
+    "no": "27",
+    "title": "EVALUATION OF SECURITY ANALYSIS"
+   },
+   {
+    "line": 29430,
+    "no": "27",
+    "title": "EVALUATION OF SECURITY ANALYSIS"
+   },
+   {
+    "line": 29506,
+    "no": "28",
+    "title": "PORTFOLIO MANAGEMENT REVISITED"
+   },
+   {
+    "line": 29537,
+    "no": "28",
+    "title": "PORTFOLIO MANAGEMENT REVISITED"
+   },
+   {
+    "line": 29578,
+    "no": "28",
+    "title": "PORTFOLIO MANAGEMENT REVISITED"
+   },
+   {
+    "line": 29609,
+    "no": "28",
+    "title": "PORTFOLIO MANAGEMENT REVISITED"
+   },
+   {
+    "line": 29643,
+    "no": "28",
+    "title": "PORTFOLIO MANAGEMENT REVISITED"
+   },
+   {
+    "line": 29678,
+    "no": "28",
+    "title": "PORTFOLIO MANAGEMENT REVISITED"
+   },
+   {
+    "line": 29721,
+    "no": "28",
+    "title": "PORTFOLIO MANAGEMENT REVISITED"
+   }
+  ]
+ },
+ "PALOMAR.txt": {
+  "title": "Portfolio Optimization (López de Prado / Palomar)",
+  "nlines": 31917,
+  "chapters": [
+   {
+    "line": 35,
+    "no": "1",
+    "title": "Introduction"
+   },
+   {
+    "line": 233,
+    "no": "6",
+    "title": "Portfolio Basics"
+   },
+   {
+    "line": 269,
+    "no": "7",
+    "title": "Modern Portfolio Theory"
+   },
+   {
+    "line": 305,
+    "no": "8",
+    "title": "Portfolio Backtesting"
+   },
+   {
+    "line": 345,
+    "no": "9",
+    "title": "High-Order Portfolios"
+   },
+   {
+    "line": 377,
+    "no": "10",
+    "title": "Portfolios with Alternative Risk Measures"
+   },
+   {
+    "line": 413,
+    "no": "11",
+    "title": "Risk Parity Portfolios"
+   },
+   {
+    "line": 457,
+    "no": "12",
+    "title": "Graph-Based Portfolios"
+   },
+   {
+    "line": 489,
+    "no": "13",
+    "title": "Index Tracking Portfolios"
+   },
+   {
+    "line": 529,
+    "no": "14",
+    "title": "Robust Portfolios"
+   },
+   {
+    "line": 557,
+    "no": "15",
+    "title": "Pairs Trading Portfolios"
+   },
+   {
+    "line": 601,
+    "no": "16",
+    "title": "Deep Learning Portfolios"
+   }
+  ]
+ },
+ "HOLDEN.txt": {
+  "title": "Spreadsheet Modeling in Corporate Finance (Holden)",
+  "nlines": 1606,
+  "chapters": []
+ },
+ "TP2006.txt": {
+  "title": "Portfolio Management: Theory & Practice (Revised 2006)",
+  "nlines": 2836,
+  "chapters": []
+ },
+ "HARRIS.txt": {
+  "title": "Trading and Exchanges: Market Microstructure (Larry Harris draft)",
+  "nlines": 2704,
+  "chapters": []
+ },
+ "BODIE_VN_ocr.txt": {
+  "title": "Đầu tư Tài chính (Bodie, Kane, Marcus — Vietnamese, OCR)",
+  "nlines": 81199,
+  "chapters": [
+   {
+    "line": 29347,
+    "no": "0",
+    "title": "AREAOOAOIAOOORESRHNH"
+   },
+   {
+    "line": 41741,
+    "no": "0",
+    "title": "E1 KH II"
+   },
+   {
+    "line": 48071,
+    "no": "0",
+    "title": "T T T T T T T"
+   }
+  ]
+ }
+}

@@ -1,0 +1,2240 @@
+{
+  "file": "risk",
+  "type": "xlsx",
+  "sheets": [
+    {
+      "sheet": "Risk&RetWS",
+      "label_map": {
+        "row_label_col": 1,
+        "row_labels": {
+          "1": "Current riskfree rate =",
+          "2": "Number of periods of data=",
+          "3": "Time period",
+          "6": "=A5+1",
+          "7": "=A6+1",
+          "8": "=A7+1",
+          "9": "=A8+1",
+          "10": "=A9+1",
+          "11": "=A10+1",
+          "12": "=A11+1",
+          "13": "=A12+1",
+          "14": "=A13+1",
+          "15": "=A14+1",
+          "16": "=A15+1",
+          "17": "=A16+1",
+          "18": "=A17+1",
+          "19": "=A18+1",
+          "20": "=A19+1",
+          "21": "=A20+1",
+          "22": "=A21+1",
+          "23": "=A22+1",
+          "24": "=A23+1",
+          "25": "=A24+1",
+          "26": "=A25+1",
+          "27": "=A26+1",
+          "28": "=A27+1",
+          "29": "=A28+1",
+          "30": "=A29+1",
+          "31": "=A30+1",
+          "32": "=A31+1",
+          "33": "=A32+1",
+          "34": "=A33+1",
+          "35": "=A34+1",
+          "36": "=A35+1",
+          "37": "=A36+1",
+          "38": "=A37+1",
+          "39": "=A38+1",
+          "40": "=A39+1",
+          "41": "=A40+1",
+          "42": "=A41+1",
+          "43": "=A42+1",
+          "44": "=A43+1",
+          "45": "=A44+1",
+          "46": "=A45+1",
+          "47": "=A46+1",
+          "48": "=A47+1",
+          "49": "=A48+1",
+          "50": "=A49+1",
+          "51": "=A50+1",
+          "52": "=A51+1",
+          "53": "=A52+1",
+          "54": "=A53+1",
+          "55": "=A54+1",
+          "56": "=A55+1",
+          "57": "=A56+1",
+          "58": "=A57+1",
+          "59": "=A58+1",
+          "60": "=A59+1",
+          "61": "=A60+1",
+          "62": "=A61+1",
+          "63": "=A62+1"
+        },
+        "row_label_count": 61
+      },
+      "formulas": [
+        {
+          "cell": "B4",
+          "formula": "=IF(A4>$C2,0,1)",
+          "semantic": "=IF(A4>$C2,0,1)"
+        },
+        {
+          "cell": "B5",
+          "formula": "=IF(A5>$C2,0,1)",
+          "semantic": "=IF(A5>$C2,0,1)"
+        },
+        {
+          "cell": "G5",
+          "formula": "=((C5*E5-C4+D5*E5)/C4)*B5",
+          "semantic": "=((C5*E5-C4+D5*E5)/C4)*B5"
+        },
+        {
+          "cell": "H5",
+          "formula": "=((F5-F4)/F4)*B5",
+          "semantic": "=((F5-F4)/F4)*B5"
+        },
+        {
+          "cell": "I5",
+          "formula": "=(G5-AVERAGE(G5:G63))^2*B5",
+          "semantic": "=(G5-AVERAGE(G5:[=A62+1]))^2*B5"
+        },
+        {
+          "cell": "J5",
+          "formula": "=(H5-AVERAGE(H5:H63))^2*B5",
+          "semantic": "=(H5-AVERAGE(H5:[=A62+1]))^2*B5"
+        },
+        {
+          "cell": "K5",
+          "formula": "=(G5-AVERAGE(G5:G63))*(H5-AVERAGE(H5:H63))*B5",
+          "semantic": "=(G5-AVERAGE(G5:[=A62+1]))*(H5-AVERAGE(H5:[=A62+1]))*B5"
+        },
+        {
+          "cell": "A6",
+          "formula": "=A5+1",
+          "semantic": "=A5+1"
+        },
+        {
+          "cell": "B6",
+          "formula": "=IF(A6>$C2,0,1)",
+          "semantic": "=IF([=A5+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G6",
+          "formula": "=((C6*E6-C5+D6*E6)/C5)*B6",
+          "semantic": "=(([=A5+1]*[=A5+1]-C5+[=A5+1]*[=A5+1])/C5)*[=A5+1]"
+        },
+        {
+          "cell": "H6",
+          "formula": "=((F6-F5)/F5)*B6",
+          "semantic": "=(([=A5+1]-F5)/F5)*[=A5+1]"
+        },
+        {
+          "cell": "I6",
+          "formula": "=(G6-AVERAGE(G5:G63))^2*B6",
+          "semantic": "=([=A5+1]-AVERAGE(G5:[=A62+1]))^2*[=A5+1]"
+        },
+        {
+          "cell": "J6",
+          "formula": "=(H6-AVERAGE(H5:H63))^2*B6",
+          "semantic": "=([=A5+1]-AVERAGE(H5:[=A62+1]))^2*[=A5+1]"
+        },
+        {
+          "cell": "K6",
+          "formula": "=(G6-AVERAGE(G5:G63))*(H6-AVERAGE(H5:H63))*B6",
+          "semantic": "=([=A5+1]-AVERAGE(G5:[=A62+1]))*([=A5+1]-AVERAGE(H5:[=A62+1]))*[=A5+1]"
+        },
+        {
+          "cell": "A7",
+          "formula": "=A6+1",
+          "semantic": "=[=A5+1]+1"
+        },
+        {
+          "cell": "B7",
+          "formula": "=IF(A7>$C2,0,1)",
+          "semantic": "=IF([=A6+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G7",
+          "formula": "=((C7*E7-C6+D7*E7)/C6)*B7",
+          "semantic": "=(([=A6+1]*[=A6+1]-[=A5+1]+[=A6+1]*[=A6+1])/[=A5+1])*[=A6+1]"
+        },
+        {
+          "cell": "H7",
+          "formula": "=((F7-F6)/F6)*B7",
+          "semantic": "=(([=A6+1]-[=A5+1])/[=A5+1])*[=A6+1]"
+        },
+        {
+          "cell": "I7",
+          "formula": "=(G7-AVERAGE(G5:G63))^2*B7",
+          "semantic": "=([=A6+1]-AVERAGE(G5:[=A62+1]))^2*[=A6+1]"
+        },
+        {
+          "cell": "J7",
+          "formula": "=(H7-AVERAGE(H5:H63))^2*B7",
+          "semantic": "=([=A6+1]-AVERAGE(H5:[=A62+1]))^2*[=A6+1]"
+        },
+        {
+          "cell": "K7",
+          "formula": "=(G7-AVERAGE(G5:G63))*(H7-AVERAGE(H5:H63))*B7",
+          "semantic": "=([=A6+1]-AVERAGE(G5:[=A62+1]))*([=A6+1]-AVERAGE(H5:[=A62+1]))*[=A6+1]"
+        },
+        {
+          "cell": "A8",
+          "formula": "=A7+1",
+          "semantic": "=[=A6+1]+1"
+        },
+        {
+          "cell": "B8",
+          "formula": "=IF(A8>$C2,0,1)",
+          "semantic": "=IF([=A7+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G8",
+          "formula": "=((C8*E8-C7+D8*E8)/C7)*B8",
+          "semantic": "=(([=A7+1]*[=A7+1]-[=A6+1]+[=A7+1]*[=A7+1])/[=A6+1])*[=A7+1]"
+        },
+        {
+          "cell": "H8",
+          "formula": "=((F8-F7)/F7)*B8",
+          "semantic": "=(([=A7+1]-[=A6+1])/[=A6+1])*[=A7+1]"
+        },
+        {
+          "cell": "I8",
+          "formula": "=(G8-AVERAGE(G5:G63))^2*B8",
+          "semantic": "=([=A7+1]-AVERAGE(G5:[=A62+1]))^2*[=A7+1]"
+        },
+        {
+          "cell": "J8",
+          "formula": "=(H8-AVERAGE(H5:H63))^2*B8",
+          "semantic": "=([=A7+1]-AVERAGE(H5:[=A62+1]))^2*[=A7+1]"
+        },
+        {
+          "cell": "K8",
+          "formula": "=(G8-AVERAGE(G5:G63))*(H8-AVERAGE(H5:H63))*B8",
+          "semantic": "=([=A7+1]-AVERAGE(G5:[=A62+1]))*([=A7+1]-AVERAGE(H5:[=A62+1]))*[=A7+1]"
+        },
+        {
+          "cell": "A9",
+          "formula": "=A8+1",
+          "semantic": "=[=A7+1]+1"
+        },
+        {
+          "cell": "B9",
+          "formula": "=IF(A9>$C2,0,1)",
+          "semantic": "=IF([=A8+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G9",
+          "formula": "=((C9*E9-C8+D9*E9)/C8)*B9",
+          "semantic": "=(([=A8+1]*[=A8+1]-[=A7+1]+[=A8+1]*[=A8+1])/[=A7+1])*[=A8+1]"
+        },
+        {
+          "cell": "H9",
+          "formula": "=((F9-F8)/F8)*B9",
+          "semantic": "=(([=A8+1]-[=A7+1])/[=A7+1])*[=A8+1]"
+        },
+        {
+          "cell": "I9",
+          "formula": "=(G9-AVERAGE(G5:G63))^2*B9",
+          "semantic": "=([=A8+1]-AVERAGE(G5:[=A62+1]))^2*[=A8+1]"
+        },
+        {
+          "cell": "J9",
+          "formula": "=(H9-AVERAGE(H5:H63))^2*B9",
+          "semantic": "=([=A8+1]-AVERAGE(H5:[=A62+1]))^2*[=A8+1]"
+        },
+        {
+          "cell": "K9",
+          "formula": "=(G9-AVERAGE(G5:G63))*(H9-AVERAGE(H5:H63))*B9",
+          "semantic": "=([=A8+1]-AVERAGE(G5:[=A62+1]))*([=A8+1]-AVERAGE(H5:[=A62+1]))*[=A8+1]"
+        },
+        {
+          "cell": "A10",
+          "formula": "=A9+1",
+          "semantic": "=[=A8+1]+1"
+        },
+        {
+          "cell": "B10",
+          "formula": "=IF(A10>$C2,0,1)",
+          "semantic": "=IF([=A9+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G10",
+          "formula": "=((C10*E10-C9+D10*E10)/C9)*B10",
+          "semantic": "=(([=A9+1]*[=A9+1]-[=A8+1]+[=A9+1]*[=A9+1])/[=A8+1])*[=A9+1]"
+        },
+        {
+          "cell": "H10",
+          "formula": "=((F10-F9)/F9)*B10",
+          "semantic": "=(([=A9+1]-[=A8+1])/[=A8+1])*[=A9+1]"
+        },
+        {
+          "cell": "I10",
+          "formula": "=(G10-AVERAGE(G5:G63))^2*B10",
+          "semantic": "=([=A9+1]-AVERAGE(G5:[=A62+1]))^2*[=A9+1]"
+        },
+        {
+          "cell": "J10",
+          "formula": "=(H10-AVERAGE(H5:H63))^2*B10",
+          "semantic": "=([=A9+1]-AVERAGE(H5:[=A62+1]))^2*[=A9+1]"
+        },
+        {
+          "cell": "K10",
+          "formula": "=(G10-AVERAGE(G5:G63))*(H10-AVERAGE(H5:H63))*B10",
+          "semantic": "=([=A9+1]-AVERAGE(G5:[=A62+1]))*([=A9+1]-AVERAGE(H5:[=A62+1]))*[=A9+1]"
+        },
+        {
+          "cell": "A11",
+          "formula": "=A10+1",
+          "semantic": "=[=A9+1]+1"
+        },
+        {
+          "cell": "B11",
+          "formula": "=IF(A11>$C2,0,1)",
+          "semantic": "=IF([=A10+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G11",
+          "formula": "=((C11*E11-C10+D11*E11)/C10)*B11",
+          "semantic": "=(([=A10+1]*[=A10+1]-[=A9+1]+[=A10+1]*[=A10+1])/[=A9+1])*[=A10+1]"
+        },
+        {
+          "cell": "H11",
+          "formula": "=((F11-F10)/F10)*B11",
+          "semantic": "=(([=A10+1]-[=A9+1])/[=A9+1])*[=A10+1]"
+        },
+        {
+          "cell": "I11",
+          "formula": "=(G11-AVERAGE(G5:G63))^2*B11",
+          "semantic": "=([=A10+1]-AVERAGE(G5:[=A62+1]))^2*[=A10+1]"
+        },
+        {
+          "cell": "J11",
+          "formula": "=(H11-AVERAGE(H5:H63))^2*B11",
+          "semantic": "=([=A10+1]-AVERAGE(H5:[=A62+1]))^2*[=A10+1]"
+        },
+        {
+          "cell": "K11",
+          "formula": "=(G11-AVERAGE(G5:G63))*(H11-AVERAGE(H5:H63))*B11",
+          "semantic": "=([=A10+1]-AVERAGE(G5:[=A62+1]))*([=A10+1]-AVERAGE(H5:[=A62+1]))*[=A10+1]"
+        },
+        {
+          "cell": "A12",
+          "formula": "=A11+1",
+          "semantic": "=[=A10+1]+1"
+        },
+        {
+          "cell": "B12",
+          "formula": "=IF(A12>$C2,0,1)",
+          "semantic": "=IF([=A11+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G12",
+          "formula": "=((C12*E12-C11+D12*E12)/C11)*B12",
+          "semantic": "=(([=A11+1]*[=A11+1]-[=A10+1]+[=A11+1]*[=A11+1])/[=A10+1])*[=A11+1]"
+        },
+        {
+          "cell": "H12",
+          "formula": "=((F12-F11)/F11)*B12",
+          "semantic": "=(([=A11+1]-[=A10+1])/[=A10+1])*[=A11+1]"
+        },
+        {
+          "cell": "I12",
+          "formula": "=(G12-AVERAGE(G5:G63))^2*B12",
+          "semantic": "=([=A11+1]-AVERAGE(G5:[=A62+1]))^2*[=A11+1]"
+        },
+        {
+          "cell": "J12",
+          "formula": "=(H12-AVERAGE(H5:H63))^2*B12",
+          "semantic": "=([=A11+1]-AVERAGE(H5:[=A62+1]))^2*[=A11+1]"
+        },
+        {
+          "cell": "K12",
+          "formula": "=(G12-AVERAGE(G5:G63))*(H12-AVERAGE(H5:H63))*B12",
+          "semantic": "=([=A11+1]-AVERAGE(G5:[=A62+1]))*([=A11+1]-AVERAGE(H5:[=A62+1]))*[=A11+1]"
+        },
+        {
+          "cell": "A13",
+          "formula": "=A12+1",
+          "semantic": "=[=A11+1]+1"
+        },
+        {
+          "cell": "B13",
+          "formula": "=IF(A13>$C2,0,1)",
+          "semantic": "=IF([=A12+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G13",
+          "formula": "=((C13*E13-C12+D13*E13)/C12)*B13",
+          "semantic": "=(([=A12+1]*[=A12+1]-[=A11+1]+[=A12+1]*[=A12+1])/[=A11+1])*[=A12+1]"
+        },
+        {
+          "cell": "H13",
+          "formula": "=((F13-F12)/F12)*B13",
+          "semantic": "=(([=A12+1]-[=A11+1])/[=A11+1])*[=A12+1]"
+        },
+        {
+          "cell": "I13",
+          "formula": "=(G13-AVERAGE(G5:G63))^2*B13",
+          "semantic": "=([=A12+1]-AVERAGE(G5:[=A62+1]))^2*[=A12+1]"
+        },
+        {
+          "cell": "J13",
+          "formula": "=(H13-AVERAGE(H5:H63))^2*B13",
+          "semantic": "=([=A12+1]-AVERAGE(H5:[=A62+1]))^2*[=A12+1]"
+        },
+        {
+          "cell": "K13",
+          "formula": "=(G13-AVERAGE(G5:G63))*(H13-AVERAGE(H5:H63))*B13",
+          "semantic": "=([=A12+1]-AVERAGE(G5:[=A62+1]))*([=A12+1]-AVERAGE(H5:[=A62+1]))*[=A12+1]"
+        },
+        {
+          "cell": "A14",
+          "formula": "=A13+1",
+          "semantic": "=[=A12+1]+1"
+        },
+        {
+          "cell": "B14",
+          "formula": "=IF(A14>$C2,0,1)",
+          "semantic": "=IF([=A13+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G14",
+          "formula": "=((C14*E14-C13+D14*E14)/C13)*B14",
+          "semantic": "=(([=A13+1]*[=A13+1]-[=A12+1]+[=A13+1]*[=A13+1])/[=A12+1])*[=A13+1]"
+        },
+        {
+          "cell": "H14",
+          "formula": "=((F14-F13)/F13)*B14",
+          "semantic": "=(([=A13+1]-[=A12+1])/[=A12+1])*[=A13+1]"
+        },
+        {
+          "cell": "I14",
+          "formula": "=(G14-AVERAGE(G5:G63))^2*B14",
+          "semantic": "=([=A13+1]-AVERAGE(G5:[=A62+1]))^2*[=A13+1]"
+        },
+        {
+          "cell": "J14",
+          "formula": "=(H14-AVERAGE(H5:H63))^2*B14",
+          "semantic": "=([=A13+1]-AVERAGE(H5:[=A62+1]))^2*[=A13+1]"
+        },
+        {
+          "cell": "K14",
+          "formula": "=(G14-AVERAGE(G5:G63))*(H14-AVERAGE(H5:H63))*B14",
+          "semantic": "=([=A13+1]-AVERAGE(G5:[=A62+1]))*([=A13+1]-AVERAGE(H5:[=A62+1]))*[=A13+1]"
+        },
+        {
+          "cell": "A15",
+          "formula": "=A14+1",
+          "semantic": "=[=A13+1]+1"
+        },
+        {
+          "cell": "B15",
+          "formula": "=IF(A15>$C2,0,1)",
+          "semantic": "=IF([=A14+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G15",
+          "formula": "=((C15*E15-C14+D15*E15)/C14)*B15",
+          "semantic": "=(([=A14+1]*[=A14+1]-[=A13+1]+[=A14+1]*[=A14+1])/[=A13+1])*[=A14+1]"
+        },
+        {
+          "cell": "H15",
+          "formula": "=((F15-F14)/F14)*B15",
+          "semantic": "=(([=A14+1]-[=A13+1])/[=A13+1])*[=A14+1]"
+        },
+        {
+          "cell": "I15",
+          "formula": "=(G15-AVERAGE(G5:G63))^2*B15",
+          "semantic": "=([=A14+1]-AVERAGE(G5:[=A62+1]))^2*[=A14+1]"
+        },
+        {
+          "cell": "J15",
+          "formula": "=(H15-AVERAGE(H5:H63))^2*B15",
+          "semantic": "=([=A14+1]-AVERAGE(H5:[=A62+1]))^2*[=A14+1]"
+        },
+        {
+          "cell": "K15",
+          "formula": "=(G15-AVERAGE(G5:G63))*(H15-AVERAGE(H5:H63))*B15",
+          "semantic": "=([=A14+1]-AVERAGE(G5:[=A62+1]))*([=A14+1]-AVERAGE(H5:[=A62+1]))*[=A14+1]"
+        },
+        {
+          "cell": "A16",
+          "formula": "=A15+1",
+          "semantic": "=[=A14+1]+1"
+        },
+        {
+          "cell": "B16",
+          "formula": "=IF(A16>$C2,0,1)",
+          "semantic": "=IF([=A15+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G16",
+          "formula": "=((C16*E16-C15+D16*E16)/C15)*B16",
+          "semantic": "=(([=A15+1]*[=A15+1]-[=A14+1]+[=A15+1]*[=A15+1])/[=A14+1])*[=A15+1]"
+        },
+        {
+          "cell": "H16",
+          "formula": "=((F16-F15)/F15)*B16",
+          "semantic": "=(([=A15+1]-[=A14+1])/[=A14+1])*[=A15+1]"
+        },
+        {
+          "cell": "I16",
+          "formula": "=(G16-AVERAGE(G5:G63))^2*B16",
+          "semantic": "=([=A15+1]-AVERAGE(G5:[=A62+1]))^2*[=A15+1]"
+        },
+        {
+          "cell": "J16",
+          "formula": "=(H16-AVERAGE(H5:H63))^2*B16",
+          "semantic": "=([=A15+1]-AVERAGE(H5:[=A62+1]))^2*[=A15+1]"
+        },
+        {
+          "cell": "K16",
+          "formula": "=(G16-AVERAGE(G5:G63))*(H16-AVERAGE(H5:H63))*B16",
+          "semantic": "=([=A15+1]-AVERAGE(G5:[=A62+1]))*([=A15+1]-AVERAGE(H5:[=A62+1]))*[=A15+1]"
+        },
+        {
+          "cell": "A17",
+          "formula": "=A16+1",
+          "semantic": "=[=A15+1]+1"
+        },
+        {
+          "cell": "B17",
+          "formula": "=IF(A17>$C2,0,1)",
+          "semantic": "=IF([=A16+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G17",
+          "formula": "=((C17*E17-C16+D17*E17)/C16)*B17",
+          "semantic": "=(([=A16+1]*[=A16+1]-[=A15+1]+[=A16+1]*[=A16+1])/[=A15+1])*[=A16+1]"
+        },
+        {
+          "cell": "H17",
+          "formula": "=((F17-F16)/F16)*B17",
+          "semantic": "=(([=A16+1]-[=A15+1])/[=A15+1])*[=A16+1]"
+        },
+        {
+          "cell": "I17",
+          "formula": "=(G17-AVERAGE(G5:G63))^2*B17",
+          "semantic": "=([=A16+1]-AVERAGE(G5:[=A62+1]))^2*[=A16+1]"
+        },
+        {
+          "cell": "J17",
+          "formula": "=(H17-AVERAGE(H5:H63))^2*B17",
+          "semantic": "=([=A16+1]-AVERAGE(H5:[=A62+1]))^2*[=A16+1]"
+        },
+        {
+          "cell": "K17",
+          "formula": "=(G17-AVERAGE(G5:G63))*(H17-AVERAGE(H5:H63))*B17",
+          "semantic": "=([=A16+1]-AVERAGE(G5:[=A62+1]))*([=A16+1]-AVERAGE(H5:[=A62+1]))*[=A16+1]"
+        },
+        {
+          "cell": "A18",
+          "formula": "=A17+1",
+          "semantic": "=[=A16+1]+1"
+        },
+        {
+          "cell": "B18",
+          "formula": "=IF(A18>$C2,0,1)",
+          "semantic": "=IF([=A17+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G18",
+          "formula": "=((C18*E18-C17+D18*E18)/C17)*B18",
+          "semantic": "=(([=A17+1]*[=A17+1]-[=A16+1]+[=A17+1]*[=A17+1])/[=A16+1])*[=A17+1]"
+        },
+        {
+          "cell": "H18",
+          "formula": "=((F18-F17)/F17)*B18",
+          "semantic": "=(([=A17+1]-[=A16+1])/[=A16+1])*[=A17+1]"
+        },
+        {
+          "cell": "I18",
+          "formula": "=(G18-AVERAGE(G5:G63))^2*B18",
+          "semantic": "=([=A17+1]-AVERAGE(G5:[=A62+1]))^2*[=A17+1]"
+        },
+        {
+          "cell": "J18",
+          "formula": "=(H18-AVERAGE(H5:H63))^2*B18",
+          "semantic": "=([=A17+1]-AVERAGE(H5:[=A62+1]))^2*[=A17+1]"
+        },
+        {
+          "cell": "K18",
+          "formula": "=(G18-AVERAGE(G5:G63))*(H18-AVERAGE(H5:H63))*B18",
+          "semantic": "=([=A17+1]-AVERAGE(G5:[=A62+1]))*([=A17+1]-AVERAGE(H5:[=A62+1]))*[=A17+1]"
+        },
+        {
+          "cell": "A19",
+          "formula": "=A18+1",
+          "semantic": "=[=A17+1]+1"
+        },
+        {
+          "cell": "B19",
+          "formula": "=IF(A19>$C2,0,1)",
+          "semantic": "=IF([=A18+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G19",
+          "formula": "=((C19*E19-C18+D19*E19)/C18)*B19",
+          "semantic": "=(([=A18+1]*[=A18+1]-[=A17+1]+[=A18+1]*[=A18+1])/[=A17+1])*[=A18+1]"
+        },
+        {
+          "cell": "H19",
+          "formula": "=((F19-F18)/F18)*B19",
+          "semantic": "=(([=A18+1]-[=A17+1])/[=A17+1])*[=A18+1]"
+        },
+        {
+          "cell": "I19",
+          "formula": "=(G19-AVERAGE(G5:G63))^2*B19",
+          "semantic": "=([=A18+1]-AVERAGE(G5:[=A62+1]))^2*[=A18+1]"
+        },
+        {
+          "cell": "J19",
+          "formula": "=(H19-AVERAGE(H5:H63))^2*B19",
+          "semantic": "=([=A18+1]-AVERAGE(H5:[=A62+1]))^2*[=A18+1]"
+        },
+        {
+          "cell": "K19",
+          "formula": "=(G19-AVERAGE(G5:G63))*(H19-AVERAGE(H5:H63))*B19",
+          "semantic": "=([=A18+1]-AVERAGE(G5:[=A62+1]))*([=A18+1]-AVERAGE(H5:[=A62+1]))*[=A18+1]"
+        },
+        {
+          "cell": "A20",
+          "formula": "=A19+1",
+          "semantic": "=[=A18+1]+1"
+        },
+        {
+          "cell": "B20",
+          "formula": "=IF(A20>$C2,0,1)",
+          "semantic": "=IF([=A19+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G20",
+          "formula": "=((C20*E20-C19+D20*E20)/C19)*B20",
+          "semantic": "=(([=A19+1]*[=A19+1]-[=A18+1]+[=A19+1]*[=A19+1])/[=A18+1])*[=A19+1]"
+        },
+        {
+          "cell": "H20",
+          "formula": "=((F20-F19)/F19)*B20",
+          "semantic": "=(([=A19+1]-[=A18+1])/[=A18+1])*[=A19+1]"
+        },
+        {
+          "cell": "I20",
+          "formula": "=(G20-AVERAGE(G5:G63))^2*B20",
+          "semantic": "=([=A19+1]-AVERAGE(G5:[=A62+1]))^2*[=A19+1]"
+        },
+        {
+          "cell": "J20",
+          "formula": "=(H20-AVERAGE(H5:H63))^2*B20",
+          "semantic": "=([=A19+1]-AVERAGE(H5:[=A62+1]))^2*[=A19+1]"
+        },
+        {
+          "cell": "K20",
+          "formula": "=(G20-AVERAGE(G5:G63))*(H20-AVERAGE(H5:H63))*B20",
+          "semantic": "=([=A19+1]-AVERAGE(G5:[=A62+1]))*([=A19+1]-AVERAGE(H5:[=A62+1]))*[=A19+1]"
+        },
+        {
+          "cell": "A21",
+          "formula": "=A20+1",
+          "semantic": "=[=A19+1]+1"
+        },
+        {
+          "cell": "B21",
+          "formula": "=IF(A21>$C2,0,1)",
+          "semantic": "=IF([=A20+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G21",
+          "formula": "=((C21*E21-C20+D21*E21)/C20)*B21",
+          "semantic": "=(([=A20+1]*[=A20+1]-[=A19+1]+[=A20+1]*[=A20+1])/[=A19+1])*[=A20+1]"
+        },
+        {
+          "cell": "H21",
+          "formula": "=((F21-F20)/F20)*B21",
+          "semantic": "=(([=A20+1]-[=A19+1])/[=A19+1])*[=A20+1]"
+        },
+        {
+          "cell": "I21",
+          "formula": "=(G21-AVERAGE(G5:G63))^2*B21",
+          "semantic": "=([=A20+1]-AVERAGE(G5:[=A62+1]))^2*[=A20+1]"
+        },
+        {
+          "cell": "J21",
+          "formula": "=(H21-AVERAGE(H5:H63))^2*B21",
+          "semantic": "=([=A20+1]-AVERAGE(H5:[=A62+1]))^2*[=A20+1]"
+        },
+        {
+          "cell": "K21",
+          "formula": "=(G21-AVERAGE(G5:G63))*(H21-AVERAGE(H5:H63))*B21",
+          "semantic": "=([=A20+1]-AVERAGE(G5:[=A62+1]))*([=A20+1]-AVERAGE(H5:[=A62+1]))*[=A20+1]"
+        },
+        {
+          "cell": "A22",
+          "formula": "=A21+1",
+          "semantic": "=[=A20+1]+1"
+        },
+        {
+          "cell": "B22",
+          "formula": "=IF(A22>$C2,0,1)",
+          "semantic": "=IF([=A21+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G22",
+          "formula": "=((C22*E22-C21+D22*E22)/C21)*B22",
+          "semantic": "=(([=A21+1]*[=A21+1]-[=A20+1]+[=A21+1]*[=A21+1])/[=A20+1])*[=A21+1]"
+        },
+        {
+          "cell": "H22",
+          "formula": "=((F22-F21)/F21)*B22",
+          "semantic": "=(([=A21+1]-[=A20+1])/[=A20+1])*[=A21+1]"
+        },
+        {
+          "cell": "I22",
+          "formula": "=(G22-AVERAGE(G5:G63))^2*B22",
+          "semantic": "=([=A21+1]-AVERAGE(G5:[=A62+1]))^2*[=A21+1]"
+        },
+        {
+          "cell": "J22",
+          "formula": "=(H22-AVERAGE(H5:H63))^2*B22",
+          "semantic": "=([=A21+1]-AVERAGE(H5:[=A62+1]))^2*[=A21+1]"
+        },
+        {
+          "cell": "K22",
+          "formula": "=(G22-AVERAGE(G5:G63))*(H22-AVERAGE(H5:H63))*B22",
+          "semantic": "=([=A21+1]-AVERAGE(G5:[=A62+1]))*([=A21+1]-AVERAGE(H5:[=A62+1]))*[=A21+1]"
+        },
+        {
+          "cell": "A23",
+          "formula": "=A22+1",
+          "semantic": "=[=A21+1]+1"
+        },
+        {
+          "cell": "B23",
+          "formula": "=IF(A23>$C2,0,1)",
+          "semantic": "=IF([=A22+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G23",
+          "formula": "=((C23*E23-C22+D23*E23)/C22)*B23",
+          "semantic": "=(([=A22+1]*[=A22+1]-[=A21+1]+[=A22+1]*[=A22+1])/[=A21+1])*[=A22+1]"
+        },
+        {
+          "cell": "H23",
+          "formula": "=((F23-F22)/F22)*B23",
+          "semantic": "=(([=A22+1]-[=A21+1])/[=A21+1])*[=A22+1]"
+        },
+        {
+          "cell": "I23",
+          "formula": "=(G23-AVERAGE(G5:G63))^2*B23",
+          "semantic": "=([=A22+1]-AVERAGE(G5:[=A62+1]))^2*[=A22+1]"
+        },
+        {
+          "cell": "J23",
+          "formula": "=(H23-AVERAGE(H5:H63))^2*B23",
+          "semantic": "=([=A22+1]-AVERAGE(H5:[=A62+1]))^2*[=A22+1]"
+        },
+        {
+          "cell": "K23",
+          "formula": "=(G23-AVERAGE(G5:G63))*(H23-AVERAGE(H5:H63))*B23",
+          "semantic": "=([=A22+1]-AVERAGE(G5:[=A62+1]))*([=A22+1]-AVERAGE(H5:[=A62+1]))*[=A22+1]"
+        },
+        {
+          "cell": "A24",
+          "formula": "=A23+1",
+          "semantic": "=[=A22+1]+1"
+        },
+        {
+          "cell": "B24",
+          "formula": "=IF(A24>$C2,0,1)",
+          "semantic": "=IF([=A23+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G24",
+          "formula": "=((C24*E24-C23+D24*E24)/C23)*B24",
+          "semantic": "=(([=A23+1]*[=A23+1]-[=A22+1]+[=A23+1]*[=A23+1])/[=A22+1])*[=A23+1]"
+        },
+        {
+          "cell": "H24",
+          "formula": "=((F24-F23)/F23)*B24",
+          "semantic": "=(([=A23+1]-[=A22+1])/[=A22+1])*[=A23+1]"
+        },
+        {
+          "cell": "I24",
+          "formula": "=(G24-AVERAGE(G5:G63))^2*B24",
+          "semantic": "=([=A23+1]-AVERAGE(G5:[=A62+1]))^2*[=A23+1]"
+        },
+        {
+          "cell": "J24",
+          "formula": "=(H24-AVERAGE(H5:H63))^2*B24",
+          "semantic": "=([=A23+1]-AVERAGE(H5:[=A62+1]))^2*[=A23+1]"
+        },
+        {
+          "cell": "K24",
+          "formula": "=(G24-AVERAGE(G5:G63))*(H24-AVERAGE(H5:H63))*B24",
+          "semantic": "=([=A23+1]-AVERAGE(G5:[=A62+1]))*([=A23+1]-AVERAGE(H5:[=A62+1]))*[=A23+1]"
+        },
+        {
+          "cell": "A25",
+          "formula": "=A24+1",
+          "semantic": "=[=A23+1]+1"
+        },
+        {
+          "cell": "B25",
+          "formula": "=IF(A25>$C2,0,1)",
+          "semantic": "=IF([=A24+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G25",
+          "formula": "=((C25*E25-C24+D25*E25)/C24)*B25",
+          "semantic": "=(([=A24+1]*[=A24+1]-[=A23+1]+[=A24+1]*[=A24+1])/[=A23+1])*[=A24+1]"
+        },
+        {
+          "cell": "H25",
+          "formula": "=((F25-F24)/F24)*B25",
+          "semantic": "=(([=A24+1]-[=A23+1])/[=A23+1])*[=A24+1]"
+        },
+        {
+          "cell": "I25",
+          "formula": "=(G25-AVERAGE(G5:G63))^2*B25",
+          "semantic": "=([=A24+1]-AVERAGE(G5:[=A62+1]))^2*[=A24+1]"
+        },
+        {
+          "cell": "J25",
+          "formula": "=(H25-AVERAGE(H5:H63))^2*B25",
+          "semantic": "=([=A24+1]-AVERAGE(H5:[=A62+1]))^2*[=A24+1]"
+        },
+        {
+          "cell": "K25",
+          "formula": "=(G25-AVERAGE(G5:G63))*(H25-AVERAGE(H5:H63))*B25",
+          "semantic": "=([=A24+1]-AVERAGE(G5:[=A62+1]))*([=A24+1]-AVERAGE(H5:[=A62+1]))*[=A24+1]"
+        },
+        {
+          "cell": "A26",
+          "formula": "=A25+1",
+          "semantic": "=[=A24+1]+1"
+        },
+        {
+          "cell": "B26",
+          "formula": "=IF(A26>$C2,0,1)",
+          "semantic": "=IF([=A25+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G26",
+          "formula": "=((C26*E26-C25+D26*E26)/C25)*B26",
+          "semantic": "=(([=A25+1]*[=A25+1]-[=A24+1]+[=A25+1]*[=A25+1])/[=A24+1])*[=A25+1]"
+        },
+        {
+          "cell": "H26",
+          "formula": "=((F26-F25)/F25)*B26",
+          "semantic": "=(([=A25+1]-[=A24+1])/[=A24+1])*[=A25+1]"
+        },
+        {
+          "cell": "I26",
+          "formula": "=(G26-AVERAGE(G5:G63))^2*B26",
+          "semantic": "=([=A25+1]-AVERAGE(G5:[=A62+1]))^2*[=A25+1]"
+        },
+        {
+          "cell": "J26",
+          "formula": "=(H26-AVERAGE(H5:H63))^2*B26",
+          "semantic": "=([=A25+1]-AVERAGE(H5:[=A62+1]))^2*[=A25+1]"
+        },
+        {
+          "cell": "K26",
+          "formula": "=(G26-AVERAGE(G5:G63))*(H26-AVERAGE(H5:H63))*B26",
+          "semantic": "=([=A25+1]-AVERAGE(G5:[=A62+1]))*([=A25+1]-AVERAGE(H5:[=A62+1]))*[=A25+1]"
+        },
+        {
+          "cell": "A27",
+          "formula": "=A26+1",
+          "semantic": "=[=A25+1]+1"
+        },
+        {
+          "cell": "B27",
+          "formula": "=IF(A27>$C2,0,1)",
+          "semantic": "=IF([=A26+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G27",
+          "formula": "=((C27*E27-C26+D27*E27)/C26)*B27",
+          "semantic": "=(([=A26+1]*[=A26+1]-[=A25+1]+[=A26+1]*[=A26+1])/[=A25+1])*[=A26+1]"
+        },
+        {
+          "cell": "H27",
+          "formula": "=((F27-F26)/F26)*B27",
+          "semantic": "=(([=A26+1]-[=A25+1])/[=A25+1])*[=A26+1]"
+        },
+        {
+          "cell": "I27",
+          "formula": "=(G27-AVERAGE(G5:G63))^2*B27",
+          "semantic": "=([=A26+1]-AVERAGE(G5:[=A62+1]))^2*[=A26+1]"
+        },
+        {
+          "cell": "J27",
+          "formula": "=(H27-AVERAGE(H5:H63))^2*B27",
+          "semantic": "=([=A26+1]-AVERAGE(H5:[=A62+1]))^2*[=A26+1]"
+        },
+        {
+          "cell": "K27",
+          "formula": "=(G27-AVERAGE(G5:G63))*(H27-AVERAGE(H5:H63))*B27",
+          "semantic": "=([=A26+1]-AVERAGE(G5:[=A62+1]))*([=A26+1]-AVERAGE(H5:[=A62+1]))*[=A26+1]"
+        },
+        {
+          "cell": "A28",
+          "formula": "=A27+1",
+          "semantic": "=[=A26+1]+1"
+        },
+        {
+          "cell": "B28",
+          "formula": "=IF(A28>$C2,0,1)",
+          "semantic": "=IF([=A27+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G28",
+          "formula": "=((C28*E28-C27+D28*E28)/C27)*B28",
+          "semantic": "=(([=A27+1]*[=A27+1]-[=A26+1]+[=A27+1]*[=A27+1])/[=A26+1])*[=A27+1]"
+        },
+        {
+          "cell": "H28",
+          "formula": "=((F28-F27)/F27)*B28",
+          "semantic": "=(([=A27+1]-[=A26+1])/[=A26+1])*[=A27+1]"
+        },
+        {
+          "cell": "I28",
+          "formula": "=(G28-AVERAGE(G5:G63))^2*B28",
+          "semantic": "=([=A27+1]-AVERAGE(G5:[=A62+1]))^2*[=A27+1]"
+        },
+        {
+          "cell": "J28",
+          "formula": "=(H28-AVERAGE(H5:H63))^2*B28",
+          "semantic": "=([=A27+1]-AVERAGE(H5:[=A62+1]))^2*[=A27+1]"
+        },
+        {
+          "cell": "K28",
+          "formula": "=(G28-AVERAGE(G5:G63))*(H28-AVERAGE(H5:H63))*B28",
+          "semantic": "=([=A27+1]-AVERAGE(G5:[=A62+1]))*([=A27+1]-AVERAGE(H5:[=A62+1]))*[=A27+1]"
+        },
+        {
+          "cell": "A29",
+          "formula": "=A28+1",
+          "semantic": "=[=A27+1]+1"
+        },
+        {
+          "cell": "B29",
+          "formula": "=IF(A29>$C2,0,1)",
+          "semantic": "=IF([=A28+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G29",
+          "formula": "=((C29*E29-C28+D29*E29)/C28)*B29",
+          "semantic": "=(([=A28+1]*[=A28+1]-[=A27+1]+[=A28+1]*[=A28+1])/[=A27+1])*[=A28+1]"
+        },
+        {
+          "cell": "H29",
+          "formula": "=((F29-F28)/F28)*B29",
+          "semantic": "=(([=A28+1]-[=A27+1])/[=A27+1])*[=A28+1]"
+        },
+        {
+          "cell": "I29",
+          "formula": "=(G29-AVERAGE(G5:G63))^2*B29",
+          "semantic": "=([=A28+1]-AVERAGE(G5:[=A62+1]))^2*[=A28+1]"
+        },
+        {
+          "cell": "J29",
+          "formula": "=(H29-AVERAGE(H5:H63))^2*B29",
+          "semantic": "=([=A28+1]-AVERAGE(H5:[=A62+1]))^2*[=A28+1]"
+        },
+        {
+          "cell": "K29",
+          "formula": "=(G29-AVERAGE(G5:G63))*(H29-AVERAGE(H5:H63))*B29",
+          "semantic": "=([=A28+1]-AVERAGE(G5:[=A62+1]))*([=A28+1]-AVERAGE(H5:[=A62+1]))*[=A28+1]"
+        },
+        {
+          "cell": "A30",
+          "formula": "=A29+1",
+          "semantic": "=[=A28+1]+1"
+        },
+        {
+          "cell": "B30",
+          "formula": "=IF(A30>$C2,0,1)",
+          "semantic": "=IF([=A29+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G30",
+          "formula": "=((C30*E30-C29+D30*E30)/C29)*B30",
+          "semantic": "=(([=A29+1]*[=A29+1]-[=A28+1]+[=A29+1]*[=A29+1])/[=A28+1])*[=A29+1]"
+        },
+        {
+          "cell": "H30",
+          "formula": "=((F30-F29)/F29)*B30",
+          "semantic": "=(([=A29+1]-[=A28+1])/[=A28+1])*[=A29+1]"
+        },
+        {
+          "cell": "I30",
+          "formula": "=(G30-AVERAGE(G5:G63))^2*B30",
+          "semantic": "=([=A29+1]-AVERAGE(G5:[=A62+1]))^2*[=A29+1]"
+        },
+        {
+          "cell": "J30",
+          "formula": "=(H30-AVERAGE(H5:H63))^2*B30",
+          "semantic": "=([=A29+1]-AVERAGE(H5:[=A62+1]))^2*[=A29+1]"
+        },
+        {
+          "cell": "K30",
+          "formula": "=(G30-AVERAGE(G5:G63))*(H30-AVERAGE(H5:H63))*B30",
+          "semantic": "=([=A29+1]-AVERAGE(G5:[=A62+1]))*([=A29+1]-AVERAGE(H5:[=A62+1]))*[=A29+1]"
+        },
+        {
+          "cell": "A31",
+          "formula": "=A30+1",
+          "semantic": "=[=A29+1]+1"
+        },
+        {
+          "cell": "B31",
+          "formula": "=IF(A31>$C2,0,1)",
+          "semantic": "=IF([=A30+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G31",
+          "formula": "=((C31*E31-C30+D31*E31)/C30)*B31",
+          "semantic": "=(([=A30+1]*[=A30+1]-[=A29+1]+[=A30+1]*[=A30+1])/[=A29+1])*[=A30+1]"
+        },
+        {
+          "cell": "H31",
+          "formula": "=((F31-F30)/F30)*B31",
+          "semantic": "=(([=A30+1]-[=A29+1])/[=A29+1])*[=A30+1]"
+        },
+        {
+          "cell": "I31",
+          "formula": "=(G31-AVERAGE(G5:G63))^2*B31",
+          "semantic": "=([=A30+1]-AVERAGE(G5:[=A62+1]))^2*[=A30+1]"
+        },
+        {
+          "cell": "J31",
+          "formula": "=(H31-AVERAGE(H5:H63))^2*B31",
+          "semantic": "=([=A30+1]-AVERAGE(H5:[=A62+1]))^2*[=A30+1]"
+        },
+        {
+          "cell": "K31",
+          "formula": "=(G31-AVERAGE(G5:G63))*(H31-AVERAGE(H5:H63))*B31",
+          "semantic": "=([=A30+1]-AVERAGE(G5:[=A62+1]))*([=A30+1]-AVERAGE(H5:[=A62+1]))*[=A30+1]"
+        },
+        {
+          "cell": "A32",
+          "formula": "=A31+1",
+          "semantic": "=[=A30+1]+1"
+        },
+        {
+          "cell": "B32",
+          "formula": "=IF(A32>$C2,0,1)",
+          "semantic": "=IF([=A31+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G32",
+          "formula": "=((C32*E32-C31+D32*E32)/C31)*B32",
+          "semantic": "=(([=A31+1]*[=A31+1]-[=A30+1]+[=A31+1]*[=A31+1])/[=A30+1])*[=A31+1]"
+        },
+        {
+          "cell": "H32",
+          "formula": "=((F32-F31)/F31)*B32",
+          "semantic": "=(([=A31+1]-[=A30+1])/[=A30+1])*[=A31+1]"
+        },
+        {
+          "cell": "I32",
+          "formula": "=(G32-AVERAGE(G5:G63))^2*B32",
+          "semantic": "=([=A31+1]-AVERAGE(G5:[=A62+1]))^2*[=A31+1]"
+        },
+        {
+          "cell": "J32",
+          "formula": "=(H32-AVERAGE(H5:H63))^2*B32",
+          "semantic": "=([=A31+1]-AVERAGE(H5:[=A62+1]))^2*[=A31+1]"
+        },
+        {
+          "cell": "K32",
+          "formula": "=(G32-AVERAGE(G5:G63))*(H32-AVERAGE(H5:H63))*B32",
+          "semantic": "=([=A31+1]-AVERAGE(G5:[=A62+1]))*([=A31+1]-AVERAGE(H5:[=A62+1]))*[=A31+1]"
+        },
+        {
+          "cell": "A33",
+          "formula": "=A32+1",
+          "semantic": "=[=A31+1]+1"
+        },
+        {
+          "cell": "B33",
+          "formula": "=IF(A33>$C2,0,1)",
+          "semantic": "=IF([=A32+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G33",
+          "formula": "=((C33*E33-C32+D33*E33)/C32)*B33",
+          "semantic": "=(([=A32+1]*[=A32+1]-[=A31+1]+[=A32+1]*[=A32+1])/[=A31+1])*[=A32+1]"
+        },
+        {
+          "cell": "H33",
+          "formula": "=((F33-F32)/F32)*B33",
+          "semantic": "=(([=A32+1]-[=A31+1])/[=A31+1])*[=A32+1]"
+        },
+        {
+          "cell": "I33",
+          "formula": "=(G33-AVERAGE(G5:G63))^2*B33",
+          "semantic": "=([=A32+1]-AVERAGE(G5:[=A62+1]))^2*[=A32+1]"
+        },
+        {
+          "cell": "J33",
+          "formula": "=(H33-AVERAGE(H5:H63))^2*B33",
+          "semantic": "=([=A32+1]-AVERAGE(H5:[=A62+1]))^2*[=A32+1]"
+        },
+        {
+          "cell": "K33",
+          "formula": "=(G33-AVERAGE(G5:G63))*(H33-AVERAGE(H5:H63))*B33",
+          "semantic": "=([=A32+1]-AVERAGE(G5:[=A62+1]))*([=A32+1]-AVERAGE(H5:[=A62+1]))*[=A32+1]"
+        },
+        {
+          "cell": "A34",
+          "formula": "=A33+1",
+          "semantic": "=[=A32+1]+1"
+        },
+        {
+          "cell": "B34",
+          "formula": "=IF(A34>$C2,0,1)",
+          "semantic": "=IF([=A33+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G34",
+          "formula": "=((C34*E34-C33+D34*E34)/C33)*B34",
+          "semantic": "=(([=A33+1]*[=A33+1]-[=A32+1]+[=A33+1]*[=A33+1])/[=A32+1])*[=A33+1]"
+        },
+        {
+          "cell": "H34",
+          "formula": "=((F34-F33)/F33)*B34",
+          "semantic": "=(([=A33+1]-[=A32+1])/[=A32+1])*[=A33+1]"
+        },
+        {
+          "cell": "I34",
+          "formula": "=(G34-AVERAGE(G5:G63))^2*B34",
+          "semantic": "=([=A33+1]-AVERAGE(G5:[=A62+1]))^2*[=A33+1]"
+        },
+        {
+          "cell": "J34",
+          "formula": "=(H34-AVERAGE(H5:H63))^2*B34",
+          "semantic": "=([=A33+1]-AVERAGE(H5:[=A62+1]))^2*[=A33+1]"
+        },
+        {
+          "cell": "K34",
+          "formula": "=(G34-AVERAGE(G5:G63))*(H34-AVERAGE(H5:H63))*B34",
+          "semantic": "=([=A33+1]-AVERAGE(G5:[=A62+1]))*([=A33+1]-AVERAGE(H5:[=A62+1]))*[=A33+1]"
+        },
+        {
+          "cell": "A35",
+          "formula": "=A34+1",
+          "semantic": "=[=A33+1]+1"
+        },
+        {
+          "cell": "B35",
+          "formula": "=IF(A35>$C2,0,1)",
+          "semantic": "=IF([=A34+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G35",
+          "formula": "=((C35*E35-C34+D35*E35)/C34)*B35",
+          "semantic": "=(([=A34+1]*[=A34+1]-[=A33+1]+[=A34+1]*[=A34+1])/[=A33+1])*[=A34+1]"
+        },
+        {
+          "cell": "H35",
+          "formula": "=((F35-F34)/F34)*B35",
+          "semantic": "=(([=A34+1]-[=A33+1])/[=A33+1])*[=A34+1]"
+        },
+        {
+          "cell": "I35",
+          "formula": "=(G35-AVERAGE(G5:G63))^2*B35",
+          "semantic": "=([=A34+1]-AVERAGE(G5:[=A62+1]))^2*[=A34+1]"
+        },
+        {
+          "cell": "J35",
+          "formula": "=(H35-AVERAGE(H5:H63))^2*B35",
+          "semantic": "=([=A34+1]-AVERAGE(H5:[=A62+1]))^2*[=A34+1]"
+        },
+        {
+          "cell": "K35",
+          "formula": "=(G35-AVERAGE(G5:G63))*(H35-AVERAGE(H5:H63))*B35",
+          "semantic": "=([=A34+1]-AVERAGE(G5:[=A62+1]))*([=A34+1]-AVERAGE(H5:[=A62+1]))*[=A34+1]"
+        },
+        {
+          "cell": "A36",
+          "formula": "=A35+1",
+          "semantic": "=[=A34+1]+1"
+        },
+        {
+          "cell": "B36",
+          "formula": "=IF(A36>$C2,0,1)",
+          "semantic": "=IF([=A35+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G36",
+          "formula": "=((C36*E36-C35+D36*E36)/C35)*B36",
+          "semantic": "=(([=A35+1]*[=A35+1]-[=A34+1]+[=A35+1]*[=A35+1])/[=A34+1])*[=A35+1]"
+        },
+        {
+          "cell": "H36",
+          "formula": "=((F36-F35)/F35)*B36",
+          "semantic": "=(([=A35+1]-[=A34+1])/[=A34+1])*[=A35+1]"
+        },
+        {
+          "cell": "I36",
+          "formula": "=(G36-AVERAGE(G5:G63))^2*B36",
+          "semantic": "=([=A35+1]-AVERAGE(G5:[=A62+1]))^2*[=A35+1]"
+        },
+        {
+          "cell": "J36",
+          "formula": "=(H36-AVERAGE(H5:H63))^2*B36",
+          "semantic": "=([=A35+1]-AVERAGE(H5:[=A62+1]))^2*[=A35+1]"
+        },
+        {
+          "cell": "K36",
+          "formula": "=(G36-AVERAGE(G5:G63))*(H36-AVERAGE(H5:H63))*B36",
+          "semantic": "=([=A35+1]-AVERAGE(G5:[=A62+1]))*([=A35+1]-AVERAGE(H5:[=A62+1]))*[=A35+1]"
+        },
+        {
+          "cell": "A37",
+          "formula": "=A36+1",
+          "semantic": "=[=A35+1]+1"
+        },
+        {
+          "cell": "B37",
+          "formula": "=IF(A37>$C2,0,1)",
+          "semantic": "=IF([=A36+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G37",
+          "formula": "=((C37*E37-C36+D37*E37)/C36)*B37",
+          "semantic": "=(([=A36+1]*[=A36+1]-[=A35+1]+[=A36+1]*[=A36+1])/[=A35+1])*[=A36+1]"
+        },
+        {
+          "cell": "H37",
+          "formula": "=((F37-F36)/F36)*B37",
+          "semantic": "=(([=A36+1]-[=A35+1])/[=A35+1])*[=A36+1]"
+        },
+        {
+          "cell": "I37",
+          "formula": "=(G37-AVERAGE(G5:G63))^2*B37",
+          "semantic": "=([=A36+1]-AVERAGE(G5:[=A62+1]))^2*[=A36+1]"
+        },
+        {
+          "cell": "J37",
+          "formula": "=(H37-AVERAGE(H5:H63))^2*B37",
+          "semantic": "=([=A36+1]-AVERAGE(H5:[=A62+1]))^2*[=A36+1]"
+        },
+        {
+          "cell": "K37",
+          "formula": "=(G37-AVERAGE(G5:G63))*(H37-AVERAGE(H5:H63))*B37",
+          "semantic": "=([=A36+1]-AVERAGE(G5:[=A62+1]))*([=A36+1]-AVERAGE(H5:[=A62+1]))*[=A36+1]"
+        },
+        {
+          "cell": "A38",
+          "formula": "=A37+1",
+          "semantic": "=[=A36+1]+1"
+        },
+        {
+          "cell": "B38",
+          "formula": "=IF(A38>$C2,0,1)",
+          "semantic": "=IF([=A37+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G38",
+          "formula": "=((C38*E38-C37+D38*E38)/C37)*B38",
+          "semantic": "=(([=A37+1]*[=A37+1]-[=A36+1]+[=A37+1]*[=A37+1])/[=A36+1])*[=A37+1]"
+        },
+        {
+          "cell": "H38",
+          "formula": "=((F38-F37)/F37)*B38",
+          "semantic": "=(([=A37+1]-[=A36+1])/[=A36+1])*[=A37+1]"
+        },
+        {
+          "cell": "I38",
+          "formula": "=(G38-AVERAGE(G5:G63))^2*B38",
+          "semantic": "=([=A37+1]-AVERAGE(G5:[=A62+1]))^2*[=A37+1]"
+        },
+        {
+          "cell": "J38",
+          "formula": "=(H38-AVERAGE(H5:H63))^2*B38",
+          "semantic": "=([=A37+1]-AVERAGE(H5:[=A62+1]))^2*[=A37+1]"
+        },
+        {
+          "cell": "K38",
+          "formula": "=(G38-AVERAGE(G5:G63))*(H38-AVERAGE(H5:H63))*B38",
+          "semantic": "=([=A37+1]-AVERAGE(G5:[=A62+1]))*([=A37+1]-AVERAGE(H5:[=A62+1]))*[=A37+1]"
+        },
+        {
+          "cell": "A39",
+          "formula": "=A38+1",
+          "semantic": "=[=A37+1]+1"
+        },
+        {
+          "cell": "B39",
+          "formula": "=IF(A39>$C2,0,1)",
+          "semantic": "=IF([=A38+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G39",
+          "formula": "=((C39*E39-C38+D39*E39)/C38)*B39",
+          "semantic": "=(([=A38+1]*[=A38+1]-[=A37+1]+[=A38+1]*[=A38+1])/[=A37+1])*[=A38+1]"
+        },
+        {
+          "cell": "H39",
+          "formula": "=((F39-F38)/F38)*B39",
+          "semantic": "=(([=A38+1]-[=A37+1])/[=A37+1])*[=A38+1]"
+        },
+        {
+          "cell": "I39",
+          "formula": "=(G39-AVERAGE(G5:G63))^2*B39",
+          "semantic": "=([=A38+1]-AVERAGE(G5:[=A62+1]))^2*[=A38+1]"
+        },
+        {
+          "cell": "J39",
+          "formula": "=(H39-AVERAGE(H5:H63))^2*B39",
+          "semantic": "=([=A38+1]-AVERAGE(H5:[=A62+1]))^2*[=A38+1]"
+        },
+        {
+          "cell": "K39",
+          "formula": "=(G39-AVERAGE(G5:G63))*(H39-AVERAGE(H5:H63))*B39",
+          "semantic": "=([=A38+1]-AVERAGE(G5:[=A62+1]))*([=A38+1]-AVERAGE(H5:[=A62+1]))*[=A38+1]"
+        },
+        {
+          "cell": "A40",
+          "formula": "=A39+1",
+          "semantic": "=[=A38+1]+1"
+        },
+        {
+          "cell": "B40",
+          "formula": "=IF(A40>$C2,0,1)",
+          "semantic": "=IF([=A39+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G40",
+          "formula": "=((C40*E40-C39+D40*E40)/C39)*B40",
+          "semantic": "=(([=A39+1]*[=A39+1]-[=A38+1]+[=A39+1]*[=A39+1])/[=A38+1])*[=A39+1]"
+        },
+        {
+          "cell": "H40",
+          "formula": "=((F40-F39)/F39)*B40",
+          "semantic": "=(([=A39+1]-[=A38+1])/[=A38+1])*[=A39+1]"
+        },
+        {
+          "cell": "I40",
+          "formula": "=(G40-AVERAGE(G5:G63))^2*B40",
+          "semantic": "=([=A39+1]-AVERAGE(G5:[=A62+1]))^2*[=A39+1]"
+        },
+        {
+          "cell": "J40",
+          "formula": "=(H40-AVERAGE(H5:H63))^2*B40",
+          "semantic": "=([=A39+1]-AVERAGE(H5:[=A62+1]))^2*[=A39+1]"
+        },
+        {
+          "cell": "K40",
+          "formula": "=(G40-AVERAGE(G5:G63))*(H40-AVERAGE(H5:H63))*B40",
+          "semantic": "=([=A39+1]-AVERAGE(G5:[=A62+1]))*([=A39+1]-AVERAGE(H5:[=A62+1]))*[=A39+1]"
+        },
+        {
+          "cell": "A41",
+          "formula": "=A40+1",
+          "semantic": "=[=A39+1]+1"
+        },
+        {
+          "cell": "B41",
+          "formula": "=IF(A41>$C2,0,1)",
+          "semantic": "=IF([=A40+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G41",
+          "formula": "=((C41*E41-C40+D41*E41)/C40)*B41",
+          "semantic": "=(([=A40+1]*[=A40+1]-[=A39+1]+[=A40+1]*[=A40+1])/[=A39+1])*[=A40+1]"
+        },
+        {
+          "cell": "H41",
+          "formula": "=((F41-F40)/F40)*B41",
+          "semantic": "=(([=A40+1]-[=A39+1])/[=A39+1])*[=A40+1]"
+        },
+        {
+          "cell": "I41",
+          "formula": "=(G41-AVERAGE(G5:G63))^2*B41",
+          "semantic": "=([=A40+1]-AVERAGE(G5:[=A62+1]))^2*[=A40+1]"
+        },
+        {
+          "cell": "J41",
+          "formula": "=(H41-AVERAGE(H5:H63))^2*B41",
+          "semantic": "=([=A40+1]-AVERAGE(H5:[=A62+1]))^2*[=A40+1]"
+        },
+        {
+          "cell": "K41",
+          "formula": "=(G41-AVERAGE(G5:G63))*(H41-AVERAGE(H5:H63))*B41",
+          "semantic": "=([=A40+1]-AVERAGE(G5:[=A62+1]))*([=A40+1]-AVERAGE(H5:[=A62+1]))*[=A40+1]"
+        },
+        {
+          "cell": "A42",
+          "formula": "=A41+1",
+          "semantic": "=[=A40+1]+1"
+        },
+        {
+          "cell": "B42",
+          "formula": "=IF(A42>$C2,0,1)",
+          "semantic": "=IF([=A41+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G42",
+          "formula": "=((C42*E42-C41+D42*E42)/C41)*B42",
+          "semantic": "=(([=A41+1]*[=A41+1]-[=A40+1]+[=A41+1]*[=A41+1])/[=A40+1])*[=A41+1]"
+        },
+        {
+          "cell": "H42",
+          "formula": "=((F42-F41)/F41)*B42",
+          "semantic": "=(([=A41+1]-[=A40+1])/[=A40+1])*[=A41+1]"
+        },
+        {
+          "cell": "I42",
+          "formula": "=(G42-AVERAGE(G5:G63))^2*B42",
+          "semantic": "=([=A41+1]-AVERAGE(G5:[=A62+1]))^2*[=A41+1]"
+        },
+        {
+          "cell": "J42",
+          "formula": "=(H42-AVERAGE(H5:H63))^2*B42",
+          "semantic": "=([=A41+1]-AVERAGE(H5:[=A62+1]))^2*[=A41+1]"
+        },
+        {
+          "cell": "K42",
+          "formula": "=(G42-AVERAGE(G5:G63))*(H42-AVERAGE(H5:H63))*B42",
+          "semantic": "=([=A41+1]-AVERAGE(G5:[=A62+1]))*([=A41+1]-AVERAGE(H5:[=A62+1]))*[=A41+1]"
+        },
+        {
+          "cell": "A43",
+          "formula": "=A42+1",
+          "semantic": "=[=A41+1]+1"
+        },
+        {
+          "cell": "B43",
+          "formula": "=IF(A43>$C2,0,1)",
+          "semantic": "=IF([=A42+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G43",
+          "formula": "=((C43*E43-C42+D43*E43)/C42)*B43",
+          "semantic": "=(([=A42+1]*[=A42+1]-[=A41+1]+[=A42+1]*[=A42+1])/[=A41+1])*[=A42+1]"
+        },
+        {
+          "cell": "H43",
+          "formula": "=((F43-F42)/F42)*B43",
+          "semantic": "=(([=A42+1]-[=A41+1])/[=A41+1])*[=A42+1]"
+        },
+        {
+          "cell": "I43",
+          "formula": "=(G43-AVERAGE(G5:G63))^2*B43",
+          "semantic": "=([=A42+1]-AVERAGE(G5:[=A62+1]))^2*[=A42+1]"
+        },
+        {
+          "cell": "J43",
+          "formula": "=(H43-AVERAGE(H5:H63))^2*B43",
+          "semantic": "=([=A42+1]-AVERAGE(H5:[=A62+1]))^2*[=A42+1]"
+        },
+        {
+          "cell": "K43",
+          "formula": "=(G43-AVERAGE(G5:G63))*(H43-AVERAGE(H5:H63))*B43",
+          "semantic": "=([=A42+1]-AVERAGE(G5:[=A62+1]))*([=A42+1]-AVERAGE(H5:[=A62+1]))*[=A42+1]"
+        },
+        {
+          "cell": "A44",
+          "formula": "=A43+1",
+          "semantic": "=[=A42+1]+1"
+        },
+        {
+          "cell": "B44",
+          "formula": "=IF(A44>$C2,0,1)",
+          "semantic": "=IF([=A43+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G44",
+          "formula": "=((C44*E44-C43+D44*E44)/C43)*B44",
+          "semantic": "=(([=A43+1]*[=A43+1]-[=A42+1]+[=A43+1]*[=A43+1])/[=A42+1])*[=A43+1]"
+        },
+        {
+          "cell": "H44",
+          "formula": "=((F44-F43)/F43)*B44",
+          "semantic": "=(([=A43+1]-[=A42+1])/[=A42+1])*[=A43+1]"
+        },
+        {
+          "cell": "I44",
+          "formula": "=(G44-AVERAGE(G5:G63))^2*B44",
+          "semantic": "=([=A43+1]-AVERAGE(G5:[=A62+1]))^2*[=A43+1]"
+        },
+        {
+          "cell": "J44",
+          "formula": "=(H44-AVERAGE(H5:H63))^2*B44",
+          "semantic": "=([=A43+1]-AVERAGE(H5:[=A62+1]))^2*[=A43+1]"
+        },
+        {
+          "cell": "K44",
+          "formula": "=(G44-AVERAGE(G5:G63))*(H44-AVERAGE(H5:H63))*B44",
+          "semantic": "=([=A43+1]-AVERAGE(G5:[=A62+1]))*([=A43+1]-AVERAGE(H5:[=A62+1]))*[=A43+1]"
+        },
+        {
+          "cell": "A45",
+          "formula": "=A44+1",
+          "semantic": "=[=A43+1]+1"
+        },
+        {
+          "cell": "B45",
+          "formula": "=IF(A45>$C2,0,1)",
+          "semantic": "=IF([=A44+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G45",
+          "formula": "=((C45*E45-C44+D45*E45)/C44)*B45",
+          "semantic": "=(([=A44+1]*[=A44+1]-[=A43+1]+[=A44+1]*[=A44+1])/[=A43+1])*[=A44+1]"
+        },
+        {
+          "cell": "H45",
+          "formula": "=((F45-F44)/F44)*B45",
+          "semantic": "=(([=A44+1]-[=A43+1])/[=A43+1])*[=A44+1]"
+        },
+        {
+          "cell": "I45",
+          "formula": "=(G45-AVERAGE(G5:G63))^2*B45",
+          "semantic": "=([=A44+1]-AVERAGE(G5:[=A62+1]))^2*[=A44+1]"
+        },
+        {
+          "cell": "J45",
+          "formula": "=(H45-AVERAGE(H5:H63))^2*B45",
+          "semantic": "=([=A44+1]-AVERAGE(H5:[=A62+1]))^2*[=A44+1]"
+        },
+        {
+          "cell": "K45",
+          "formula": "=(G45-AVERAGE(G5:G63))*(H45-AVERAGE(H5:H63))*B45",
+          "semantic": "=([=A44+1]-AVERAGE(G5:[=A62+1]))*([=A44+1]-AVERAGE(H5:[=A62+1]))*[=A44+1]"
+        },
+        {
+          "cell": "A46",
+          "formula": "=A45+1",
+          "semantic": "=[=A44+1]+1"
+        },
+        {
+          "cell": "B46",
+          "formula": "=IF(A46>$C2,0,1)",
+          "semantic": "=IF([=A45+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G46",
+          "formula": "=((C46*E46-C45+D46*E46)/C45)*B46",
+          "semantic": "=(([=A45+1]*[=A45+1]-[=A44+1]+[=A45+1]*[=A45+1])/[=A44+1])*[=A45+1]"
+        },
+        {
+          "cell": "H46",
+          "formula": "=((F46-F45)/F45)*B46",
+          "semantic": "=(([=A45+1]-[=A44+1])/[=A44+1])*[=A45+1]"
+        },
+        {
+          "cell": "I46",
+          "formula": "=(G46-AVERAGE(G5:G63))^2*B46",
+          "semantic": "=([=A45+1]-AVERAGE(G5:[=A62+1]))^2*[=A45+1]"
+        },
+        {
+          "cell": "J46",
+          "formula": "=(H46-AVERAGE(H5:H63))^2*B46",
+          "semantic": "=([=A45+1]-AVERAGE(H5:[=A62+1]))^2*[=A45+1]"
+        },
+        {
+          "cell": "K46",
+          "formula": "=(G46-AVERAGE(G5:G63))*(H46-AVERAGE(H5:H63))*B46",
+          "semantic": "=([=A45+1]-AVERAGE(G5:[=A62+1]))*([=A45+1]-AVERAGE(H5:[=A62+1]))*[=A45+1]"
+        },
+        {
+          "cell": "A47",
+          "formula": "=A46+1",
+          "semantic": "=[=A45+1]+1"
+        },
+        {
+          "cell": "B47",
+          "formula": "=IF(A47>$C2,0,1)",
+          "semantic": "=IF([=A46+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G47",
+          "formula": "=((C47*E47-C46+D47*E47)/C46)*B47",
+          "semantic": "=(([=A46+1]*[=A46+1]-[=A45+1]+[=A46+1]*[=A46+1])/[=A45+1])*[=A46+1]"
+        },
+        {
+          "cell": "H47",
+          "formula": "=((F47-F46)/F46)*B47",
+          "semantic": "=(([=A46+1]-[=A45+1])/[=A45+1])*[=A46+1]"
+        },
+        {
+          "cell": "I47",
+          "formula": "=(G47-AVERAGE(G5:G63))^2*B47",
+          "semantic": "=([=A46+1]-AVERAGE(G5:[=A62+1]))^2*[=A46+1]"
+        },
+        {
+          "cell": "J47",
+          "formula": "=(H47-AVERAGE(H5:H63))^2*B47",
+          "semantic": "=([=A46+1]-AVERAGE(H5:[=A62+1]))^2*[=A46+1]"
+        },
+        {
+          "cell": "K47",
+          "formula": "=(G47-AVERAGE(G5:G63))*(H47-AVERAGE(H5:H63))*B47",
+          "semantic": "=([=A46+1]-AVERAGE(G5:[=A62+1]))*([=A46+1]-AVERAGE(H5:[=A62+1]))*[=A46+1]"
+        },
+        {
+          "cell": "A48",
+          "formula": "=A47+1",
+          "semantic": "=[=A46+1]+1"
+        },
+        {
+          "cell": "B48",
+          "formula": "=IF(A48>$C2,0,1)",
+          "semantic": "=IF([=A47+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G48",
+          "formula": "=((C48*E48-C47+D48*E48)/C47)*B48",
+          "semantic": "=(([=A47+1]*[=A47+1]-[=A46+1]+[=A47+1]*[=A47+1])/[=A46+1])*[=A47+1]"
+        },
+        {
+          "cell": "H48",
+          "formula": "=((F48-F47)/F47)*B48",
+          "semantic": "=(([=A47+1]-[=A46+1])/[=A46+1])*[=A47+1]"
+        },
+        {
+          "cell": "I48",
+          "formula": "=(G48-AVERAGE(G5:G63))^2*B48",
+          "semantic": "=([=A47+1]-AVERAGE(G5:[=A62+1]))^2*[=A47+1]"
+        },
+        {
+          "cell": "J48",
+          "formula": "=(H48-AVERAGE(H5:H63))^2*B48",
+          "semantic": "=([=A47+1]-AVERAGE(H5:[=A62+1]))^2*[=A47+1]"
+        },
+        {
+          "cell": "K48",
+          "formula": "=(G48-AVERAGE(G5:G63))*(H48-AVERAGE(H5:H63))*B48",
+          "semantic": "=([=A47+1]-AVERAGE(G5:[=A62+1]))*([=A47+1]-AVERAGE(H5:[=A62+1]))*[=A47+1]"
+        },
+        {
+          "cell": "A49",
+          "formula": "=A48+1",
+          "semantic": "=[=A47+1]+1"
+        },
+        {
+          "cell": "B49",
+          "formula": "=IF(A49>$C2,0,1)",
+          "semantic": "=IF([=A48+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G49",
+          "formula": "=((C49*E49-C48+D49*E49)/C48)*B49",
+          "semantic": "=(([=A48+1]*[=A48+1]-[=A47+1]+[=A48+1]*[=A48+1])/[=A47+1])*[=A48+1]"
+        },
+        {
+          "cell": "H49",
+          "formula": "=((F49-F48)/F48)*B49",
+          "semantic": "=(([=A48+1]-[=A47+1])/[=A47+1])*[=A48+1]"
+        },
+        {
+          "cell": "I49",
+          "formula": "=(G49-AVERAGE(G5:G63))^2*B49",
+          "semantic": "=([=A48+1]-AVERAGE(G5:[=A62+1]))^2*[=A48+1]"
+        },
+        {
+          "cell": "J49",
+          "formula": "=(H49-AVERAGE(H5:H63))^2*B49",
+          "semantic": "=([=A48+1]-AVERAGE(H5:[=A62+1]))^2*[=A48+1]"
+        },
+        {
+          "cell": "K49",
+          "formula": "=(G49-AVERAGE(G5:G63))*(H49-AVERAGE(H5:H63))*B49",
+          "semantic": "=([=A48+1]-AVERAGE(G5:[=A62+1]))*([=A48+1]-AVERAGE(H5:[=A62+1]))*[=A48+1]"
+        },
+        {
+          "cell": "A50",
+          "formula": "=A49+1",
+          "semantic": "=[=A48+1]+1"
+        },
+        {
+          "cell": "B50",
+          "formula": "=IF(A50>$C2,0,1)",
+          "semantic": "=IF([=A49+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G50",
+          "formula": "=((C50*E50-C49+D50*E50)/C49)*B50",
+          "semantic": "=(([=A49+1]*[=A49+1]-[=A48+1]+[=A49+1]*[=A49+1])/[=A48+1])*[=A49+1]"
+        },
+        {
+          "cell": "H50",
+          "formula": "=((F50-F49)/F49)*B50",
+          "semantic": "=(([=A49+1]-[=A48+1])/[=A48+1])*[=A49+1]"
+        },
+        {
+          "cell": "I50",
+          "formula": "=(G50-AVERAGE(G5:G63))^2*B50",
+          "semantic": "=([=A49+1]-AVERAGE(G5:[=A62+1]))^2*[=A49+1]"
+        },
+        {
+          "cell": "J50",
+          "formula": "=(H50-AVERAGE(H5:H63))^2*B50",
+          "semantic": "=([=A49+1]-AVERAGE(H5:[=A62+1]))^2*[=A49+1]"
+        },
+        {
+          "cell": "K50",
+          "formula": "=(G50-AVERAGE(G5:G63))*(H50-AVERAGE(H5:H63))*B50",
+          "semantic": "=([=A49+1]-AVERAGE(G5:[=A62+1]))*([=A49+1]-AVERAGE(H5:[=A62+1]))*[=A49+1]"
+        },
+        {
+          "cell": "A51",
+          "formula": "=A50+1",
+          "semantic": "=[=A49+1]+1"
+        },
+        {
+          "cell": "B51",
+          "formula": "=IF(A51>$C2,0,1)",
+          "semantic": "=IF([=A50+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G51",
+          "formula": "=((C51*E51-C50+D51*E51)/C50)*B51",
+          "semantic": "=(([=A50+1]*[=A50+1]-[=A49+1]+[=A50+1]*[=A50+1])/[=A49+1])*[=A50+1]"
+        },
+        {
+          "cell": "H51",
+          "formula": "=((F51-F50)/F50)*B51",
+          "semantic": "=(([=A50+1]-[=A49+1])/[=A49+1])*[=A50+1]"
+        },
+        {
+          "cell": "I51",
+          "formula": "=(G51-AVERAGE(G5:G63))^2*B51",
+          "semantic": "=([=A50+1]-AVERAGE(G5:[=A62+1]))^2*[=A50+1]"
+        },
+        {
+          "cell": "J51",
+          "formula": "=(H51-AVERAGE(H5:H63))^2*B51",
+          "semantic": "=([=A50+1]-AVERAGE(H5:[=A62+1]))^2*[=A50+1]"
+        },
+        {
+          "cell": "K51",
+          "formula": "=(G51-AVERAGE(G5:G63))*(H51-AVERAGE(H5:H63))*B51",
+          "semantic": "=([=A50+1]-AVERAGE(G5:[=A62+1]))*([=A50+1]-AVERAGE(H5:[=A62+1]))*[=A50+1]"
+        },
+        {
+          "cell": "A52",
+          "formula": "=A51+1",
+          "semantic": "=[=A50+1]+1"
+        },
+        {
+          "cell": "B52",
+          "formula": "=IF(A52>$C2,0,1)",
+          "semantic": "=IF([=A51+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G52",
+          "formula": "=((C52*E52-C51+D52*E52)/C51)*B52",
+          "semantic": "=(([=A51+1]*[=A51+1]-[=A50+1]+[=A51+1]*[=A51+1])/[=A50+1])*[=A51+1]"
+        },
+        {
+          "cell": "H52",
+          "formula": "=((F52-F51)/F51)*B52",
+          "semantic": "=(([=A51+1]-[=A50+1])/[=A50+1])*[=A51+1]"
+        },
+        {
+          "cell": "I52",
+          "formula": "=(G52-AVERAGE(G5:G63))^2*B52",
+          "semantic": "=([=A51+1]-AVERAGE(G5:[=A62+1]))^2*[=A51+1]"
+        },
+        {
+          "cell": "J52",
+          "formula": "=(H52-AVERAGE(H5:H63))^2*B52",
+          "semantic": "=([=A51+1]-AVERAGE(H5:[=A62+1]))^2*[=A51+1]"
+        },
+        {
+          "cell": "K52",
+          "formula": "=(G52-AVERAGE(G5:G63))*(H52-AVERAGE(H5:H63))*B52",
+          "semantic": "=([=A51+1]-AVERAGE(G5:[=A62+1]))*([=A51+1]-AVERAGE(H5:[=A62+1]))*[=A51+1]"
+        },
+        {
+          "cell": "A53",
+          "formula": "=A52+1",
+          "semantic": "=[=A51+1]+1"
+        },
+        {
+          "cell": "B53",
+          "formula": "=IF(A53>$C2,0,1)",
+          "semantic": "=IF([=A52+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G53",
+          "formula": "=((C53*E53-C52+D53*E53)/C52)*B53",
+          "semantic": "=(([=A52+1]*[=A52+1]-[=A51+1]+[=A52+1]*[=A52+1])/[=A51+1])*[=A52+1]"
+        },
+        {
+          "cell": "H53",
+          "formula": "=((F53-F52)/F52)*B53",
+          "semantic": "=(([=A52+1]-[=A51+1])/[=A51+1])*[=A52+1]"
+        },
+        {
+          "cell": "I53",
+          "formula": "=(G53-AVERAGE(G5:G63))^2*B53",
+          "semantic": "=([=A52+1]-AVERAGE(G5:[=A62+1]))^2*[=A52+1]"
+        },
+        {
+          "cell": "J53",
+          "formula": "=(H53-AVERAGE(H5:H63))^2*B53",
+          "semantic": "=([=A52+1]-AVERAGE(H5:[=A62+1]))^2*[=A52+1]"
+        },
+        {
+          "cell": "K53",
+          "formula": "=(G53-AVERAGE(G5:G63))*(H53-AVERAGE(H5:H63))*B53",
+          "semantic": "=([=A52+1]-AVERAGE(G5:[=A62+1]))*([=A52+1]-AVERAGE(H5:[=A62+1]))*[=A52+1]"
+        },
+        {
+          "cell": "A54",
+          "formula": "=A53+1",
+          "semantic": "=[=A52+1]+1"
+        },
+        {
+          "cell": "B54",
+          "formula": "=IF(A54>$C2,0,1)",
+          "semantic": "=IF([=A53+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G54",
+          "formula": "=((C54*E54-C53+D54*E54)/C53)*B54",
+          "semantic": "=(([=A53+1]*[=A53+1]-[=A52+1]+[=A53+1]*[=A53+1])/[=A52+1])*[=A53+1]"
+        },
+        {
+          "cell": "H54",
+          "formula": "=((F54-F53)/F53)*B54",
+          "semantic": "=(([=A53+1]-[=A52+1])/[=A52+1])*[=A53+1]"
+        },
+        {
+          "cell": "I54",
+          "formula": "=(G54-AVERAGE(G5:G63))^2*B54",
+          "semantic": "=([=A53+1]-AVERAGE(G5:[=A62+1]))^2*[=A53+1]"
+        },
+        {
+          "cell": "J54",
+          "formula": "=(H54-AVERAGE(H5:H63))^2*B54",
+          "semantic": "=([=A53+1]-AVERAGE(H5:[=A62+1]))^2*[=A53+1]"
+        },
+        {
+          "cell": "K54",
+          "formula": "=(G54-AVERAGE(G5:G63))*(H54-AVERAGE(H5:H63))*B54",
+          "semantic": "=([=A53+1]-AVERAGE(G5:[=A62+1]))*([=A53+1]-AVERAGE(H5:[=A62+1]))*[=A53+1]"
+        },
+        {
+          "cell": "A55",
+          "formula": "=A54+1",
+          "semantic": "=[=A53+1]+1"
+        },
+        {
+          "cell": "B55",
+          "formula": "=IF(A55>$C2,0,1)",
+          "semantic": "=IF([=A54+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G55",
+          "formula": "=((C55*E55-C54+D55*E55)/C54)*B55",
+          "semantic": "=(([=A54+1]*[=A54+1]-[=A53+1]+[=A54+1]*[=A54+1])/[=A53+1])*[=A54+1]"
+        },
+        {
+          "cell": "H55",
+          "formula": "=((F55-F54)/F54)*B55",
+          "semantic": "=(([=A54+1]-[=A53+1])/[=A53+1])*[=A54+1]"
+        },
+        {
+          "cell": "I55",
+          "formula": "=(G55-AVERAGE(G5:G63))^2*B55",
+          "semantic": "=([=A54+1]-AVERAGE(G5:[=A62+1]))^2*[=A54+1]"
+        },
+        {
+          "cell": "J55",
+          "formula": "=(H55-AVERAGE(H5:H63))^2*B55",
+          "semantic": "=([=A54+1]-AVERAGE(H5:[=A62+1]))^2*[=A54+1]"
+        },
+        {
+          "cell": "K55",
+          "formula": "=(G55-AVERAGE(G5:G63))*(H55-AVERAGE(H5:H63))*B55",
+          "semantic": "=([=A54+1]-AVERAGE(G5:[=A62+1]))*([=A54+1]-AVERAGE(H5:[=A62+1]))*[=A54+1]"
+        },
+        {
+          "cell": "A56",
+          "formula": "=A55+1",
+          "semantic": "=[=A54+1]+1"
+        },
+        {
+          "cell": "B56",
+          "formula": "=IF(A56>$C2,0,1)",
+          "semantic": "=IF([=A55+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G56",
+          "formula": "=((C56*E56-C55+D56*E56)/C55)*B56",
+          "semantic": "=(([=A55+1]*[=A55+1]-[=A54+1]+[=A55+1]*[=A55+1])/[=A54+1])*[=A55+1]"
+        },
+        {
+          "cell": "H56",
+          "formula": "=((F56-F55)/F55)*B56",
+          "semantic": "=(([=A55+1]-[=A54+1])/[=A54+1])*[=A55+1]"
+        },
+        {
+          "cell": "I56",
+          "formula": "=(G56-AVERAGE(G5:G63))^2*B56",
+          "semantic": "=([=A55+1]-AVERAGE(G5:[=A62+1]))^2*[=A55+1]"
+        },
+        {
+          "cell": "J56",
+          "formula": "=(H56-AVERAGE(H5:H63))^2*B56",
+          "semantic": "=([=A55+1]-AVERAGE(H5:[=A62+1]))^2*[=A55+1]"
+        },
+        {
+          "cell": "K56",
+          "formula": "=(G56-AVERAGE(G5:G63))*(H56-AVERAGE(H5:H63))*B56",
+          "semantic": "=([=A55+1]-AVERAGE(G5:[=A62+1]))*([=A55+1]-AVERAGE(H5:[=A62+1]))*[=A55+1]"
+        },
+        {
+          "cell": "A57",
+          "formula": "=A56+1",
+          "semantic": "=[=A55+1]+1"
+        },
+        {
+          "cell": "B57",
+          "formula": "=IF(A57>$C2,0,1)",
+          "semantic": "=IF([=A56+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G57",
+          "formula": "=((C57*E57-C56+D57*E57)/C56)*B57",
+          "semantic": "=(([=A56+1]*[=A56+1]-[=A55+1]+[=A56+1]*[=A56+1])/[=A55+1])*[=A56+1]"
+        },
+        {
+          "cell": "H57",
+          "formula": "=((F57-F56)/F56)*B57",
+          "semantic": "=(([=A56+1]-[=A55+1])/[=A55+1])*[=A56+1]"
+        },
+        {
+          "cell": "I57",
+          "formula": "=(G57-AVERAGE(G5:G63))^2*B57",
+          "semantic": "=([=A56+1]-AVERAGE(G5:[=A62+1]))^2*[=A56+1]"
+        },
+        {
+          "cell": "J57",
+          "formula": "=(H57-AVERAGE(H5:H63))^2*B57",
+          "semantic": "=([=A56+1]-AVERAGE(H5:[=A62+1]))^2*[=A56+1]"
+        },
+        {
+          "cell": "K57",
+          "formula": "=(G57-AVERAGE(G5:G63))*(H57-AVERAGE(H5:H63))*B57",
+          "semantic": "=([=A56+1]-AVERAGE(G5:[=A62+1]))*([=A56+1]-AVERAGE(H5:[=A62+1]))*[=A56+1]"
+        },
+        {
+          "cell": "A58",
+          "formula": "=A57+1",
+          "semantic": "=[=A56+1]+1"
+        },
+        {
+          "cell": "B58",
+          "formula": "=IF(A58>$C2,0,1)",
+          "semantic": "=IF([=A57+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G58",
+          "formula": "=((C58*E58-C57+D58*E58)/C57)*B58",
+          "semantic": "=(([=A57+1]*[=A57+1]-[=A56+1]+[=A57+1]*[=A57+1])/[=A56+1])*[=A57+1]"
+        },
+        {
+          "cell": "H58",
+          "formula": "=((F58-F57)/F57)*B58",
+          "semantic": "=(([=A57+1]-[=A56+1])/[=A56+1])*[=A57+1]"
+        },
+        {
+          "cell": "I58",
+          "formula": "=(G58-AVERAGE(G5:G63))^2*B58",
+          "semantic": "=([=A57+1]-AVERAGE(G5:[=A62+1]))^2*[=A57+1]"
+        },
+        {
+          "cell": "J58",
+          "formula": "=(H58-AVERAGE(H5:H63))^2*B58",
+          "semantic": "=([=A57+1]-AVERAGE(H5:[=A62+1]))^2*[=A57+1]"
+        },
+        {
+          "cell": "K58",
+          "formula": "=(G58-AVERAGE(G5:G63))*(H58-AVERAGE(H5:H63))*B58",
+          "semantic": "=([=A57+1]-AVERAGE(G5:[=A62+1]))*([=A57+1]-AVERAGE(H5:[=A62+1]))*[=A57+1]"
+        },
+        {
+          "cell": "A59",
+          "formula": "=A58+1",
+          "semantic": "=[=A57+1]+1"
+        },
+        {
+          "cell": "B59",
+          "formula": "=IF(A59>$C2,0,1)",
+          "semantic": "=IF([=A58+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G59",
+          "formula": "=((C59*E59-C58+D59*E59)/C58)*B59",
+          "semantic": "=(([=A58+1]*[=A58+1]-[=A57+1]+[=A58+1]*[=A58+1])/[=A57+1])*[=A58+1]"
+        },
+        {
+          "cell": "H59",
+          "formula": "=((F59-F58)/F58)*B59",
+          "semantic": "=(([=A58+1]-[=A57+1])/[=A57+1])*[=A58+1]"
+        },
+        {
+          "cell": "I59",
+          "formula": "=(G59-AVERAGE(G5:G63))^2*B59",
+          "semantic": "=([=A58+1]-AVERAGE(G5:[=A62+1]))^2*[=A58+1]"
+        },
+        {
+          "cell": "J59",
+          "formula": "=(H59-AVERAGE(H5:H63))^2*B59",
+          "semantic": "=([=A58+1]-AVERAGE(H5:[=A62+1]))^2*[=A58+1]"
+        },
+        {
+          "cell": "K59",
+          "formula": "=(G59-AVERAGE(G5:G63))*(H59-AVERAGE(H5:H63))*B59",
+          "semantic": "=([=A58+1]-AVERAGE(G5:[=A62+1]))*([=A58+1]-AVERAGE(H5:[=A62+1]))*[=A58+1]"
+        },
+        {
+          "cell": "A60",
+          "formula": "=A59+1",
+          "semantic": "=[=A58+1]+1"
+        },
+        {
+          "cell": "B60",
+          "formula": "=IF(A60>$C2,0,1)",
+          "semantic": "=IF([=A59+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G60",
+          "formula": "=((C60*E60-C59+D60*E60)/C59)*B60",
+          "semantic": "=(([=A59+1]*[=A59+1]-[=A58+1]+[=A59+1]*[=A59+1])/[=A58+1])*[=A59+1]"
+        },
+        {
+          "cell": "H60",
+          "formula": "=((F60-F59)/F59)*B60",
+          "semantic": "=(([=A59+1]-[=A58+1])/[=A58+1])*[=A59+1]"
+        },
+        {
+          "cell": "I60",
+          "formula": "=(G60-AVERAGE(G5:G63))^2*B60",
+          "semantic": "=([=A59+1]-AVERAGE(G5:[=A62+1]))^2*[=A59+1]"
+        },
+        {
+          "cell": "J60",
+          "formula": "=(H60-AVERAGE(H5:H63))^2*B60",
+          "semantic": "=([=A59+1]-AVERAGE(H5:[=A62+1]))^2*[=A59+1]"
+        },
+        {
+          "cell": "K60",
+          "formula": "=(G60-AVERAGE(G5:G63))*(H60-AVERAGE(H5:H63))*B60",
+          "semantic": "=([=A59+1]-AVERAGE(G5:[=A62+1]))*([=A59+1]-AVERAGE(H5:[=A62+1]))*[=A59+1]"
+        },
+        {
+          "cell": "A61",
+          "formula": "=A60+1",
+          "semantic": "=[=A59+1]+1"
+        },
+        {
+          "cell": "B61",
+          "formula": "=IF(A61>$C2,0,1)",
+          "semantic": "=IF([=A60+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G61",
+          "formula": "=((C61*E61-C60+D61*E61)/C60)*B61",
+          "semantic": "=(([=A60+1]*[=A60+1]-[=A59+1]+[=A60+1]*[=A60+1])/[=A59+1])*[=A60+1]"
+        },
+        {
+          "cell": "H61",
+          "formula": "=((F61-F60)/F60)*B61",
+          "semantic": "=(([=A60+1]-[=A59+1])/[=A59+1])*[=A60+1]"
+        },
+        {
+          "cell": "I61",
+          "formula": "=(G61-AVERAGE(G5:G63))^2*B61",
+          "semantic": "=([=A60+1]-AVERAGE(G5:[=A62+1]))^2*[=A60+1]"
+        },
+        {
+          "cell": "J61",
+          "formula": "=(H61-AVERAGE(H5:H63))^2*B61",
+          "semantic": "=([=A60+1]-AVERAGE(H5:[=A62+1]))^2*[=A60+1]"
+        },
+        {
+          "cell": "K61",
+          "formula": "=(G61-AVERAGE(G5:G63))*(H61-AVERAGE(H5:H63))*B61",
+          "semantic": "=([=A60+1]-AVERAGE(G5:[=A62+1]))*([=A60+1]-AVERAGE(H5:[=A62+1]))*[=A60+1]"
+        },
+        {
+          "cell": "A62",
+          "formula": "=A61+1",
+          "semantic": "=[=A60+1]+1"
+        },
+        {
+          "cell": "B62",
+          "formula": "=IF(A62>$C2,0,1)",
+          "semantic": "=IF([=A61+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G62",
+          "formula": "=((C62*E62-C61+D62*E62)/C61)*B62",
+          "semantic": "=(([=A61+1]*[=A61+1]-[=A60+1]+[=A61+1]*[=A61+1])/[=A60+1])*[=A61+1]"
+        },
+        {
+          "cell": "H62",
+          "formula": "=((F62-F61)/F61)*B62",
+          "semantic": "=(([=A61+1]-[=A60+1])/[=A60+1])*[=A61+1]"
+        },
+        {
+          "cell": "I62",
+          "formula": "=(G62-AVERAGE(G5:G63))^2*B62",
+          "semantic": "=([=A61+1]-AVERAGE(G5:[=A62+1]))^2*[=A61+1]"
+        },
+        {
+          "cell": "J62",
+          "formula": "=(H62-AVERAGE(H5:H63))^2*B62",
+          "semantic": "=([=A61+1]-AVERAGE(H5:[=A62+1]))^2*[=A61+1]"
+        },
+        {
+          "cell": "K62",
+          "formula": "=(G62-AVERAGE(G5:G63))*(H62-AVERAGE(H5:H63))*B62",
+          "semantic": "=([=A61+1]-AVERAGE(G5:[=A62+1]))*([=A61+1]-AVERAGE(H5:[=A62+1]))*[=A61+1]"
+        },
+        {
+          "cell": "A63",
+          "formula": "=A62+1",
+          "semantic": "=[=A61+1]+1"
+        },
+        {
+          "cell": "B63",
+          "formula": "=IF(A63>$C2,0,1)",
+          "semantic": "=IF([=A62+1]>$C2,0,1)"
+        },
+        {
+          "cell": "G63",
+          "formula": "=((C63*E63-C62+D63*E63)/C62)*B63",
+          "semantic": "=(([=A62+1]*[=A62+1]-[=A61+1]+[=A62+1]*[=A62+1])/[=A61+1])*[=A62+1]"
+        },
+        {
+          "cell": "H63",
+          "formula": "=((F63-F62)/F62)*B63",
+          "semantic": "=(([=A62+1]-[=A61+1])/[=A61+1])*[=A62+1]"
+        },
+        {
+          "cell": "I63",
+          "formula": "=(G63-AVERAGE(G5:G63))^2*B63",
+          "semantic": "=([=A62+1]-AVERAGE(G5:[=A62+1]))^2*[=A62+1]"
+        },
+        {
+          "cell": "J63",
+          "formula": "=(H63-AVERAGE(H5:H63))^2*B63",
+          "semantic": "=([=A62+1]-AVERAGE(H5:[=A62+1]))^2*[=A62+1]"
+        },
+        {
+          "cell": "K63",
+          "formula": "=(G63-AVERAGE(G5:G63))*(H63-AVERAGE(H5:H63))*B63",
+          "semantic": "=([=A62+1]-AVERAGE(G5:[=A62+1]))*([=A62+1]-AVERAGE(H5:[=A62+1]))*[=A62+1]"
+        },
+        {
+          "cell": "D67",
+          "formula": "=SUM(G5:G63)/SUM(B5:B63)-(SUM(H5:H63)/SUM(B5:B63))*D68",
+          "semantic": "=SUM(G5:[=A62+1])/SUM(B5:[=A62+1])-(SUM(H5:[=A62+1])/SUM(B5:[=A62+1]))*D68"
+        },
+        {
+          "cell": "D68",
+          "formula": "=SUM(K5:K63)/SUM(J5:J63)",
+          "semantic": "=SUM(K5:[=A62+1])/SUM(J5:[=A62+1])"
+        },
+        {
+          "cell": "D69",
+          "formula": "=((1+G2)^(1/12)-1)*(1-D68)",
+          "semantic": "=((1+[Number of periods of data=])^(1/12)-1)*(1-D68)"
+        },
+        {
+          "cell": "D70",
+          "formula": "=D67-D69",
+          "semantic": "=D67-D69"
+        },
+        {
+          "cell": "D73",
+          "formula": "=SUM(I5:I63)/(SUM(B5:B63)-1)",
+          "semantic": "=SUM(I5:[=A62+1])/(SUM(B5:[=A62+1])-1)"
+        },
+        {
+          "cell": "D74",
+          "formula": "=SUM(J5:J63)/(SUM(B5:B63)-1)",
+          "semantic": "=SUM(J5:[=A62+1])/(SUM(B5:[=A62+1])-1)"
+        },
+        {
+          "cell": "D75",
+          "formula": "=D68^2*D74",
+          "semantic": "=D68^2*D74"
+        },
+        {
+          "cell": "D76",
+          "formula": "=D73-D75",
+          "semantic": "=D73-D75"
+        },
+        {
+          "cell": "D77",
+          "formula": "=D75/D73",
+          "semantic": "=D75/D73"
+        },
+        {
+          "cell": "D82",
+          "formula": "=C1",
+          "semantic": "=[Current riskfree rate =]"
+        },
+        {
+          "cell": "D83",
+          "formula": "=G1",
+          "semantic": "=[Current riskfree rate =]"
+        },
+        {
+          "cell": "D84",
+          "formula": "=D82+D68*D83",
+          "semantic": "=D82+D68*D83"
+        },
+        {
+          "cell": "D87",
+          "formula": "=J1",
+          "semantic": "=[Current riskfree rate =]"
+        },
+        {
+          "cell": "D88",
+          "formula": "=J2",
+          "semantic": "=[Number of periods of data=]"
+        },
+        {
+          "cell": "D90",
+          "formula": "=D87*(1+D84-(D88/D87))",
+          "semantic": "=D87*(1+D84-(D88/D87))"
+        },
+        {
+          "cell": "D91",
+          "formula": "=D87*(1+D84-(D88/D87))^2",
+          "semantic": "=D87*(1+D84-(D88/D87))^2"
+        },
+        {
+          "cell": "D92",
+          "formula": "=D87*(1+D84-(D88/D87))^3",
+          "semantic": "=D87*(1+D84-(D88/D87))^3"
+        },
+        {
+          "cell": "D93",
+          "formula": "=D87*(1+D84-(D88/D87))^4",
+          "semantic": "=D87*(1+D84-(D88/D87))^4"
+        },
+        {
+          "cell": "D94",
+          "formula": "=D87*(1+D84-(D88/D87))^5",
+          "semantic": "=D87*(1+D84-(D88/D87))^5"
+        }
+      ]
+    }
+  ],
+  "total_formulas": 432,
+  "total_labels": 61
+}

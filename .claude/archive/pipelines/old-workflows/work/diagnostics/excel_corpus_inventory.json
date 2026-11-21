@@ -1,0 +1,332 @@
+{
+  "corpus_dir": "C:\\Users\\PC\\Documents\\AI_project\\uk_financial_app\\.claude\\archive\\docs\\excel\\damodaran",
+  "total_files": 41,
+  "workbooks": [
+    {
+      "file": "abandon.xls",
+      "ext": ".xls",
+      "size_bytes": 31232,
+      "error": "AttributeError(\"'Book' object has no attribute 'release_tables'\")"
+    },
+    {
+      "file": "capbudg.xls",
+      "ext": ".xls",
+      "size_bytes": 30720,
+      "error": "AttributeError(\"'Book' object has no attribute 'release_tables'\")"
+    },
+    {
+      "file": "capstru.xlsx",
+      "ext": ".xlsx",
+      "size_bytes": 99089,
+      "sheets": 14,
+      "sheet_names": [
+        "READ ME 1ST",
+        "FAQs",
+        "Inputs",
+        "Optimal CS Worksheet",
+        "Marginal tax rate by country",
+        "Operating leases",
+        "Default Spreads and Ratios",
+        "ERP Calculator",
+        "Country ERP ",
+        "Repurchase price Worksheet",
+        "Value&WACC Chart",
+        "Summary Table",
+        "Input choices page",
+        "Sheet1"
+      ],
+      "hidden_sheets": [],
+      "named_ranges": 0,
+      "named_range_names": [],
+      "total_cells": 3437,
+      "formula_cells": 1052,
+      "cross_sheet_refs": 428
+    },
+    {
+      "file": "capstruo.xls",
+      "ext": ".xls",
+      "size_bytes": 103424,
+      "error": "AttributeError(\"'Book' object has no attribute 'release_tables'\")"
+    },
+    {
+      "file": "ddm2st.xls",
+      "ext": ".xls",
+      "size_bytes": 23040,
+      "error": "AttributeError(\"'Book' object has no attribute 'release_tables'\")"
+    },
+    {
+      "file": "ddm3st.xls",
+      "ext": ".xls",
+      "size_bytes": 28160,
+      "error": "AttributeError(\"'Book' object has no attribute 'release_tables'\")"
+    },
+    {
+      "file": "ddmst.xls",
+      "ext": ".xls",
+      "size_bytes": 14336,
+      "error": "AttributeError(\"'Book' object has no attribute 'release_tables'\")"
+    },
+    {
+      "file": "delay.xls",
+      "ext": ".xls",
+      "size_bytes": 10752,
+      "error": "AttributeError(\"'Book' object has no attribute 'release_tables'\")"
+    },
+    {
+      "file": "dividends.xls",
+      "ext": ".xls",
+      "size_bytes": 91648,
+      "error": "AttributeError(\"'Book' object has no attribute 'release_tables'\")"
+    },
+    {
+      "file": "eqmult.xls",
+      "ext": ".xls",
+      "size_bytes": 59904,
+      "error": "AttributeError(\"'Book' object has no attribute 'release_tables'\")"
+    },
+    {
+      "file": "equity.xls",
+      "ext": ".xls",
+      "size_bytes": 58368,
+      "error": "AttributeError(\"'Book' object has no attribute 'release_tables'\")"
+    },
+    {
+      "file": "evavaln.xls",
+      "ext": ".xls",
+      "size_bytes": 39424,
+      "error": "AttributeError(\"'Book' object has no attribute 'release_tables'\")"
+    },
+    {
+      "file": "expand.xls",
+      "ext": ".xls",
+      "size_bytes": 12800,
+      "error": "AttributeError(\"'Book' object has no attribute 'release_tables'\")"
+    },
+    {
+      "file": "fcfe2st.xls",
+      "ext": ".xls",
+      "size_bytes": 28160,
+      "error": "AttributeError(\"'Book' object has no attribute 'release_tables'\")"
+    },
+    {
+      "file": "fcfe3st.xls",
+      "ext": ".xls",
+      "size_bytes": 43008,
+      "error": "AttributeError(\"'Book' object has no attribute 'release_tables'\")"
+    },
+    {
+      "file": "fcfeginzu.xls",
+      "ext": ".xls",
+      "size_bytes": 240128,
+      "error": "AttributeError(\"'Book' object has no attribute 'release_tables'\")"
+    },
+    {
+      "file": "fcfest.xls",
+      "ext": ".xls",
+      "size_bytes": 36864,
+      "error": "AttributeError(\"'Book' object has no attribute 'release_tables'\")"
+    },
+    {
+      "file": "fcff2st.xls",
+      "ext": ".xls",
+      "size_bytes": 49152,
+      "error": "AttributeError(\"'Book' object has no attribute 'release_tables'\")"
+    },
+    {
+      "file": "fcff3st.xls",
+      "ext": ".xls",
+      "size_bytes": 36352,
+      "error": "AttributeError(\"'Book' object has no attribute 'release_tables'\")"
+    },
+    {
+      "file": "fcffeva.xls",
+      "ext": ".xls",
+      "size_bytes": 38912,
+      "error": "AttributeError(\"'Book' object has no attribute 'release_tables'\")"
+    },
+    {
+      "file": "fcffgen.xls",
+      "ext": ".xls",
+      "size_bytes": 67584,
+      "error": "AttributeError(\"'Book' object has no attribute 'release_tables'\")"
+    },
+    {
+      "file": "fcffginzu.xlsx",
+      "ext": ".xlsx",
+      "size_bytes": 172200,
+      "sheets": 16,
+      "sheet_names": [
+        "Read me first",
+        "Master Inputs Start here",
+        "Valuation Model",
+        "Input Summary",
+        "Earnings Normalizer",
+        "R&D converter",
+        "Operating lease converter",
+        "Stories to Numbers",
+        "Option Value",
+        "Cost of capital worksheet",
+        "Ratings estimator",
+        "US Industry averages",
+        "Global Industry averages",
+        "Country ERP",
+        "Trailing 12-month numbers",
+        "Answers"
+      ],
+      "hidden_sheets": [],
+      "named_ranges": 0,
+      "named_range_names": [],
+      "total_cells": 8224,
+      "formula_cells": 894,
+      "cross_sheet_refs": 441
+    },
+    {
+      "file": "fcffginzulambda.xls",
+      "ext": ".xls",
+      "size_bytes": 215552,
+      "error": "AttributeError(\"'Book' object has no attribute 'release_tables'\")"
+    },
+    {
+      "file": "fcffneg.xls",
+      "ext": ".xls",
+      "size_bytes": 62976,
+      "error": "AttributeError(\"'Book' object has no attribute 'release_tables'\")"
+    },
+    {
+      "file": "fcffsimpleginzu.xlsx",
+      "ext": ".xlsx",
+      "size_bytes": 285953,
+      "sheets": 17,
+      "sheet_names": [
+        "Input sheet",
+        "Valuation output",
+        "Stories to Numbers",
+        "Valuation as picture",
+        "Diagnostics",
+        "Option value",
+        "Synthetic rating",
+        "R& D converter",
+        "Operating lease converter",
+        "Cost of capital worksheet",
+        "Failure Rate worksheet",
+        "Country equity risk premiums",
+        "Industry Averages(US)",
+        "Industry Averages (Global)",
+        "Input Stat Distributioons",
+        "Trailing 12 month Worskheet",
+        "Answer keys"
+      ],
+      "hidden_sheets": [],
+      "named_ranges": 0,
+      "named_range_names": [],
+      "total_cells": 10979,
+      "formula_cells": 1231,
+      "cross_sheet_refs": 568
+    },
+    {
+      "file": "fcffst.xls",
+      "ext": ".xls",
+      "size_bytes": 19456,
+      "error": "AttributeError(\"'Book' object has no attribute 'release_tables'\")"
+    },
+    {
+      "file": "firmmult.xls",
+      "ext": ".xls",
+      "size_bytes": 48128,
+      "error": "AttributeError(\"'Book' object has no attribute 'release_tables'\")"
+    },
+    {
+      "file": "flexval.xls",
+      "ext": ".xls",
+      "size_bytes": 19456,
+      "error": "AttributeError(\"'Book' object has no attribute 'release_tables'\")"
+    },
+    {
+      "file": "implprem.xls",
+      "ext": ".xls",
+      "size_bytes": 35840,
+      "error": "AttributeError(\"'Book' object has no attribute 'release_tables'\")"
+    },
+    {
+      "file": "lboval.xls",
+      "ext": ".xls",
+      "size_bytes": 41511,
+      "error": "AttributeError(\"'Book' object has no attribute 'release_tables'\")"
+    },
+    {
+      "file": "levbeta.xls",
+      "ext": ".xls",
+      "size_bytes": 24064,
+      "error": "AttributeError(\"'Book' object has no attribute 'release_tables'\")"
+    },
+    {
+      "file": "macrodur.xls",
+      "ext": ".xls",
+      "size_bytes": 276992,
+      "error": "AttributeError(\"'Book' object has no attribute 'release_tables'\")"
+    },
+    {
+      "file": "natres.xls",
+      "ext": ".xls",
+      "size_bytes": 19456,
+      "error": "AttributeError(\"'Book' object has no attribute 'release_tables'\")"
+    },
+    {
+      "file": "optlt.xls",
+      "ext": ".xls",
+      "size_bytes": 45056,
+      "error": "AttributeError(\"'Book' object has no attribute 'release_tables'\")"
+    },
+    {
+      "file": "optst.xls",
+      "ext": ".xls",
+      "size_bytes": 25600,
+      "error": "AttributeError(\"'Book' object has no attribute 'release_tables'\")"
+    },
+    {
+      "file": "project.xls",
+      "ext": ".xls",
+      "size_bytes": 15872,
+      "error": "AttributeError(\"'Book' object has no attribute 'release_tables'\")"
+    },
+    {
+      "file": "ratings.xls",
+      "ext": ".xls",
+      "size_bytes": 48640,
+      "error": "AttributeError(\"'Book' object has no attribute 'release_tables'\")"
+    },
+    {
+      "file": "risk.xls",
+      "ext": ".xls",
+      "size_bytes": 40960,
+      "error": "AttributeError(\"'Book' object has no attribute 'release_tables'\")"
+    },
+    {
+      "file": "synergyvaluation.xls",
+      "ext": ".xls",
+      "size_bytes": 24064,
+      "error": "AttributeError(\"'Book' object has no attribute 'release_tables'\")"
+    },
+    {
+      "file": "wacccalc.xls",
+      "ext": ".xls",
+      "size_bytes": 248832,
+      "error": "AttributeError(\"'Book' object has no attribute 'release_tables'\")"
+    },
+    {
+      "file": "warrant.xls",
+      "ext": ".xls",
+      "size_bytes": 26624,
+      "error": "AttributeError(\"'Book' object has no attribute 'release_tables'\")"
+    }
+  ],
+  "totals": {
+    "files": 41,
+    "sheets": 47,
+    "hidden": 0,
+    "named": 0,
+    "cells": 22640,
+    "formulas": 3177,
+    "crosssheet": 1437
+  }
+}

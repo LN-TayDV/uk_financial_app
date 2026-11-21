@@ -1,0 +1,28 @@
+/**
+
+ * Phát sinh biến CSS MSN lên html.uk-vue-app
+
+ * --uk-app-* (màn hình) · --cat-* (catalog) · --hr-* (nút, header, grid)
+
+ * Không còn preset financial-flat / classic — một map duy nhất.
+
+ */
+
+@use 'uk-app-theme-msn' as msn;
+
+@use 'uk-app-emit-preset' as emit;
+
+@use 'uk-app-hr-bridge' as bridge;
+
+
+html.uk-vue-app,
+html.uk-vue-app.uk-fn-hr-theme,
+html.uk-vue-app.uk-fn-hr-theme.uk-fn-theme-standard,
+html.uk-vue-app.uk-fn-hr-theme.uk-fn-theme-joobee {
+
+    @include emit.uk-app-emit-preset(msn.$uk-app-theme-msn);
+
+    @include bridge.uk-app-hr-bridge(msn.$uk-app-theme-msn);
+
+}
+

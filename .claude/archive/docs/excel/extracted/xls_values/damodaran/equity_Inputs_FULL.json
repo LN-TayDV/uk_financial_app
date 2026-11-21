@@ -1,0 +1,50 @@
+{
+  "sheet": "Inputs",
+  "nrows": 4,
+  "ncols": 2,
+  "cells_count": 6,
+  "sample": [
+    [
+      "A1",
+      {
+        "v": "Variance choices",
+        "t": "text"
+      }
+    ],
+    [
+      "A2",
+      {
+        "v": "Firm inputs",
+        "t": "text"
+      }
+    ],
+    [
+      "B2",
+      {
+        "v": "Yes",
+        "t": "text"
+      }
+    ],
+    [
+      "A3",
+      {
+        "v": "Industry",
+        "t": "text"
+      }
+    ],
+    [
+      "B3",
+      {
+        "v": "No",
+        "t": "text"
+      }
+    ],
+    [
+      "A4",
+      {
+        "v": "Direct Input",
+        "t": "text"
+      }
+    ]
+  ]
+}

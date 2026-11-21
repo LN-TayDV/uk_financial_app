@@ -1,0 +1,200 @@
+### PDFPAGE 5
+
+ALGORITHMIC TRADING
+Winning Strategies and 
+Their Rationale
+Ernest P. Chan
+
+### PDFPAGE 6
+
+Cover image: © Oleksiy Lebedyev/istock
+Cover design: Wiley
+Copyright © 2013 by Ernest P . Chan. All rights reserved.
+Published by John Wiley & Sons, Inc., Hoboken, New Jersey.
+Published simultaneously in Canada.
+No part of this publication may be reproduced, stored in a retrieval system, or transmitted in any form 
+or by any means, electronic, mechanical, photocopying, recording, scanning, or otherwise, except as 
+permitted under Section 107 or 108 of the 1976 United States Copyright Act, without either the prior 
+written permission of the Publisher, or authorization through payment of the appropriate per-copy fee to 
+the Copyright Clearance Center, Inc., 222 Rosewood Drive, Danvers, MA 01923, (978) 750-8400, fax 
+(978) 646-8600, or on the W eb at www .copyright.com. Requests to the Publisher for permission should 
+be addressed to the Permissions Department, John Wiley & Sons, Inc., 111 River Street, Hoboken, NJ 
+07030, (201) 748-6011, fax (201) 748-6008, or online at www .wiley.com/go/permissions.
+Limit of Liability/Disclaimer of Warranty: While the publisher and author have used their best eff  orts 
+in preparing this book, they make no representations or warranties with respect to the accuracy 
+or completeness of the contents of this book and specifi  cally disclaim any implied warranties of 
+merchantability or fi  tness for a particular purpose. No warranty may be created or extended by sales 
+representatives or written sales materials. The advice and strategies contained herein may not be suitable 
+for your situation. Y ou should consult with a professional where appropriate. Neither the publisher nor 
+author shall be liable for any loss of profi  t or any other commercial damages, including but not limited to 
+special, incidental, consequential, or other damages.
+For general information on our other products and services or for technical support, please contact our 
+Customer Care Department within the United States at (800) 762-2974, outside the United States at 
+(317) 572-3993 or fax (317) 572-4002.
+Wiley publishes in a variety of print and electronic formats and by print-on-demand. Some material 
+included with standard print versions of this book may not be included in e-books or in print-on-demand. 
+If this book refers to media such as a CD or DVD that is not included in the version you purchased, 
+you may download this material at http://booksupport.wiley.com. For more information about Wiley 
+products, visit www .wiley.com.
+Library of Congress Cataloging-in-Publication Data:
+Chan, Ernest P ., 1966–
+ Algorithmic trading : winning strategies and their rationale / Ernest P . Chan.
+  pages cm. — (Wiley trading series)
+ Includes bibliographical references and index.
+ ISBN 978-1-118-46014-6 (cloth)
+ 1. Investment analysis. 2. Stocks. 3. Exchange traded funds. 4. Algorithms. 
+ 5. Program trading (Securities) I. Title. 
+ HG4529.C443 2013
+ 332.63’2042—dc23
+2013008380
+Printed in the United States of America.
+10  9  8  7  6  5  4  3  2  1
+
+### PDFPAGE 7
+
+T o my parents, Hung Yip and Ching, and my partner, Ben
+
+### PDFPAGE 8
+
+
+
+### PDFPAGE 9
+
+vii
+CONTENTS
+Preface ix
+CHAPTER 1 Backtesting and Automated Execution 1
+CHAPTER 2 The Basics of Mean Reversion 39
+CHAPTER 3 Implementing Mean Reversion Strategies 63
+CHAPTER 4 Mean Reversion of Stocks and ETFs 87
+CHAPTER 5 Mean Reversion of Currencies and Futures 107
+CHAPTER 6 Interday Momentum Strategies 133
+CHAPTER 7 Intraday Momentum Strategies 155
+CHAPTER 8 Risk Management 169
+Conclusion 187
+Bibliography 191
+About the Author 197
+About the W ebsite 199
+Index 201
+
+### PDFPAGE 10
+
+
+
+### PDFPAGE 11
+
+ix
+PREFACE
+T
+his book is a practical guide to algorithmic trading strategies that can be 
+readily implemented by both retail and institutional traders. It is not an 
+academic treatise on fi  nancial theory. Rather, I hope to make accessible to 
+the reader some of the most useful fi  nancial research done in the past few 
+decades, mixing them with insights I gained from actually exploiting some 
+of those theories in live trading.
+Because strategies take a central place in this book, we will cover a wide 
+array of them, broadly divided into the mean-reverting and momentum 
+camps, and we will lay out standard techniques for trading each category of 
+strategies, and equally important, the fundamental reasons why a strategy 
+should work. The emphasis throughout is on simple and linear strategies, 
+as an antidote to the overfi  tting and data-snooping biases that often plague 
+complex strategies.
+In the mean-reverting camp, we will discuss the multiple statistical tech-
+niques (augmented Dickey-Fuller [ADF] test, Hurst exponent, Variance Ra-
+tio test, half-life) for detecting “time series” mean reversion or stationarity, 
+and for detecting cointegration of a portfolio of instruments (cointegrated 
+augmented Dickey Fuller [CADF] test, Johansen test). Beyond the mechani-
+cal application of these statistical tests to time series, we strive to convey an 
+intuitive understanding of what they are really testing and the simple math-
+ematical equations behind them. 
+W e will explain the simplest techniques and strategies for trading mean-
+reverting portfolios (linear, Bollinger band, Kalman fi  lter), and whether us-
+ing raw prices, log prices, or ratios make the most sense as inputs to these 
+tests and strategies. In particular, we show that the Kalman fi  lter is useful 
+
+### PDFPAGE 12
+
+xPREFACE
+to traders in multiple ways and in multiple strategies. Distinction between 
+time series versus cross-sectional mean reversion will be made. W e will de-
+bate the pros and cons of “scaling-in” and highlight the danger of data errors 
+in mean-reverting strategies, especially those that deal with spreads. 
+Examples of mean-reverting strategies will be drawn from interday and 
+intraday stocks models, exchange-traded fund (ETF) pairs and triplets, 
+ETFs versus their component stocks, currency pairs, and futures calen-
+dar and intermarket spreads. W e will explain what makes trading some of 
+these strategies quite challenging in recent years due to the rise of dark 
+pools and high-frequency trading. W e will also illustrate how certain fun-
+damental considerations can explain the temporary unhinging of a hitherto 
+very profi  table ETF pair and how the same considerations can lead one to 
+construct an improved version of the strategy. When discussing currency 
+trading, we take care to explain why even the calculation of returns may 
+seem foreign to an equity trader, and where such concepts as rollover inter-
+est may sometimes be important. Much emphasis will be devoted to the 
+study of spot returns versus roll returns in futures, and several futures trad-
+ing strategies can be derived or understood from a simple mathematical 
+model of futures prices. The concepts of backwardation and contango will 
+be illustrated graphically as well as mathematically. The chapter on mean 
+reversion of currencies and futures cumulates in the study of a very special 
+future: the volatility (VX) future, and how it can form the basis of some 
+quite lucrative strategies.
+In the momentum camp, we start by explaining a few statistical tests for 
+times series momentum. The main theme, though, is to explore the four 
+main drivers of momentum in stocks and futures and to propose strategies 
+that can extract time series and cross-sectional momentum. Roll returns in 
+futures is one of those drivers, but it turns out that forced asset sales and 
+purchases is the main driver of stock and ETF momentum in many diverse 
+circumstances. Some of the newer momentum strategies based on news 
+events, news sentiment, leveraged ETFs, order fl  ow , and high-frequency 
+trading will be covered. Finally, we will look at the pros and cons of mo-
+mentum versus mean-reverting strategies and discover their diametrically 
+diff  erent risk-return characteristics under diff  erent market regimes in re-
+cent fi  nancial history.
+I have always maintained that it is easy to fi  nd published, supposedly 
+profi  table, strategies in the many books, magazines, or blogs out there, 
+but much harder to see why they may be fl  awed and perhaps ultimately 
+doomed. So, despite the emphasis on suggesting prototype strategies, we 
+
+### PDFPAGE 13
+
+xiPREFACE
+will also discuss many common pitfalls of algorithmic trading strategies, 
+which may be almost as valuable to the reader as the description of the 
+strategies themselves. These pitfalls can cause live trading results to diverge 
+signifi  cantly from their backtests. As veterans of algorithmic trading will 
+also agree, the same theoretical strategy can result in spectacular profi  ts and 
+abysmal losses, depending on the details of implementation. Hence, in this 
+book I have lavished attention on the nitty-gritties of backtesting and some-
+times live implementation of these strategies, with discussions of concepts 
+such as data-snooping bias, survivorship bias, primary versus consolidated 
+quotes, the venue dependence of currency quotes, the nuances of short-sale 
+constraints, the construction of futures continuous contracts, and the use of 
+futures closing versus settlement prices in backtests. W e also highlight some 
+instances of “regime shift” historically when even the most correct backtest 
+will fail to predict the future returns of a strategy.
+I have also paid attention to choosing the right software platform for 
+backtesting and automated execution, given that MATLAB ©, my favorite 
+language, is no longer the only contender in this department. I will survey 
+the state of the art in technology, for every level of programming skills, and 
+for many diff  erent budgets. In particular, we draw attention to the “inte-
+grated development environment” for traders, ranging from the industrial-
+strength platforms such as Deltix to the myriad open-source versions such 
+as TradeLink. As we will explain, the ease of switching from backtesting 
+to live trading mode is the most important virtue of such platforms. The 
+fashionable concept of “complex event processing” will also be introduced 
+in this context.
+I covered risk and money management in my previous book, which was 
+built on the Kelly formula—a formula that determines the optimal lever-
+age and capital allocation while balancing returns versus risks. I once again 
+cover risk and money management here, still based on the Kelly formula, 
+but tempered with my practical experience in risk management involving 
+black swans, constant proportion portfolio insurance, and stop losses. (U.S. 
+Supreme Court Justice Robert H. Jackson could have been talking about 
+the application of the Kelly formula when he said we should “temper its doc-
+trinaire logic with a little practical wisdom.”) W e especially focus on fi  nding 
+the optimal leverage in realistic situations when we can no longer assume 
+Gaussian distribution of returns. Also, we consider whether “risk indicators” 
+might be a useful component of a comprehensive risk management scheme.
+One general technique that I have overlooked previously is the use of 
+Monte Carlo simulations. Here, we demonstrate using simulated, as opposed 
+

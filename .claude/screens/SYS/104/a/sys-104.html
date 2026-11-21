@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYS-104 — Phân quyền màn hình</title>
+    <!-- @screen SYS-104 | @pattern R-fin-L-06 Editable matrix (L-06) | @density D2 | @anchor matrix | @domain SYS — System Configuration | @api GET/PUT /api/v1/sys/rbac -->
+    <style>
+        :root {
+            --uk-app-primary: #2563eb;
+            --uk-app-primary-hover: #1d4ed8;
+            --uk-app-success: #16a34a;
+            --uk-app-error: #dc2626;
+            --uk-app-bg: #f8fafc;
+            --uk-app-card-bg: #ffffff;
+            --uk-app-border: #e2e8f0;
+            --uk-app-text: #1e293b;
+            --uk-app-text-light: #64748b;
+            --uk-app-radius: 8px;
+            --uk-app-radius-lg: 12px;
+            --uk-app-shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --uk-app-transition: 150ms ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--uk-app-bg);
+            color: var(--uk-app-text);
+            font-size: 14px;
+            min-height: 100vh;
+        }
+
+        /* ===== Z-CMD ===== */
+        .z-cmd {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            background: var(--uk-app-card-bg);
+            border-bottom: 1px solid var(--uk-app-border);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .z-cmd__title { font-size: 22px; font-weight: 700; }
+        .z-cmd__subtitle { font-size: 13px; color: var(--uk-app-text-light); margin-top: 2px; }
+
+        /* ===== Z-WORK ===== */
+        .z-work {
+            padding: 24px;
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .section {
+            background: var(--uk-app-card-bg);
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-lg);
+            padding: 24px;
+        }
+
+        .section__title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--uk-app-border);
+        }
+
+        /* ===== Permission matrix ===== */
+        .perm-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius);
+            overflow: hidden;
+        }
+
+        .perm-table th,
+        .perm-table td {
+            padding: 10px 14px;
+            text-align: left;
+            border-bottom: 1px solid var(--uk-app-border);
+            font-size: 14px;
+        }
+
+        .perm-table thead th {
+            background: var(--uk-app-bg);
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--uk-app-text-light);
+            vertical-align: top;
+        }
+
+        .perm-table tbody tr:last-child td,
+        .perm-table tbody tr:last-child th { border-bottom: none; }
+
+        .col-screen { width: 180px; }
+        .role-name { display: block; font-size: 13px; color: var(--uk-app-text); }
+        .role-label { display: block; font-size: 11px; font-weight: 400; text-transform: none; letter-spacing: 0; }
+
+        .lock-tag {
+            display: inline-block;
+            margin-top: 4px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: none;
+            letter-spacing: 0;
+            background: rgba(100, 116, 139, 0.14);
+            color: var(--uk-app-text-light);
+        }
+
+        .cell--locked { background: rgba(100, 116, 139, 0.05); }
+
+        .perm-cell {
+            width: 100%;
+            padding: 6px 10px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius);
+            background: var(--uk-app-card-bg);
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--uk-app-text);
+            cursor: pointer;
+            transition: all var(--uk-app-transition);
+        }
+
+        .perm-cell:hover:not(:disabled) { border-color: var(--uk-app-primary); }
+        .perm-cell:disabled { cursor: not-allowed; opacity: 0.75; }
+        .perm-cell--none { background: #f1f5f9; color: var(--uk-app-text-light); }
+        .perm-cell--view { background: #eff6ff; color: var(--uk-app-primary-hover); border-color: #bfdbfe; }
+        .perm-cell--config { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+        .perm-cell--partial { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+        .perm-cell--partial-cfo { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+
+        /* ===== Z-ACTION ===== */
+        .z-action {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 24px;
+            background: var(--uk-app-card-bg);
+            border-top: 1px solid var(--uk-app-border);
+            position: sticky;
+            bottom: 0;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .action-hint { font-size: 13px; color: var(--uk-app-text-light); max-width: 560px; }
+
+        /* ===== Buttons ===== */
+        .actions { display: flex; align-items: center; gap: 12px; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: var(--uk-app-radius);
+            font-weight: 500;
+            font-size: 14px;
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            transition: all var(--uk-app-transition);
+            white-space: nowrap;
+        }
+
+        .btn--outline { background: transparent; border: 1px solid var(--uk-app-border); color: var(--uk-app-text); }
+        .btn--outline:hover { background: var(--uk-app-bg); border-color: var(--uk-app-text-light); }
+        .btn--primary { background: var(--uk-app-primary); color: #fff; }
+        .btn--primary:hover { background: var(--uk-app-primary-hover); }
+        .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        /* ===== Feedback ===== */
+        .toast {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            z-index: 100;
+            padding: 12px 20px;
+            border-radius: var(--uk-app-radius);
+            font-weight: 500;
+            background: var(--uk-app-success);
+            color: #fff;
+            box-shadow: var(--uk-app-shadow-lg);
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .toast__sub { font-size: 12px; font-weight: 400; opacity: 0.9; }
+        .hint { font-size: 12px; color: var(--uk-app-text-light); margin: 16px 0 0; }
+
+        @media (max-width: 768px) {
+            .z-cmd { flex-direction: column; align-items: flex-start; }
+            .actions { width: 100%; justify-content: flex-end; }
+            .z-work { padding: 16px; }
+            .section { padding: 16px; }
+            .z-action { flex-direction: column; align-items: stretch; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== Z-CMD ===== -->
+    <header class="z-cmd">
+        <div>
+            <h1 class="z-cmd__title">Phân quyền màn hình</h1>
+            <p class="z-cmd__subtitle">Ma trận vai trò × nhóm màn hình trong hệ thống</p>
+        </div>
+        <div class="actions">
+            <button class="btn btn--outline" type="button">Khôi phục mặc định</button>
+            <button class="btn btn--outline" type="button">Hủy</button>
+            <button class="btn btn--primary" type="button">Lưu</button>
+        </div>
+    </header>
+
+    <!-- ===== Z-WORK ===== -->
+    <main class="z-work">
+        <section class="section">
+            <h2 class="section__title">Ma trận quyền</h2>
+
+            <table class="perm-table">
+                <thead>
+                    <tr>
+                        <th scope="col" class="col-screen">Nhóm màn hình</th>
+                        <th scope="col">
+                            <span class="role-name">KTT</span>
+                            <span class="role-label">Kế toán trưởng</span>
+                        </th>
+                        <th scope="col">
+                            <span class="role-name">CFO</span>
+                            <span class="role-label">CFO</span>
+                        </th>
+                        <th scope="col">
+                            <span class="role-name">GD</span>
+                            <span class="role-label">Giám đốc</span>
+                        </th>
+                        <th scope="col">
+                            <span class="role-name">QTV</span>
+                            <span class="role-label">Quản trị viên</span>
+                            <span class="lock-tag">Khoá</span>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row" class="col-screen">HOME</th>
+                        <td><button class="perm-cell perm-cell--view" type="button">Chỉ xem</button></td>
+                        <td><button class="perm-cell perm-cell--view" type="button">Chỉ xem</button></td>
+                        <td><button class="perm-cell perm-cell--view" type="button">Chỉ xem</button></td>
+                        <td class="cell--locked"><button class="perm-cell perm-cell--config" type="button" disabled>Cấu hình</button></td>
+                    </tr>
+                    <tr>
+                        <th scope="row" class="col-screen">CFO-*</th>
+                        <td><button class="perm-cell perm-cell--view" type="button">Chỉ xem</button></td>
+                        <td><button class="perm-cell perm-cell--config" type="button">Cấu hình</button></td>
+                        <td><button class="perm-cell perm-cell--view" type="button">Chỉ xem</button></td>
+                        <td class="cell--locked"><button class="perm-cell perm-cell--config" type="button" disabled>Cấu hình</button></td>
+                    </tr>
+                    <tr>
+                        <th scope="row" class="col-screen">FORM</th>
+                        <td><button class="perm-cell perm-cell--view" type="button">Chỉ xem</button></td>
+                        <td><button class="perm-cell perm-cell--config" type="button">Cấu hình</button></td>
+                        <td><button class="perm-cell perm-cell--none" type="button">Không có quyền</button></td>
+                        <td class="cell--locked"><button class="perm-cell perm-cell--config" type="button" disabled>Cấu hình</button></td>
+                    </tr>
+                    <tr>
+                        <th scope="row" class="col-screen">CF</th>
+                        <td><button class="perm-cell perm-cell--view" type="button">Chỉ xem</button></td>
+                        <td><button class="perm-cell perm-cell--config" type="button">Cấu hình</button></td>
+                        <td><button class="perm-cell perm-cell--view" type="button">Chỉ xem</button></td>
+                        <td class="cell--locked"><button class="perm-cell perm-cell--config" type="button" disabled>Cấu hình</button></td>
+                    </tr>
+                    <tr>
+                        <th scope="row" class="col-screen">APAR</th>
+                        <td><button class="perm-cell perm-cell--view" type="button">Chỉ xem</button></td>
+                        <td><button class="perm-cell perm-cell--config" type="button">Cấu hình</button></td>
+                        <td><button class="perm-cell perm-cell--view" type="button">Chỉ xem</button></td>
+                        <td class="cell--locked"><button class="perm-cell perm-cell--config" type="button" disabled>Cấu hình</button></td>
+                    </tr>
+                    <tr>
+                        <th scope="row" class="col-screen">DATA</th>
+                        <td><button class="perm-cell perm-cell--config" type="button">Cấu hình</button></td>
+                        <td><button class="perm-cell perm-cell--view" type="button">Chỉ xem</button></td>
+                        <td><button class="perm-cell perm-cell--none" type="button">Không có quyền</button></td>
+                        <td class="cell--locked"><button class="perm-cell perm-cell--config" type="button" disabled>Cấu hình</button></td>
+                    </tr>
+                    <tr>
+                        <th scope="row" class="col-screen">SET-*</th>
+                        <td><button class="perm-cell perm-cell--partial" type="button">Cấu hình một phần</button></td>
+                        <td><button class="perm-cell perm-cell--partial-cfo" type="button">Cấu hình một phần (CFO)</button></td>
+                        <td><button class="perm-cell perm-cell--none" type="button">Không có quyền</button></td>
+                        <td class="cell--locked"><button class="perm-cell perm-cell--config" type="button" disabled>Cấu hình</button></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p class="hint">Cột QTV luôn ở mức Cấu hình và không thể sửa.</p>
+        </section>
+    </main>
+
+    <!-- ===== Z-ACTION ===== -->
+    <footer class="z-action">
+        <p class="action-hint">Các phiên đang mở cần đăng nhập lại để áp dụng quyền mới.</p>
+        <div class="actions">
+            <button class="btn btn--outline" type="button">Hủy</button>
+            <button class="btn btn--primary" type="button">Lưu</button>
+        </div>
+    </footer>
+
+    <!-- ===== Z-AUX: toast SAVED (hiển thị khi state = SAVED) ===== -->
+    <!--
+    <div class="toast">
+        ✓ Đã lưu ma trận phân quyền
+        <span class="toast__sub">Các phiên đang mở cần đăng nhập lại để áp dụng quyền mới.</span>
+    </div>
+    -->
+</body>
+</html>

@@ -1,0 +1,48 @@
+/* SET002-A — chỉ giữ layout riêng; form dùng .uk-app-form-row chuẩn. */
+.set002-a-page {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.set002-a-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.set002-state {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+}
+
+.set002-state__text {
+    margin: 0;
+    font-size: 13px;
+    opacity: 0.75;
+}
+
+.set002-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.set002-section__title {
+    margin: 0;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--uk-app-border, #c8ced6);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.set002-field-error {
+    margin: 0;
+    font-size: 12px;
+    color: #b00020;
+}

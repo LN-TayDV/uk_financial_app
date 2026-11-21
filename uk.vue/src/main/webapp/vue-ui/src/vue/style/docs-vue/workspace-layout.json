@@ -1,0 +1,35 @@
+{
+  "pageId": "workspace-layout",
+  "tag": ".app-workspace",
+  "steps": [
+    {
+      "title": "Two columns",
+      "desc": "app-workspace-layout output"
+    },
+    {
+      "title": "scroll",
+      "desc": "__main vertical scroll only"
+    }
+  ],
+  "script": "import { ref } from 'vue';\nconst workspaceRef = ref(null);",
+  "template": "<app-workspace-layout :sidebar-width=\"280\">\n <template #sidebar><nav /></template>\n <section>Main</section>\n</app-workspace-layout>",
+  "props": [
+    {
+      "name": ".app-workspace",
+      "type": "class",
+      "desc": "Horizontal container"
+    },
+    {
+      "name": ".app-workspace__sidebar",
+      "type": "class",
+      "desc": "Left column"
+    },
+    {
+      "name": ".app-workspace__main",
+      "type": "class",
+      "desc": "Right column (scrollable)"
+    }
+  ],
+  "events": [],
+  "expose": []
+}

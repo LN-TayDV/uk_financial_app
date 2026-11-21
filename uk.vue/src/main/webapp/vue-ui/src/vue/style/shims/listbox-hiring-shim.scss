@@ -1,0 +1,171 @@
+/**
+ * nts-listbox-hiring — legacy-ref/_listbox-hiring.scss（L1 + scroll vendor）
+ * màu ở L2 hr-listbox-hiring-chrome
+ */
+@use '../theme/hr-tokens' as hr;
+@use '../theme/hr-mixins' as hr-mixins;
+@use '../shared/gridlist-selection.shim' as grid-sel;
+@use '../shared/vendor-ignite-reset' as vendor;
+@use '../shared/scroll-layout/gridlist-scroll-layout' as gridlist-scroll;
+@use '../shared/iggrid-header-chrome' as header-chrome;
+@use '../shared/grid-cell-padding' as grid-cell;
+@use '../shared/grid-rowselector-column' as grid-rs;
+@use '../shared/grid-tree-table-base' as gtt;
+
+$listbox-row-h: gtt.$gtt-row-height;
+
+/* Vue host */
+nts-listbox-hiring {
+    @include gtt.gtt-shell-host(nts-listbox-hiring, middle);
+}
+
+@include grid-sel.gridlist-selection-shim('.listbox-hiring-wrapper .ntsListboxHiring.ui-iggrid-table');
+@include gridlist-scroll.iggrid-scroll-inset('.listbox-hiring-wrapper .nts-gridlist.ui-iggrid');
+@include header-chrome.iggrid-header-chrome('.listbox-hiring-wrapper .nts-gridlist.ui-iggrid', 30px, hr.$hr-bg-surface);
+@include grid-cell.grid-cell-padding-x('.listbox-hiring-wrapper', 4px);
+@include grid-cell.grid-cell-padding-x('.ntsListboxHiring.ui-iggrid-table', 4px);
+@include grid-rs.grid-rowselector-column('.listbox-hiring-wrapper .nts-gridlist.ui-iggrid', true);
+
+.listbox-hiring-wrapper {
+    display: inline-block;
+    width: auto;
+    max-width: 100%;
+    box-sizing: border-box;
+    vertical-align: middle;
+    outline: none;
+
+    /* chiều rộng cột là Vue inline width — chỉ max khi cha rộng */
+    .nts-gridlist.ui-iggrid {
+        max-width: 100%;
+        border: 1px solid hr.$hr-border-control;
+        border-radius: gtt.$gtt-radius;
+        box-sizing: border-box;
+        background-color: hr.$hr-bg-surface;
+
+        > .ui-iggrid-scrolldiv {
+            @include hr-mixins.hr-scrollbar-inset-edge;
+        }
+
+        &:focus,
+        &:focus-within {
+            border-color: hr.$hr-focus-input;
+            box-shadow: inset 0 0 0 2px hr.$hr-focus-input-ring;
+            outline: none;
+        }
+    }
+
+    &.error .nts-gridlist.ui-iggrid {
+        border-color: hr.$hr-focus-error;
+    }
+
+    &.disabled {
+        pointer-events: none;
+        opacity: 0.65;
+    }
+
+    @include vendor.hr-listbox-hiring-scroll-host(
+        hr.$hr-bg-surface,
+        hr.$hr-text-hint,
+        hr.$hr-listbox-hiring-scroll-track-hover
+    );
+}
+
+.ntsListboxHiring.ui-iggrid-table {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    border: none;
+    overflow-x: hidden;
+    overflow-y: auto;
+    table-layout: fixed;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+
+    tbody tr {
+        height: $listbox-row-h;
+        max-height: $listbox-row-h;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    tbody tr td {
+        box-sizing: border-box;
+        border: 0 transparent;
+        overflow: hidden;
+        user-select: none;
+        cursor: default;
+        min-width: 0;
+    }
+
+    /* 名称列 — 長文でも行幅は固定（ellipsis） */
+    tbody tr td.nts-column.text-limited,
+    tbody tr td.nts-column:not(.nts-listbox-hiring-col-icon) {
+        max-width: 0;
+        white-space: nowrap !important;
+        text-overflow: ellipsis;
+    }
+
+    /* 名称列 — 左余白を最小化 */
+    tbody tr td.nts-column:not(.nts-listbox-hiring-col-icon) {
+        padding-left: 2px;
+        padding-right: 6px;
+    }
+
+    td::after {
+        display: none !important;
+    }
+}
+
+/* scrolldiv 内 — 内容幅で table / 行が広がらない */
+.listbox-hiring-wrapper .nts-gridlist.ui-iggrid > .ui-iggrid-scrolldiv > table.ntsListboxHiring.ui-iggrid-table {
+    width: 100% !important;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.ntsListboxHiring .nts-column {
+    height: $listbox-row-h;
+    max-height: $listbox-row-h;
+    line-height: $listbox-row-h;
+    overflow: hidden;
+    box-sizing: border-box;
+    vertical-align: middle;
+}
+
+@include gtt.gtt-cell-text-limited('.ntsListboxHiring');
+
+.ntsListboxHiring .nts-listbox-hiring-limited-text {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    vertical-align: middle;
+}
+
+.ntsListboxHiring td.nts-listbox-hiring-col-icon,
+.ntsListboxHiring th.nts-listbox-hiring-col-icon {
+    text-align: left;
+    vertical-align: middle;
+    width: 14px;
+    max-width: 14px;
+    min-width: 14px;
+    padding-left: 2px;
+    padding-right: 0;
+}
+
+.ntsListboxHiring .nts-listbox-hiring-icon-cell {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    min-height: 22px;
+
+    .img-icon {
+        display: inline-block;
+        margin: 0;
+    }
+}

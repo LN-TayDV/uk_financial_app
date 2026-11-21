@@ -1,0 +1,109 @@
+.nts-fileupload-container {
+	.browser-button { float: left; margin-right: 5px; }
+	.filenamelabel,
+	.nts-editor-wrapped { display: block; overflow: hidden; }
+	.filenamelabel { line-height: 30px; text-overflow: ellipsis; }
+	.nts-input { display: block; width: 100%; box-sizing: border-box; }
+	.fileinput { display: none; }
+}
+.nts-file-upload-wrapper {
+    height: fit-content;
+    width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.nts-file-upload-wrapper .drop-area {
+    min-height: 100px;
+    max-height: 300px;
+    background-color: #f3f2f2;
+    border: 2px solid #dddddd;
+}
+.nts-file-upload-wrapper .drop-area .file-list {
+    display: flex;
+    flex-direction: column;
+    padding: 5px 10px;
+    overflow-y: auto;
+    max-height: 230px;
+	gap: 10px;
+}
+.nts-file-upload-wrapper .drop-area .file-list .nts-upload-item {
+    display: flex;
+    align-items: center;
+	gap: 10px;
+    background-color: white;
+    padding: 5px 10px;
+}
+.nts-file-upload-wrapper .drop-area .file-list .nts-upload-item .upload-file-info {
+    display: flex;
+    flex-direction:column;
+    width: calc(100% - 90px);
+}
+.nts-file-upload-wrapper .drop-area .file-list .nts-upload-item .upload-file-icon {
+    width: 20px !important;
+    height: 20px;
+    flex: 0 0 auto;
+    background-repeat: no-repeat;
+    background-position: center;
+	background-size: contain;
+}
+.nts-file-upload-wrapper .drop-area .file-list .nts-upload-item .upload-file-icon.delete-icon {
+    background-image: url('/nts.uk.com.js.web/lib/nittsu/ui/style/stylesheets/images/icons/×.png');
+	cursor: pointer;
+}
+.nts-file-upload-wrapper .drop-area .file-list .nts-upload-item .upload-file-icon.attach-icon {
+    background-image: url('/nts.uk.com.js.web/lib/nittsu/ui/style/stylesheets/images/icons/clip.png');
+}
+.nts-file-upload-wrapper .drop-area .file-list .nts-upload-item .upload-file-icon.download-icon {
+    background-image: url('/nts.uk.com.js.web/lib/nittsu/ui/style/stylesheets/images/icons/download2.png');
+	cursor: pointer;
+}
+.nts-file-upload-wrapper .drop-area .drop-label-area {
+    display: flex;
+    flex-direction: column;
+    height: 100px;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    color: #9f9f9f;
+}
+.nts-file-upload-wrapper .drop-area .drop-label-area .drop-label{
+    font-size: 18px;
+}
+.nts-file-upload-wrapper .drop-area .drop-label-area .use-add-file-label{
+    font-size: 14px;
+}
+.nts-file-upload-wrapper .file-add {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .nts-btn-preview {
+        margin-left: auto;
+    }
+}
+.nts-file-upload-wrapper .file-add .add-file-label {
+    font-size: 18px;
+    padding-left: 40px;
+    cursor: pointer;
+}
+.nts-file-upload-wrapper .file-add .add-file-label::before {
+    content: '';
+    background-color: #cfcfcf;
+    width: 30px;
+    height: 30px;
+    font-size: 30px;
+    border-radius: 50%;
+    position: absolute;
+    top: 0px;
+    left: 0px;
+}
+.nts-file-upload-wrapper .file-add .add-file-label::after {
+    content: '+';
+    color: #4b4b4b;
+    font-size: 30px;
+    position: absolute;
+    top: -8px;
+    left: 6px;
+}

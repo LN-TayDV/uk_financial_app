@@ -1,0 +1,102 @@
+{
+  "file": "natres",
+  "type": "xlsx",
+  "sheets": [
+    {
+      "sheet": "NewNatResOption",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {
+          "1": "VALUING A NATURAL RESOURCE OPTION",
+          "2": "This spreadsheet calculates the value of a natural resource option.",
+          "31": "VALUING A LONG TERM OPTION/WARRANT",
+          "32": "Stock Price=",
+          "33": "Strike Price=",
+          "34": "Expiration (in years) =",
+          "43": "Value of the natural resource option ="
+        },
+        "col_labels": {
+          "1": "VALUING A NATURAL RESOURCE OPTION"
+        },
+        "row_label_count": 7,
+        "col_label_count": 1
+      },
+      "formulas": [
+        {
+          "cell": "C32",
+          "formula": "=F16*(F17-F18)",
+          "semantic": "=F16*(F17-F18)"
+        },
+        {
+          "cell": "G32",
+          "formula": "=F29",
+          "semantic": "=F29"
+        },
+        {
+          "cell": "C33",
+          "formula": "=F25",
+          "semantic": "=F25"
+        },
+        {
+          "cell": "G33",
+          "formula": "=F20^2",
+          "semantic": "=F20^2"
+        },
+        {
+          "cell": "C34",
+          "formula": "=E27",
+          "semantic": "=E27"
+        },
+        {
+          "cell": "G34",
+          "formula": "=F22/(F16*(F17-F18))",
+          "semantic": "=F22/(F16*(F17-F18))"
+        },
+        {
+          "cell": "C37",
+          "formula": "=(LN(C32/C33)+(G32-G34+(G33/2))*C34)/(((G33)^(0.5))*(C34^0.5))",
+          "semantic": "=(LN([Stock Price=]/[Strike Price=])+([Stock Price=]-[Expiration (in years) =]+([Strike Price=]/2))*[Expiration (in years) =])/((([Strike Price=])^(0.5))*([Expiration (in years) =]^0.5))"
+        },
+        {
+          "cell": "C38",
+          "formula": "=NORMSDIST(C37)",
+          "semantic": "=NORMSDIST(C37)"
+        },
+        {
+          "cell": "C40",
+          "formula": "=C37-((G33^0.5)*(C34^(0.5)))",
+          "semantic": "=C37-(([Strike Price=]^0.5)*([Expiration (in years) =]^(0.5)))"
+        },
+        {
+          "cell": "C41",
+          "formula": "=NORMSDIST(C40)",
+          "semantic": "=NORMSDIST(C40)"
+        },
+        {
+          "cell": "E43",
+          "formula": "=(EXP((0-G34)*C34))*C32*C38-C33*(EXP((0-G32)*C34))*C41",
+          "semantic": "=(EXP((0-[Expiration (in years) =])*[Expiration (in years) =]))*[Stock Price=]*C38-[Strike Price=]*(EXP((0-[Stock Price=])*[Expiration (in years) =]))*C41"
+        }
+      ],
+      "semantic_formulas": [
+        {
+          "cell": "C37",
+          "semantic": "=(LN([Stock Price=]/[Strike Price=])+([Stock Price=]-[Expiration (in years) =]+([Strike Price=]/2))*[Expiration (in years) =])/((([Strike Price=])^(0.5))*([Expiration (in years) =]^0.5))"
+        },
+        {
+          "cell": "C40",
+          "semantic": "=C37-(([Strike Price=]^0.5)*([Expiration (in years) =]^(0.5)))"
+        },
+        {
+          "cell": "E43",
+          "semantic": "=(EXP((0-[Expiration (in years) =])*[Expiration (in years) =]))*[Stock Price=]*C38-[Strike Price=]*(EXP((0-[Stock Price=])*[Expiration (in years) =]))*C41"
+        }
+      ],
+      "formula_count": 11,
+      "semantic_count": 3
+    }
+  ],
+  "total_formulas": 11,
+  "total_semantic": 3
+}

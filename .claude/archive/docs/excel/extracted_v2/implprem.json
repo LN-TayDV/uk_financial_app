@@ -1,0 +1,544 @@
+{
+  "file": "implprem",
+  "type": "xlsx",
+  "sheets": [
+    {
+      "sheet": "Sheet1",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {
+          "1": "Implied Risk Premium Calculator",
+          "2": "Enter level of the index =",
+          "3": "Enter current dividend yield =",
+          "4": "Enter expected growth rate in earnings for next 5 years for market =",
+          "5": "Enter current long term bond rate =",
+          "6": "Enter risk premium =",
+          "7": "Enter expected growth rate in the long term =",
+          "9": "Intrinsic Value Estimate",
+          "11": "Expected Dividends =",
+          "12": "Expected Terminal Value =",
+          "13": "Present Value =",
+          "14": "Intrinsic Value of Index =",
+          "15": "Implied Risk Premium",
+          "16": "Implied Risk Premium in current level of Index =",
+          "19": "Expected Dividends =",
+          "20": "Expected Terminal Value =",
+          "21": "Present Value =",
+          "22": "Intrinsic Value of Index ="
+        },
+        "col_labels": {
+          "1": "Implied Risk Premium Calculator"
+        },
+        "row_label_count": 18,
+        "col_label_count": 1
+      },
+      "formulas": [
+        {
+          "cell": "C3",
+          "formula": "=0.0375*1418.3/C2",
+          "semantic": "=0.0375*1418.3/[Enter level of the index =]"
+        },
+        {
+          "cell": "C7",
+          "formula": "=C5",
+          "semantic": "=[Enter current long term bond rate =]"
+        },
+        {
+          "cell": "B11",
+          "formula": "=$C$3*$C$2*(1+$C$4)^B10",
+          "semantic": "=[Enter current dividend yield =]*[Enter level of the index =]*(1+[Enter expected growth rate in earnings for next 5 years for market =])^B10"
+        },
+        {
+          "cell": "C11",
+          "formula": "=$C$3*$C$2*(1+$C$4)^C10",
+          "semantic": "=[Enter current dividend yield =]*[Enter level of the index =]*(1+[Enter expected growth rate in earnings for next 5 years for market =])^C10"
+        },
+        {
+          "cell": "D11",
+          "formula": "=$C$3*$C$2*(1+$C$4)^D10",
+          "semantic": "=[Enter current dividend yield =]*[Enter level of the index =]*(1+[Enter expected growth rate in earnings for next 5 years for market =])^D10"
+        },
+        {
+          "cell": "E11",
+          "formula": "=$C$3*$C$2*(1+$C$4)^E10",
+          "semantic": "=[Enter current dividend yield =]*[Enter level of the index =]*(1+[Enter expected growth rate in earnings for next 5 years for market =])^E10"
+        },
+        {
+          "cell": "F11",
+          "formula": "=$C$3*$C$2*(1+$C$4)^F10",
+          "semantic": "=[Enter current dividend yield =]*[Enter level of the index =]*(1+[Enter expected growth rate in earnings for next 5 years for market =])^F10"
+        },
+        {
+          "cell": "F12",
+          "formula": "=F11*(1+C7)/(C5+C6-C7)",
+          "semantic": "=[Expected Dividends =]*(1+[Enter expected growth rate in the long term =])/([Enter current long term bond rate =]+[Enter risk premium =]-[Enter expected growth rate in the long term =])"
+        },
+        {
+          "cell": "B13",
+          "formula": "=B11/(1+$C$5+$C$6)^B10",
+          "semantic": "=[Expected Dividends =]/(1+[Enter current long term bond rate =]+[Enter risk premium =])^B10"
+        },
+        {
+          "cell": "C13",
+          "formula": "=C11/(1+$C$5+$C$6)^C10",
+          "semantic": "=[Expected Dividends =]/(1+[Enter current long term bond rate =]+[Enter risk premium =])^C10"
+        },
+        {
+          "cell": "D13",
+          "formula": "=D11/(1+$C$5+$C$6)^D10",
+          "semantic": "=[Expected Dividends =]/(1+[Enter current long term bond rate =]+[Enter risk premium =])^D10"
+        },
+        {
+          "cell": "E13",
+          "formula": "=E11/(1+$C$5+$C$6)^E10",
+          "semantic": "=[Expected Dividends =]/(1+[Enter current long term bond rate =]+[Enter risk premium =])^E10"
+        },
+        {
+          "cell": "F13",
+          "formula": "=(F11+F12)/(1+$C$5+$C$6)^F10",
+          "semantic": "=([Expected Dividends =]+[Expected Terminal Value =])/(1+[Enter current long term bond rate =]+[Enter risk premium =])^F10"
+        },
+        {
+          "cell": "B14",
+          "formula": "=SUM(B13:F13)",
+          "semantic": "=SUM([Present Value =]:[Present Value =])"
+        },
+        {
+          "cell": "B19",
+          "formula": "=$C$3*$C$2*(1+$C$4)^B18",
+          "semantic": "=[Enter current dividend yield =]*[Enter level of the index =]*(1+[Enter expected growth rate in earnings for next 5 years for market =])^B18"
+        },
+        {
+          "cell": "C19",
+          "formula": "=$C$3*$C$2*(1+$C$4)^C18",
+          "semantic": "=[Enter current dividend yield =]*[Enter level of the index =]*(1+[Enter expected growth rate in earnings for next 5 years for market =])^C18"
+        },
+        {
+          "cell": "D19",
+          "formula": "=$C$3*$C$2*(1+$C$4)^D18",
+          "semantic": "=[Enter current dividend yield =]*[Enter level of the index =]*(1+[Enter expected growth rate in earnings for next 5 years for market =])^D18"
+        },
+        {
+          "cell": "E19",
+          "formula": "=$C$3*$C$2*(1+$C$4)^E18",
+          "semantic": "=[Enter current dividend yield =]*[Enter level of the index =]*(1+[Enter expected growth rate in earnings for next 5 years for market =])^E18"
+        },
+        {
+          "cell": "F19",
+          "formula": "=$C$3*$C$2*(1+$C$4)^F18",
+          "semantic": "=[Enter current dividend yield =]*[Enter level of the index =]*(1+[Enter expected growth rate in earnings for next 5 years for market =])^F18"
+        },
+        {
+          "cell": "G19",
+          "formula": "=F19*1.065",
+          "semantic": "=[Expected Dividends =]*1.065"
+        },
+        {
+          "cell": "F20",
+          "formula": "=F19*(1+C7)/(C5+C16-C7)",
+          "semantic": "=[Expected Dividends =]*(1+[Enter expected growth rate in the long term =])/([Enter current long term bond rate =]+[Implied Risk Premium in current level of Index =]-[Enter expected growth rate in the long term =])"
+        },
+        {
+          "cell": "B21",
+          "formula": "=B19/(1+$C$5+$C$16)^B18",
+          "semantic": "=[Expected Dividends =]/(1+[Enter current long term bond rate =]+[Implied Risk Premium in current level of Index =])^B18"
+        },
+        {
+          "cell": "C21",
+          "formula": "=C19/(1+$C$5+$C$16)^C18",
+          "semantic": "=[Expected Dividends =]/(1+[Enter current long term bond rate =]+[Implied Risk Premium in current level of Index =])^C18"
+        },
+        {
+          "cell": "D21",
+          "formula": "=D19/(1+$C$5+$C$16)^D18",
+          "semantic": "=[Expected Dividends =]/(1+[Enter current long term bond rate =]+[Implied Risk Premium in current level of Index =])^D18"
+        },
+        {
+          "cell": "E21",
+          "formula": "=E19/(1+$C$5+$C$16)^E18",
+          "semantic": "=[Expected Dividends =]/(1+[Enter current long term bond rate =]+[Implied Risk Premium in current level of Index =])^E18"
+        },
+        {
+          "cell": "F21",
+          "formula": "=(F19+F20)/(1+$C$5+C16)^F18",
+          "semantic": "=([Expected Dividends =]+[Expected Terminal Value =])/(1+[Enter current long term bond rate =]+[Implied Risk Premium in current level of Index =])^F18"
+        },
+        {
+          "cell": "B22",
+          "formula": "=SUM(B21:F21)",
+          "semantic": "=SUM([Present Value =]:[Present Value =])"
+        }
+      ],
+      "semantic_formulas": [
+        {
+          "cell": "C3",
+          "semantic": "=0.0375*1418.3/[Enter level of the index =]"
+        },
+        {
+          "cell": "C7",
+          "semantic": "=[Enter current long term bond rate =]"
+        },
+        {
+          "cell": "B11",
+          "semantic": "=[Enter current dividend yield =]*[Enter level of the index =]*(1+[Enter expected growth rate in earnings for next 5 years for market =])^B10"
+        },
+        {
+          "cell": "C11",
+          "semantic": "=[Enter current dividend yield =]*[Enter level of the index =]*(1+[Enter expected growth rate in earnings for next 5 years for market =])^C10"
+        },
+        {
+          "cell": "D11",
+          "semantic": "=[Enter current dividend yield =]*[Enter level of the index =]*(1+[Enter expected growth rate in earnings for next 5 years for market =])^D10"
+        },
+        {
+          "cell": "E11",
+          "semantic": "=[Enter current dividend yield =]*[Enter level of the index =]*(1+[Enter expected growth rate in earnings for next 5 years for market =])^E10"
+        },
+        {
+          "cell": "F11",
+          "semantic": "=[Enter current dividend yield =]*[Enter level of the index =]*(1+[Enter expected growth rate in earnings for next 5 years for market =])^F10"
+        },
+        {
+          "cell": "F12",
+          "semantic": "=[Expected Dividends =]*(1+[Enter expected growth rate in the long term =])/([Enter current long term bond rate =]+[Enter risk premium =]-[Enter expected growth rate in the long term =])"
+        },
+        {
+          "cell": "B13",
+          "semantic": "=[Expected Dividends =]/(1+[Enter current long term bond rate =]+[Enter risk premium =])^B10"
+        },
+        {
+          "cell": "C13",
+          "semantic": "=[Expected Dividends =]/(1+[Enter current long term bond rate =]+[Enter risk premium =])^C10"
+        },
+        {
+          "cell": "D13",
+          "semantic": "=[Expected Dividends =]/(1+[Enter current long term bond rate =]+[Enter risk premium =])^D10"
+        },
+        {
+          "cell": "E13",
+          "semantic": "=[Expected Dividends =]/(1+[Enter current long term bond rate =]+[Enter risk premium =])^E10"
+        },
+        {
+          "cell": "F13",
+          "semantic": "=([Expected Dividends =]+[Expected Terminal Value =])/(1+[Enter current long term bond rate =]+[Enter risk premium =])^F10"
+        },
+        {
+          "cell": "B14",
+          "semantic": "=SUM([Present Value =]:[Present Value =])"
+        },
+        {
+          "cell": "B19",
+          "semantic": "=[Enter current dividend yield =]*[Enter level of the index =]*(1+[Enter expected growth rate in earnings for next 5 years for market =])^B18"
+        },
+        {
+          "cell": "C19",
+          "semantic": "=[Enter current dividend yield =]*[Enter level of the index =]*(1+[Enter expected growth rate in earnings for next 5 years for market =])^C18"
+        },
+        {
+          "cell": "D19",
+          "semantic": "=[Enter current dividend yield =]*[Enter level of the index =]*(1+[Enter expected growth rate in earnings for next 5 years for market =])^D18"
+        },
+        {
+          "cell": "E19",
+          "semantic": "=[Enter current dividend yield =]*[Enter level of the index =]*(1+[Enter expected growth rate in earnings for next 5 years for market =])^E18"
+        },
+        {
+          "cell": "F19",
+          "semantic": "=[Enter current dividend yield =]*[Enter level of the index =]*(1+[Enter expected growth rate in earnings for next 5 years for market =])^F18"
+        },
+        {
+          "cell": "G19",
+          "semantic": "=[Expected Dividends =]*1.065"
+        },
+        {
+          "cell": "F20",
+          "semantic": "=[Expected Dividends =]*(1+[Enter expected growth rate in the long term =])/([Enter current long term bond rate =]+[Implied Risk Premium in current level of Index =]-[Enter expected growth rate in the long term =])"
+        },
+        {
+          "cell": "B21",
+          "semantic": "=[Expected Dividends =]/(1+[Enter current long term bond rate =]+[Implied Risk Premium in current level of Index =])^B18"
+        },
+        {
+          "cell": "C21",
+          "semantic": "=[Expected Dividends =]/(1+[Enter current long term bond rate =]+[Implied Risk Premium in current level of Index =])^C18"
+        },
+        {
+          "cell": "D21",
+          "semantic": "=[Expected Dividends =]/(1+[Enter current long term bond rate =]+[Implied Risk Premium in current level of Index =])^D18"
+        },
+        {
+          "cell": "E21",
+          "semantic": "=[Expected Dividends =]/(1+[Enter current long term bond rate =]+[Implied Risk Premium in current level of Index =])^E18"
+        },
+        {
+          "cell": "F21",
+          "semantic": "=([Expected Dividends =]+[Expected Terminal Value =])/(1+[Enter current long term bond rate =]+[Implied Risk Premium in current level of Index =])^F18"
+        },
+        {
+          "cell": "B22",
+          "semantic": "=SUM([Present Value =]:[Present Value =])"
+        }
+      ],
+      "formula_count": 27,
+      "semantic_count": 27
+    },
+    {
+      "sheet": "Sheet2",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet3",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet4",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet5",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet6",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet7",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet8",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet9",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet10",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet11",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet12",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet13",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet14",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet15",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet16",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Module1",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Module2",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    }
+  ],
+  "total_formulas": 27,
+  "total_semantic": 27
+}

@@ -1,0 +1,52 @@
+/* SYS105-A — chỉ giữ layout riêng; bảng dùng .app-fin-table + .uk-app-grid-host chuẩn. */
+.sys105-a-page {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.sys105-a-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.sys105-section,
+.sys105-empty {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.sys105-section__title,
+.sys105-empty__title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.sys105-section__hint,
+.sys105-empty__hint {
+    margin: 0;
+    font-size: 12px;
+    opacity: 0.75;
+}
+
+.sys105-periods__current {
+    font-weight: 600;
+}
+
+.sys105-field-error {
+    margin: 0;
+    font-size: 12px;
+    color: #b00020;
+}
+
+.sys105-broadcast-note {
+    margin: 0;
+    font-size: 12px;
+    opacity: 0.75;
+}

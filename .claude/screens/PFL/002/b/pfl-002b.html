@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="PFL002B_1">Tạo danh mục mới</title>
+    <style>
+        /*
+         * PFL-002b — Tạo/Sửa danh mục (Modal)
+         * Screen Type: Modal — Create/Edit Form
+         * Pattern: SDL-G (Setting Dialog)
+         * Density: D2 (Form Dialog)
+         * Anchor: formBody (primary)
+         *
+         * Domain trace:
+         *   ALGO-PFL002B-001: getPortfolioForEdit -> formBody + titleText
+         *   ALGO-PFL002B-002: updatePortfolio -> submitBtn
+         *   ALGO-PFL002B-003: recordCashDeposit -> depositDialog
+         *   ALGO-PFL002B-004: recordCashWithdrawal -> withdrawalDialog
+         *
+         * §6.1 Screen Item Traceability: 23 items
+         * §36B Canonical Standard: 14/14
+         * §36D Damodaran BC Mapping: 5/5
+         */
+        :root {
+            --uk-app-primary:        #2563eb;
+            --uk-app-primary-hover:  #1d4ed8;
+            --uk-app-success:        #16a34a;
+            --uk-app-success-bg:     #dcfce7;
+            --uk-app-danger:         #dc2626;
+            --uk-app-danger-bg:      #fee2e2;
+            --uk-app-warning:        #d97706;
+            --uk-app-warning-bg:     #fef3c7;
+            --uk-app-info:           #3b82f6;
+            --uk-app-info-bg:        #dbeafe;
+            --uk-app-canvas:         #f8fafc;
+            --uk-app-surface:        #ffffff;
+            --uk-app-surface-sunken: #f8fafc;
+            --uk-app-border:         #e2e8f0;
+            --uk-app-border-hover:   #cbd5e1;
+            --uk-app-text:          #1e293b;
+            --uk-app-text-muted:    #64748b;
+            --uk-app-text-lv3:      #94a3b8;
+            --uk-app-radius-lg:      10px;
+            --uk-app-radius-sm:      6px;
+            --uk-app-shadow-sm:      0 1px 3px rgba(0,0,0,0.1);
+            --uk-app-gap-xs:         8px;
+            --uk-app-gap-sm:        12px;
+            --uk-app-gap:           15px;
+            --uk-app-gap-lg:        24px;
+            --uk-app-action-height:  36px;
+            --uk-app-card-pad:       16px;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Noto Sans', 'Segoe UI', sans-serif;
+            background: rgba(0,0,0,0.4);
+            color: var(--uk-app-text);
+            font-size: 13px;
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* === Modal Overlay === */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        /* === Z-DLG-TITLE: Dialog header === */
+        .modal-dialog {
+            background: var(--uk-app-surface);
+            border-radius: var(--uk-app-radius-lg);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 480px;
+            display: flex;
+            flex-direction: column;
+            max-height: 90vh;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--uk-app-gap) var(--uk-app-card-pad);
+            border-bottom: 1px solid var(--uk-app-border);
+        }
+
+        .modal-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--uk-app-text);
+        }
+
+        .modal-close {
+            width: 32px;
+            height: 32px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            border-radius: var(--uk-app-radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: var(--uk-app-text-muted);
+            transition: all 0.2s;
+        }
+        .modal-close:hover { background: var(--uk-app-surface-sunken); color: var(--uk-app-text); }
+
+        /* === Z-DLG-BODY: Form fields === */
+        .modal-body {
+            padding: var(--uk-app-gap) var(--uk-app-card-pad);
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .form-group {
+            margin-bottom: var(--uk-app-gap-sm);
+        }
+
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--uk-app-text);
+            margin-bottom: 6px;
+        }
+        .form-label--required::after {
+            content: ' *';
+            color: var(--uk-app-danger);
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            height: var(--uk-app-action-height);
+            padding: 0 12px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-sm);
+            font-size: 13px;
+            color: var(--uk-app-text);
+            background: var(--uk-app-surface);
+            transition: border-color 0.2s;
+        }
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--uk-app-primary);
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+        }
+        .form-input[readonly],
+        .form-select[readonly] {
+            background: var(--uk-app-surface-sunken);
+            color: var(--uk-app-text-muted);
+            cursor: not-allowed;
+        }
+
+        .form-textarea {
+            height: 80px;
+            padding: 10px 12px;
+            resize: vertical;
+        }
+
+        .form-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2364748b' d='M3 4.5L6 7.5L9 4.5'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            padding-right: 36px;
+        }
+
+        .form-error {
+            font-size: 12px;
+            color: var(--uk-app-danger);
+            margin-top: 4px;
+            display: none;
+        }
+        .form-error--visible { display: block; }
+
+        .form-hint {
+            font-size: 12px;
+            color: var(--uk-app-text-muted);
+            margin-top: 4px;
+        }
+
+        /* Cash balance display */
+        .cash-balance-display {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            background: var(--uk-app-surface-sunken);
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-sm);
+            margin-bottom: var(--uk-app-gap-sm);
+        }
+        .cash-balance-display__label {
+            font-size: 13px;
+            color: var(--uk-app-text-muted);
+        }
+        .cash-balance-display__value {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--uk-app-text);
+        }
+
+        /* Action buttons row (Nạp/Rút) */
+        .cash-actions {
+            display: flex;
+            gap: var(--uk-app-gap-xs);
+            margin-bottom: var(--uk-app-gap-sm);
+        }
+
+        /* Archive warning */
+        .archive-warning {
+            display: none;
+            padding: 10px 14px;
+            background: var(--uk-app-warning-bg);
+            border: 1px solid var(--uk-app-warning);
+            border-radius: var(--uk-app-radius-sm);
+            font-size: 12px;
+            color: var(--uk-app-warning);
+            margin-bottom: var(--uk-app-gap-sm);
+        }
+        .archive-warning--visible { display: block; }
+
+        /* === Z-DLG-CMD: Footer buttons === */
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: var(--uk-app-gap-xs);
+            padding: var(--uk-app-gap-sm) var(--uk-app-card-pad);
+            border-top: 1px solid var(--uk-app-border);
+            background: var(--uk-app-surface-sunken);
+            border-radius: 0 0 var(--uk-app-radius-lg) var(--uk-app-radius-lg);
+        }
+
+        .btn {
+            height: var(--uk-app-action-height);
+            padding: 0 16px;
+            border-radius: var(--uk-app-radius-sm);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            border: 1px solid transparent;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+        .btn--outline {
+            background: var(--uk-app-surface);
+            color: var(--uk-app-text);
+            border-color: var(--uk-app-border);
+        }
+        .btn--outline:hover { background: var(--uk-app-surface-sunken); border-color: var(--uk-app-border-hover); }
+        .btn--primary {
+            background: var(--uk-app-primary);
+            color: white;
+        }
+        .btn--primary:hover { background: var(--uk-app-primary-hover); }
+        .btn--primary:disabled { opacity: 0.5; cursor: not-allowed; }
+        .btn--danger {
+            background: var(--uk-app-danger);
+            color: white;
+        }
+        .btn--danger:hover { background: #b91c1c; }
+
+        /* Loading state */
+        .btn--loading {
+            position: relative;
+            color: transparent !important;
+        }
+        .btn--loading::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            border: 2px solid white;
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        @keyframes spin {
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        /* Form status (loading indicator) */
+        .form-status {
+            font-size: 12px;
+            color: var(--uk-app-text-muted);
+            margin-bottom: var(--uk-app-gap-sm);
+        }
+
+        /* Skeleton loader */
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: skeleton-shimmer 1.5s infinite;
+            border-radius: 4px;
+        }
+        @keyframes skeleton-shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        .skeleton-input {
+            height: 36px;
+            width: 100%;
+        }
+        .skeleton-textarea {
+            height: 80px;
+            width: 100%;
+        }
+
+        /* Nested dialogs (deposit/withdrawal) */
+        .nested-dialog {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.5);
+            align-items: center;
+            justify-content: center;
+            z-index: 1100;
+        }
+        .nested-dialog--visible { display: flex; }
+
+        .nested-dialog__content {
+            background: var(--uk-app-surface);
+            border-radius: var(--uk-app-radius-lg);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 400px;
+            padding: var(--uk-app-gap) var(--uk-app-card-pad);
+        }
+        .nested-dialog__title {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--uk-app-text);
+            margin-bottom: var(--uk-app-gap-sm);
+        }
+        .nested-dialog__footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: var(--uk-app-gap-xs);
+            margin-top: var(--uk-app-gap-sm);
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 12px 20px;
+            border-radius: var(--uk-app-radius-sm);
+            font-size: 13px;
+            font-weight: 500;
+            color: white;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s;
+            z-index: 2000;
+        }
+        .toast--visible { opacity: 1; transform: translateY(0); }
+        .toast--success { background: var(--uk-app-success); }
+        .toast--error { background: var(--uk-app-danger); }
+
+        /* State: hidden */
+        .hidden { display: none !important; }
+
+        /* Currency readonly display */
+        .currency-display {
+            height: var(--uk-app-action-height);
+            padding: 0 12px;
+            display: flex;
+            align-items: center;
+            background: var(--uk-app-surface-sunken);
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-sm);
+            font-size: 13px;
+            color: var(--uk-app-text-muted);
+        }
+    </style>
+</head>
+<body>
+<div class="modal-overlay" id="modal-overlay">
+    <div class="modal-dialog" id="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <!-- Z-DLG-TITLE -->
+        <div class="modal-header">
+            <h2 class="modal-title" id="modal-title" data-i18n="PFL002B_1">Tạo danh mục mới</h2>
+            <button class="modal-close" id="btn-close" type="button" data-i18n-aria="PFL002B_16" aria-label="Đóng">&#x2715;</button>
+        </div>
+
+        <!-- Z-DLG-BODY -->
+        <div class="modal-body" id="form-body">
+            <!-- Loading state -->
+            <div id="loading-state" class="hidden">
+                <div class="form-status" id="form-status"></div>
+                <div class="form-group">
+                    <div class="skeleton skeleton-input"></div>
+                </div>
+                <div class="form-group">
+                    <div class="skeleton skeleton-textarea"></div>
+                </div>
+                <div class="form-group">
+                    <div class="skeleton skeleton-input"></div>
+                </div>
+            </div>
+
+            <!-- Form fields -->
+            <div id="form-fields" class="hidden">
+                <!-- Name -->
+                <div class="form-group">
+                    <label class="form-label form-label--required" for="input-name" data-i18n="PFL002B_3">Tên danh mục</label>
+                    <input type="text" id="input-name" class="form-input" maxlength="255" data-i18n-placeholder="PFL002B_3" placeholder="Nhập tên danh mục">
+                    <div class="form-error" id="error-name" data-i18n="PFL002B_22">Tên danh mục là bắt buộc</div>
+                </div>
+
+                <!-- Description -->
+                <div class="form-group">
+                    <label class="form-label" for="input-description" data-i18n="PFL002B_4">Mô tả</label>
+                    <textarea id="input-description" class="form-textarea" data-i18n-placeholder="PFL002B_4" placeholder="Nhập mô tả (tùy chọn)"></textarea>
+                </div>
+
+                <!-- Currency (CREATE mode) -->
+                <div class="form-group" id="currency-group">
+                    <label class="form-label form-label--required" for="select-currency" data-i18n="PFL002B_5">Tiền tệ</label>
+                    <select id="select-currency" class="form-select">
+                        <option value="VND" data-i18n="PFL002B_8">Việt Nam Đồng (VND)</option>
+                        <option value="USD" data-i18n="PFL002B_9">US Dollar (USD)</option>
+                    </select>
+                </div>
+
+                <!-- Currency display (EDIT mode) -->
+                <div class="form-group hidden" id="currency-display-group">
+                    <label class="form-label" data-i18n="PFL002B_5">Tiền tệ</label>
+                    <div class="currency-display" id="currency-display">Việt Nam Đồng (VND)</div>
+                </div>
+
+                <!-- Status (EDIT mode) -->
+                <div class="form-group hidden" id="status-group">
+                    <label class="form-label" for="select-status" data-i18n="PFL002B_6">Trạng thái</label>
+                    <select id="select-status" class="form-select">
+                        <option value="ACTIVE" data-i18n="PFL002B_10">Đang hoạt động</option>
+                        <option value="INACTIVE" data-i18n="PFL002B_11">Tạm ngưng</option>
+                        <option value="ARCHIVED" data-i18n="PFL002B_12">Đã đóng</option>
+                    </select>
+                </div>
+
+                <!-- Archive warning -->
+                <div class="archive-warning" id="archive-warning" data-i18n="PFL002B_25">
+                    Danh mục có vị thế không thể đóng
+                </div>
+
+                <!-- Cash balance (EDIT mode) -->
+                <div class="form-group hidden" id="cash-balance-group">
+                    <label class="form-label" data-i18n="PFL002B_7">Số dư tiền mặt</label>
+                    <div class="cash-balance-display">
+                        <span class="cash-balance-display__label" data-i18n="PFL002B_7">Số dư tiền mặt</span>
+                        <span class="cash-balance-display__value" id="cash-balance-value">0</span>
+                    </div>
+                    <div class="cash-actions">
+                        <button class="btn btn--outline" id="btn-deposit" type="button" data-i18n="PFL002B_17">Nạp tiền</button>
+                        <button class="btn btn--outline" id="btn-withdraw" type="button" data-i18n="PFL002B_18">Rút tiền</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Z-DLG-CMD -->
+        <div class="modal-footer">
+            <button class="btn btn--outline" id="btn-cancel" type="button" data-i18n="PFL002B_15">Hủy</button>
+            <button class="btn btn--primary" id="btn-submit" type="button" data-i18n="PFL002B_14">Tạo</button>
+        </div>
+    </div>
+</div>
+
+<!-- Nested: Deposit Dialog -->
+<div class="nested-dialog" id="deposit-dialog">
+    <div class="nested-dialog__content">
+        <h3 class="nested-dialog__title" data-i18n="PFL002B_19">Nạp tiền mặt</h3>
+        <div class="form-group">
+            <label class="form-label form-label--required" for="deposit-amount" data-i18n="PFL002B_21">Số tiền</label>
+            <input type="number" id="deposit-amount" class="form-input" min="1" step="1000" placeholder="0">
+            <div class="form-error" id="deposit-error"></div>
+        </div>
+        <div class="form-group">
+            <label class="form-label" for="deposit-description" data-i18n="PFL002B_4">Mô tả</label>
+            <input type="text" id="deposit-description" class="form-input" data-i18n-placeholder="PFL002B_4" placeholder="Nhập mô tả (tùy chọn)">
+        </div>
+        <div class="nested-dialog__footer">
+            <button class="btn btn--outline" id="btn-deposit-cancel" type="button" data-i18n="PFL002B_15">Hủy</button>
+            <button class="btn btn--primary" id="btn-deposit-confirm" type="button" data-i18n="PFL002B_17">Nạp</button>
+        </div>
+    </div>
+</div>
+
+<!-- Nested: Withdraw Dialog -->
+<div class="nested-dialog" id="withdraw-dialog">
+    <div class="nested-dialog__content">
+        <h3 class="nested-dialog__title" data-i18n="PFL002B_20">Rút tiền mặt</h3>
+        <div class="form-group">
+            <label class="form-label form-label--required" for="withdraw-amount" data-i18n="PFL002B_21">Số tiền</label>
+            <input type="number" id="withdraw-amount" class="form-input" min="1" step="1000" placeholder="0">
+                            <div class="form-hint"><span data-i18n="PFL002B_35">Tối đa</span>: <span id="withdraw-max">0</span> <span data-i18n="PFL002B_36">đ</span></div>
+            <div class="form-error" id="withdraw-error"></div>
+        </div>
+        <div class="form-group">
+            <label class="form-label" for="withdraw-description" data-i18n="PFL002B_4">Mô tả</label>
+            <input type="text" id="withdraw-description" class="form-input" data-i18n-placeholder="PFL002B_4" placeholder="Nhập mô tả (tùy chọn)">
+        </div>
+        <div class="nested-dialog__footer">
+            <button class="btn btn--outline" id="btn-withdraw-cancel" type="button" data-i18n="PFL002B_15">Hủy</button>
+            <button class="btn btn--primary" id="btn-withdraw-confirm" type="button" data-i18n="PFL002B_18">Rút</button>
+        </div>
+    </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* ====================================================================
+ *  PFL-002b — Screen Controller
+ *  5-Layer Architecture:
+ *    1. I18N
+ *    2. DomainDataSource
+ *    3. DialogService
+ *    4. MockService
+ *    5. ComponentFactory
+ *    → ScreenController
+ * ==================================================================== */
+
+// ============================================================
+// LAYER 1: I18N
+// ============================================================
+var i18nData = {
+    vi: {
+        "PFL002B_1": "Tạo danh mục mới",
+        "PFL002B_2": "Sửa danh mục",
+        "PFL002B_3": "Tên danh mục",
+        "PFL002B_4": "Mô tả",
+        "PFL002B_5": "Tiền tệ",
+        "PFL002B_6": "Trạng thái",
+        "PFL002B_7": "Số dư tiền mặt",
+        "PFL002B_8": "Việt Nam Đồng (VND)",
+        "PFL002B_9": "US Dollar (USD)",
+        "PFL002B_10": "Đang hoạt động",
+        "PFL002B_11": "Tạm ngưng",
+        "PFL002B_12": "Đã đóng",
+        "PFL002B_13": "Lưu",
+        "PFL002B_14": "Tạo",
+        "PFL002B_15": "Hủy",
+        "PFL002B_16": "Đóng",
+        "PFL002B_17": "Nạp tiền",
+        "PFL002B_18": "Rút tiền",
+        "PFL002B_19": "Nạp tiền mặt",
+        "PFL002B_20": "Rút tiền mặt",
+        "PFL002B_21": "Số tiền",
+        "PFL002B_22": "Tên danh mục là bắt buộc",
+        "PFL002B_23": "Tên không quá 255 ký tự",
+        "PFL002B_24": "Tên danh mục đã tồn tại",
+        "PFL002B_25": "Danh mục có vị thế không thể đóng",
+        "PFL002B_26": "Số tiền rút vượt quá số dư",
+        "PFL002B_27": "Đã xảy ra lỗi khi lưu. Thử lại?",
+        "PFL002B_28": "Đã tạo danh mục",
+        "PFL002B_29": "Đã cập nhật danh mục",
+        "PFL002B_30": "Đã nạp tiền",
+        "PFL002B_31": "Đã rút tiền",
+        "PFL002B_32": "Đang tải...",
+        "PFL002B_33": "Đang lưu...",
+        "PFL002B_34": "Số tiền phải lớn hơn 0",
+        "PFL002B_35": "Tối đa",
+        "PFL002B_36": "đ"
+    },
+    en: {
+        "PFL002B_1": "Create Portfolio",
+        "PFL002B_2": "Edit Portfolio",
+        "PFL002B_3": "Portfolio Name",
+        "PFL002B_4": "Description",
+        "PFL002B_5": "Currency",
+        "PFL002B_6": "Status",
+        "PFL002B_7": "Cash Balance",
+        "PFL002B_8": "Vietnamese Dong (VND)",
+        "PFL002B_9": "US Dollar (USD)",
+        "PFL002B_10": "Active",
+        "PFL002B_11": "Inactive",
+        "PFL002B_12": "Archived",
+        "PFL002B_13": "Save",
+        "PFL002B_14": "Create",
+        "PFL002B_15": "Cancel",
+        "PFL002B_16": "Close",
+        "PFL002B_17": "Deposit",
+        "PFL002B_18": "Withdraw",
+        "PFL002B_19": "Cash Deposit",
+        "PFL002B_20": "Cash Withdrawal",
+        "PFL002B_21": "Amount",
+        "PFL002B_22": "Portfolio name is required",
+        "PFL002B_23": "Name must be 255 characters or less",
+        "PFL002B_24": "Portfolio name already exists",
+        "PFL002B_25": "Portfolio with positions cannot be archived",
+        "PFL002B_26": "Withdrawal amount exceeds cash balance",
+        "PFL002B_27": "Failed to save. Retry?",
+        "PFL002B_28": "Portfolio created",
+        "PFL002B_29": "Portfolio updated",
+        "PFL002B_30": "Deposit recorded",
+        "PFL002B_31": "Withdrawal recorded",
+        "PFL002B_32": "Loading...",
+        "PFL002B_33": "Saving...",
+        "PFL002B_34": "Amount must be greater than 0",
+        "PFL002B_35": "Max",
+        "PFL002B_36": "VND"
+    }
+};
+
+var currentLang = 'vi';
+
+function i18nGetText(key) {
+    return (i18nData[currentLang] && i18nData[currentLang][key]) ? i18nData[currentLang][key] : key;
+}
+
+function i18nApplyAll() {
+    document.querySelectorAll('[data-i18n]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n');
+        el.textContent = i18nGetText(key);
+    });
+    document.querySelectorAll('[data-i18n-title]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n-title');
+        el.setAttribute('title', i18nGetText(key));
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n-aria');
+        el.setAttribute('aria-label', i18nGetText(key));
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n-placeholder');
+        el.setAttribute('placeholder', i18nGetText(key));
+    });
+}
+
+// ============================================================
+// LAYER 2: Domain Data Source
+// ============================================================
+var DomainDataSource = {
+    // Mock: 1 portfolio for EDIT mode
+    getPortfolio: function(id) {
+        return {
+            id: id || 'PFL-001',
+            name: 'Danh mục chính',
+            description: 'Danh mục đầu tư chính của tôi',
+            currency: 'VND',
+            status: 'ACTIVE',
+            cashBalance: { amount: 1250000000, currency: 'VND' },
+            hasPositions: true
+        };
+    }
+};
+
+// ============================================================
+// LAYER 3: Dialog Service
+// ============================================================
+var DialogService = {
+    showToast: function(message, type) {
+        var toast = document.getElementById('toast');
+        toast.textContent = message;
+        toast.className = 'toast toast--visible toast--' + type;
+        setTimeout(function() {
+            toast.className = 'toast';
+        }, 3000);
+    }
+};
+
+// ============================================================
+// LAYER 4: Mock Service
+// ============================================================
+var MockService = {
+    loadPortfolio: function(id, callback) {
+        var self = this;
+        setTimeout(function() {
+            callback(DomainDataSource.getPortfolio(id));
+        }, 500);
+    },
+    createPortfolio: function(data, callback) {
+        var self = this;
+        setTimeout(function() {
+            // Domain rule: portfolio name must be unique (BR-PFL002B-10)
+            var existingNames = ['Danh mục chính'];
+            if (existingNames.indexOf(data.name) >= 0) {
+                callback({ success: false, error: 'PFL002B_24' });
+            } else {
+                callback({ success: true, id: 'NEW-' + Date.now() });
+            }
+        }, 800);
+    },
+    updatePortfolio: function(id, data, callback) {
+        var self = this;
+        setTimeout(function() {
+            callback({ success: true });
+        }, 800);
+    },
+    recordDeposit: function(portfolioId, data, callback) {
+        var self = this;
+        setTimeout(function() {
+            callback({ success: true, newBalance: data.amount });
+        }, 600);
+    },
+    recordWithdrawal: function(portfolioId, data, callback) {
+        var self = this;
+        setTimeout(function() {
+            if (data.amount > 1250000000) {
+                callback({ success: false, error: 'PFL002B_26' });
+            } else {
+                callback({ success: true, newBalance: -data.amount });
+            }
+        }, 600);
+    }
+};
+
+// ============================================================
+// LAYER 5: Component Factory
+// ============================================================
+var ComponentFactory = {
+    showFormLoading: function() {
+        document.getElementById('form-status').textContent = i18nGetText('PFL002B_32');
+        document.getElementById('loading-state').classList.remove('hidden');
+        document.getElementById('form-fields').classList.add('hidden');
+    },
+    showFormFields: function() {
+        document.getElementById('loading-state').classList.add('hidden');
+        document.getElementById('form-fields').classList.remove('hidden');
+    },
+    setFieldError: function(fieldId, messageKey) {
+        var errorEl = document.getElementById('error-' + fieldId);
+        if (errorEl) {
+            errorEl.textContent = i18nGetText(messageKey);
+            errorEl.classList.add('form-error--visible');
+        }
+    },
+    clearFieldError: function(fieldId) {
+        var errorEl = document.getElementById('error-' + fieldId);
+        if (errorEl) {
+            errorEl.classList.remove('form-error--visible');
+        }
+    },
+    setButtonLoading: function(btnId, loading) {
+        var btn = document.getElementById(btnId);
+        if (loading) {
+            btn.classList.add('btn--loading');
+            btn.disabled = true;
+        } else {
+            btn.classList.remove('btn--loading');
+            btn.disabled = false;
+        }
+    }
+};
+
+// ============================================================
+// SCREEN CONTROLLER
+// ============================================================
+var ScreenController = {
+    state: 'INITIAL', // INITIAL -> LOADING -> LOADED -> DIRTY -> SAVING -> SAVED
+    mode: 'CREATE',    // CREATE or EDIT
+    portfolioId: null,
+    currentData: null,
+    cashBalance: 1250000000,
+
+    init: function(mode, portfolioId) {
+        this.mode = mode || 'CREATE';
+        this.portfolioId = portfolioId;
+        i18nApplyAll();
+        this._bindEvents();
+        this._loadData();
+    },
+
+    _loadData: function() {
+        var self = this;
+        this.state = 'LOADING';
+
+        if (this.mode === 'EDIT' && this.portfolioId) {
+            MockService.loadPortfolio(this.portfolioId, function(data) {
+                self.currentData = data;
+                self.cashBalance = data.cashBalance.amount;
+                self._renderEDITMode(data);
+                self.state = 'LOADED';
+            });
+        } else {
+            this._renderCREATEMode();
+            this.state = 'LOADED';
+        }
+    },
+
+    _renderCREATEMode: function() {
+        document.getElementById('modal-title').textContent = i18nGetText('PFL002B_1');
+        document.getElementById('btn-submit').textContent = i18nGetText('PFL002B_14');
+
+        // Show CREATE fields
+        document.getElementById('currency-group').classList.remove('hidden');
+        document.getElementById('currency-display-group').classList.add('hidden');
+        document.getElementById('status-group').classList.add('hidden');
+        document.getElementById('cash-balance-group').classList.add('hidden');
+        document.getElementById('archive-warning').classList.remove('archive-warning--visible');
+
+        ComponentFactory.showFormFields();
+        document.getElementById('select-currency').value = 'VND';
+    },
+
+    _renderEDITMode: function(data) {
+        document.getElementById('modal-title').textContent = i18nGetText('PFL002B_2') + ' — ' + data.name;
+        document.getElementById('btn-submit').textContent = i18nGetText('PFL002B_13');
+
+        // Show EDIT fields
+        document.getElementById('currency-group').classList.add('hidden');
+        document.getElementById('currency-display-group').classList.remove('hidden');
+        document.getElementById('status-group').classList.remove('hidden');
+        document.getElementById('cash-balance-group').classList.remove('hidden');
+
+        // Fill form
+        document.getElementById('input-name').value = data.name;
+        document.getElementById('input-description').value = data.description || '';
+        document.getElementById('select-status').value = data.status;
+        document.getElementById('currency-display').textContent = data.currency === 'VND' ? i18nGetText('PFL002B_8') : i18nGetText('PFL002B_9');
+        document.getElementById('cash-balance-value').textContent = this._formatMoney(data.cashBalance.amount);
+        document.getElementById('withdraw-max').textContent = this._formatNumber(data.cashBalance.amount);
+
+        ComponentFactory.showFormFields();
+    },
+
+    _formatMoney: function(amount) {
+        return amount.toLocaleString('vi-VN') + ' ' + i18nGetText('PFL002B_36');
+    },
+
+    _formatNumber: function(amount) {
+        return amount.toLocaleString('vi-VN');
+    },
+
+    _bindEvents: function() {
+        var self = this;
+
+        // Close button
+        document.getElementById('btn-close').addEventListener('click', function() {
+            self._close();
+        });
+        document.getElementById('btn-cancel').addEventListener('click', function() {
+            self._close();
+        });
+        document.getElementById('modal-overlay').addEventListener('click', function(e) {
+            if (e.target === this) self._close();
+        });
+
+        // Form input change
+        document.getElementById('input-name').addEventListener('input', function() {
+            ComponentFactory.clearFieldError('name');
+            self._setDirty();
+        });
+        document.getElementById('input-description').addEventListener('input', function() {
+            self._setDirty();
+        });
+        document.getElementById('select-currency').addEventListener('change', function() {
+            self._setDirty();
+        });
+        document.getElementById('select-status').addEventListener('change', function() {
+            self._checkArchiveWarning();
+            self._setDirty();
+        });
+
+        // Submit
+        document.getElementById('btn-submit').addEventListener('click', function() {
+            self._handleSubmit();
+        });
+
+        // Deposit button
+        document.getElementById('btn-deposit').addEventListener('click', function() {
+            self._showDepositDialog();
+        });
+        document.getElementById('btn-deposit-cancel').addEventListener('click', function() {
+            self._hideDepositDialog();
+        });
+        document.getElementById('btn-deposit-confirm').addEventListener('click', function() {
+            self._handleDeposit();
+        });
+
+        // Withdraw button
+        document.getElementById('btn-withdraw').addEventListener('click', function() {
+            self._showWithdrawDialog();
+        });
+        document.getElementById('btn-withdraw-cancel').addEventListener('click', function() {
+            self._hideWithdrawDialog();
+        });
+        document.getElementById('btn-withdraw-confirm').addEventListener('click', function() {
+            self._handleWithdraw();
+        });
+
+        // Nested dialog overlay click
+        document.getElementById('deposit-dialog').addEventListener('click', function(e) {
+            if (e.target === this) self._hideDepositDialog();
+        });
+        document.getElementById('withdraw-dialog').addEventListener('click', function(e) {
+            if (e.target === this) self._hideWithdrawDialog();
+        });
+    },
+
+    _setDirty: function() {
+        this.state = 'DIRTY';
+        document.getElementById('btn-submit').disabled = false;
+    },
+
+    _checkArchiveWarning: function() {
+        var status = document.getElementById('select-status').value;
+        var hasPositions = this.currentData && this.currentData.hasPositions;
+        var warning = document.getElementById('archive-warning');
+
+        if (status === 'ARCHIVED' && hasPositions) {
+            warning.classList.add('archive-warning--visible');
+        } else {
+            warning.classList.remove('archive-warning--visible');
+        }
+    },
+
+    _handleSubmit: function() {
+        var self = this;
+        var name = document.getElementById('input-name').value.trim();
+
+        // Validate
+        if (!name) {
+            ComponentFactory.setFieldError('name', 'PFL002B_22');
+            return;
+        }
+        if (name.length > 255) {
+            ComponentFactory.setFieldError('name', 'PFL002B_23');
+            return;
+        }
+
+        this.state = 'SAVING';
+        ComponentFactory.setButtonLoading('btn-submit', true);
+        document.getElementById('btn-submit').textContent = i18nGetText('PFL002B_33');
+
+        var data = {
+            name: name,
+            description: document.getElementById('input-description').value.trim()
+        };
+
+        if (this.mode === 'CREATE') {
+            data.currency = document.getElementById('select-currency').value;
+            MockService.createPortfolio(data, function(result) {
+                ComponentFactory.setButtonLoading('btn-submit', false);
+                document.getElementById('btn-submit').textContent = i18nGetText('PFL002B_14');
+                if (result.success) {
+                    self.state = 'SAVED';
+                    DialogService.showToast(i18nGetText('PFL002B_28'), 'success');
+                    setTimeout(function() { self._close(); }, 1000);
+                } else {
+                    self.state = 'ERROR';
+                    DialogService.showToast(result.error ? i18nGetText(result.error) : i18nGetText('PFL002B_27'), 'error');
+                }
+            });
+        } else {
+            data.status = document.getElementById('select-status').value;
+            MockService.updatePortfolio(this.portfolioId, data, function(result) {
+                ComponentFactory.setButtonLoading('btn-submit', false);
+                document.getElementById('btn-submit').textContent = i18nGetText('PFL002B_13');
+                if (result.success) {
+                    self.state = 'SAVED';
+                    DialogService.showToast(i18nGetText('PFL002B_29'), 'success');
+                    setTimeout(function() { self._close(); }, 1000);
+                } else {
+                    self.state = 'ERROR';
+                    DialogService.showToast(result.error ? i18nGetText(result.error) : i18nGetText('PFL002B_27'), 'error');
+                }
+            });
+        }
+    },
+
+    _showDepositDialog: function() {
+        document.getElementById('deposit-dialog').classList.add('nested-dialog--visible');
+        document.getElementById('deposit-amount').value = '';
+        document.getElementById('deposit-description').value = '';
+        document.getElementById('deposit-error').textContent = '';
+        document.getElementById('deposit-amount').focus();
+    },
+
+    _hideDepositDialog: function() {
+        document.getElementById('deposit-dialog').classList.remove('nested-dialog--visible');
+    },
+
+    _handleDeposit: function() {
+        var self = this;
+        var amount = parseFloat(document.getElementById('deposit-amount').value);
+        var description = document.getElementById('deposit-description').value.trim();
+
+        if (!amount || amount <= 0) {
+            document.getElementById('deposit-error').textContent = i18nGetText('PFL002B_34');
+            return;
+        }
+
+        ComponentFactory.setButtonLoading('btn-deposit-confirm', true);
+
+        MockService.recordDeposit(this.portfolioId, { amount: amount, description: description }, function(result) {
+            ComponentFactory.setButtonLoading('btn-deposit-confirm', false);
+            if (result.success) {
+                self.cashBalance += amount;
+                document.getElementById('cash-balance-value').textContent = self._formatMoney(self.cashBalance);
+                document.getElementById('withdraw-max').textContent = self._formatNumber(self.cashBalance);
+                self._hideDepositDialog();
+                DialogService.showToast(i18nGetText('PFL002B_30'), 'success');
+            }
+        });
+    },
+
+    _showWithdrawDialog: function() {
+        document.getElementById('withdraw-dialog').classList.add('nested-dialog--visible');
+        document.getElementById('withdraw-amount').value = '';
+        document.getElementById('withdraw-description').value = '';
+        document.getElementById('withdraw-error').textContent = '';
+        document.getElementById('withdraw-max').textContent = this._formatNumber(this.cashBalance);
+        document.getElementById('withdraw-amount').focus();
+    },
+
+    _hideWithdrawDialog: function() {
+        document.getElementById('withdraw-dialog').classList.remove('nested-dialog--visible');
+    },
+
+    _handleWithdraw: function() {
+        var self = this;
+        var amount = parseFloat(document.getElementById('withdraw-amount').value);
+        var description = document.getElementById('withdraw-description').value.trim();
+
+        if (!amount || amount <= 0) {
+            document.getElementById('withdraw-error').textContent = i18nGetText('PFL002B_34');
+            return;
+        }
+        if (amount > this.cashBalance) {
+            document.getElementById('withdraw-error').textContent = i18nGetText('PFL002B_26');
+            return;
+        }
+
+        ComponentFactory.setButtonLoading('btn-withdraw-confirm', true);
+
+        MockService.recordWithdrawal(this.portfolioId, { amount: amount, description: description }, function(result) {
+            ComponentFactory.setButtonLoading('btn-withdraw-confirm', false);
+            if (result.success) {
+                self.cashBalance -= amount;
+                document.getElementById('cash-balance-value').textContent = self._formatMoney(self.cashBalance);
+                document.getElementById('withdraw-max').textContent = self._formatNumber(self.cashBalance);
+                self._hideWithdrawDialog();
+                DialogService.showToast(i18nGetText('PFL002B_31'), 'success');
+            } else {
+                document.getElementById('withdraw-error').textContent = i18nGetText(result.error);
+            }
+        });
+    },
+
+    _close: function() {
+        document.body.innerHTML = '';
+        console.log('PFL-002b modal closed. State:', this.state);
+    }
+};
+
+// ============================================================
+// BOOT — detect mode from URL params
+// ============================================================
+document.addEventListener('DOMContentLoaded', function() {
+    var params = new URLSearchParams(window.location.search);
+    var mode = params.get('mode') || 'CREATE';
+    var portfolioId = params.get('id') || null;
+    ScreenController.init(mode, portfolioId);
+});
+</script>
+</body>
+</html>

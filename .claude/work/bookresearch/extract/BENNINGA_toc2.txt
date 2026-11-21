@@ -1,0 +1,184 @@
+### PDFPAGE 14
+
+xiii Contents
+17 The Black-Scholes Model 425
+17.1 Overview 425
+17.2 The Black-Scholes Model 425
+17.3 Using VBA to Define a Black-Scholes Pricing Function 427
+17.4 Calculating the V olatility 430
+17.5 A VBA Function to Find the Implied V olatility 434
+17.6 Dividend Adjustments to the Black-Scholes 437
+17.7 Using the Black-Scholes Formula to Price Structured 
+Securities 441
+17.8 Bang for the Buck with Options 457
+17.9 The Black (1976) Model for Bond Option Valuation 459
+17.10 Summary 462
+Exercises 462
+18 Option Greeks 467
+18.1 Overview 467
+18.2 Defining and Computing the Greeks 468
+18.3 Delta Hedging a Call 474
+18.4 Hedging a Collar 476
+18.5 Summary 485
+Exercises 486
+Appendix: VBA for Greeks 486
+19 Real Options 493
+19.1 Overview 493
+19.2 A Simple Example of the Option to Expand 494
+19.3 The Abandonment Option 497
+19.4 Valuing the Abandonment Option as a Series of Puts 503
+19.5 Valuing a Biotechnology Project 505
+19.6 Summary 511
+Exercises 512
+IV V ALUING BONDS 515
+20 Duration 517
+20.1 Overview 517
+20.2 Two Examples 517
+
+### PDFPAGE 15
+
+xiv Contents
+20.3 What Does Duration Mean? 520
+20.4 Duration Patterns 524
+20.5 The Duration of a Bond with Uneven Payments 525
+20.6 Non-Flat Term Structures and Duration 533
+20.7 Summary 536
+Exercises 536
+21 Immunization Strategies 539
+21.1 Overview 539
+21.2 A Basic Simple Model of Immunization 539
+21.3 A Numerical Example 541
+21.4 Convexity: A Continuation of Our Immunization 
+Experiment 545
+21.5 Building a Better Mousetrap 547
+21.6 Summary 551
+Exercises 551
+22 Modeling the Term Structure 553
+22.1 Overview 553
+22.2 Basic Example 553
+22.3 Several Bonds with the Same Maturity 558
+22.4 Fitting a Functional Form to the Term Structure 562
+22.5 The Properties of the Nelson-Siegel Term Structure 566
+22.6 Term Structure for Treasury Notes 569
+22.7 An Additional Computational Improvement 571
+22.8 Nelson-Siegel-Svensson Model 573
+22.9 Summary 574
+Appendix: VBA Functions Used in This Chapter 575
+23 Calculating Default-Adjusted Expected Bond Returns 579
+23.1 Overview 579
+23.2 Calculating the Expected Return in a One-Period Framework 581
+23.3 Calculating the Bond Expected Return in a Multi-Period 
+Framework 582
+23.4 A Numerical Example 587
+23.5 Experimenting with the Example 589
+23.6 Computing the Bond Expected Return for an Actual Bond 591
+
+### PDFPAGE 16
+
+xv Contents
+23.7 Semiannual Transition Matrices 596
+23.8 Computin g Bond Beta 599
+23.9 Summar y 602
+Exercises 603
+V MONTE CARLO METHOD S 605
+24 Generatin g and Using Random Numbers 607
+24.1 Overview 607
+24.2 Ran d( ) and Rnd: The Excel and VBA Random-Number 
+Generators 608
+24.3 Testin g Random-Number Generators 611
+24.4 Generatin g Normally Distributed Random Numbers 617
+24.5 Norm.Inv: Another Wa y to Generate Normal Deviates 628
+24.6 Generatin g Correlated Random Numbers 630
+24.7 What’s Our Interest in Correlation? A Small Case 635
+24.8 Multi ple Random Variables with Correlation:
+The Cholesky Decomposition 638
+24.9 Multivariate Normal with Non-Zero Means 646
+24.10 Multi variate Uniform Simulations 648
+24.11 Summar y 6 51
+Exercises 651
+25 An Introduct ion to Monte Carlo Methods 655
+25.1 Overview 655
+25.2 Computin g π Using Monte Carlo 655
+25.3 Writin g a VBA Program 66 1
+25.4 Another Monte Carlo Problem: Investment and Retirement 663
+25.5 A Monte Carlo Simulation of the Investment Problem 667
+25.6 Summar y 671
+Exercises 671
+26 Simulating Stock Prices 675
+26.1 Overview 675
+26.2 What Do Stock Prices Look Like? 676
+26.3 Lo gnormal Price Distributions and Geometric Diffusions 681
+26.4 What Does the Lo gnormal Distribution Look Like? 684
+
+### PDFPAGE 17
+
+xvi Contents
+26.5 Simulating Lognormal Price Paths 688
+26.6 Technical Analysis 692
+26.7 Calculating the Parameters of the Lognormal Distribution 
+from Stock Prices 694
+26.8 Summary 696
+Exercises 696
+27 Monte Carlo Simulations for Investments 699
+27.1 Overview 699
+27.2 Simulating Price and Returns for a Single Stock 699
+27.3 Portfolio of Two Stocks 702
+27.4 Adding a Risk-Free Asset 706
+27.5 Multiple Stock Portfolios 708
+27.6 Simulating Savings for Pensions 710
+27.7 Beta and Return 715
+27.8 Summary 720
+Exercises 720
+28 Value at Risk (VaR) 723
+28.1 Overview 723
+28.2 A Really Simple Example 723
+28.3 Defining Quantiles in Excel 725
+28.4 A Three-Asset Problem: The Importance of the 
+Variance-Covariance Matrix 728
+28.5 Simulating Data: Bootstrapping 730
+Appendix: How to Bootstrap: Making a Bingo Card in Excel 736
+29 Simulating Options and Option Strategies 745
+29.1 Overview 745
+29.2 Imperfect but Cashless Replication of a Call Option 747
+29.3 Simulating Portfolio Insurance 750
+29.4 Some Properties of Portfolio Insurance 758
+29.5 Digression: Insuring Total Portfolio Returns 759
+29.6 Simulating a Butterfly 765
+29.7 Summary 771
+Exercises 772
+
+### PDFPAGE 18
+
+xvii Contents
+30 Using Monte Carlo Methods for Option Pricing 775
+30.1 Overview 775
+30.2 Pricing a Plain-Vanilla Call Using Monte Carlo Methods 776
+30.3 State Prices, Probabilities, and Risk Neutrality 780
+30.4 Pricing a Call Using the Binomial Monte Carlo Model 782
+30.5 Monte Carlo Plain-Vanilla Call Pricing Converges to 
+Black-Scholes 786
+30.6 Pricing Asian Options 794
+30.7 Pricing Asian Options with a VBA Program 802
+30.8 Pricing Barrier Options with Monte Carlo 807
+30.9 Using VBA and Monte Carlo to Price a Barrier Option 811
+30.10 Summary 817
+Exercises 817
+VI EXCEL TECHNIQUES 821
+31 Data Tables 823
+31.1 Overview 823
+31.2 An Example 823
+31.3 Setting Up a One-Dimensional Data Table 824
+31.4 Building a Two-Dimensional Data Table 826
+31.5 An Aesthetic Note: Hiding the Formula Cells 827
+31.6 Excel Data Tables Are Arrays 828
+31.7 Data Tables on Blank Cells (Advanced) 829
+31.8 Data Tables Can Stop Your Computer 835
+Exercises 836
+32 Matrices 839
+32.1 Overview 839
+32.2 Matrix Operations 840
+32.3 Matrix Inverses 843
+32.4 Solving Systems of Simultaneous Linear Equations 845
+32.5 Some Homemade Matrix Functions 846
+Exercises 851
+

@@ -1,0 +1,49 @@
+/**
+ * NtsGridList — igGrid rowselector（legacy _gridlist.scss 構造）
+ */
+@use '../theme/hr-tokens' as hr;
+@use '../shared/grid-tree-table-base' as gtt;
+@use '../shared/gridlist-selection.shim' as grid-sel;
+@use '../shared/grid-cell-padding' as grid-cell;
+@use '../shared/grid-rowselector-column' as grid-rs;
+
+$ntsgridlist-hover-bg: hr.$hr-row-hover-bg;
+
+@include gtt.gtt-iggrid-component-base('.nts-gridlist.ui-iggrid');
+@include gtt.gtt-gridlist-shell('.nts-gridlist.ui-iggrid');
+@include gtt.gtt-iggrid-scrolldiv-ellipsis('.ui-iggrid.nts-gridlist');
+
+/* width 指定 + 列合計超過 — テーブルは内容幅（100% 伸長しない） */
+.nts-gridlist.ui-iggrid.gtt-gridlist-h-scroll > .ui-iggrid-scrolldiv > table.ui-iggrid-table,
+.ui-iggrid.nts-gridlist.gtt-gridlist-h-scroll > .ui-iggrid-scrolldiv > table.ui-iggrid-table {
+    width: auto;
+    max-width: none;
+}
+
+/* legacy .ui-iggrid .nts-gridlist tbody td { white-space: pre } 上書き・列分離 */
+.ui-iggrid .nts-gridlist > .ui-iggrid-scrolldiv > table.ui-iggrid-table tbody td.nts-column,
+.nts-gridlist.ui-iggrid > .ui-iggrid-scrolldiv > table.ui-iggrid-table tbody td.nts-column {
+    max-width: 0;
+    white-space: nowrap !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+nts-grid-list {
+    @include gtt.gtt-shell-host(nts-grid-list);
+}
+
+@include gtt.gtt-sibling-spacing(nts-grid-list);
+
+.nts-gridlist.ui-iggrid table tr.ui-iggrid-record:hover td:not(.ui-iggrid-selectedcell) {
+    background: $ntsgridlist-hover-bg;
+}
+
+/* itemDraggable — kéo sắp xếp hàng */
+.nts-gridlist.ui-iggrid tr.ui-iggrid-record.nts-gridlist-draggable {
+    cursor: grab;
+}
+
+@include grid-sel.gridlist-selection-shim('.nts-grid-wrapper.nts-grid-vue .nts-gridlist.ui-iggrid');
+@include grid-cell.grid-cell-padding-x('.nts-grid-wrapper.nts-grid-vue .nts-gridlist.ui-iggrid');
+@include grid-rs.grid-rowselector-column('.nts-grid-wrapper.nts-grid-vue .nts-gridlist.ui-iggrid', true);

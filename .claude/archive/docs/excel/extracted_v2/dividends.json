@@ -1,0 +1,3319 @@
+{
+  "file": "dividends",
+  "type": "xlsx",
+  "sheets": [
+    {
+      "sheet": "Read me first",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {
+          "1": "Analysis of Dividend Policy",
+          "2": "Objective",
+          "5": "Inputs needed",
+          "23": "Output"
+        },
+        "col_labels": {
+          "1": "Analysis of Dividend Policy"
+        },
+        "row_label_count": 4,
+        "col_label_count": 1
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Inputs",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {
+          "1": "Section 1: Inputs for estimating Dividends and FCFE",
+          "2": "How many years of historical data do you have available?",
+          "3": "Current debt to capital ratio =",
+          "4": "Do you want to want to change this ratio to a target debt ratio?",
+          "5": "If yes, enter the target debt ratio to use =",
+          "7": "Enter the following data for the years for which you have data (starting with the most recent year of data and working backwards).",
+          "8": "Year",
+          "9": "=IF($E$2<1,0,1)",
+          "10": "=IF($E$2<2,0,2)",
+          "11": "=IF($E$2<3,0,3)",
+          "12": "=IF($E$2<4,0,4)",
+          "13": "=IF($E$2<5,0,5)",
+          "14": "=IF($E$2<6,0,6)",
+          "15": "=IF($E$2<7,0,7)",
+          "16": "=IF($E$2<8,0,8)",
+          "17": "=IF($E$2<9,0,9)",
+          "18": "=IF($E$2<10,0,10)",
+          "20": "Enter the dollar dividends paid and equity repurchases for each year of historical data (staring with most recent year): (Equity repurchases are in the statement of cash flows)",
+          "21": "Year",
+          "22": "=IF($E$2<1,0,1)",
+          "23": "=IF($E$2<2,0,2)",
+          "24": "=IF($E$2<3,0,3)",
+          "25": "=IF($E$2<4,0,4)",
+          "26": "=IF($E$2<5,0,5)",
+          "27": "=IF($E$2<6,0,6)",
+          "28": "=IF($E$2<7,0,7)",
+          "29": "=IF($E$2<8,0,8)",
+          "30": "=IF($E$2<9,0,9)",
+          "31": "=IF($E$2<10,0,10)",
+          "33": "Section 2: Assessing Investment Quality and Stock Performance",
+          "34": "The following section of the dividend policy analysis looks at the quality of your firm's investments and the risk-adjusted, market-adjusted performance of your stock over the period. If",
+          "35": "you have a measure of excess returns (ROIC- Cost of capital) or  a Jensen's alpha computed for your stock, you can use those measures instead of the ones computed here.",
+          "36": "The last set of inputs to this analysis relate to project choice and performance:",
+          "37": "Enter the beta for the equity of this firm:",
+          "39": "Enter the following data relating to performance (starting with most recent year): (Make sure that you update the riskfree rate and return on the market from the attached worksheet to reflect the time period for your data)",
+          "40": "Year",
+          "41": "=IF($E$2<1,0,1)",
+          "42": "=IF($E$2<2,0,2)",
+          "43": "=IF($E$2<3,0,3)",
+          "44": "=IF($E$2<4,0,4)",
+          "45": "=IF($E$2<5,0,5)",
+          "46": "=IF($E$2<6,0,6)",
+          "47": "=IF($E$2<7,0,7)",
+          "48": "=IF($E$2<8,0,8)",
+          "49": "=IF($E$2<9,0,9)",
+          "50": "=IF($E$2<10,0,10)",
+          "53": "Section 3: Inputs for forecasting future dividends and FCFE",
+          "54": "Use these inputs if you want to make projection of FCFE for the future",
+          "55": "Expected growth in Revenues over next 5 years =",
+          "56": "Expected growth in Net Income over next 5 years =",
+          "57": "Expected growth in capital expenditures in next 5 years =",
+          "58": "Expected growth in depreciation in next 5 years =",
+          "59": "Enter non-cash working capital as a percent of revenues",
+          "60": "Enter revenues from most recent year =",
+          "61": "Enter net income from most recent year or normalized value =",
+          "62": "Enter capital expenditures from most recent year or normalized value =",
+          "63": "Enter depreciation in most recent year =",
+          "64": "Enter dividends paid in the most recent year =",
+          "66": "Expected growth in dividends"
+        },
+        "col_labels": {
+          "1": "Section 1: Inputs for estimating Dividends and FCFE"
+        },
+        "row_label_count": 59,
+        "col_label_count": 1
+      },
+      "formulas": [
+        {
+          "cell": "A9",
+          "formula": "=IF($E$2<1,0,1)",
+          "semantic": "=IF([How many years of historical data do you have available?]<1,0,1)"
+        },
+        {
+          "cell": "F9",
+          "formula": "=3931-2050",
+          "semantic": "=3931-2050"
+        },
+        {
+          "cell": "A10",
+          "formula": "=IF($E$2<2,0,2)",
+          "semantic": "=IF([How many years of historical data do you have available?]<2,0,2)"
+        },
+        {
+          "cell": "F10",
+          "formula": "=3779+467",
+          "semantic": "=3779+467"
+        },
+        {
+          "cell": "A11",
+          "formula": "=IF($E$2<3,0,3)",
+          "semantic": "=IF([How many years of historical data do you have available?]<3,0,3)"
+        },
+        {
+          "cell": "F11",
+          "formula": "=2350+393",
+          "semantic": "=2350+393"
+        },
+        {
+          "cell": "A12",
+          "formula": "=IF($E$2<4,0,4)",
+          "semantic": "=IF([How many years of historical data do you have available?]<4,0,4)"
+        },
+        {
+          "cell": "A13",
+          "formula": "=IF($E$2<5,0,5)",
+          "semantic": "=IF([How many years of historical data do you have available?]<5,0,5)"
+        },
+        {
+          "cell": "F13",
+          "formula": "=1750-1985",
+          "semantic": "=1750-1985"
+        },
+        {
+          "cell": "A14",
+          "formula": "=IF($E$2<6,0,6)",
+          "semantic": "=IF([How many years of historical data do you have available?]<6,0,6)"
+        },
+        {
+          "cell": "F14",
+          "formula": "=1706-701",
+          "semantic": "=1706-701"
+        },
+        {
+          "cell": "A15",
+          "formula": "=IF($E$2<7,0,7)",
+          "semantic": "=IF([How many years of historical data do you have available?]<7,0,7)"
+        },
+        {
+          "cell": "F15",
+          "formula": "=3143+1847",
+          "semantic": "=3143+1847"
+        },
+        {
+          "cell": "A16",
+          "formula": "=IF($E$2<8,0,8)",
+          "semantic": "=IF([How many years of historical data do you have available?]<8,0,8)"
+        },
+        {
+          "cell": "F16",
+          "formula": "=2806+85",
+          "semantic": "=2806+85"
+        },
+        {
+          "cell": "A17",
+          "formula": "=IF($E$2<9,0,9)",
+          "semantic": "=IF([How many years of historical data do you have available?]<9,0,9)"
+        },
+        {
+          "cell": "F17",
+          "formula": "=422+654",
+          "semantic": "=422+654"
+        },
+        {
+          "cell": "A18",
+          "formula": "=IF($E$2<10,0,10)",
+          "semantic": "=IF([How many years of historical data do you have available?]<10,0,10)"
+        },
+        {
+          "cell": "F18",
+          "formula": "=176+100",
+          "semantic": "=176+100"
+        },
+        {
+          "cell": "A22",
+          "formula": "=IF($E$2<1,0,1)",
+          "semantic": "=IF([How many years of historical data do you have available?]<1,0,1)"
+        },
+        {
+          "cell": "A23",
+          "formula": "=IF($E$2<2,0,2)",
+          "semantic": "=IF([How many years of historical data do you have available?]<2,0,2)"
+        },
+        {
+          "cell": "A24",
+          "formula": "=IF($E$2<3,0,3)",
+          "semantic": "=IF([How many years of historical data do you have available?]<3,0,3)"
+        },
+        {
+          "cell": "A25",
+          "formula": "=IF($E$2<4,0,4)",
+          "semantic": "=IF([How many years of historical data do you have available?]<4,0,4)"
+        },
+        {
+          "cell": "A26",
+          "formula": "=IF($E$2<5,0,5)",
+          "semantic": "=IF([How many years of historical data do you have available?]<5,0,5)"
+        },
+        {
+          "cell": "A27",
+          "formula": "=IF($E$2<6,0,6)",
+          "semantic": "=IF([How many years of historical data do you have available?]<6,0,6)"
+        },
+        {
+          "cell": "A28",
+          "formula": "=IF($E$2<7,0,7)",
+          "semantic": "=IF([How many years of historical data do you have available?]<7,0,7)"
+        },
+        {
+          "cell": "A29",
+          "formula": "=IF($E$2<8,0,8)",
+          "semantic": "=IF([How many years of historical data do you have available?]<8,0,8)"
+        },
+        {
+          "cell": "A30",
+          "formula": "=IF($E$2<9,0,9)",
+          "semantic": "=IF([How many years of historical data do you have available?]<9,0,9)"
+        },
+        {
+          "cell": "A31",
+          "formula": "=IF($E$2<10,0,10)",
+          "semantic": "=IF([How many years of historical data do you have available?]<10,0,10)"
+        },
+        {
+          "cell": "A41",
+          "formula": "=IF($E$2<1,0,1)",
+          "semantic": "=IF([How many years of historical data do you have available?]<1,0,1)"
+        },
+        {
+          "cell": "D41",
+          "formula": "='Historical Stock and T.Bills'!C96",
+          "semantic": "=[3-month T.Bill × 2022 × @Historical Stock and T.Bills]"
+        },
+        {
+          "cell": "E41",
+          "formula": "='Historical Stock and T.Bills'!B96",
+          "semantic": "=[S&P 500 (includes dividends) × 2022 × @Historical Stock and T.Bills]"
+        },
+        {
+          "cell": "A42",
+          "formula": "=IF($E$2<2,0,2)",
+          "semantic": "=IF([How many years of historical data do you have available?]<2,0,2)"
+        },
+        {
+          "cell": "D42",
+          "formula": "='Historical Stock and T.Bills'!C95",
+          "semantic": "=[3-month T.Bill × 2021 × @Historical Stock and T.Bills]"
+        },
+        {
+          "cell": "E42",
+          "formula": "='Historical Stock and T.Bills'!B95",
+          "semantic": "=[S&P 500 (includes dividends) × 2021 × @Historical Stock and T.Bills]"
+        },
+        {
+          "cell": "A43",
+          "formula": "=IF($E$2<3,0,3)",
+          "semantic": "=IF([How many years of historical data do you have available?]<3,0,3)"
+        },
+        {
+          "cell": "D43",
+          "formula": "='Historical Stock and T.Bills'!C94",
+          "semantic": "=[3-month T.Bill × 2020 × @Historical Stock and T.Bills]"
+        },
+        {
+          "cell": "E43",
+          "formula": "='Historical Stock and T.Bills'!B94",
+          "semantic": "=[S&P 500 (includes dividends) × 2020 × @Historical Stock and T.Bills]"
+        },
+        {
+          "cell": "A44",
+          "formula": "=IF($E$2<4,0,4)",
+          "semantic": "=IF([How many years of historical data do you have available?]<4,0,4)"
+        },
+        {
+          "cell": "D44",
+          "formula": "='Historical Stock and T.Bills'!C93",
+          "semantic": "=[3-month T.Bill × 2019 × @Historical Stock and T.Bills]"
+        },
+        {
+          "cell": "E44",
+          "formula": "='Historical Stock and T.Bills'!B93",
+          "semantic": "=[S&P 500 (includes dividends) × 2019 × @Historical Stock and T.Bills]"
+        },
+        {
+          "cell": "A45",
+          "formula": "=IF($E$2<5,0,5)",
+          "semantic": "=IF([How many years of historical data do you have available?]<5,0,5)"
+        },
+        {
+          "cell": "D45",
+          "formula": "='Historical Stock and T.Bills'!C92",
+          "semantic": "=[3-month T.Bill × 2018 × @Historical Stock and T.Bills]"
+        },
+        {
+          "cell": "E45",
+          "formula": "='Historical Stock and T.Bills'!B92",
+          "semantic": "=[S&P 500 (includes dividends) × 2018 × @Historical Stock and T.Bills]"
+        },
+        {
+          "cell": "A46",
+          "formula": "=IF($E$2<6,0,6)",
+          "semantic": "=IF([How many years of historical data do you have available?]<6,0,6)"
+        },
+        {
+          "cell": "C46",
+          "formula": "=38.3%",
+          "semantic": "=38.3%"
+        },
+        {
+          "cell": "D46",
+          "formula": "='Historical Stock and T.Bills'!C91",
+          "semantic": "=[3-month T.Bill × 2017 × @Historical Stock and T.Bills]"
+        },
+        {
+          "cell": "E46",
+          "formula": "='Historical Stock and T.Bills'!B91",
+          "semantic": "=[S&P 500 (includes dividends) × 2017 × @Historical Stock and T.Bills]"
+        },
+        {
+          "cell": "A47",
+          "formula": "=IF($E$2<7,0,7)",
+          "semantic": "=IF([How many years of historical data do you have available?]<7,0,7)"
+        },
+        {
+          "cell": "D47",
+          "formula": "='Historical Stock and T.Bills'!C90",
+          "semantic": "=[3-month T.Bill × 2016 × @Historical Stock and T.Bills]"
+        },
+        {
+          "cell": "E47",
+          "formula": "='Historical Stock and T.Bills'!B90",
+          "semantic": "=[S&P 500 (includes dividends) × 2016 × @Historical Stock and T.Bills]"
+        },
+        {
+          "cell": "A48",
+          "formula": "=IF($E$2<8,0,8)",
+          "semantic": "=IF([How many years of historical data do you have available?]<8,0,8)"
+        },
+        {
+          "cell": "D48",
+          "formula": "='Historical Stock and T.Bills'!C89",
+          "semantic": "=[3-month T.Bill × 2015 × @Historical Stock and T.Bills]"
+        },
+        {
+          "cell": "E48",
+          "formula": "='Historical Stock and T.Bills'!B89",
+          "semantic": "=[S&P 500 (includes dividends) × 2015 × @Historical Stock and T.Bills]"
+        },
+        {
+          "cell": "A49",
+          "formula": "=IF($E$2<9,0,9)",
+          "semantic": "=IF([How many years of historical data do you have available?]<9,0,9)"
+        },
+        {
+          "cell": "D49",
+          "formula": "='Historical Stock and T.Bills'!C89",
+          "semantic": "=[3-month T.Bill × 2015 × @Historical Stock and T.Bills]"
+        },
+        {
+          "cell": "E49",
+          "formula": "='Historical Stock and T.Bills'!B88",
+          "semantic": "=[S&P 500 (includes dividends) × 2014 × @Historical Stock and T.Bills]"
+        },
+        {
+          "cell": "A50",
+          "formula": "=IF($E$2<10,0,10)",
+          "semantic": "=IF([How many years of historical data do you have available?]<10,0,10)"
+        },
+        {
+          "cell": "D50",
+          "formula": "='Historical Stock and T.Bills'!C87",
+          "semantic": "=[3-month T.Bill × 2013 × @Historical Stock and T.Bills]"
+        },
+        {
+          "cell": "E50",
+          "formula": "='Historical Stock and T.Bills'!B87",
+          "semantic": "=[S&P 500 (includes dividends) × 2013 × @Historical Stock and T.Bills]"
+        },
+        {
+          "cell": "E61",
+          "formula": "=B9",
+          "semantic": "=[=IF($E$2<1,0,1)]"
+        },
+        {
+          "cell": "E62",
+          "formula": "=D9",
+          "semantic": "=[=IF($E$2<1,0,1)]"
+        },
+        {
+          "cell": "E63",
+          "formula": "=C9",
+          "semantic": "=[=IF($E$2<1,0,1)]"
+        },
+        {
+          "cell": "E64",
+          "formula": "=B22",
+          "semantic": "=[=IF($E$2<1,0,1)]"
+        }
+      ],
+      "semantic_formulas": [
+        {
+          "cell": "A9",
+          "semantic": "=IF([How many years of historical data do you have available?]<1,0,1)"
+        },
+        {
+          "cell": "A10",
+          "semantic": "=IF([How many years of historical data do you have available?]<2,0,2)"
+        },
+        {
+          "cell": "A11",
+          "semantic": "=IF([How many years of historical data do you have available?]<3,0,3)"
+        },
+        {
+          "cell": "A12",
+          "semantic": "=IF([How many years of historical data do you have available?]<4,0,4)"
+        },
+        {
+          "cell": "A13",
+          "semantic": "=IF([How many years of historical data do you have available?]<5,0,5)"
+        },
+        {
+          "cell": "A14",
+          "semantic": "=IF([How many years of historical data do you have available?]<6,0,6)"
+        },
+        {
+          "cell": "A15",
+          "semantic": "=IF([How many years of historical data do you have available?]<7,0,7)"
+        },
+        {
+          "cell": "A16",
+          "semantic": "=IF([How many years of historical data do you have available?]<8,0,8)"
+        },
+        {
+          "cell": "A17",
+          "semantic": "=IF([How many years of historical data do you have available?]<9,0,9)"
+        },
+        {
+          "cell": "A18",
+          "semantic": "=IF([How many years of historical data do you have available?]<10,0,10)"
+        },
+        {
+          "cell": "A22",
+          "semantic": "=IF([How many years of historical data do you have available?]<1,0,1)"
+        },
+        {
+          "cell": "A23",
+          "semantic": "=IF([How many years of historical data do you have available?]<2,0,2)"
+        },
+        {
+          "cell": "A24",
+          "semantic": "=IF([How many years of historical data do you have available?]<3,0,3)"
+        },
+        {
+          "cell": "A25",
+          "semantic": "=IF([How many years of historical data do you have available?]<4,0,4)"
+        },
+        {
+          "cell": "A26",
+          "semantic": "=IF([How many years of historical data do you have available?]<5,0,5)"
+        },
+        {
+          "cell": "A27",
+          "semantic": "=IF([How many years of historical data do you have available?]<6,0,6)"
+        },
+        {
+          "cell": "A28",
+          "semantic": "=IF([How many years of historical data do you have available?]<7,0,7)"
+        },
+        {
+          "cell": "A29",
+          "semantic": "=IF([How many years of historical data do you have available?]<8,0,8)"
+        },
+        {
+          "cell": "A30",
+          "semantic": "=IF([How many years of historical data do you have available?]<9,0,9)"
+        },
+        {
+          "cell": "A31",
+          "semantic": "=IF([How many years of historical data do you have available?]<10,0,10)"
+        },
+        {
+          "cell": "A41",
+          "semantic": "=IF([How many years of historical data do you have available?]<1,0,1)"
+        },
+        {
+          "cell": "D41",
+          "semantic": "=[3-month T.Bill × 2022 × @Historical Stock and T.Bills]"
+        },
+        {
+          "cell": "E41",
+          "semantic": "=[S&P 500 (includes dividends) × 2022 × @Historical Stock and T.Bills]"
+        },
+        {
+          "cell": "A42",
+          "semantic": "=IF([How many years of historical data do you have available?]<2,0,2)"
+        },
+        {
+          "cell": "D42",
+          "semantic": "=[3-month T.Bill × 2021 × @Historical Stock and T.Bills]"
+        },
+        {
+          "cell": "E42",
+          "semantic": "=[S&P 500 (includes dividends) × 2021 × @Historical Stock and T.Bills]"
+        },
+        {
+          "cell": "A43",
+          "semantic": "=IF([How many years of historical data do you have available?]<3,0,3)"
+        },
+        {
+          "cell": "D43",
+          "semantic": "=[3-month T.Bill × 2020 × @Historical Stock and T.Bills]"
+        },
+        {
+          "cell": "E43",
+          "semantic": "=[S&P 500 (includes dividends) × 2020 × @Historical Stock and T.Bills]"
+        },
+        {
+          "cell": "A44",
+          "semantic": "=IF([How many years of historical data do you have available?]<4,0,4)"
+        },
+        {
+          "cell": "D44",
+          "semantic": "=[3-month T.Bill × 2019 × @Historical Stock and T.Bills]"
+        },
+        {
+          "cell": "E44",
+          "semantic": "=[S&P 500 (includes dividends) × 2019 × @Historical Stock and T.Bills]"
+        },
+        {
+          "cell": "A45",
+          "semantic": "=IF([How many years of historical data do you have available?]<5,0,5)"
+        },
+        {
+          "cell": "D45",
+          "semantic": "=[3-month T.Bill × 2018 × @Historical Stock and T.Bills]"
+        },
+        {
+          "cell": "E45",
+          "semantic": "=[S&P 500 (includes dividends) × 2018 × @Historical Stock and T.Bills]"
+        },
+        {
+          "cell": "A46",
+          "semantic": "=IF([How many years of historical data do you have available?]<6,0,6)"
+        },
+        {
+          "cell": "D46",
+          "semantic": "=[3-month T.Bill × 2017 × @Historical Stock and T.Bills]"
+        },
+        {
+          "cell": "E46",
+          "semantic": "=[S&P 500 (includes dividends) × 2017 × @Historical Stock and T.Bills]"
+        },
+        {
+          "cell": "A47",
+          "semantic": "=IF([How many years of historical data do you have available?]<7,0,7)"
+        },
+        {
+          "cell": "D47",
+          "semantic": "=[3-month T.Bill × 2016 × @Historical Stock and T.Bills]"
+        },
+        {
+          "cell": "E47",
+          "semantic": "=[S&P 500 (includes dividends) × 2016 × @Historical Stock and T.Bills]"
+        },
+        {
+          "cell": "A48",
+          "semantic": "=IF([How many years of historical data do you have available?]<8,0,8)"
+        },
+        {
+          "cell": "D48",
+          "semantic": "=[3-month T.Bill × 2015 × @Historical Stock and T.Bills]"
+        },
+        {
+          "cell": "E48",
+          "semantic": "=[S&P 500 (includes dividends) × 2015 × @Historical Stock and T.Bills]"
+        },
+        {
+          "cell": "A49",
+          "semantic": "=IF([How many years of historical data do you have available?]<9,0,9)"
+        },
+        {
+          "cell": "D49",
+          "semantic": "=[3-month T.Bill × 2015 × @Historical Stock and T.Bills]"
+        },
+        {
+          "cell": "E49",
+          "semantic": "=[S&P 500 (includes dividends) × 2014 × @Historical Stock and T.Bills]"
+        },
+        {
+          "cell": "A50",
+          "semantic": "=IF([How many years of historical data do you have available?]<10,0,10)"
+        },
+        {
+          "cell": "D50",
+          "semantic": "=[3-month T.Bill × 2013 × @Historical Stock and T.Bills]"
+        },
+        {
+          "cell": "E50",
+          "semantic": "=[S&P 500 (includes dividends) × 2013 × @Historical Stock and T.Bills]"
+        },
+        {
+          "cell": "E61",
+          "semantic": "=[=IF($E$2<1,0,1)]"
+        },
+        {
+          "cell": "E62",
+          "semantic": "=[=IF($E$2<1,0,1)]"
+        },
+        {
+          "cell": "E63",
+          "semantic": "=[=IF($E$2<1,0,1)]"
+        },
+        {
+          "cell": "E64",
+          "semantic": "=[=IF($E$2<1,0,1)]"
+        }
+      ],
+      "formula_count": 64,
+      "semantic_count": 54
+    },
+    {
+      "sheet": "Analysis of past dividends",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {
+          "1": "Analysis of Past Dividends",
+          "3": "Net Income",
+          "4": "- (Cap. Exp - Depr)",
+          "5": "- ∂ Working Capital",
+          "6": "Free CF to Equity (pre-debt)",
+          "7": "+ Net Debt Issued",
+          "8": "= Free CF to Equity (actual debt)",
+          "9": "Free CF to Equity (target debt ratio)",
+          "11": "Dividends",
+          "12": "+ Equity Repurchases",
+          "13": "= Cash to Stockholders",
+          "15": "Dividend Ratios",
+          "16": "Payout Ratio",
+          "17": "Cash Paid as % of FCFE",
+          "19": "Performance Ratios",
+          "20": "1. Accounting Measure",
+          "21": "ROE",
+          "22": "Required rate of return",
+          "23": "ROE - Cost of Equity",
+          "24": "2. Stock Performance Measure",
+          "25": "Returns on stock",
+          "26": "Required rate of return",
+          "27": "Jensen's alpha",
+          "28": "Index",
+          "32": "Net Income",
+          "33": "Dividends",
+          "34": "Dividend Payout Ratio",
+          "35": "Stock Buybacks",
+          "36": "Dividends + Buybacks",
+          "37": "Cash Payout Ratio",
+          "38": "Free CF to Equity (pre-debt)",
+          "39": "Free CF to Equity (actual debt)",
+          "40": "Free CF to Equity (target debt ratio)",
+          "41": "Cash payout as % of pre-debt FCFE",
+          "42": "Cash payout as % of actual FCFE",
+          "43": "Cash payout as % of target FCFE",
+          "45": "ROE",
+          "46": "Return on Stock",
+          "47": "Required Return",
+          "48": "ROE - Required return",
+          "49": "Actual - Required Return"
+        },
+        "col_labels": {
+          "1": "Analysis of Past Dividends"
+        },
+        "row_label_count": 41,
+        "col_label_count": 1
+      },
+      "formulas": [
+        {
+          "cell": "B2",
+          "formula": "=Inputs!A22",
+          "semantic": "=[Section 1: Inputs for estimating Dividends and FCFE × =IF($E$2<1,0,1) × @Inputs]"
+        },
+        {
+          "cell": "C2",
+          "formula": "=Inputs!A23",
+          "semantic": "=[Section 1: Inputs for estimating Dividends and FCFE × =IF($E$2<2,0,2) × @Inputs]"
+        },
+        {
+          "cell": "D2",
+          "formula": "=Inputs!A24",
+          "semantic": "=[Section 1: Inputs for estimating Dividends and FCFE × =IF($E$2<3,0,3) × @Inputs]"
+        },
+        {
+          "cell": "E2",
+          "formula": "=Inputs!A25",
+          "semantic": "=[Section 1: Inputs for estimating Dividends and FCFE × =IF($E$2<4,0,4) × @Inputs]"
+        },
+        {
+          "cell": "F2",
+          "formula": "=Inputs!A26",
+          "semantic": "=[Section 1: Inputs for estimating Dividends and FCFE × =IF($E$2<5,0,5) × @Inputs]"
+        },
+        {
+          "cell": "G2",
+          "formula": "=Inputs!A27",
+          "semantic": "=[Section 1: Inputs for estimating Dividends and FCFE × =IF($E$2<6,0,6) × @Inputs]"
+        },
+        {
+          "cell": "H2",
+          "formula": "=Inputs!A28",
+          "semantic": "=[Section 1: Inputs for estimating Dividends and FCFE × =IF($E$2<7,0,7) × @Inputs]"
+        },
+        {
+          "cell": "I2",
+          "formula": "=Inputs!A29",
+          "semantic": "=[Section 1: Inputs for estimating Dividends and FCFE × =IF($E$2<8,0,8) × @Inputs]"
+        },
+        {
+          "cell": "J2",
+          "formula": "=Inputs!A30",
+          "semantic": "=[Section 1: Inputs for estimating Dividends and FCFE × =IF($E$2<9,0,9) × @Inputs]"
+        },
+        {
+          "cell": "K2",
+          "formula": "=Inputs!A31",
+          "semantic": "=[Section 1: Inputs for estimating Dividends and FCFE × =IF($E$2<10,0,10) × @Inputs]"
+        },
+        {
+          "cell": "B3",
+          "formula": "=IF(B2>0,Inputs!B9,0)",
+          "semantic": "=IF(B2>0,[=IF($E$2<1,0,1) × @Inputs],0)"
+        },
+        {
+          "cell": "C3",
+          "formula": "=IF(C2>0,Inputs!B10,\" \")",
+          "semantic": "=IF(C2>0,[=IF($E$2<2,0,2) × @Inputs],\" \")"
+        },
+        {
+          "cell": "D3",
+          "formula": "=IF(D2>0,Inputs!B11,\" \")",
+          "semantic": "=IF(D2>0,[=IF($E$2<3,0,3) × @Inputs],\" \")"
+        },
+        {
+          "cell": "E3",
+          "formula": "=IF(E2>0,Inputs!B12,\" \")",
+          "semantic": "=IF(E2>0,[=IF($E$2<4,0,4) × @Inputs],\" \")"
+        },
+        {
+          "cell": "F3",
+          "formula": "=IF(F2>0,Inputs!B13,\" \")",
+          "semantic": "=IF(F2>0,[=IF($E$2<5,0,5) × @Inputs],\" \")"
+        },
+        {
+          "cell": "G3",
+          "formula": "=IF(G2>0,Inputs!B14,\" \")",
+          "semantic": "=IF(G2>0,[=IF($E$2<6,0,6) × @Inputs],\" \")"
+        },
+        {
+          "cell": "H3",
+          "formula": "=IF(H2>0,Inputs!B15,\" \")",
+          "semantic": "=IF(H2>0,[=IF($E$2<7,0,7) × @Inputs],\" \")"
+        },
+        {
+          "cell": "I3",
+          "formula": "=IF(I2>0,Inputs!B16,\" \")",
+          "semantic": "=IF(I2>0,[=IF($E$2<8,0,8) × @Inputs],\" \")"
+        },
+        {
+          "cell": "J3",
+          "formula": "=IF(J2>0,Inputs!B17,\" \")",
+          "semantic": "=IF(J2>0,[=IF($E$2<9,0,9) × @Inputs],\" \")"
+        },
+        {
+          "cell": "K3",
+          "formula": "=IF(K2>0,Inputs!B18,\" \")",
+          "semantic": "=IF(K2>0,[=IF($E$2<10,0,10) × @Inputs],\" \")"
+        },
+        {
+          "cell": "L3",
+          "formula": "=SUM(B3:K3)",
+          "semantic": "=SUM([Net Income]:[Net Income])"
+        },
+        {
+          "cell": "B4",
+          "formula": "=IF(B2>0,Inputs!D9-Inputs!C9,\" \")",
+          "semantic": "=IF(B2>0,[=IF($E$2<1,0,1) × @Inputs]-[=IF($E$2<1,0,1) × @Inputs],\" \")"
+        },
+        {
+          "cell": "C4",
+          "formula": "=IF(C2>0,Inputs!D10-Inputs!C10,\" \")",
+          "semantic": "=IF(C2>0,[=IF($E$2<2,0,2) × @Inputs]-[=IF($E$2<2,0,2) × @Inputs],\" \")"
+        },
+        {
+          "cell": "D4",
+          "formula": "=IF(D2>0,Inputs!D11-Inputs!C11,\" \")",
+          "semantic": "=IF(D2>0,[=IF($E$2<3,0,3) × @Inputs]-[=IF($E$2<3,0,3) × @Inputs],\" \")"
+        },
+        {
+          "cell": "E4",
+          "formula": "=IF(E2>0,Inputs!D12-Inputs!C12,\" \")",
+          "semantic": "=IF(E2>0,[=IF($E$2<4,0,4) × @Inputs]-[=IF($E$2<4,0,4) × @Inputs],\" \")"
+        },
+        {
+          "cell": "F4",
+          "formula": "=IF(F2>0,Inputs!D13-Inputs!C13,\" \")",
+          "semantic": "=IF(F2>0,[=IF($E$2<5,0,5) × @Inputs]-[=IF($E$2<5,0,5) × @Inputs],\" \")"
+        },
+        {
+          "cell": "G4",
+          "formula": "=IF(G2>0,Inputs!D14-Inputs!C14,\" \")",
+          "semantic": "=IF(G2>0,[=IF($E$2<6,0,6) × @Inputs]-[=IF($E$2<6,0,6) × @Inputs],\" \")"
+        },
+        {
+          "cell": "H4",
+          "formula": "=IF(H2>0,Inputs!D15-Inputs!C15,\" \")",
+          "semantic": "=IF(H2>0,[=IF($E$2<7,0,7) × @Inputs]-[=IF($E$2<7,0,7) × @Inputs],\" \")"
+        },
+        {
+          "cell": "I4",
+          "formula": "=IF(I2>0,Inputs!D16-Inputs!C16,\" \")",
+          "semantic": "=IF(I2>0,[=IF($E$2<8,0,8) × @Inputs]-[=IF($E$2<8,0,8) × @Inputs],\" \")"
+        },
+        {
+          "cell": "J4",
+          "formula": "=IF(J2>0,Inputs!D17-Inputs!C17,\" \")",
+          "semantic": "=IF(J2>0,[=IF($E$2<9,0,9) × @Inputs]-[=IF($E$2<9,0,9) × @Inputs],\" \")"
+        },
+        {
+          "cell": "K4",
+          "formula": "=IF(K2>0,Inputs!D18-Inputs!C18,\" \")",
+          "semantic": "=IF(K2>0,[=IF($E$2<10,0,10) × @Inputs]-[=IF($E$2<10,0,10) × @Inputs],\" \")"
+        },
+        {
+          "cell": "L4",
+          "formula": "=SUM(B4:K4)",
+          "semantic": "=SUM([- (Cap. Exp - Depr)]:[- (Cap. Exp - Depr)])"
+        },
+        {
+          "cell": "B5",
+          "formula": "=IF(B2>0,Inputs!E9,\" \")",
+          "semantic": "=IF(B2>0,[=IF($E$2<1,0,1) × @Inputs],\" \")"
+        },
+        {
+          "cell": "C5",
+          "formula": "=IF(C2>0,Inputs!E10,\" \")",
+          "semantic": "=IF(C2>0,[=IF($E$2<2,0,2) × @Inputs],\" \")"
+        },
+        {
+          "cell": "D5",
+          "formula": "=IF(D2>0,Inputs!E11,\" \")",
+          "semantic": "=IF(D2>0,[=IF($E$2<3,0,3) × @Inputs],\" \")"
+        },
+        {
+          "cell": "E5",
+          "formula": "=IF(E2>0,Inputs!E12,\" \")",
+          "semantic": "=IF(E2>0,[=IF($E$2<4,0,4) × @Inputs],\" \")"
+        },
+        {
+          "cell": "F5",
+          "formula": "=IF(F2>0,Inputs!E13,\" \")",
+          "semantic": "=IF(F2>0,[=IF($E$2<5,0,5) × @Inputs],\" \")"
+        },
+        {
+          "cell": "G5",
+          "formula": "=IF(G2>0,Inputs!E14,\" \")",
+          "semantic": "=IF(G2>0,[=IF($E$2<6,0,6) × @Inputs],\" \")"
+        },
+        {
+          "cell": "H5",
+          "formula": "=IF(H2>0,Inputs!E15,\" \")",
+          "semantic": "=IF(H2>0,[=IF($E$2<7,0,7) × @Inputs],\" \")"
+        },
+        {
+          "cell": "I5",
+          "formula": "=IF(I2>0,Inputs!E16,\" \")",
+          "semantic": "=IF(I2>0,[=IF($E$2<8,0,8) × @Inputs],\" \")"
+        },
+        {
+          "cell": "J5",
+          "formula": "=IF(J2>0,Inputs!E17,\" \")",
+          "semantic": "=IF(J2>0,[=IF($E$2<9,0,9) × @Inputs],\" \")"
+        },
+        {
+          "cell": "K5",
+          "formula": "=IF(K2>0,Inputs!E18,\" \")",
+          "semantic": "=IF(K2>0,[=IF($E$2<10,0,10) × @Inputs],\" \")"
+        },
+        {
+          "cell": "L5",
+          "formula": "=SUM(B5:K5)",
+          "semantic": "=SUM([- ∂ Working Capital]:[- ∂ Working Capital])"
+        },
+        {
+          "cell": "B6",
+          "formula": "=IF(B2>0,B3-B4-B5,0)",
+          "semantic": "=IF(B2>0,[Net Income]-[- (Cap. Exp - Depr)]-[- ∂ Working Capital],0)"
+        },
+        {
+          "cell": "C6",
+          "formula": "=IF(C2>0,C3-C4-C5,0)",
+          "semantic": "=IF(C2>0,[Net Income]-[- (Cap. Exp - Depr)]-[- ∂ Working Capital],0)"
+        },
+        {
+          "cell": "D6",
+          "formula": "=IF(D2>0,D3-D4-D5,0)",
+          "semantic": "=IF(D2>0,[Net Income]-[- (Cap. Exp - Depr)]-[- ∂ Working Capital],0)"
+        },
+        {
+          "cell": "E6",
+          "formula": "=IF(E2>0,E3-E4-E5,0)",
+          "semantic": "=IF(E2>0,[Net Income]-[- (Cap. Exp - Depr)]-[- ∂ Working Capital],0)"
+        },
+        {
+          "cell": "F6",
+          "formula": "=IF(F2>0,F3-F4-F5,0)",
+          "semantic": "=IF(F2>0,[Net Income]-[- (Cap. Exp - Depr)]-[- ∂ Working Capital],0)"
+        },
+        {
+          "cell": "G6",
+          "formula": "=IF(G2>0,G3-G4-G5,0)",
+          "semantic": "=IF(G2>0,[Net Income]-[- (Cap. Exp - Depr)]-[- ∂ Working Capital],0)"
+        },
+        {
+          "cell": "H6",
+          "formula": "=IF(H2>0,H3-H4-H5,0)",
+          "semantic": "=IF(H2>0,[Net Income]-[- (Cap. Exp - Depr)]-[- ∂ Working Capital],0)"
+        },
+        {
+          "cell": "I6",
+          "formula": "=IF(I2>0,I3-I4-I5,0)",
+          "semantic": "=IF(I2>0,[Net Income]-[- (Cap. Exp - Depr)]-[- ∂ Working Capital],0)"
+        },
+        {
+          "cell": "J6",
+          "formula": "=IF(J2>0,J3-J4-J5,0)",
+          "semantic": "=IF(J2>0,[Net Income]-[- (Cap. Exp - Depr)]-[- ∂ Working Capital],0)"
+        },
+        {
+          "cell": "K6",
+          "formula": "=IF(K2>0,K3-K4-K5,0)",
+          "semantic": "=IF(K2>0,[Net Income]-[- (Cap. Exp - Depr)]-[- ∂ Working Capital],0)"
+        },
+        {
+          "cell": "L6",
+          "formula": "=SUM(B6:K6)",
+          "semantic": "=SUM([Free CF to Equity (pre-debt)]:[Free CF to Equity (pre-debt)])"
+        },
+        {
+          "cell": "B7",
+          "formula": "=IF(B2>0,Inputs!F9,\" \")",
+          "semantic": "=IF(B2>0,[=IF($E$2<1,0,1) × @Inputs],\" \")"
+        },
+        {
+          "cell": "C7",
+          "formula": "=IF(C2>0,Inputs!F10,\" \")",
+          "semantic": "=IF(C2>0,[=IF($E$2<2,0,2) × @Inputs],\" \")"
+        },
+        {
+          "cell": "D7",
+          "formula": "=IF(D2>0,Inputs!F11,\" \")",
+          "semantic": "=IF(D2>0,[=IF($E$2<3,0,3) × @Inputs],\" \")"
+        },
+        {
+          "cell": "E7",
+          "formula": "=IF(E2>0,Inputs!F12,\" \")",
+          "semantic": "=IF(E2>0,[=IF($E$2<4,0,4) × @Inputs],\" \")"
+        },
+        {
+          "cell": "F7",
+          "formula": "=IF(F2>0,Inputs!F13,\" \")",
+          "semantic": "=IF(F2>0,[=IF($E$2<5,0,5) × @Inputs],\" \")"
+        },
+        {
+          "cell": "G7",
+          "formula": "=IF(G2>0,Inputs!F14,\" \")",
+          "semantic": "=IF(G2>0,[=IF($E$2<6,0,6) × @Inputs],\" \")"
+        },
+        {
+          "cell": "H7",
+          "formula": "=IF(H2>0,Inputs!F15,\" \")",
+          "semantic": "=IF(H2>0,[=IF($E$2<7,0,7) × @Inputs],\" \")"
+        },
+        {
+          "cell": "I7",
+          "formula": "=IF(I2>0,Inputs!F16,\" \")",
+          "semantic": "=IF(I2>0,[=IF($E$2<8,0,8) × @Inputs],\" \")"
+        },
+        {
+          "cell": "J7",
+          "formula": "=IF(J2>0,Inputs!F17,\" \")",
+          "semantic": "=IF(J2>0,[=IF($E$2<9,0,9) × @Inputs],\" \")"
+        },
+        {
+          "cell": "K7",
+          "formula": "=IF(K2>0,Inputs!F18,\" \")",
+          "semantic": "=IF(K2>0,[=IF($E$2<10,0,10) × @Inputs],\" \")"
+        },
+        {
+          "cell": "L7",
+          "formula": "=SUM(B7:K7)",
+          "semantic": "=SUM([+ Net Debt Issued]:[+ Net Debt Issued])"
+        },
+        {
+          "cell": "B8",
+          "formula": "=IF(B2>0,B3-B4-B5+B7,\" \")",
+          "semantic": "=IF(B2>0,[Net Income]-[- (Cap. Exp - Depr)]-[- ∂ Working Capital]+[+ Net Debt Issued],\" \")"
+        },
+        {
+          "cell": "C8",
+          "formula": "=IF(C2>0,C3-C4-C5+C7,\" \")",
+          "semantic": "=IF(C2>0,[Net Income]-[- (Cap. Exp - Depr)]-[- ∂ Working Capital]+[+ Net Debt Issued],\" \")"
+        },
+        {
+          "cell": "D8",
+          "formula": "=IF(D2>0,D3-D4-D5+D7,\" \")",
+          "semantic": "=IF(D2>0,[Net Income]-[- (Cap. Exp - Depr)]-[- ∂ Working Capital]+[+ Net Debt Issued],\" \")"
+        },
+        {
+          "cell": "E8",
+          "formula": "=IF(E2>0,E3-E4-E5+E7,\" \")",
+          "semantic": "=IF(E2>0,[Net Income]-[- (Cap. Exp - Depr)]-[- ∂ Working Capital]+[+ Net Debt Issued],\" \")"
+        },
+        {
+          "cell": "F8",
+          "formula": "=IF(F2>0,F3-F4-F5+F7,\" \")",
+          "semantic": "=IF(F2>0,[Net Income]-[- (Cap. Exp - Depr)]-[- ∂ Working Capital]+[+ Net Debt Issued],\" \")"
+        },
+        {
+          "cell": "G8",
+          "formula": "=IF(G2>0,G3-G4-G5+G7,\" \")",
+          "semantic": "=IF(G2>0,[Net Income]-[- (Cap. Exp - Depr)]-[- ∂ Working Capital]+[+ Net Debt Issued],\" \")"
+        },
+        {
+          "cell": "H8",
+          "formula": "=IF(H2>0,H3-H4-H5+H7,\" \")",
+          "semantic": "=IF(H2>0,[Net Income]-[- (Cap. Exp - Depr)]-[- ∂ Working Capital]+[+ Net Debt Issued],\" \")"
+        },
+        {
+          "cell": "I8",
+          "formula": "=IF(I2>0,I3-I4-I5+I7,\" \")",
+          "semantic": "=IF(I2>0,[Net Income]-[- (Cap. Exp - Depr)]-[- ∂ Working Capital]+[+ Net Debt Issued],\" \")"
+        },
+        {
+          "cell": "J8",
+          "formula": "=IF(J2>0,J3-J4-J5+J7,\" \")",
+          "semantic": "=IF(J2>0,[Net Income]-[- (Cap. Exp - Depr)]-[- ∂ Working Capital]+[+ Net Debt Issued],\" \")"
+        },
+        {
+          "cell": "K8",
+          "formula": "=IF(K2>0,K3-K4-K5+K7,\" \")",
+          "semantic": "=IF(K2>0,[Net Income]-[- (Cap. Exp - Depr)]-[- ∂ Working Capital]+[+ Net Debt Issued],\" \")"
+        },
+        {
+          "cell": "L8",
+          "formula": "=SUM(B8:K8)",
+          "semantic": "=SUM([= Free CF to Equity (actual debt)]:[= Free CF to Equity (actual debt)])"
+        },
+        {
+          "cell": "B9",
+          "formula": "=IF(B2>0,IF(Inputs!$E$4=\"Yes\",B3-(B4+B5)*(1-Inputs!$E$5),B3-(B4+B5)*(1-Inputs!$E$3)),0)",
+          "semantic": "=IF(B2>0,IF([Do you want to want to change this ratio to a target debt ratio? × @Inputs]=\"Yes\",[Net Income]-([- (Cap. Exp - Depr)]+[- ∂ Working Capital])*(1-[If yes, enter the target debt ratio to use = × @Inputs]),[Net Income]-([- (Cap. Exp - Depr)]+[- ∂ Working Capital])*(1-[Current debt to capital ratio = × @Inputs])),0)"
+        },
+        {
+          "cell": "C9",
+          "formula": "=IF(C2>0,IF(Inputs!$E$4=\"Yes\",C3-(C4+C5)*(1-Inputs!$E$5),C3-(C4+C5)*(1-Inputs!$E$3)),0)",
+          "semantic": "=IF(C2>0,IF([Do you want to want to change this ratio to a target debt ratio? × @Inputs]=\"Yes\",[Net Income]-([- (Cap. Exp - Depr)]+[- ∂ Working Capital])*(1-[If yes, enter the target debt ratio to use = × @Inputs]),[Net Income]-([- (Cap. Exp - Depr)]+[- ∂ Working Capital])*(1-[Current debt to capital ratio = × @Inputs])),0)"
+        },
+        {
+          "cell": "D9",
+          "formula": "=IF(D2>0,IF(Inputs!$E$4=\"Yes\",D3-(D4+D5)*(1-Inputs!$E$5),D3-(D4+D5)*(1-Inputs!$E$3)),0)",
+          "semantic": "=IF(D2>0,IF([Do you want to want to change this ratio to a target debt ratio? × @Inputs]=\"Yes\",[Net Income]-([- (Cap. Exp - Depr)]+[- ∂ Working Capital])*(1-[If yes, enter the target debt ratio to use = × @Inputs]),[Net Income]-([- (Cap. Exp - Depr)]+[- ∂ Working Capital])*(1-[Current debt to capital ratio = × @Inputs])),0)"
+        },
+        {
+          "cell": "E9",
+          "formula": "=IF(E2>0,IF(Inputs!$E$4=\"Yes\",E3-(E4+E5)*(1-Inputs!$E$5),E3-(E4+E5)*(1-Inputs!$E$3)),0)",
+          "semantic": "=IF(E2>0,IF([Do you want to want to change this ratio to a target debt ratio? × @Inputs]=\"Yes\",[Net Income]-([- (Cap. Exp - Depr)]+[- ∂ Working Capital])*(1-[If yes, enter the target debt ratio to use = × @Inputs]),[Net Income]-([- (Cap. Exp - Depr)]+[- ∂ Working Capital])*(1-[Current debt to capital ratio = × @Inputs])),0)"
+        },
+        {
+          "cell": "F9",
+          "formula": "=IF(F2>0,IF(Inputs!$E$4=\"Yes\",F3-(F4+F5)*(1-Inputs!$E$5),F3-(F4+F5)*(1-Inputs!$E$3)),0)",
+          "semantic": "=IF(F2>0,IF([Do you want to want to change this ratio to a target debt ratio? × @Inputs]=\"Yes\",[Net Income]-([- (Cap. Exp - Depr)]+[- ∂ Working Capital])*(1-[If yes, enter the target debt ratio to use = × @Inputs]),[Net Income]-([- (Cap. Exp - Depr)]+[- ∂ Working Capital])*(1-[Current debt to capital ratio = × @Inputs])),0)"
+        },
+        {
+          "cell": "G9",
+          "formula": "=IF(G2>0,IF(Inputs!$E$4=\"Yes\",G3-(G4+G5)*(1-Inputs!$E$5),G3-(G4+G5)*(1-Inputs!$E$3)),0)",
+          "semantic": "=IF(G2>0,IF([Do you want to want to change this ratio to a target debt ratio? × @Inputs]=\"Yes\",[Net Income]-([- (Cap. Exp - Depr)]+[- ∂ Working Capital])*(1-[If yes, enter the target debt ratio to use = × @Inputs]),[Net Income]-([- (Cap. Exp - Depr)]+[- ∂ Working Capital])*(1-[Current debt to capital ratio = × @Inputs])),0)"
+        },
+        {
+          "cell": "H9",
+          "formula": "=IF(H2>0,IF(Inputs!$E$4=\"Yes\",H3-(H4+H5)*(1-Inputs!$E$5),H3-(H4+H5)*(1-Inputs!$E$3)),0)",
+          "semantic": "=IF(H2>0,IF([Do you want to want to change this ratio to a target debt ratio? × @Inputs]=\"Yes\",[Net Income]-([- (Cap. Exp - Depr)]+[- ∂ Working Capital])*(1-[If yes, enter the target debt ratio to use = × @Inputs]),[Net Income]-([- (Cap. Exp - Depr)]+[- ∂ Working Capital])*(1-[Current debt to capital ratio = × @Inputs])),0)"
+        },
+        {
+          "cell": "I9",
+          "formula": "=IF(I2>0,IF(Inputs!$E$4=\"Yes\",I3-(I4+I5)*(1-Inputs!$E$5),I3-(I4+I5)*(1-Inputs!$E$3)),0)",
+          "semantic": "=IF(I2>0,IF([Do you want to want to change this ratio to a target debt ratio? × @Inputs]=\"Yes\",[Net Income]-([- (Cap. Exp - Depr)]+[- ∂ Working Capital])*(1-[If yes, enter the target debt ratio to use = × @Inputs]),[Net Income]-([- (Cap. Exp - Depr)]+[- ∂ Working Capital])*(1-[Current debt to capital ratio = × @Inputs])),0)"
+        },
+        {
+          "cell": "J9",
+          "formula": "=IF(J2>0,IF(Inputs!$E$4=\"Yes\",J3-(J4+J5)*(1-Inputs!$E$5),J3-(J4+J5)*(1-Inputs!$E$3)),0)",
+          "semantic": "=IF(J2>0,IF([Do you want to want to change this ratio to a target debt ratio? × @Inputs]=\"Yes\",[Net Income]-([- (Cap. Exp - Depr)]+[- ∂ Working Capital])*(1-[If yes, enter the target debt ratio to use = × @Inputs]),[Net Income]-([- (Cap. Exp - Depr)]+[- ∂ Working Capital])*(1-[Current debt to capital ratio = × @Inputs])),0)"
+        },
+        {
+          "cell": "K9",
+          "formula": "=IF(K2>0,IF(Inputs!$E$4=\"Yes\",K3-(K4+K5)*(1-Inputs!$E$5),K3-(K4+K5)*(1-Inputs!$E$3)),0)",
+          "semantic": "=IF(K2>0,IF([Do you want to want to change this ratio to a target debt ratio? × @Inputs]=\"Yes\",[Net Income]-([- (Cap. Exp - Depr)]+[- ∂ Working Capital])*(1-[If yes, enter the target debt ratio to use = × @Inputs]),[Net Income]-([- (Cap. Exp - Depr)]+[- ∂ Working Capital])*(1-[Current debt to capital ratio = × @Inputs])),0)"
+        },
+        {
+          "cell": "L9",
+          "formula": "=SUM(B9:K9)",
+          "semantic": "=SUM([Free CF to Equity (target debt ratio)]:[Free CF to Equity (target debt ratio)])"
+        },
+        {
+          "cell": "B11",
+          "formula": "=IF(B2>0,Inputs!B22,\" \")",
+          "semantic": "=IF(B2>0,[=IF($E$2<1,0,1) × @Inputs],\" \")"
+        },
+        {
+          "cell": "C11",
+          "formula": "=IF(C2>0,Inputs!B23,\" \")",
+          "semantic": "=IF(C2>0,[=IF($E$2<2,0,2) × @Inputs],\" \")"
+        },
+        {
+          "cell": "D11",
+          "formula": "=IF(D2>0,Inputs!B24,\" \")",
+          "semantic": "=IF(D2>0,[=IF($E$2<3,0,3) × @Inputs],\" \")"
+        },
+        {
+          "cell": "E11",
+          "formula": "=IF(E2>0,Inputs!B25,\" \")",
+          "semantic": "=IF(E2>0,[=IF($E$2<4,0,4) × @Inputs],\" \")"
+        },
+        {
+          "cell": "F11",
+          "formula": "=IF(F2>0,Inputs!B26,\" \")",
+          "semantic": "=IF(F2>0,[=IF($E$2<5,0,5) × @Inputs],\" \")"
+        },
+        {
+          "cell": "G11",
+          "formula": "=IF(G2>0,Inputs!B27,\" \")",
+          "semantic": "=IF(G2>0,[=IF($E$2<6,0,6) × @Inputs],\" \")"
+        },
+        {
+          "cell": "H11",
+          "formula": "=IF(H2>0,Inputs!B28,\" \")",
+          "semantic": "=IF(H2>0,[=IF($E$2<7,0,7) × @Inputs],\" \")"
+        },
+        {
+          "cell": "I11",
+          "formula": "=IF(I2>0,Inputs!B29,\" \")",
+          "semantic": "=IF(I2>0,[=IF($E$2<8,0,8) × @Inputs],\" \")"
+        },
+        {
+          "cell": "J11",
+          "formula": "=IF(J2>0,Inputs!B30,\" \")",
+          "semantic": "=IF(J2>0,[=IF($E$2<9,0,9) × @Inputs],\" \")"
+        },
+        {
+          "cell": "K11",
+          "formula": "=IF(K2>0,Inputs!B31,\" \")",
+          "semantic": "=IF(K2>0,[=IF($E$2<10,0,10) × @Inputs],\" \")"
+        },
+        {
+          "cell": "L11",
+          "formula": "=SUM(B11:K11)",
+          "semantic": "=SUM([Dividends]:[Dividends])"
+        },
+        {
+          "cell": "B12",
+          "formula": "=IF(B2>0,Inputs!C22,0)",
+          "semantic": "=IF(B2>0,[=IF($E$2<1,0,1) × @Inputs],0)"
+        },
+        {
+          "cell": "C12",
+          "formula": "=IF(C2>0,Inputs!C23,0)",
+          "semantic": "=IF(C2>0,[=IF($E$2<2,0,2) × @Inputs],0)"
+        },
+        {
+          "cell": "D12",
+          "formula": "=IF(D2>0,Inputs!C24,0)",
+          "semantic": "=IF(D2>0,[=IF($E$2<3,0,3) × @Inputs],0)"
+        },
+        {
+          "cell": "E12",
+          "formula": "=IF(E2>0,Inputs!C25,0)",
+          "semantic": "=IF(E2>0,[=IF($E$2<4,0,4) × @Inputs],0)"
+        },
+        {
+          "cell": "F12",
+          "formula": "=IF(F2>0,Inputs!C26,0)",
+          "semantic": "=IF(F2>0,[=IF($E$2<5,0,5) × @Inputs],0)"
+        },
+        {
+          "cell": "G12",
+          "formula": "=IF(G2>0,Inputs!C27,0)",
+          "semantic": "=IF(G2>0,[=IF($E$2<6,0,6) × @Inputs],0)"
+        },
+        {
+          "cell": "H12",
+          "formula": "=IF(H2>0,Inputs!C28,0)",
+          "semantic": "=IF(H2>0,[=IF($E$2<7,0,7) × @Inputs],0)"
+        },
+        {
+          "cell": "I12",
+          "formula": "=IF(I2>0,Inputs!C29,0)",
+          "semantic": "=IF(I2>0,[=IF($E$2<8,0,8) × @Inputs],0)"
+        },
+        {
+          "cell": "J12",
+          "formula": "=IF(J2>0,Inputs!C30,0)",
+          "semantic": "=IF(J2>0,[=IF($E$2<9,0,9) × @Inputs],0)"
+        },
+        {
+          "cell": "K12",
+          "formula": "=IF(K2>0,Inputs!C31,0)",
+          "semantic": "=IF(K2>0,[=IF($E$2<10,0,10) × @Inputs],0)"
+        },
+        {
+          "cell": "L12",
+          "formula": "=SUM(B12:K12)",
+          "semantic": "=SUM([+ Equity Repurchases]:[+ Equity Repurchases])"
+        },
+        {
+          "cell": "B13",
+          "formula": "=IF(B2>0,B11+B12,\" \")",
+          "semantic": "=IF(B2>0,[Dividends]+[+ Equity Repurchases],\" \")"
+        },
+        {
+          "cell": "C13",
+          "formula": "=IF(C2>0,C11+C12,\" \")",
+          "semantic": "=IF(C2>0,[Dividends]+[+ Equity Repurchases],\" \")"
+        },
+        {
+          "cell": "D13",
+          "formula": "=IF(D2>0,D11+D12,\" \")",
+          "semantic": "=IF(D2>0,[Dividends]+[+ Equity Repurchases],\" \")"
+        },
+        {
+          "cell": "E13",
+          "formula": "=IF(E2>0,E11+E12,\" \")",
+          "semantic": "=IF(E2>0,[Dividends]+[+ Equity Repurchases],\" \")"
+        },
+        {
+          "cell": "F13",
+          "formula": "=IF(F2>0,F11+F12,\" \")",
+          "semantic": "=IF(F2>0,[Dividends]+[+ Equity Repurchases],\" \")"
+        },
+        {
+          "cell": "G13",
+          "formula": "=IF(G2>0,G11+G12,\" \")",
+          "semantic": "=IF(G2>0,[Dividends]+[+ Equity Repurchases],\" \")"
+        },
+        {
+          "cell": "H13",
+          "formula": "=IF(H2>0,H11+H12,\" \")",
+          "semantic": "=IF(H2>0,[Dividends]+[+ Equity Repurchases],\" \")"
+        },
+        {
+          "cell": "I13",
+          "formula": "=IF(I2>0,I11+I12,\" \")",
+          "semantic": "=IF(I2>0,[Dividends]+[+ Equity Repurchases],\" \")"
+        },
+        {
+          "cell": "J13",
+          "formula": "=IF(J2>0,J11+J12,\" \")",
+          "semantic": "=IF(J2>0,[Dividends]+[+ Equity Repurchases],\" \")"
+        },
+        {
+          "cell": "K13",
+          "formula": "=IF(K2>0,K11+K12,\" \")",
+          "semantic": "=IF(K2>0,[Dividends]+[+ Equity Repurchases],\" \")"
+        },
+        {
+          "cell": "L13",
+          "formula": "=SUM(B13:K13)",
+          "semantic": "=SUM([= Cash to Stockholders]:[= Cash to Stockholders])"
+        },
+        {
+          "cell": "B16",
+          "formula": "=IF(B2>0,B11/B3,\" \")",
+          "semantic": "=IF(B2>0,[Dividends]/[Net Income],\" \")"
+        },
+        {
+          "cell": "C16",
+          "formula": "=IF(C2>0,C11/C3,\" \")",
+          "semantic": "=IF(C2>0,[Dividends]/[Net Income],\" \")"
+        },
+        {
+          "cell": "D16",
+          "formula": "=IF(D2>0,D11/D3,\" \")",
+          "semantic": "=IF(D2>0,[Dividends]/[Net Income],\" \")"
+        },
+        {
+          "cell": "E16",
+          "formula": "=IF(E2>0,E11/E3,\" \")",
+          "semantic": "=IF(E2>0,[Dividends]/[Net Income],\" \")"
+        },
+        {
+          "cell": "F16",
+          "formula": "=IF(F2>0,F11/F3,\" \")",
+          "semantic": "=IF(F2>0,[Dividends]/[Net Income],\" \")"
+        },
+        {
+          "cell": "G16",
+          "formula": "=IF(G2>0,G11/G3,\" \")",
+          "semantic": "=IF(G2>0,[Dividends]/[Net Income],\" \")"
+        },
+        {
+          "cell": "H16",
+          "formula": "=IF(H2>0,H11/H3,\" \")",
+          "semantic": "=IF(H2>0,[Dividends]/[Net Income],\" \")"
+        },
+        {
+          "cell": "I16",
+          "formula": "=IF(I2>0,I11/I3,\" \")",
+          "semantic": "=IF(I2>0,[Dividends]/[Net Income],\" \")"
+        },
+        {
+          "cell": "J16",
+          "formula": "=IF(J2>0,J11/J3,\" \")",
+          "semantic": "=IF(J2>0,[Dividends]/[Net Income],\" \")"
+        },
+        {
+          "cell": "K16",
+          "formula": "=IF(K2>0,K11/K3,\" \")",
+          "semantic": "=IF(K2>0,[Dividends]/[Net Income],\" \")"
+        },
+        {
+          "cell": "B17",
+          "formula": "=IF(B2>0,B13/B8,\" \")",
+          "semantic": "=IF(B2>0,[= Cash to Stockholders]/[= Free CF to Equity (actual debt)],\" \")"
+        },
+        {
+          "cell": "C17",
+          "formula": "=IF(C2>0,C13/C8,\" \")",
+          "semantic": "=IF(C2>0,[= Cash to Stockholders]/[= Free CF to Equity (actual debt)],\" \")"
+        },
+        {
+          "cell": "D17",
+          "formula": "=IF(D2>0,D13/D8,\" \")",
+          "semantic": "=IF(D2>0,[= Cash to Stockholders]/[= Free CF to Equity (actual debt)],\" \")"
+        },
+        {
+          "cell": "E17",
+          "formula": "=IF(E2>0,E13/E8,\" \")",
+          "semantic": "=IF(E2>0,[= Cash to Stockholders]/[= Free CF to Equity (actual debt)],\" \")"
+        },
+        {
+          "cell": "F17",
+          "formula": "=IF(F2>0,F13/F8,\" \")",
+          "semantic": "=IF(F2>0,[= Cash to Stockholders]/[= Free CF to Equity (actual debt)],\" \")"
+        },
+        {
+          "cell": "G17",
+          "formula": "=IF(G2>0,G13/G8,\" \")",
+          "semantic": "=IF(G2>0,[= Cash to Stockholders]/[= Free CF to Equity (actual debt)],\" \")"
+        },
+        {
+          "cell": "H17",
+          "formula": "=IF(H2>0,H13/H8,\" \")",
+          "semantic": "=IF(H2>0,[= Cash to Stockholders]/[= Free CF to Equity (actual debt)],\" \")"
+        },
+        {
+          "cell": "I17",
+          "formula": "=IF(I2>0,I13/I8,\" \")",
+          "semantic": "=IF(I2>0,[= Cash to Stockholders]/[= Free CF to Equity (actual debt)],\" \")"
+        },
+        {
+          "cell": "J17",
+          "formula": "=IF(J2>0,J13/J8,\" \")",
+          "semantic": "=IF(J2>0,[= Cash to Stockholders]/[= Free CF to Equity (actual debt)],\" \")"
+        },
+        {
+          "cell": "K17",
+          "formula": "=IF(K2>0,K13/K8,\" \")",
+          "semantic": "=IF(K2>0,[= Cash to Stockholders]/[= Free CF to Equity (actual debt)],\" \")"
+        },
+        {
+          "cell": "B21",
+          "formula": "=IF(B2>0,Inputs!B9/Inputs!B41,\" \")",
+          "semantic": "=IF(B2>0,[=IF($E$2<1,0,1) × @Inputs]/[=IF($E$2<1,0,1) × @Inputs],\" \")"
+        },
+        {
+          "cell": "C21",
+          "formula": "=IF(C2>0,Inputs!B10/Inputs!B42,\" \")",
+          "semantic": "=IF(C2>0,[=IF($E$2<2,0,2) × @Inputs]/[=IF($E$2<2,0,2) × @Inputs],\" \")"
+        },
+        {
+          "cell": "D21",
+          "formula": "=IF(D2>0,Inputs!B11/Inputs!B43,\" \")",
+          "semantic": "=IF(D2>0,[=IF($E$2<3,0,3) × @Inputs]/[=IF($E$2<3,0,3) × @Inputs],\" \")"
+        },
+        {
+          "cell": "E21",
+          "formula": "=IF(E2>0,Inputs!B12/Inputs!B44,\" \")",
+          "semantic": "=IF(E2>0,[=IF($E$2<4,0,4) × @Inputs]/[=IF($E$2<4,0,4) × @Inputs],\" \")"
+        },
+        {
+          "cell": "F21",
+          "formula": "=IF(F2>0,Inputs!B13/Inputs!B45,\" \")",
+          "semantic": "=IF(F2>0,[=IF($E$2<5,0,5) × @Inputs]/[=IF($E$2<5,0,5) × @Inputs],\" \")"
+        },
+        {
+          "cell": "G21",
+          "formula": "=IF(G2>0,Inputs!B14/Inputs!B46,\" \")",
+          "semantic": "=IF(G2>0,[=IF($E$2<6,0,6) × @Inputs]/[=IF($E$2<6,0,6) × @Inputs],\" \")"
+        },
+        {
+          "cell": "H21",
+          "formula": "=IF(H2>0,Inputs!B15/Inputs!B47,\" \")",
+          "semantic": "=IF(H2>0,[=IF($E$2<7,0,7) × @Inputs]/[=IF($E$2<7,0,7) × @Inputs],\" \")"
+        },
+        {
+          "cell": "I21",
+          "formula": "=IF(I2>0,Inputs!B16/Inputs!B48,\" \")",
+          "semantic": "=IF(I2>0,[=IF($E$2<8,0,8) × @Inputs]/[=IF($E$2<8,0,8) × @Inputs],\" \")"
+        },
+        {
+          "cell": "J21",
+          "formula": "=IF(J2>0,Inputs!B17/Inputs!B49,\" \")",
+          "semantic": "=IF(J2>0,[=IF($E$2<9,0,9) × @Inputs]/[=IF($E$2<9,0,9) × @Inputs],\" \")"
+        },
+        {
+          "cell": "K21",
+          "formula": "=IF(K2>0,Inputs!B18/Inputs!B50,\" \")",
+          "semantic": "=IF(K2>0,[=IF($E$2<10,0,10) × @Inputs]/[=IF($E$2<10,0,10) × @Inputs],\" \")"
+        },
+        {
+          "cell": "B22",
+          "formula": "=IF(B2>0,Inputs!D41+Inputs!$D$37*(Inputs!E41-Inputs!D41),\" \")",
+          "semantic": "=IF(B2>0,[=IF($E$2<1,0,1) × @Inputs]+[Enter the beta for the equity of this firm: × @Inputs]*([=IF($E$2<1,0,1) × @Inputs]-[=IF($E$2<1,0,1) × @Inputs]),\" \")"
+        },
+        {
+          "cell": "C22",
+          "formula": "=IF(C2>0,Inputs!D42+Inputs!$D$37*(Inputs!E42-Inputs!D42),\" \")",
+          "semantic": "=IF(C2>0,[=IF($E$2<2,0,2) × @Inputs]+[Enter the beta for the equity of this firm: × @Inputs]*([=IF($E$2<2,0,2) × @Inputs]-[=IF($E$2<2,0,2) × @Inputs]),\" \")"
+        },
+        {
+          "cell": "D22",
+          "formula": "=IF(D2>0,Inputs!D43+Inputs!$D$37*(Inputs!E43-Inputs!D43),\" \")",
+          "semantic": "=IF(D2>0,[=IF($E$2<3,0,3) × @Inputs]+[Enter the beta for the equity of this firm: × @Inputs]*([=IF($E$2<3,0,3) × @Inputs]-[=IF($E$2<3,0,3) × @Inputs]),\" \")"
+        },
+        {
+          "cell": "E22",
+          "formula": "=IF(E2>0,Inputs!D44+Inputs!$D$37*(Inputs!E44-Inputs!D44),\" \")",
+          "semantic": "=IF(E2>0,[=IF($E$2<4,0,4) × @Inputs]+[Enter the beta for the equity of this firm: × @Inputs]*([=IF($E$2<4,0,4) × @Inputs]-[=IF($E$2<4,0,4) × @Inputs]),\" \")"
+        },
+        {
+          "cell": "F22",
+          "formula": "=IF(F2>0,Inputs!D45+Inputs!$D$37*(Inputs!E45-Inputs!D45),\" \")",
+          "semantic": "=IF(F2>0,[=IF($E$2<5,0,5) × @Inputs]+[Enter the beta for the equity of this firm: × @Inputs]*([=IF($E$2<5,0,5) × @Inputs]-[=IF($E$2<5,0,5) × @Inputs]),\" \")"
+        },
+        {
+          "cell": "G22",
+          "formula": "=IF(G2>0,Inputs!D46+Inputs!$D$37*(Inputs!E46-Inputs!D46),\" \")",
+          "semantic": "=IF(G2>0,[=IF($E$2<6,0,6) × @Inputs]+[Enter the beta for the equity of this firm: × @Inputs]*([=IF($E$2<6,0,6) × @Inputs]-[=IF($E$2<6,0,6) × @Inputs]),\" \")"
+        },
+        {
+          "cell": "H22",
+          "formula": "=IF(H2>0,Inputs!D47+Inputs!$D$37*(Inputs!E47-Inputs!D47),\" \")",
+          "semantic": "=IF(H2>0,[=IF($E$2<7,0,7) × @Inputs]+[Enter the beta for the equity of this firm: × @Inputs]*([=IF($E$2<7,0,7) × @Inputs]-[=IF($E$2<7,0,7) × @Inputs]),\" \")"
+        },
+        {
+          "cell": "I22",
+          "formula": "=IF(I2>0,Inputs!D48+Inputs!$D$37*(Inputs!E48-Inputs!D48),\" \")",
+          "semantic": "=IF(I2>0,[=IF($E$2<8,0,8) × @Inputs]+[Enter the beta for the equity of this firm: × @Inputs]*([=IF($E$2<8,0,8) × @Inputs]-[=IF($E$2<8,0,8) × @Inputs]),\" \")"
+        },
+        {
+          "cell": "J22",
+          "formula": "=IF(J2>0,Inputs!D49+Inputs!$D$37*(Inputs!E49-Inputs!D49),\" \")",
+          "semantic": "=IF(J2>0,[=IF($E$2<9,0,9) × @Inputs]+[Enter the beta for the equity of this firm: × @Inputs]*([=IF($E$2<9,0,9) × @Inputs]-[=IF($E$2<9,0,9) × @Inputs]),\" \")"
+        },
+        {
+          "cell": "K22",
+          "formula": "=IF(K2>0,Inputs!D50+Inputs!$D$37*(Inputs!E50-Inputs!D50),\" \")",
+          "semantic": "=IF(K2>0,[=IF($E$2<10,0,10) × @Inputs]+[Enter the beta for the equity of this firm: × @Inputs]*([=IF($E$2<10,0,10) × @Inputs]-[=IF($E$2<10,0,10) × @Inputs]),\" \")"
+        },
+        {
+          "cell": "B23",
+          "formula": "=IF(B2>0,B21-B22,\" \")",
+          "semantic": "=IF(B2>0,[ROE]-[Required rate of return],\" \")"
+        },
+        {
+          "cell": "C23",
+          "formula": "=IF(C2>0,C21-C22,\" \")",
+          "semantic": "=IF(C2>0,[ROE]-[Required rate of return],\" \")"
+        },
+        {
+          "cell": "D23",
+          "formula": "=IF(D2>0,D21-D22,\" \")",
+          "semantic": "=IF(D2>0,[ROE]-[Required rate of return],\" \")"
+        },
+        {
+          "cell": "E23",
+          "formula": "=IF(E2>0,E21-E22,\" \")",
+          "semantic": "=IF(E2>0,[ROE]-[Required rate of return],\" \")"
+        },
+        {
+          "cell": "F23",
+          "formula": "=IF(F2>0,F21-F22,\" \")",
+          "semantic": "=IF(F2>0,[ROE]-[Required rate of return],\" \")"
+        },
+        {
+          "cell": "G23",
+          "formula": "=IF(G2>0,G21-G22,\" \")",
+          "semantic": "=IF(G2>0,[ROE]-[Required rate of return],\" \")"
+        },
+        {
+          "cell": "H23",
+          "formula": "=IF(H2>0,H21-H22,\" \")",
+          "semantic": "=IF(H2>0,[ROE]-[Required rate of return],\" \")"
+        },
+        {
+          "cell": "I23",
+          "formula": "=IF(I2>0,I21-I22,\" \")",
+          "semantic": "=IF(I2>0,[ROE]-[Required rate of return],\" \")"
+        },
+        {
+          "cell": "J23",
+          "formula": "=IF(J2>0,J21-J22,\" \")",
+          "semantic": "=IF(J2>0,[ROE]-[Required rate of return],\" \")"
+        },
+        {
+          "cell": "K23",
+          "formula": "=IF(K2>0,K21-K22,\" \")",
+          "semantic": "=IF(K2>0,[ROE]-[Required rate of return],\" \")"
+        },
+        {
+          "cell": "B25",
+          "formula": "=IF(B2>0,Inputs!C41,\" \")",
+          "semantic": "=IF(B2>0,[=IF($E$2<1,0,1) × @Inputs],\" \")"
+        },
+        {
+          "cell": "C25",
+          "formula": "=IF(C2>0,Inputs!C42,\" \")",
+          "semantic": "=IF(C2>0,[=IF($E$2<2,0,2) × @Inputs],\" \")"
+        },
+        {
+          "cell": "D25",
+          "formula": "=IF(D2>0,Inputs!C43,\" \")",
+          "semantic": "=IF(D2>0,[=IF($E$2<3,0,3) × @Inputs],\" \")"
+        },
+        {
+          "cell": "E25",
+          "formula": "=IF(E2>0,Inputs!C44,\" \")",
+          "semantic": "=IF(E2>0,[=IF($E$2<4,0,4) × @Inputs],\" \")"
+        },
+        {
+          "cell": "F25",
+          "formula": "=IF(F2>0,Inputs!C45,\" \")",
+          "semantic": "=IF(F2>0,[=IF($E$2<5,0,5) × @Inputs],\" \")"
+        },
+        {
+          "cell": "G25",
+          "formula": "=IF(G2>0,Inputs!C46,\" \")",
+          "semantic": "=IF(G2>0,[=IF($E$2<6,0,6) × @Inputs],\" \")"
+        },
+        {
+          "cell": "H25",
+          "formula": "=IF(H2>0,Inputs!C47,\" \")",
+          "semantic": "=IF(H2>0,[=IF($E$2<7,0,7) × @Inputs],\" \")"
+        },
+        {
+          "cell": "I25",
+          "formula": "=IF(I2>0,Inputs!C48,\" \")",
+          "semantic": "=IF(I2>0,[=IF($E$2<8,0,8) × @Inputs],\" \")"
+        },
+        {
+          "cell": "J25",
+          "formula": "=IF(J2>0,Inputs!C49,\" \")",
+          "semantic": "=IF(J2>0,[=IF($E$2<9,0,9) × @Inputs],\" \")"
+        },
+        {
+          "cell": "K25",
+          "formula": "=IF(K2>0,Inputs!C50,\" \")",
+          "semantic": "=IF(K2>0,[=IF($E$2<10,0,10) × @Inputs],\" \")"
+        },
+        {
+          "cell": "B26",
+          "formula": "=B22",
+          "semantic": "=[Required rate of return]"
+        },
+        {
+          "cell": "C26",
+          "formula": "=C22",
+          "semantic": "=[Required rate of return]"
+        },
+        {
+          "cell": "D26",
+          "formula": "=D22",
+          "semantic": "=[Required rate of return]"
+        },
+        {
+          "cell": "E26",
+          "formula": "=E22",
+          "semantic": "=[Required rate of return]"
+        },
+        {
+          "cell": "F26",
+          "formula": "=F22",
+          "semantic": "=[Required rate of return]"
+        },
+        {
+          "cell": "G26",
+          "formula": "=G22",
+          "semantic": "=[Required rate of return]"
+        },
+        {
+          "cell": "H26",
+          "formula": "=H22",
+          "semantic": "=[Required rate of return]"
+        },
+        {
+          "cell": "I26",
+          "formula": "=I22",
+          "semantic": "=[Required rate of return]"
+        },
+        {
+          "cell": "J26",
+          "formula": "=J22",
+          "semantic": "=[Required rate of return]"
+        },
+        {
+          "cell": "K26",
+          "formula": "=K22",
+          "semantic": "=[Required rate of return]"
+        },
+        {
+          "cell": "B27",
+          "formula": "=IF(B2>0,B25-B26,\" \")",
+          "semantic": "=IF(B2>0,[Returns on stock]-[Required rate of return],\" \")"
+        },
+        {
+          "cell": "C27",
+          "formula": "=IF(C2>0,C25-C26,\" \")",
+          "semantic": "=IF(C2>0,[Returns on stock]-[Required rate of return],\" \")"
+        },
+        {
+          "cell": "D27",
+          "formula": "=IF(D2>0,D25-D26,\" \")",
+          "semantic": "=IF(D2>0,[Returns on stock]-[Required rate of return],\" \")"
+        },
+        {
+          "cell": "E27",
+          "formula": "=IF(E2>0,E25-E26,\" \")",
+          "semantic": "=IF(E2>0,[Returns on stock]-[Required rate of return],\" \")"
+        },
+        {
+          "cell": "F27",
+          "formula": "=IF(F2>0,F25-F26,\" \")",
+          "semantic": "=IF(F2>0,[Returns on stock]-[Required rate of return],\" \")"
+        },
+        {
+          "cell": "G27",
+          "formula": "=IF(G2>0,G25-G26,\" \")",
+          "semantic": "=IF(G2>0,[Returns on stock]-[Required rate of return],\" \")"
+        },
+        {
+          "cell": "H27",
+          "formula": "=IF(H2>0,H25-H26,\" \")",
+          "semantic": "=IF(H2>0,[Returns on stock]-[Required rate of return],\" \")"
+        },
+        {
+          "cell": "I27",
+          "formula": "=IF(I2>0,I25-I26,\" \")",
+          "semantic": "=IF(I2>0,[Returns on stock]-[Required rate of return],\" \")"
+        },
+        {
+          "cell": "J27",
+          "formula": "=IF(J2>0,J25-J26,\" \")",
+          "semantic": "=IF(J2>0,[Returns on stock]-[Required rate of return],\" \")"
+        },
+        {
+          "cell": "K27",
+          "formula": "=IF(K2>0,K25-K26,\" \")",
+          "semantic": "=IF(K2>0,[Returns on stock]-[Required rate of return],\" \")"
+        },
+        {
+          "cell": "B28",
+          "formula": "=IF(B2>0,1,0)",
+          "semantic": "=IF(B2>0,1,0)"
+        },
+        {
+          "cell": "C28",
+          "formula": "=IF(C2>0,1,0)",
+          "semantic": "=IF(C2>0,1,0)"
+        },
+        {
+          "cell": "D28",
+          "formula": "=IF(D2>0,1,0)",
+          "semantic": "=IF(D2>0,1,0)"
+        },
+        {
+          "cell": "E28",
+          "formula": "=IF(E2>0,1,0)",
+          "semantic": "=IF(E2>0,1,0)"
+        },
+        {
+          "cell": "F28",
+          "formula": "=IF(F2>0,1,0)",
+          "semantic": "=IF(F2>0,1,0)"
+        },
+        {
+          "cell": "G28",
+          "formula": "=IF(G2>0,1,0)",
+          "semantic": "=IF(G2>0,1,0)"
+        },
+        {
+          "cell": "H28",
+          "formula": "=IF(H2>0,1,0)",
+          "semantic": "=IF(H2>0,1,0)"
+        },
+        {
+          "cell": "I28",
+          "formula": "=IF(I2>0,1,0)",
+          "semantic": "=IF(I2>0,1,0)"
+        },
+        {
+          "cell": "J28",
+          "formula": "=IF(J2>0,1,0)",
+          "semantic": "=IF(J2>0,1,0)"
+        },
+        {
+          "cell": "K28",
+          "formula": "=IF(K2>0,1,0)",
+          "semantic": "=IF(K2>0,1,0)"
+        },
+        {
+          "cell": "B32",
+          "formula": "=L3",
+          "semantic": "=[Net Income]"
+        },
+        {
+          "cell": "C32",
+          "formula": "=L3/Inputs!E2",
+          "semantic": "=[Net Income]/[How many years of historical data do you have available? × @Inputs]"
+        },
+        {
+          "cell": "B33",
+          "formula": "=L11",
+          "semantic": "=[Dividends]"
+        },
+        {
+          "cell": "C33",
+          "formula": "=B33/Inputs!E2",
+          "semantic": "=[Dividends]/[How many years of historical data do you have available? × @Inputs]"
+        },
+        {
+          "cell": "B34",
+          "formula": "=B33/B32",
+          "semantic": "=[Dividends]/[Net Income]"
+        },
+        {
+          "cell": "C34",
+          "formula": "=AVERAGE(B16:K16)",
+          "semantic": "=AVERAGE([Payout Ratio]:[Payout Ratio])"
+        },
+        {
+          "cell": "B35",
+          "formula": "=L12",
+          "semantic": "=[+ Equity Repurchases]"
+        },
+        {
+          "cell": "C35",
+          "formula": "=B35/Inputs!E2",
+          "semantic": "=[Stock Buybacks]/[How many years of historical data do you have available? × @Inputs]"
+        },
+        {
+          "cell": "B36",
+          "formula": "=B33+B35",
+          "semantic": "=[Dividends]+[Stock Buybacks]"
+        },
+        {
+          "cell": "C36",
+          "formula": "=C33+C35",
+          "semantic": "=[Dividends]+[Stock Buybacks]"
+        },
+        {
+          "cell": "B37",
+          "formula": "=B36/B32",
+          "semantic": "=[Dividends + Buybacks]/[Net Income]"
+        },
+        {
+          "cell": "B38",
+          "formula": "=L6",
+          "semantic": "=[Free CF to Equity (pre-debt)]"
+        },
+        {
+          "cell": "C38",
+          "formula": "=B38/Inputs!E2",
+          "semantic": "=[Free CF to Equity (pre-debt)]/[How many years of historical data do you have available? × @Inputs]"
+        },
+        {
+          "cell": "B39",
+          "formula": "=L8",
+          "semantic": "=[= Free CF to Equity (actual debt)]"
+        },
+        {
+          "cell": "C39",
+          "formula": "=B39/Inputs!E2",
+          "semantic": "=[Free CF to Equity (actual debt)]/[How many years of historical data do you have available? × @Inputs]"
+        },
+        {
+          "cell": "B40",
+          "formula": "=L9",
+          "semantic": "=[Free CF to Equity (target debt ratio)]"
+        },
+        {
+          "cell": "C40",
+          "formula": "=B40/Inputs!E2",
+          "semantic": "=[Free CF to Equity (target debt ratio)]/[How many years of historical data do you have available? × @Inputs]"
+        },
+        {
+          "cell": "B41",
+          "formula": "=IF(B38<0,\"FCFE negative\",B36/B38)",
+          "semantic": "=IF([Free CF to Equity (pre-debt)]<0,\"FCFE negative\",[Dividends + Buybacks]/[Free CF to Equity (pre-debt)])"
+        },
+        {
+          "cell": "B42",
+          "formula": "=IF(B39<0,\"FCFE negative\",B36/B39)",
+          "semantic": "=IF([Free CF to Equity (actual debt)]<0,\"FCFE negative\",[Dividends + Buybacks]/[Free CF to Equity (actual debt)])"
+        },
+        {
+          "cell": "B43",
+          "formula": "=B36/B40",
+          "semantic": "=[Dividends + Buybacks]/[Free CF to Equity (target debt ratio)]"
+        },
+        {
+          "cell": "B45",
+          "formula": "=(SUM(Inputs!B9:B18)/SUM(B28:K28))/(SUM(Inputs!B41:B50)/SUM(B28:K28))",
+          "semantic": "=(SUM([=IF($E$2<1,0,1) × @Inputs]:B18)/SUM([Index]:[Index]))/(SUM([=IF($E$2<1,0,1) × @Inputs]:B50)/SUM([Index]:[Index]))"
+        },
+        {
+          "cell": "B46",
+          "formula": "=AVERAGE(B25:K25)",
+          "semantic": "=AVERAGE([Returns on stock]:[Returns on stock])"
+        },
+        {
+          "cell": "B47",
+          "formula": "=AVERAGE(B26:K26)",
+          "semantic": "=AVERAGE([Required rate of return]:[Required rate of return])"
+        },
+        {
+          "cell": "B48",
+          "formula": "=B45-B47",
+          "semantic": "=[ROE]-[Required Return]"
+        },
+        {
+          "cell": "B49",
+          "formula": "=B46-B47",
+          "semantic": "=[Return on Stock]-[Required Return]"
+        }
+      ],
+      "semantic_formulas": [
+        {
+          "cell": "B2",
+          "semantic": "=[Section 1: Inputs for estimating Dividends and FCFE × =IF($E$2<1,0,1) × @Inputs]"
+        },
+        {
+          "cell": "C2",
+          "semantic": "=[Section 1: Inputs for estimating Dividends and FCFE × =IF($E$2<2,0,2) × @Inputs]"
+        },
+        {
+          "cell": "D2",
+          "semantic": "=[Section 1: Inputs for estimating Dividends and FCFE × =IF($E$2<3,0,3) × @Inputs]"
+        },
+        {
+          "cell": "E2",
+          "semantic": "=[Section 1: Inputs for estimating Dividends and FCFE × =IF($E$2<4,0,4) × @Inputs]"
+        },
+        {
+          "cell": "F2",
+          "semantic": "=[Section 1: Inputs for estimating Dividends and FCFE × =IF($E$2<5,0,5) × @Inputs]"
+        },
+        {
+          "cell": "G2",
+          "semantic": "=[Section 1: Inputs for estimating Dividends and FCFE × =IF($E$2<6,0,6) × @Inputs]"
+        },
+        {
+          "cell": "H2",
+          "semantic": "=[Section 1: Inputs for estimating Dividends and FCFE × =IF($E$2<7,0,7) × @Inputs]"
+        },
+        {
+          "cell": "I2",
+          "semantic": "=[Section 1: Inputs for estimating Dividends and FCFE × =IF($E$2<8,0,8) × @Inputs]"
+        },
+        {
+          "cell": "J2",
+          "semantic": "=[Section 1: Inputs for estimating Dividends and FCFE × =IF($E$2<9,0,9) × @Inputs]"
+        },
+        {
+          "cell": "K2",
+          "semantic": "=[Section 1: Inputs for estimating Dividends and FCFE × =IF($E$2<10,0,10) × @Inputs]"
+        },
+        {
+          "cell": "B3",
+          "semantic": "=IF(B2>0,[=IF($E$2<1,0,1) × @Inputs],0)"
+        },
+        {
+          "cell": "C3",
+          "semantic": "=IF(C2>0,[=IF($E$2<2,0,2) × @Inputs],\" \")"
+        },
+        {
+          "cell": "D3",
+          "semantic": "=IF(D2>0,[=IF($E$2<3,0,3) × @Inputs],\" \")"
+        },
+        {
+          "cell": "E3",
+          "semantic": "=IF(E2>0,[=IF($E$2<4,0,4) × @Inputs],\" \")"
+        },
+        {
+          "cell": "F3",
+          "semantic": "=IF(F2>0,[=IF($E$2<5,0,5) × @Inputs],\" \")"
+        },
+        {
+          "cell": "G3",
+          "semantic": "=IF(G2>0,[=IF($E$2<6,0,6) × @Inputs],\" \")"
+        },
+        {
+          "cell": "H3",
+          "semantic": "=IF(H2>0,[=IF($E$2<7,0,7) × @Inputs],\" \")"
+        },
+        {
+          "cell": "I3",
+          "semantic": "=IF(I2>0,[=IF($E$2<8,0,8) × @Inputs],\" \")"
+        },
+        {
+          "cell": "J3",
+          "semantic": "=IF(J2>0,[=IF($E$2<9,0,9) × @Inputs],\" \")"
+        },
+        {
+          "cell": "K3",
+          "semantic": "=IF(K2>0,[=IF($E$2<10,0,10) × @Inputs],\" \")"
+        },
+        {
+          "cell": "L3",
+          "semantic": "=SUM([Net Income]:[Net Income])"
+        },
+        {
+          "cell": "B4",
+          "semantic": "=IF(B2>0,[=IF($E$2<1,0,1) × @Inputs]-[=IF($E$2<1,0,1) × @Inputs],\" \")"
+        },
+        {
+          "cell": "C4",
+          "semantic": "=IF(C2>0,[=IF($E$2<2,0,2) × @Inputs]-[=IF($E$2<2,0,2) × @Inputs],\" \")"
+        },
+        {
+          "cell": "D4",
+          "semantic": "=IF(D2>0,[=IF($E$2<3,0,3) × @Inputs]-[=IF($E$2<3,0,3) × @Inputs],\" \")"
+        },
+        {
+          "cell": "E4",
+          "semantic": "=IF(E2>0,[=IF($E$2<4,0,4) × @Inputs]-[=IF($E$2<4,0,4) × @Inputs],\" \")"
+        },
+        {
+          "cell": "F4",
+          "semantic": "=IF(F2>0,[=IF($E$2<5,0,5) × @Inputs]-[=IF($E$2<5,0,5) × @Inputs],\" \")"
+        },
+        {
+          "cell": "G4",
+          "semantic": "=IF(G2>0,[=IF($E$2<6,0,6) × @Inputs]-[=IF($E$2<6,0,6) × @Inputs],\" \")"
+        },
+        {
+          "cell": "H4",
+          "semantic": "=IF(H2>0,[=IF($E$2<7,0,7) × @Inputs]-[=IF($E$2<7,0,7) × @Inputs],\" \")"
+        },
+        {
+          "cell": "I4",
+          "semantic": "=IF(I2>0,[=IF($E$2<8,0,8) × @Inputs]-[=IF($E$2<8,0,8) × @Inputs],\" \")"
+        },
+        {
+          "cell": "J4",
+          "semantic": "=IF(J2>0,[=IF($E$2<9,0,9) × @Inputs]-[=IF($E$2<9,0,9) × @Inputs],\" \")"
+        },
+        {
+          "cell": "K4",
+          "semantic": "=IF(K2>0,[=IF($E$2<10,0,10) × @Inputs]-[=IF($E$2<10,0,10) × @Inputs],\" \")"
+        },
+        {
+          "cell": "L4",
+          "semantic": "=SUM([- (Cap. Exp - Depr)]:[- (Cap. Exp - Depr)])"
+        },
+        {
+          "cell": "B5",
+          "semantic": "=IF(B2>0,[=IF($E$2<1,0,1) × @Inputs],\" \")"
+        },
+        {
+          "cell": "C5",
+          "semantic": "=IF(C2>0,[=IF($E$2<2,0,2) × @Inputs],\" \")"
+        },
+        {
+          "cell": "D5",
+          "semantic": "=IF(D2>0,[=IF($E$2<3,0,3) × @Inputs],\" \")"
+        },
+        {
+          "cell": "E5",
+          "semantic": "=IF(E2>0,[=IF($E$2<4,0,4) × @Inputs],\" \")"
+        },
+        {
+          "cell": "F5",
+          "semantic": "=IF(F2>0,[=IF($E$2<5,0,5) × @Inputs],\" \")"
+        },
+        {
+          "cell": "G5",
+          "semantic": "=IF(G2>0,[=IF($E$2<6,0,6) × @Inputs],\" \")"
+        },
+        {
+          "cell": "H5",
+          "semantic": "=IF(H2>0,[=IF($E$2<7,0,7) × @Inputs],\" \")"
+        },
+        {
+          "cell": "I5",
+          "semantic": "=IF(I2>0,[=IF($E$2<8,0,8) × @Inputs],\" \")"
+        },
+        {
+          "cell": "J5",
+          "semantic": "=IF(J2>0,[=IF($E$2<9,0,9) × @Inputs],\" \")"
+        },
+        {
+          "cell": "K5",
+          "semantic": "=IF(K2>0,[=IF($E$2<10,0,10) × @Inputs],\" \")"
+        },
+        {
+          "cell": "L5",
+          "semantic": "=SUM([- ∂ Working Capital]:[- ∂ Working Capital])"
+        },
+        {
+          "cell": "B6",
+          "semantic": "=IF(B2>0,[Net Income]-[- (Cap. Exp - Depr)]-[- ∂ Working Capital],0)"
+        },
+        {
+          "cell": "C6",
+          "semantic": "=IF(C2>0,[Net Income]-[- (Cap. Exp - Depr)]-[- ∂ Working Capital],0)"
+        },
+        {
+          "cell": "D6",
+          "semantic": "=IF(D2>0,[Net Income]-[- (Cap. Exp - Depr)]-[- ∂ Working Capital],0)"
+        },
+        {
+          "cell": "E6",
+          "semantic": "=IF(E2>0,[Net Income]-[- (Cap. Exp - Depr)]-[- ∂ Working Capital],0)"
+        },
+        {
+          "cell": "F6",
+          "semantic": "=IF(F2>0,[Net Income]-[- (Cap. Exp - Depr)]-[- ∂ Working Capital],0)"
+        },
+        {
+          "cell": "G6",
+          "semantic": "=IF(G2>0,[Net Income]-[- (Cap. Exp - Depr)]-[- ∂ Working Capital],0)"
+        },
+        {
+          "cell": "H6",
+          "semantic": "=IF(H2>0,[Net Income]-[- (Cap. Exp - Depr)]-[- ∂ Working Capital],0)"
+        },
+        {
+          "cell": "I6",
+          "semantic": "=IF(I2>0,[Net Income]-[- (Cap. Exp - Depr)]-[- ∂ Working Capital],0)"
+        },
+        {
+          "cell": "J6",
+          "semantic": "=IF(J2>0,[Net Income]-[- (Cap. Exp - Depr)]-[- ∂ Working Capital],0)"
+        },
+        {
+          "cell": "K6",
+          "semantic": "=IF(K2>0,[Net Income]-[- (Cap. Exp - Depr)]-[- ∂ Working Capital],0)"
+        },
+        {
+          "cell": "L6",
+          "semantic": "=SUM([Free CF to Equity (pre-debt)]:[Free CF to Equity (pre-debt)])"
+        },
+        {
+          "cell": "B7",
+          "semantic": "=IF(B2>0,[=IF($E$2<1,0,1) × @Inputs],\" \")"
+        },
+        {
+          "cell": "C7",
+          "semantic": "=IF(C2>0,[=IF($E$2<2,0,2) × @Inputs],\" \")"
+        },
+        {
+          "cell": "D7",
+          "semantic": "=IF(D2>0,[=IF($E$2<3,0,3) × @Inputs],\" \")"
+        },
+        {
+          "cell": "E7",
+          "semantic": "=IF(E2>0,[=IF($E$2<4,0,4) × @Inputs],\" \")"
+        },
+        {
+          "cell": "F7",
+          "semantic": "=IF(F2>0,[=IF($E$2<5,0,5) × @Inputs],\" \")"
+        },
+        {
+          "cell": "G7",
+          "semantic": "=IF(G2>0,[=IF($E$2<6,0,6) × @Inputs],\" \")"
+        },
+        {
+          "cell": "H7",
+          "semantic": "=IF(H2>0,[=IF($E$2<7,0,7) × @Inputs],\" \")"
+        },
+        {
+          "cell": "I7",
+          "semantic": "=IF(I2>0,[=IF($E$2<8,0,8) × @Inputs],\" \")"
+        },
+        {
+          "cell": "J7",
+          "semantic": "=IF(J2>0,[=IF($E$2<9,0,9) × @Inputs],\" \")"
+        },
+        {
+          "cell": "K7",
+          "semantic": "=IF(K2>0,[=IF($E$2<10,0,10) × @Inputs],\" \")"
+        },
+        {
+          "cell": "L7",
+          "semantic": "=SUM([+ Net Debt Issued]:[+ Net Debt Issued])"
+        },
+        {
+          "cell": "B8",
+          "semantic": "=IF(B2>0,[Net Income]-[- (Cap. Exp - Depr)]-[- ∂ Working Capital]+[+ Net Debt Issued],\" \")"
+        },
+        {
+          "cell": "C8",
+          "semantic": "=IF(C2>0,[Net Income]-[- (Cap. Exp - Depr)]-[- ∂ Working Capital]+[+ Net Debt Issued],\" \")"
+        },
+        {
+          "cell": "D8",
+          "semantic": "=IF(D2>0,[Net Income]-[- (Cap. Exp - Depr)]-[- ∂ Working Capital]+[+ Net Debt Issued],\" \")"
+        },
+        {
+          "cell": "E8",
+          "semantic": "=IF(E2>0,[Net Income]-[- (Cap. Exp - Depr)]-[- ∂ Working Capital]+[+ Net Debt Issued],\" \")"
+        },
+        {
+          "cell": "F8",
+          "semantic": "=IF(F2>0,[Net Income]-[- (Cap. Exp - Depr)]-[- ∂ Working Capital]+[+ Net Debt Issued],\" \")"
+        },
+        {
+          "cell": "G8",
+          "semantic": "=IF(G2>0,[Net Income]-[- (Cap. Exp - Depr)]-[- ∂ Working Capital]+[+ Net Debt Issued],\" \")"
+        },
+        {
+          "cell": "H8",
+          "semantic": "=IF(H2>0,[Net Income]-[- (Cap. Exp - Depr)]-[- ∂ Working Capital]+[+ Net Debt Issued],\" \")"
+        },
+        {
+          "cell": "I8",
+          "semantic": "=IF(I2>0,[Net Income]-[- (Cap. Exp - Depr)]-[- ∂ Working Capital]+[+ Net Debt Issued],\" \")"
+        },
+        {
+          "cell": "J8",
+          "semantic": "=IF(J2>0,[Net Income]-[- (Cap. Exp - Depr)]-[- ∂ Working Capital]+[+ Net Debt Issued],\" \")"
+        },
+        {
+          "cell": "K8",
+          "semantic": "=IF(K2>0,[Net Income]-[- (Cap. Exp - Depr)]-[- ∂ Working Capital]+[+ Net Debt Issued],\" \")"
+        },
+        {
+          "cell": "L8",
+          "semantic": "=SUM([= Free CF to Equity (actual debt)]:[= Free CF to Equity (actual debt)])"
+        },
+        {
+          "cell": "B9",
+          "semantic": "=IF(B2>0,IF([Do you want to want to change this ratio to a target debt ratio? × @Inputs]=\"Yes\",[Net Income]-([- (Cap. Exp - Depr)]+[- ∂ Working Capital])*(1-[If yes, enter the target debt ratio to use = × @Inputs]),[Net Income]-([- (Cap. Exp - Depr)]+[- ∂ Working Capital])*(1-[Current debt to capital ratio = × @Inputs])),0)"
+        },
+        {
+          "cell": "C9",
+          "semantic": "=IF(C2>0,IF([Do you want to want to change this ratio to a target debt ratio? × @Inputs]=\"Yes\",[Net Income]-([- (Cap. Exp - Depr)]+[- ∂ Working Capital])*(1-[If yes, enter the target debt ratio to use = × @Inputs]),[Net Income]-([- (Cap. Exp - Depr)]+[- ∂ Working Capital])*(1-[Current debt to capital ratio = × @Inputs])),0)"
+        },
+        {
+          "cell": "D9",
+          "semantic": "=IF(D2>0,IF([Do you want to want to change this ratio to a target debt ratio? × @Inputs]=\"Yes\",[Net Income]-([- (Cap. Exp - Depr)]+[- ∂ Working Capital])*(1-[If yes, enter the target debt ratio to use = × @Inputs]),[Net Income]-([- (Cap. Exp - Depr)]+[- ∂ Working Capital])*(1-[Current debt to capital ratio = × @Inputs])),0)"
+        },
+        {
+          "cell": "E9",
+          "semantic": "=IF(E2>0,IF([Do you want to want to change this ratio to a target debt ratio? × @Inputs]=\"Yes\",[Net Income]-([- (Cap. Exp - Depr)]+[- ∂ Working Capital])*(1-[If yes, enter the target debt ratio to use = × @Inputs]),[Net Income]-([- (Cap. Exp - Depr)]+[- ∂ Working Capital])*(1-[Current debt to capital ratio = × @Inputs])),0)"
+        },
+        {
+          "cell": "F9",
+          "semantic": "=IF(F2>0,IF([Do you want to want to change this ratio to a target debt ratio? × @Inputs]=\"Yes\",[Net Income]-([- (Cap. Exp - Depr)]+[- ∂ Working Capital])*(1-[If yes, enter the target debt ratio to use = × @Inputs]),[Net Income]-([- (Cap. Exp - Depr)]+[- ∂ Working Capital])*(1-[Current debt to capital ratio = × @Inputs])),0)"
+        },
+        {
+          "cell": "G9",
+          "semantic": "=IF(G2>0,IF([Do you want to want to change this ratio to a target debt ratio? × @Inputs]=\"Yes\",[Net Income]-([- (Cap. Exp - Depr)]+[- ∂ Working Capital])*(1-[If yes, enter the target debt ratio to use = × @Inputs]),[Net Income]-([- (Cap. Exp - Depr)]+[- ∂ Working Capital])*(1-[Current debt to capital ratio = × @Inputs])),0)"
+        },
+        {
+          "cell": "H9",
+          "semantic": "=IF(H2>0,IF([Do you want to want to change this ratio to a target debt ratio? × @Inputs]=\"Yes\",[Net Income]-([- (Cap. Exp - Depr)]+[- ∂ Working Capital])*(1-[If yes, enter the target debt ratio to use = × @Inputs]),[Net Income]-([- (Cap. Exp - Depr)]+[- ∂ Working Capital])*(1-[Current debt to capital ratio = × @Inputs])),0)"
+        },
+        {
+          "cell": "I9",
+          "semantic": "=IF(I2>0,IF([Do you want to want to change this ratio to a target debt ratio? × @Inputs]=\"Yes\",[Net Income]-([- (Cap. Exp - Depr)]+[- ∂ Working Capital])*(1-[If yes, enter the target debt ratio to use = × @Inputs]),[Net Income]-([- (Cap. Exp - Depr)]+[- ∂ Working Capital])*(1-[Current debt to capital ratio = × @Inputs])),0)"
+        },
+        {
+          "cell": "J9",
+          "semantic": "=IF(J2>0,IF([Do you want to want to change this ratio to a target debt ratio? × @Inputs]=\"Yes\",[Net Income]-([- (Cap. Exp - Depr)]+[- ∂ Working Capital])*(1-[If yes, enter the target debt ratio to use = × @Inputs]),[Net Income]-([- (Cap. Exp - Depr)]+[- ∂ Working Capital])*(1-[Current debt to capital ratio = × @Inputs])),0)"
+        },
+        {
+          "cell": "K9",
+          "semantic": "=IF(K2>0,IF([Do you want to want to change this ratio to a target debt ratio? × @Inputs]=\"Yes\",[Net Income]-([- (Cap. Exp - Depr)]+[- ∂ Working Capital])*(1-[If yes, enter the target debt ratio to use = × @Inputs]),[Net Income]-([- (Cap. Exp - Depr)]+[- ∂ Working Capital])*(1-[Current debt to capital ratio = × @Inputs])),0)"
+        },
+        {
+          "cell": "L9",
+          "semantic": "=SUM([Free CF to Equity (target debt ratio)]:[Free CF to Equity (target debt ratio)])"
+        },
+        {
+          "cell": "B11",
+          "semantic": "=IF(B2>0,[=IF($E$2<1,0,1) × @Inputs],\" \")"
+        },
+        {
+          "cell": "C11",
+          "semantic": "=IF(C2>0,[=IF($E$2<2,0,2) × @Inputs],\" \")"
+        },
+        {
+          "cell": "D11",
+          "semantic": "=IF(D2>0,[=IF($E$2<3,0,3) × @Inputs],\" \")"
+        },
+        {
+          "cell": "E11",
+          "semantic": "=IF(E2>0,[=IF($E$2<4,0,4) × @Inputs],\" \")"
+        },
+        {
+          "cell": "F11",
+          "semantic": "=IF(F2>0,[=IF($E$2<5,0,5) × @Inputs],\" \")"
+        },
+        {
+          "cell": "G11",
+          "semantic": "=IF(G2>0,[=IF($E$2<6,0,6) × @Inputs],\" \")"
+        },
+        {
+          "cell": "H11",
+          "semantic": "=IF(H2>0,[=IF($E$2<7,0,7) × @Inputs],\" \")"
+        },
+        {
+          "cell": "I11",
+          "semantic": "=IF(I2>0,[=IF($E$2<8,0,8) × @Inputs],\" \")"
+        },
+        {
+          "cell": "J11",
+          "semantic": "=IF(J2>0,[=IF($E$2<9,0,9) × @Inputs],\" \")"
+        },
+        {
+          "cell": "K11",
+          "semantic": "=IF(K2>0,[=IF($E$2<10,0,10) × @Inputs],\" \")"
+        },
+        {
+          "cell": "L11",
+          "semantic": "=SUM([Dividends]:[Dividends])"
+        },
+        {
+          "cell": "B12",
+          "semantic": "=IF(B2>0,[=IF($E$2<1,0,1) × @Inputs],0)"
+        },
+        {
+          "cell": "C12",
+          "semantic": "=IF(C2>0,[=IF($E$2<2,0,2) × @Inputs],0)"
+        },
+        {
+          "cell": "D12",
+          "semantic": "=IF(D2>0,[=IF($E$2<3,0,3) × @Inputs],0)"
+        },
+        {
+          "cell": "E12",
+          "semantic": "=IF(E2>0,[=IF($E$2<4,0,4) × @Inputs],0)"
+        },
+        {
+          "cell": "F12",
+          "semantic": "=IF(F2>0,[=IF($E$2<5,0,5) × @Inputs],0)"
+        },
+        {
+          "cell": "G12",
+          "semantic": "=IF(G2>0,[=IF($E$2<6,0,6) × @Inputs],0)"
+        },
+        {
+          "cell": "H12",
+          "semantic": "=IF(H2>0,[=IF($E$2<7,0,7) × @Inputs],0)"
+        },
+        {
+          "cell": "I12",
+          "semantic": "=IF(I2>0,[=IF($E$2<8,0,8) × @Inputs],0)"
+        },
+        {
+          "cell": "J12",
+          "semantic": "=IF(J2>0,[=IF($E$2<9,0,9) × @Inputs],0)"
+        },
+        {
+          "cell": "K12",
+          "semantic": "=IF(K2>0,[=IF($E$2<10,0,10) × @Inputs],0)"
+        },
+        {
+          "cell": "L12",
+          "semantic": "=SUM([+ Equity Repurchases]:[+ Equity Repurchases])"
+        },
+        {
+          "cell": "B13",
+          "semantic": "=IF(B2>0,[Dividends]+[+ Equity Repurchases],\" \")"
+        },
+        {
+          "cell": "C13",
+          "semantic": "=IF(C2>0,[Dividends]+[+ Equity Repurchases],\" \")"
+        },
+        {
+          "cell": "D13",
+          "semantic": "=IF(D2>0,[Dividends]+[+ Equity Repurchases],\" \")"
+        },
+        {
+          "cell": "E13",
+          "semantic": "=IF(E2>0,[Dividends]+[+ Equity Repurchases],\" \")"
+        },
+        {
+          "cell": "F13",
+          "semantic": "=IF(F2>0,[Dividends]+[+ Equity Repurchases],\" \")"
+        },
+        {
+          "cell": "G13",
+          "semantic": "=IF(G2>0,[Dividends]+[+ Equity Repurchases],\" \")"
+        },
+        {
+          "cell": "H13",
+          "semantic": "=IF(H2>0,[Dividends]+[+ Equity Repurchases],\" \")"
+        },
+        {
+          "cell": "I13",
+          "semantic": "=IF(I2>0,[Dividends]+[+ Equity Repurchases],\" \")"
+        },
+        {
+          "cell": "J13",
+          "semantic": "=IF(J2>0,[Dividends]+[+ Equity Repurchases],\" \")"
+        },
+        {
+          "cell": "K13",
+          "semantic": "=IF(K2>0,[Dividends]+[+ Equity Repurchases],\" \")"
+        },
+        {
+          "cell": "L13",
+          "semantic": "=SUM([= Cash to Stockholders]:[= Cash to Stockholders])"
+        },
+        {
+          "cell": "B16",
+          "semantic": "=IF(B2>0,[Dividends]/[Net Income],\" \")"
+        },
+        {
+          "cell": "C16",
+          "semantic": "=IF(C2>0,[Dividends]/[Net Income],\" \")"
+        },
+        {
+          "cell": "D16",
+          "semantic": "=IF(D2>0,[Dividends]/[Net Income],\" \")"
+        },
+        {
+          "cell": "E16",
+          "semantic": "=IF(E2>0,[Dividends]/[Net Income],\" \")"
+        },
+        {
+          "cell": "F16",
+          "semantic": "=IF(F2>0,[Dividends]/[Net Income],\" \")"
+        },
+        {
+          "cell": "G16",
+          "semantic": "=IF(G2>0,[Dividends]/[Net Income],\" \")"
+        },
+        {
+          "cell": "H16",
+          "semantic": "=IF(H2>0,[Dividends]/[Net Income],\" \")"
+        },
+        {
+          "cell": "I16",
+          "semantic": "=IF(I2>0,[Dividends]/[Net Income],\" \")"
+        },
+        {
+          "cell": "J16",
+          "semantic": "=IF(J2>0,[Dividends]/[Net Income],\" \")"
+        },
+        {
+          "cell": "K16",
+          "semantic": "=IF(K2>0,[Dividends]/[Net Income],\" \")"
+        },
+        {
+          "cell": "B17",
+          "semantic": "=IF(B2>0,[= Cash to Stockholders]/[= Free CF to Equity (actual debt)],\" \")"
+        },
+        {
+          "cell": "C17",
+          "semantic": "=IF(C2>0,[= Cash to Stockholders]/[= Free CF to Equity (actual debt)],\" \")"
+        },
+        {
+          "cell": "D17",
+          "semantic": "=IF(D2>0,[= Cash to Stockholders]/[= Free CF to Equity (actual debt)],\" \")"
+        },
+        {
+          "cell": "E17",
+          "semantic": "=IF(E2>0,[= Cash to Stockholders]/[= Free CF to Equity (actual debt)],\" \")"
+        },
+        {
+          "cell": "F17",
+          "semantic": "=IF(F2>0,[= Cash to Stockholders]/[= Free CF to Equity (actual debt)],\" \")"
+        },
+        {
+          "cell": "G17",
+          "semantic": "=IF(G2>0,[= Cash to Stockholders]/[= Free CF to Equity (actual debt)],\" \")"
+        },
+        {
+          "cell": "H17",
+          "semantic": "=IF(H2>0,[= Cash to Stockholders]/[= Free CF to Equity (actual debt)],\" \")"
+        },
+        {
+          "cell": "I17",
+          "semantic": "=IF(I2>0,[= Cash to Stockholders]/[= Free CF to Equity (actual debt)],\" \")"
+        },
+        {
+          "cell": "J17",
+          "semantic": "=IF(J2>0,[= Cash to Stockholders]/[= Free CF to Equity (actual debt)],\" \")"
+        },
+        {
+          "cell": "K17",
+          "semantic": "=IF(K2>0,[= Cash to Stockholders]/[= Free CF to Equity (actual debt)],\" \")"
+        },
+        {
+          "cell": "B21",
+          "semantic": "=IF(B2>0,[=IF($E$2<1,0,1) × @Inputs]/[=IF($E$2<1,0,1) × @Inputs],\" \")"
+        },
+        {
+          "cell": "C21",
+          "semantic": "=IF(C2>0,[=IF($E$2<2,0,2) × @Inputs]/[=IF($E$2<2,0,2) × @Inputs],\" \")"
+        },
+        {
+          "cell": "D21",
+          "semantic": "=IF(D2>0,[=IF($E$2<3,0,3) × @Inputs]/[=IF($E$2<3,0,3) × @Inputs],\" \")"
+        },
+        {
+          "cell": "E21",
+          "semantic": "=IF(E2>0,[=IF($E$2<4,0,4) × @Inputs]/[=IF($E$2<4,0,4) × @Inputs],\" \")"
+        },
+        {
+          "cell": "F21",
+          "semantic": "=IF(F2>0,[=IF($E$2<5,0,5) × @Inputs]/[=IF($E$2<5,0,5) × @Inputs],\" \")"
+        },
+        {
+          "cell": "G21",
+          "semantic": "=IF(G2>0,[=IF($E$2<6,0,6) × @Inputs]/[=IF($E$2<6,0,6) × @Inputs],\" \")"
+        },
+        {
+          "cell": "H21",
+          "semantic": "=IF(H2>0,[=IF($E$2<7,0,7) × @Inputs]/[=IF($E$2<7,0,7) × @Inputs],\" \")"
+        },
+        {
+          "cell": "I21",
+          "semantic": "=IF(I2>0,[=IF($E$2<8,0,8) × @Inputs]/[=IF($E$2<8,0,8) × @Inputs],\" \")"
+        },
+        {
+          "cell": "J21",
+          "semantic": "=IF(J2>0,[=IF($E$2<9,0,9) × @Inputs]/[=IF($E$2<9,0,9) × @Inputs],\" \")"
+        },
+        {
+          "cell": "K21",
+          "semantic": "=IF(K2>0,[=IF($E$2<10,0,10) × @Inputs]/[=IF($E$2<10,0,10) × @Inputs],\" \")"
+        },
+        {
+          "cell": "B22",
+          "semantic": "=IF(B2>0,[=IF($E$2<1,0,1) × @Inputs]+[Enter the beta for the equity of this firm: × @Inputs]*([=IF($E$2<1,0,1) × @Inputs]-[=IF($E$2<1,0,1) × @Inputs]),\" \")"
+        },
+        {
+          "cell": "C22",
+          "semantic": "=IF(C2>0,[=IF($E$2<2,0,2) × @Inputs]+[Enter the beta for the equity of this firm: × @Inputs]*([=IF($E$2<2,0,2) × @Inputs]-[=IF($E$2<2,0,2) × @Inputs]),\" \")"
+        },
+        {
+          "cell": "D22",
+          "semantic": "=IF(D2>0,[=IF($E$2<3,0,3) × @Inputs]+[Enter the beta for the equity of this firm: × @Inputs]*([=IF($E$2<3,0,3) × @Inputs]-[=IF($E$2<3,0,3) × @Inputs]),\" \")"
+        },
+        {
+          "cell": "E22",
+          "semantic": "=IF(E2>0,[=IF($E$2<4,0,4) × @Inputs]+[Enter the beta for the equity of this firm: × @Inputs]*([=IF($E$2<4,0,4) × @Inputs]-[=IF($E$2<4,0,4) × @Inputs]),\" \")"
+        },
+        {
+          "cell": "F22",
+          "semantic": "=IF(F2>0,[=IF($E$2<5,0,5) × @Inputs]+[Enter the beta for the equity of this firm: × @Inputs]*([=IF($E$2<5,0,5) × @Inputs]-[=IF($E$2<5,0,5) × @Inputs]),\" \")"
+        },
+        {
+          "cell": "G22",
+          "semantic": "=IF(G2>0,[=IF($E$2<6,0,6) × @Inputs]+[Enter the beta for the equity of this firm: × @Inputs]*([=IF($E$2<6,0,6) × @Inputs]-[=IF($E$2<6,0,6) × @Inputs]),\" \")"
+        },
+        {
+          "cell": "H22",
+          "semantic": "=IF(H2>0,[=IF($E$2<7,0,7) × @Inputs]+[Enter the beta for the equity of this firm: × @Inputs]*([=IF($E$2<7,0,7) × @Inputs]-[=IF($E$2<7,0,7) × @Inputs]),\" \")"
+        },
+        {
+          "cell": "I22",
+          "semantic": "=IF(I2>0,[=IF($E$2<8,0,8) × @Inputs]+[Enter the beta for the equity of this firm: × @Inputs]*([=IF($E$2<8,0,8) × @Inputs]-[=IF($E$2<8,0,8) × @Inputs]),\" \")"
+        },
+        {
+          "cell": "J22",
+          "semantic": "=IF(J2>0,[=IF($E$2<9,0,9) × @Inputs]+[Enter the beta for the equity of this firm: × @Inputs]*([=IF($E$2<9,0,9) × @Inputs]-[=IF($E$2<9,0,9) × @Inputs]),\" \")"
+        },
+        {
+          "cell": "K22",
+          "semantic": "=IF(K2>0,[=IF($E$2<10,0,10) × @Inputs]+[Enter the beta for the equity of this firm: × @Inputs]*([=IF($E$2<10,0,10) × @Inputs]-[=IF($E$2<10,0,10) × @Inputs]),\" \")"
+        },
+        {
+          "cell": "B23",
+          "semantic": "=IF(B2>0,[ROE]-[Required rate of return],\" \")"
+        },
+        {
+          "cell": "C23",
+          "semantic": "=IF(C2>0,[ROE]-[Required rate of return],\" \")"
+        },
+        {
+          "cell": "D23",
+          "semantic": "=IF(D2>0,[ROE]-[Required rate of return],\" \")"
+        },
+        {
+          "cell": "E23",
+          "semantic": "=IF(E2>0,[ROE]-[Required rate of return],\" \")"
+        },
+        {
+          "cell": "F23",
+          "semantic": "=IF(F2>0,[ROE]-[Required rate of return],\" \")"
+        },
+        {
+          "cell": "G23",
+          "semantic": "=IF(G2>0,[ROE]-[Required rate of return],\" \")"
+        },
+        {
+          "cell": "H23",
+          "semantic": "=IF(H2>0,[ROE]-[Required rate of return],\" \")"
+        },
+        {
+          "cell": "I23",
+          "semantic": "=IF(I2>0,[ROE]-[Required rate of return],\" \")"
+        },
+        {
+          "cell": "J23",
+          "semantic": "=IF(J2>0,[ROE]-[Required rate of return],\" \")"
+        },
+        {
+          "cell": "K23",
+          "semantic": "=IF(K2>0,[ROE]-[Required rate of return],\" \")"
+        },
+        {
+          "cell": "B25",
+          "semantic": "=IF(B2>0,[=IF($E$2<1,0,1) × @Inputs],\" \")"
+        },
+        {
+          "cell": "C25",
+          "semantic": "=IF(C2>0,[=IF($E$2<2,0,2) × @Inputs],\" \")"
+        },
+        {
+          "cell": "D25",
+          "semantic": "=IF(D2>0,[=IF($E$2<3,0,3) × @Inputs],\" \")"
+        },
+        {
+          "cell": "E25",
+          "semantic": "=IF(E2>0,[=IF($E$2<4,0,4) × @Inputs],\" \")"
+        },
+        {
+          "cell": "F25",
+          "semantic": "=IF(F2>0,[=IF($E$2<5,0,5) × @Inputs],\" \")"
+        },
+        {
+          "cell": "G25",
+          "semantic": "=IF(G2>0,[=IF($E$2<6,0,6) × @Inputs],\" \")"
+        },
+        {
+          "cell": "H25",
+          "semantic": "=IF(H2>0,[=IF($E$2<7,0,7) × @Inputs],\" \")"
+        },
+        {
+          "cell": "I25",
+          "semantic": "=IF(I2>0,[=IF($E$2<8,0,8) × @Inputs],\" \")"
+        },
+        {
+          "cell": "J25",
+          "semantic": "=IF(J2>0,[=IF($E$2<9,0,9) × @Inputs],\" \")"
+        },
+        {
+          "cell": "K25",
+          "semantic": "=IF(K2>0,[=IF($E$2<10,0,10) × @Inputs],\" \")"
+        },
+        {
+          "cell": "B26",
+          "semantic": "=[Required rate of return]"
+        },
+        {
+          "cell": "C26",
+          "semantic": "=[Required rate of return]"
+        },
+        {
+          "cell": "D26",
+          "semantic": "=[Required rate of return]"
+        },
+        {
+          "cell": "E26",
+          "semantic": "=[Required rate of return]"
+        },
+        {
+          "cell": "F26",
+          "semantic": "=[Required rate of return]"
+        },
+        {
+          "cell": "G26",
+          "semantic": "=[Required rate of return]"
+        },
+        {
+          "cell": "H26",
+          "semantic": "=[Required rate of return]"
+        },
+        {
+          "cell": "I26",
+          "semantic": "=[Required rate of return]"
+        },
+        {
+          "cell": "J26",
+          "semantic": "=[Required rate of return]"
+        },
+        {
+          "cell": "K26",
+          "semantic": "=[Required rate of return]"
+        },
+        {
+          "cell": "B27",
+          "semantic": "=IF(B2>0,[Returns on stock]-[Required rate of return],\" \")"
+        },
+        {
+          "cell": "C27",
+          "semantic": "=IF(C2>0,[Returns on stock]-[Required rate of return],\" \")"
+        },
+        {
+          "cell": "D27",
+          "semantic": "=IF(D2>0,[Returns on stock]-[Required rate of return],\" \")"
+        },
+        {
+          "cell": "E27",
+          "semantic": "=IF(E2>0,[Returns on stock]-[Required rate of return],\" \")"
+        },
+        {
+          "cell": "F27",
+          "semantic": "=IF(F2>0,[Returns on stock]-[Required rate of return],\" \")"
+        },
+        {
+          "cell": "G27",
+          "semantic": "=IF(G2>0,[Returns on stock]-[Required rate of return],\" \")"
+        },
+        {
+          "cell": "H27",
+          "semantic": "=IF(H2>0,[Returns on stock]-[Required rate of return],\" \")"
+        },
+        {
+          "cell": "I27",
+          "semantic": "=IF(I2>0,[Returns on stock]-[Required rate of return],\" \")"
+        },
+        {
+          "cell": "J27",
+          "semantic": "=IF(J2>0,[Returns on stock]-[Required rate of return],\" \")"
+        },
+        {
+          "cell": "K27",
+          "semantic": "=IF(K2>0,[Returns on stock]-[Required rate of return],\" \")"
+        },
+        {
+          "cell": "B32",
+          "semantic": "=[Net Income]"
+        },
+        {
+          "cell": "C32",
+          "semantic": "=[Net Income]/[How many years of historical data do you have available? × @Inputs]"
+        },
+        {
+          "cell": "B33",
+          "semantic": "=[Dividends]"
+        },
+        {
+          "cell": "C33",
+          "semantic": "=[Dividends]/[How many years of historical data do you have available? × @Inputs]"
+        },
+        {
+          "cell": "B34",
+          "semantic": "=[Dividends]/[Net Income]"
+        },
+        {
+          "cell": "C34",
+          "semantic": "=AVERAGE([Payout Ratio]:[Payout Ratio])"
+        },
+        {
+          "cell": "B35",
+          "semantic": "=[+ Equity Repurchases]"
+        },
+        {
+          "cell": "C35",
+          "semantic": "=[Stock Buybacks]/[How many years of historical data do you have available? × @Inputs]"
+        },
+        {
+          "cell": "B36",
+          "semantic": "=[Dividends]+[Stock Buybacks]"
+        },
+        {
+          "cell": "C36",
+          "semantic": "=[Dividends]+[Stock Buybacks]"
+        },
+        {
+          "cell": "B37",
+          "semantic": "=[Dividends + Buybacks]/[Net Income]"
+        },
+        {
+          "cell": "B38",
+          "semantic": "=[Free CF to Equity (pre-debt)]"
+        },
+        {
+          "cell": "C38",
+          "semantic": "=[Free CF to Equity (pre-debt)]/[How many years of historical data do you have available? × @Inputs]"
+        },
+        {
+          "cell": "B39",
+          "semantic": "=[= Free CF to Equity (actual debt)]"
+        },
+        {
+          "cell": "C39",
+          "semantic": "=[Free CF to Equity (actual debt)]/[How many years of historical data do you have available? × @Inputs]"
+        },
+        {
+          "cell": "B40",
+          "semantic": "=[Free CF to Equity (target debt ratio)]"
+        },
+        {
+          "cell": "C40",
+          "semantic": "=[Free CF to Equity (target debt ratio)]/[How many years of historical data do you have available? × @Inputs]"
+        },
+        {
+          "cell": "B41",
+          "semantic": "=IF([Free CF to Equity (pre-debt)]<0,\"FCFE negative\",[Dividends + Buybacks]/[Free CF to Equity (pre-debt)])"
+        },
+        {
+          "cell": "B42",
+          "semantic": "=IF([Free CF to Equity (actual debt)]<0,\"FCFE negative\",[Dividends + Buybacks]/[Free CF to Equity (actual debt)])"
+        },
+        {
+          "cell": "B43",
+          "semantic": "=[Dividends + Buybacks]/[Free CF to Equity (target debt ratio)]"
+        },
+        {
+          "cell": "B45",
+          "semantic": "=(SUM([=IF($E$2<1,0,1) × @Inputs]:B18)/SUM([Index]:[Index]))/(SUM([=IF($E$2<1,0,1) × @Inputs]:B50)/SUM([Index]:[Index]))"
+        },
+        {
+          "cell": "B46",
+          "semantic": "=AVERAGE([Returns on stock]:[Returns on stock])"
+        },
+        {
+          "cell": "B47",
+          "semantic": "=AVERAGE([Required rate of return]:[Required rate of return])"
+        },
+        {
+          "cell": "B48",
+          "semantic": "=[ROE]-[Required Return]"
+        },
+        {
+          "cell": "B49",
+          "semantic": "=[Return on Stock]-[Required Return]"
+        }
+      ],
+      "formula_count": 235,
+      "semantic_count": 225
+    },
+    {
+      "sheet": "Forecasted Dividends & FCFE",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {
+          "1": "FORECASTED FCFE AND DIVIDENDS",
+          "2": "Debt Ratio used in forecasting FCFE =",
+          "4": "Forecasted FCFE",
+          "6": "Net Income",
+          "7": "- (Cap Ex - Deprec'n) (1 - DR)",
+          "8": "-  Change in Working Capital (1 - DR)",
+          "9": "FCFE",
+          "10": "Expected Dividends",
+          "11": "Cash available for stock buybacks",
+          "13": "Revenues",
+          "14": "Non-cash WC"
+        },
+        "col_labels": {
+          "1": "FORECASTED FCFE AND DIVIDENDS"
+        },
+        "row_label_count": 11,
+        "col_label_count": 1
+      },
+      "formulas": [
+        {
+          "cell": "B2",
+          "formula": "=IF(Inputs!E4=\"Yes\",Inputs!E5,Inputs!E3)",
+          "semantic": "=IF([Do you want to want to change this ratio to a target debt ratio? × @Inputs]=\"Yes\",[If yes, enter the target debt ratio to use = × @Inputs],[Current debt to capital ratio = × @Inputs])"
+        },
+        {
+          "cell": "B6",
+          "formula": "=(1+Inputs!$E$56)^B5*Inputs!$E$61",
+          "semantic": "=(1+[Expected growth in Net Income over next 5 years = × @Inputs])^B5*[Enter net income from most recent year or normalized value = × @Inputs]"
+        },
+        {
+          "cell": "C6",
+          "formula": "=(1+Inputs!$E$56)^C5*Inputs!$E$61",
+          "semantic": "=(1+[Expected growth in Net Income over next 5 years = × @Inputs])^C5*[Enter net income from most recent year or normalized value = × @Inputs]"
+        },
+        {
+          "cell": "D6",
+          "formula": "=(1+Inputs!$E$56)^D5*Inputs!$E$61",
+          "semantic": "=(1+[Expected growth in Net Income over next 5 years = × @Inputs])^D5*[Enter net income from most recent year or normalized value = × @Inputs]"
+        },
+        {
+          "cell": "E6",
+          "formula": "=(1+Inputs!$E$56)^E5*Inputs!$E$61",
+          "semantic": "=(1+[Expected growth in Net Income over next 5 years = × @Inputs])^E5*[Enter net income from most recent year or normalized value = × @Inputs]"
+        },
+        {
+          "cell": "F6",
+          "formula": "=(1+Inputs!$E$56)^F5*Inputs!$E$61",
+          "semantic": "=(1+[Expected growth in Net Income over next 5 years = × @Inputs])^F5*[Enter net income from most recent year or normalized value = × @Inputs]"
+        },
+        {
+          "cell": "B7",
+          "formula": "=((1+Inputs!$E$57)^B5*Inputs!$E$62-(1+Inputs!$E$58)^B5*Inputs!$E$63)*(1-'Forecasted Dividends & FCFE'!$B$2)",
+          "semantic": "=((1+[Expected growth in capital expenditures in next 5 years = × @Inputs])^B5*[Enter capital expenditures from most recent year or normalized value = × @Inputs]-(1+[Expected growth in depreciation in next 5 years = × @Inputs])^B5*[Enter depreciation in most recent year = × @Inputs])*(1-[Debt Ratio used in forecasting FCFE = × @Forecasted Dividends & FCFE])"
+        },
+        {
+          "cell": "C7",
+          "formula": "=((1+Inputs!$E$57)^C5*Inputs!$E$62-(1+Inputs!$E$58)^C5*Inputs!$E$63)*(1-'Forecasted Dividends & FCFE'!$B$2)",
+          "semantic": "=((1+[Expected growth in capital expenditures in next 5 years = × @Inputs])^C5*[Enter capital expenditures from most recent year or normalized value = × @Inputs]-(1+[Expected growth in depreciation in next 5 years = × @Inputs])^C5*[Enter depreciation in most recent year = × @Inputs])*(1-[Debt Ratio used in forecasting FCFE = × @Forecasted Dividends & FCFE])"
+        },
+        {
+          "cell": "D7",
+          "formula": "=((1+Inputs!$E$57)^D5*Inputs!$E$62-(1+Inputs!$E$58)^D5*Inputs!$E$63)*(1-'Forecasted Dividends & FCFE'!$B$2)",
+          "semantic": "=((1+[Expected growth in capital expenditures in next 5 years = × @Inputs])^D5*[Enter capital expenditures from most recent year or normalized value = × @Inputs]-(1+[Expected growth in depreciation in next 5 years = × @Inputs])^D5*[Enter depreciation in most recent year = × @Inputs])*(1-[Debt Ratio used in forecasting FCFE = × @Forecasted Dividends & FCFE])"
+        },
+        {
+          "cell": "E7",
+          "formula": "=((1+Inputs!$E$57)^E5*Inputs!$E$62-(1+Inputs!$E$58)^E5*Inputs!$E$63)*(1-'Forecasted Dividends & FCFE'!$B$2)",
+          "semantic": "=((1+[Expected growth in capital expenditures in next 5 years = × @Inputs])^E5*[Enter capital expenditures from most recent year or normalized value = × @Inputs]-(1+[Expected growth in depreciation in next 5 years = × @Inputs])^E5*[Enter depreciation in most recent year = × @Inputs])*(1-[Debt Ratio used in forecasting FCFE = × @Forecasted Dividends & FCFE])"
+        },
+        {
+          "cell": "F7",
+          "formula": "=((1+Inputs!$E$57)^F5*Inputs!$E$62-(1+Inputs!$E$58)^F5*Inputs!$E$63)*(1-'Forecasted Dividends & FCFE'!$B$2)",
+          "semantic": "=((1+[Expected growth in capital expenditures in next 5 years = × @Inputs])^F5*[Enter capital expenditures from most recent year or normalized value = × @Inputs]-(1+[Expected growth in depreciation in next 5 years = × @Inputs])^F5*[Enter depreciation in most recent year = × @Inputs])*(1-[Debt Ratio used in forecasting FCFE = × @Forecasted Dividends & FCFE])"
+        },
+        {
+          "cell": "B8",
+          "formula": "=B14*(1-$B$2)",
+          "semantic": "=[Non-cash WC]*(1-[Debt Ratio used in forecasting FCFE =])"
+        },
+        {
+          "cell": "C8",
+          "formula": "=C14*(1-$B$2)",
+          "semantic": "=[Non-cash WC]*(1-[Debt Ratio used in forecasting FCFE =])"
+        },
+        {
+          "cell": "D8",
+          "formula": "=D14*(1-$B$2)",
+          "semantic": "=[Non-cash WC]*(1-[Debt Ratio used in forecasting FCFE =])"
+        },
+        {
+          "cell": "E8",
+          "formula": "=E14*(1-$B$2)",
+          "semantic": "=[Non-cash WC]*(1-[Debt Ratio used in forecasting FCFE =])"
+        },
+        {
+          "cell": "F8",
+          "formula": "=F14*(1-$B$2)",
+          "semantic": "=[Non-cash WC]*(1-[Debt Ratio used in forecasting FCFE =])"
+        },
+        {
+          "cell": "B9",
+          "formula": "=B6-B7-B8",
+          "semantic": "=[Net Income]-[- (Cap Ex - Deprec'n) (1 - DR)]-[-  Change in Working Capital (1 - DR)]"
+        },
+        {
+          "cell": "C9",
+          "formula": "=C6-C7-C8",
+          "semantic": "=[Net Income]-[- (Cap Ex - Deprec'n) (1 - DR)]-[-  Change in Working Capital (1 - DR)]"
+        },
+        {
+          "cell": "D9",
+          "formula": "=D6-D7-D8",
+          "semantic": "=[Net Income]-[- (Cap Ex - Deprec'n) (1 - DR)]-[-  Change in Working Capital (1 - DR)]"
+        },
+        {
+          "cell": "E9",
+          "formula": "=E6-E7-E8",
+          "semantic": "=[Net Income]-[- (Cap Ex - Deprec'n) (1 - DR)]-[-  Change in Working Capital (1 - DR)]"
+        },
+        {
+          "cell": "F9",
+          "formula": "=F6-F7-F8",
+          "semantic": "=[Net Income]-[- (Cap Ex - Deprec'n) (1 - DR)]-[-  Change in Working Capital (1 - DR)]"
+        },
+        {
+          "cell": "B10",
+          "formula": "=(1+Inputs!$D$66)^B5*Inputs!$E$64",
+          "semantic": "=(1+[Expected growth in dividends × @Inputs])^B5*[Enter dividends paid in the most recent year = × @Inputs]"
+        },
+        {
+          "cell": "C10",
+          "formula": "=(1+Inputs!$D$66)^C5*Inputs!$E$64",
+          "semantic": "=(1+[Expected growth in dividends × @Inputs])^C5*[Enter dividends paid in the most recent year = × @Inputs]"
+        },
+        {
+          "cell": "D10",
+          "formula": "=(1+Inputs!$D$66)^D5*Inputs!$E$64",
+          "semantic": "=(1+[Expected growth in dividends × @Inputs])^D5*[Enter dividends paid in the most recent year = × @Inputs]"
+        },
+        {
+          "cell": "E10",
+          "formula": "=(1+Inputs!$D$66)^E5*Inputs!$E$64",
+          "semantic": "=(1+[Expected growth in dividends × @Inputs])^E5*[Enter dividends paid in the most recent year = × @Inputs]"
+        },
+        {
+          "cell": "F10",
+          "formula": "=(1+Inputs!$D$66)^F5*Inputs!$E$64",
+          "semantic": "=(1+[Expected growth in dividends × @Inputs])^F5*[Enter dividends paid in the most recent year = × @Inputs]"
+        },
+        {
+          "cell": "B11",
+          "formula": "=B9-B10",
+          "semantic": "=[FCFE]-[Expected Dividends]"
+        },
+        {
+          "cell": "C11",
+          "formula": "=C9-C10",
+          "semantic": "=[FCFE]-[Expected Dividends]"
+        },
+        {
+          "cell": "D11",
+          "formula": "=D9-D10",
+          "semantic": "=[FCFE]-[Expected Dividends]"
+        },
+        {
+          "cell": "E11",
+          "formula": "=E9-E10",
+          "semantic": "=[FCFE]-[Expected Dividends]"
+        },
+        {
+          "cell": "F11",
+          "formula": "=F9-F10",
+          "semantic": "=[FCFE]-[Expected Dividends]"
+        },
+        {
+          "cell": "B13",
+          "formula": "=Inputs!$E$60*(1+Inputs!$E$55)^B5",
+          "semantic": "=[Enter revenues from most recent year = × @Inputs]*(1+[Expected growth in Revenues over next 5 years = × @Inputs])^B5"
+        },
+        {
+          "cell": "C13",
+          "formula": "=Inputs!$E$60*(1+Inputs!$E$55)^C5",
+          "semantic": "=[Enter revenues from most recent year = × @Inputs]*(1+[Expected growth in Revenues over next 5 years = × @Inputs])^C5"
+        },
+        {
+          "cell": "D13",
+          "formula": "=Inputs!$E$60*(1+Inputs!$E$55)^D5",
+          "semantic": "=[Enter revenues from most recent year = × @Inputs]*(1+[Expected growth in Revenues over next 5 years = × @Inputs])^D5"
+        },
+        {
+          "cell": "E13",
+          "formula": "=Inputs!$E$60*(1+Inputs!$E$55)^E5",
+          "semantic": "=[Enter revenues from most recent year = × @Inputs]*(1+[Expected growth in Revenues over next 5 years = × @Inputs])^E5"
+        },
+        {
+          "cell": "F13",
+          "formula": "=Inputs!$E$60*(1+Inputs!$E$55)^F5",
+          "semantic": "=[Enter revenues from most recent year = × @Inputs]*(1+[Expected growth in Revenues over next 5 years = × @Inputs])^F5"
+        },
+        {
+          "cell": "B14",
+          "formula": "=(B13-Inputs!E60)*Inputs!$E$59",
+          "semantic": "=([Revenues]-[Enter revenues from most recent year = × @Inputs])*[Enter non-cash working capital as a percent of revenues × @Inputs]"
+        },
+        {
+          "cell": "C14",
+          "formula": "=(C13-B13)*Inputs!$E$59",
+          "semantic": "=([Revenues]-[Revenues])*[Enter non-cash working capital as a percent of revenues × @Inputs]"
+        },
+        {
+          "cell": "D14",
+          "formula": "=(D13-C13)*Inputs!$E$59",
+          "semantic": "=([Revenues]-[Revenues])*[Enter non-cash working capital as a percent of revenues × @Inputs]"
+        },
+        {
+          "cell": "E14",
+          "formula": "=(E13-D13)*Inputs!$E$59",
+          "semantic": "=([Revenues]-[Revenues])*[Enter non-cash working capital as a percent of revenues × @Inputs]"
+        },
+        {
+          "cell": "F14",
+          "formula": "=(F13-E13)*Inputs!$E$59",
+          "semantic": "=([Revenues]-[Revenues])*[Enter non-cash working capital as a percent of revenues × @Inputs]"
+        }
+      ],
+      "semantic_formulas": [
+        {
+          "cell": "B2",
+          "semantic": "=IF([Do you want to want to change this ratio to a target debt ratio? × @Inputs]=\"Yes\",[If yes, enter the target debt ratio to use = × @Inputs],[Current debt to capital ratio = × @Inputs])"
+        },
+        {
+          "cell": "B6",
+          "semantic": "=(1+[Expected growth in Net Income over next 5 years = × @Inputs])^B5*[Enter net income from most recent year or normalized value = × @Inputs]"
+        },
+        {
+          "cell": "C6",
+          "semantic": "=(1+[Expected growth in Net Income over next 5 years = × @Inputs])^C5*[Enter net income from most recent year or normalized value = × @Inputs]"
+        },
+        {
+          "cell": "D6",
+          "semantic": "=(1+[Expected growth in Net Income over next 5 years = × @Inputs])^D5*[Enter net income from most recent year or normalized value = × @Inputs]"
+        },
+        {
+          "cell": "E6",
+          "semantic": "=(1+[Expected growth in Net Income over next 5 years = × @Inputs])^E5*[Enter net income from most recent year or normalized value = × @Inputs]"
+        },
+        {
+          "cell": "F6",
+          "semantic": "=(1+[Expected growth in Net Income over next 5 years = × @Inputs])^F5*[Enter net income from most recent year or normalized value = × @Inputs]"
+        },
+        {
+          "cell": "B7",
+          "semantic": "=((1+[Expected growth in capital expenditures in next 5 years = × @Inputs])^B5*[Enter capital expenditures from most recent year or normalized value = × @Inputs]-(1+[Expected growth in depreciation in next 5 years = × @Inputs])^B5*[Enter depreciation in most recent year = × @Inputs])*(1-[Debt Ratio used in forecasting FCFE = × @Forecasted Dividends & FCFE])"
+        },
+        {
+          "cell": "C7",
+          "semantic": "=((1+[Expected growth in capital expenditures in next 5 years = × @Inputs])^C5*[Enter capital expenditures from most recent year or normalized value = × @Inputs]-(1+[Expected growth in depreciation in next 5 years = × @Inputs])^C5*[Enter depreciation in most recent year = × @Inputs])*(1-[Debt Ratio used in forecasting FCFE = × @Forecasted Dividends & FCFE])"
+        },
+        {
+          "cell": "D7",
+          "semantic": "=((1+[Expected growth in capital expenditures in next 5 years = × @Inputs])^D5*[Enter capital expenditures from most recent year or normalized value = × @Inputs]-(1+[Expected growth in depreciation in next 5 years = × @Inputs])^D5*[Enter depreciation in most recent year = × @Inputs])*(1-[Debt Ratio used in forecasting FCFE = × @Forecasted Dividends & FCFE])"
+        },
+        {
+          "cell": "E7",
+          "semantic": "=((1+[Expected growth in capital expenditures in next 5 years = × @Inputs])^E5*[Enter capital expenditures from most recent year or normalized value = × @Inputs]-(1+[Expected growth in depreciation in next 5 years = × @Inputs])^E5*[Enter depreciation in most recent year = × @Inputs])*(1-[Debt Ratio used in forecasting FCFE = × @Forecasted Dividends & FCFE])"
+        },
+        {
+          "cell": "F7",
+          "semantic": "=((1+[Expected growth in capital expenditures in next 5 years = × @Inputs])^F5*[Enter capital expenditures from most recent year or normalized value = × @Inputs]-(1+[Expected growth in depreciation in next 5 years = × @Inputs])^F5*[Enter depreciation in most recent year = × @Inputs])*(1-[Debt Ratio used in forecasting FCFE = × @Forecasted Dividends & FCFE])"
+        },
+        {
+          "cell": "B8",
+          "semantic": "=[Non-cash WC]*(1-[Debt Ratio used in forecasting FCFE =])"
+        },
+        {
+          "cell": "C8",
+          "semantic": "=[Non-cash WC]*(1-[Debt Ratio used in forecasting FCFE =])"
+        },
+        {
+          "cell": "D8",
+          "semantic": "=[Non-cash WC]*(1-[Debt Ratio used in forecasting FCFE =])"
+        },
+        {
+          "cell": "E8",
+          "semantic": "=[Non-cash WC]*(1-[Debt Ratio used in forecasting FCFE =])"
+        },
+        {
+          "cell": "F8",
+          "semantic": "=[Non-cash WC]*(1-[Debt Ratio used in forecasting FCFE =])"
+        },
+        {
+          "cell": "B9",
+          "semantic": "=[Net Income]-[- (Cap Ex - Deprec'n) (1 - DR)]-[-  Change in Working Capital (1 - DR)]"
+        },
+        {
+          "cell": "C9",
+          "semantic": "=[Net Income]-[- (Cap Ex - Deprec'n) (1 - DR)]-[-  Change in Working Capital (1 - DR)]"
+        },
+        {
+          "cell": "D9",
+          "semantic": "=[Net Income]-[- (Cap Ex - Deprec'n) (1 - DR)]-[-  Change in Working Capital (1 - DR)]"
+        },
+        {
+          "cell": "E9",
+          "semantic": "=[Net Income]-[- (Cap Ex - Deprec'n) (1 - DR)]-[-  Change in Working Capital (1 - DR)]"
+        },
+        {
+          "cell": "F9",
+          "semantic": "=[Net Income]-[- (Cap Ex - Deprec'n) (1 - DR)]-[-  Change in Working Capital (1 - DR)]"
+        },
+        {
+          "cell": "B10",
+          "semantic": "=(1+[Expected growth in dividends × @Inputs])^B5*[Enter dividends paid in the most recent year = × @Inputs]"
+        },
+        {
+          "cell": "C10",
+          "semantic": "=(1+[Expected growth in dividends × @Inputs])^C5*[Enter dividends paid in the most recent year = × @Inputs]"
+        },
+        {
+          "cell": "D10",
+          "semantic": "=(1+[Expected growth in dividends × @Inputs])^D5*[Enter dividends paid in the most recent year = × @Inputs]"
+        },
+        {
+          "cell": "E10",
+          "semantic": "=(1+[Expected growth in dividends × @Inputs])^E5*[Enter dividends paid in the most recent year = × @Inputs]"
+        },
+        {
+          "cell": "F10",
+          "semantic": "=(1+[Expected growth in dividends × @Inputs])^F5*[Enter dividends paid in the most recent year = × @Inputs]"
+        },
+        {
+          "cell": "B11",
+          "semantic": "=[FCFE]-[Expected Dividends]"
+        },
+        {
+          "cell": "C11",
+          "semantic": "=[FCFE]-[Expected Dividends]"
+        },
+        {
+          "cell": "D11",
+          "semantic": "=[FCFE]-[Expected Dividends]"
+        },
+        {
+          "cell": "E11",
+          "semantic": "=[FCFE]-[Expected Dividends]"
+        },
+        {
+          "cell": "F11",
+          "semantic": "=[FCFE]-[Expected Dividends]"
+        },
+        {
+          "cell": "B13",
+          "semantic": "=[Enter revenues from most recent year = × @Inputs]*(1+[Expected growth in Revenues over next 5 years = × @Inputs])^B5"
+        },
+        {
+          "cell": "C13",
+          "semantic": "=[Enter revenues from most recent year = × @Inputs]*(1+[Expected growth in Revenues over next 5 years = × @Inputs])^C5"
+        },
+        {
+          "cell": "D13",
+          "semantic": "=[Enter revenues from most recent year = × @Inputs]*(1+[Expected growth in Revenues over next 5 years = × @Inputs])^D5"
+        },
+        {
+          "cell": "E13",
+          "semantic": "=[Enter revenues from most recent year = × @Inputs]*(1+[Expected growth in Revenues over next 5 years = × @Inputs])^E5"
+        },
+        {
+          "cell": "F13",
+          "semantic": "=[Enter revenues from most recent year = × @Inputs]*(1+[Expected growth in Revenues over next 5 years = × @Inputs])^F5"
+        },
+        {
+          "cell": "B14",
+          "semantic": "=([Revenues]-[Enter revenues from most recent year = × @Inputs])*[Enter non-cash working capital as a percent of revenues × @Inputs]"
+        },
+        {
+          "cell": "C14",
+          "semantic": "=([Revenues]-[Revenues])*[Enter non-cash working capital as a percent of revenues × @Inputs]"
+        },
+        {
+          "cell": "D14",
+          "semantic": "=([Revenues]-[Revenues])*[Enter non-cash working capital as a percent of revenues × @Inputs]"
+        },
+        {
+          "cell": "E14",
+          "semantic": "=([Revenues]-[Revenues])*[Enter non-cash working capital as a percent of revenues × @Inputs]"
+        },
+        {
+          "cell": "F14",
+          "semantic": "=([Revenues]-[Revenues])*[Enter non-cash working capital as a percent of revenues × @Inputs]"
+        }
+      ],
+      "formula_count": 41,
+      "semantic_count": 41
+    },
+    {
+      "sheet": "Historical Stock and T.Bills",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {
+          "1": "Year",
+          "2": "1928",
+          "3": "1929",
+          "4": "1930",
+          "5": "1931",
+          "6": "1932",
+          "7": "1933",
+          "8": "1934",
+          "9": "1935",
+          "10": "1936",
+          "11": "1937",
+          "12": "1938",
+          "13": "1939",
+          "14": "1940",
+          "15": "1941",
+          "16": "1942",
+          "17": "1943",
+          "18": "1944",
+          "19": "1945",
+          "20": "1946",
+          "21": "1947",
+          "22": "1948",
+          "23": "1949",
+          "24": "1950",
+          "25": "1951",
+          "26": "1952",
+          "27": "1953",
+          "28": "1954",
+          "29": "1955",
+          "30": "1956",
+          "31": "1957",
+          "32": "1958",
+          "33": "1959",
+          "34": "1960",
+          "35": "1961",
+          "36": "1962",
+          "37": "1963",
+          "38": "1964",
+          "39": "1965",
+          "40": "1966",
+          "41": "1967",
+          "42": "1968",
+          "43": "1969",
+          "44": "1970",
+          "45": "1971",
+          "46": "1972",
+          "47": "1973",
+          "48": "1974",
+          "49": "1975",
+          "50": "1976",
+          "51": "1977",
+          "52": "1978",
+          "53": "1979",
+          "54": "1980",
+          "55": "1981",
+          "56": "1982",
+          "57": "1983",
+          "58": "1984",
+          "59": "1985",
+          "60": "1986",
+          "61": "1987",
+          "62": "1988",
+          "63": "1989",
+          "64": "1990",
+          "65": "1991",
+          "66": "1992",
+          "67": "1993",
+          "68": "1994",
+          "69": "1995",
+          "70": "1996",
+          "71": "1997",
+          "72": "1998",
+          "73": "1999",
+          "74": "2000",
+          "75": "2001",
+          "76": "2002",
+          "77": "2003",
+          "78": "2004",
+          "79": "2005",
+          "80": "2006",
+          "81": "2007",
+          "82": "2008",
+          "83": "2009",
+          "84": "2010",
+          "85": "2011",
+          "86": "2012",
+          "87": "2013",
+          "88": "2014",
+          "89": "2015",
+          "90": "2016",
+          "91": "2017",
+          "92": "2018",
+          "93": "2019",
+          "94": "2020",
+          "95": "2021",
+          "96": "2022",
+          "97": "2023",
+          "98": "2024",
+          "99": "2025"
+        },
+        "col_labels": {
+          "1": "Year",
+          "2": "S&P 500 (includes dividends)",
+          "3": "3-month T.Bill",
+          "4": "US T. Bond (10-year)"
+        },
+        "row_label_count": 99,
+        "col_label_count": 4
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet1",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {
+          "2": "Yes",
+          "3": "No"
+        },
+        "col_labels": {},
+        "row_label_count": 2,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    }
+  ],
+  "total_formulas": 340,
+  "total_semantic": 320
+}

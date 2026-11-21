@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>ANL-002 — Cân bằng lại danh mục</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /*
+         * ANL-002 — Cân bằng lại danh mục (Portfolio Rebalancing)
+         * Screen Type: S9 — Workflow Form
+         * Pattern: PATTERN-005 (Workflow Form) + SDL-B
+         * Density: D2 (Analytical)
+         * PRIMARY anchor: Allocation comparison table + Trade suggestions
+         *
+         * Domain trace:
+         *   Portfolio (Aggregate Root) → KPI + Table
+         *   TargetAllocation → Target column
+         *   ActualAllocation → Actual column
+         *   Drift → Calculated deviation
+         *   SuggestedTrade → Action + Amount
+         *
+         * §4.3 Wireframe Compliance:
+         *   Z-CMD: [Huỷ] [Cập nhật Target] [Thực hiện]
+         *   Z-SUB: Portfolio selector
+         *   Z-WORK: 3-step workflow (Drift → Trades → Confirm)
+         *
+         * ALL TEXT rendered via i18n.getText('ANL002_N').
+         */
+
+        :root {
+            --uk-app-primary:        #2563eb;
+            --uk-app-primary-hover:  #1d4ed8;
+            --uk-app-success:       #16a34a;
+            --uk-app-success-bg:    #dcfce7;
+            --uk-app-danger:        #dc2626;
+            --uk-app-danger-bg:     #fee2e2;
+            --uk-app-warning:       #d97706;
+            --uk-app-warning-bg:    #fef3c7;
+            --uk-app-info:          #3b82f6;
+            --uk-app-info-bg:       #dbeafe;
+            --uk-app-canvas:        #f8fafc;
+            --uk-app-surface:       #ffffff;
+            --uk-app-surface-sunken: #f8fafc;
+            --uk-app-border:        #e2e8f0;
+            --uk-app-text:          #1e293b;
+            --uk-app-text-muted:    #64748b;
+            --uk-app-radius-lg:     12px;
+            --uk-app-radius-sm:     8px;
+            --uk-app-shadow-sm:     0 1px 3px rgba(0,0,0,0.1);
+            --uk-app-shadow-md:     0 4px 12px rgba(0,0,0,0.12);
+            --uk-app-gap:           15px;
+            --uk-app-gap-sm:        12px;
+            --uk-app-gap-xs:         8px;
+            --uk-app-action-height:  36px;
+            --uk-app-card-pad:       16px;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Noto Sans', ui-sans-serif, system-ui, sans-serif;
+            font-size: 13px;
+            line-height: 1.5;
+            background: var(--uk-app-canvas);
+            color: var(--uk-app-text);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ============================================================
+         * CONTAINER
+         * ============================================================ */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: var(--uk-app-gap);
+        }
+
+        /* ============================================================
+         * Z-CMD: COMMAND BAR
+         * ============================================================ */
+        .cmd-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 12px 16px;
+            background: var(--uk-app-surface);
+            border-radius: var(--uk-app-radius-lg);
+            box-shadow: var(--uk-app-shadow-sm);
+        }
+
+        .cmd-bar__left,
+        .cmd-bar__right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .cmd-bar__title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--uk-app-text);
+        }
+
+        /* ============================================================
+         * BUTTONS
+         * ============================================================ */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            height: var(--uk-app-action-height);
+            padding: 0 16px;
+            border-radius: var(--uk-app-radius-sm);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            transition: all 0.15s;
+            font-family: inherit;
+        }
+
+        .btn--primary { background: var(--uk-app-primary); color: #fff; }
+        .btn--primary:hover { background: var(--uk-app-primary-hover); }
+        .btn--outline { background: transparent; border: 1px solid var(--uk-app-border); color: var(--uk-app-text); }
+        .btn--outline:hover { background: var(--uk-app-surface-sunken); }
+        .btn--success { background: var(--uk-app-success); color: #fff; }
+        .btn--success:hover { background: #15803d; }
+        .btn--danger { background: var(--uk-app-danger); color: #fff; }
+        .btn--danger:hover { background: #b91c1c; }
+
+        /* ============================================================
+         * SELECT
+         * ============================================================ */
+        .form-select {
+            height: 36px;
+            padding: 0 12px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-sm);
+            font-size: 13px;
+            font-family: inherit;
+            background: var(--uk-app-surface);
+            color: var(--uk-app-text);
+            cursor: pointer;
+            min-width: 180px;
+        }
+
+        /* ============================================================
+         * Z-SUB: PORTFOLIO SELECTOR
+         * ============================================================ */
+        .portfolio-bar {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 12px 16px;
+            background: var(--uk-app-surface);
+            border-radius: var(--uk-app-radius-lg);
+            box-shadow: var(--uk-app-shadow-sm);
+        }
+
+        .portfolio-bar__label {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--uk-app-text-muted);
+        }
+
+        /* ============================================================
+         * Z-WORK: KPI STRIP
+         * ============================================================ */
+        .kpi-strip {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: var(--uk-app-gap-sm);
+        }
+
+        .kpi-card {
+            background: var(--uk-app-surface);
+            border-radius: var(--uk-app-radius-lg);
+            padding: var(--uk-app-card-pad);
+            box-shadow: var(--uk-app-shadow-sm);
+            text-align: center;
+        }
+
+        .kpi-card__label {
+            font-size: 11px;
+            color: var(--uk-app-text-muted);
+            margin-bottom: 6px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .kpi-card__value {
+            font-size: 20px;
+            font-weight: 700;
+            font-family: 'Noto Sans Mono', monospace;
+        }
+
+        .kpi-card__value--warning { color: var(--uk-app-warning); }
+
+        /* ============================================================
+         * WORKFLOW STEPPER
+         * ============================================================ */
+        .stepper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 16px;
+            background: var(--uk-app-surface);
+            border-radius: var(--uk-app-radius-lg);
+            box-shadow: var(--uk-app-shadow-sm);
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: var(--uk-app-radius-sm);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.15s;
+            background: transparent;
+            border: none;
+            color: var(--uk-app-text-muted);
+        }
+
+        .step:hover { background: var(--uk-app-surface-sunken); }
+
+        .step--active {
+            background: var(--uk-app-primary);
+            color: #fff;
+        }
+
+        .step--done {
+            background: var(--uk-app-success);
+            color: #fff;
+        }
+
+        .step__number {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+            background: rgba(255,255,255,0.2);
+        }
+
+        .step__connector {
+            width: 40px;
+            height: 2px;
+            background: var(--uk-app-border);
+        }
+
+        .step__connector--done {
+            background: var(--uk-app-success);
+        }
+
+        /* ============================================================
+         * WORKFLOW CONTENT
+         * ============================================================ */
+        .workflow-content {
+            background: var(--uk-app-surface);
+            border-radius: var(--uk-app-radius-lg);
+            box-shadow: var(--uk-app-shadow-sm);
+            overflow: hidden;
+        }
+
+        .workflow-panel {
+            display: none;
+            padding: 20px;
+        }
+        .workflow-panel.active { display: block; }
+
+        /* ============================================================
+         * CARD
+         * ============================================================ */
+        .card {
+            background: var(--uk-app-surface);
+            border-radius: var(--uk-app-radius-lg);
+            box-shadow: var(--uk-app-shadow-sm);
+            overflow: hidden;
+            margin-bottom: var(--uk-app-gap);
+        }
+
+        .card__header {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--uk-app-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card__title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--uk-app-text);
+        }
+
+        .card__body { padding: 0; }
+
+        /* ============================================================
+         * DATA TABLE
+         * ============================================================ */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .data-table th, .data-table td {
+            text-align: left;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--uk-app-border);
+        }
+
+        .data-table th {
+            font-size: 11px;
+            color: var(--uk-app-text-muted);
+            font-weight: 600;
+            background: var(--uk-app-surface-sunken);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .data-table td { font-size: 13px; }
+        .data-table tr:last-child td { border-bottom: none; }
+        .data-table tr:hover td { background: var(--uk-app-surface-sunken); }
+
+        /* ============================================================
+         * DRIFT BAR
+         * ============================================================ */
+        .drift-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .drift-bar__track {
+            flex: 1;
+            height: 6px;
+            background: var(--uk-app-border);
+            border-radius: 3px;
+            position: relative;
+        }
+
+        .drift-bar__fill {
+            position: absolute;
+            height: 100%;
+            background: var(--uk-app-primary);
+            border-radius: 3px;
+        }
+
+        .drift-bar__fill--over { background: var(--uk-app-danger); }
+        .drift-bar__fill--under { background: var(--uk-app-success); }
+
+        .drift-value {
+            font-size: 12px;
+            font-weight: 500;
+            min-width: 40px;
+            text-align: right;
+            font-family: 'Noto Sans Mono', monospace;
+        }
+
+        .drift-value--positive { color: var(--uk-app-danger); }
+        .drift-value--negative { color: var(--uk-app-success); }
+
+        /* ============================================================
+         * BADGE
+         * ============================================================ */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .badge--sell { background: var(--uk-app-danger-bg); color: var(--uk-app-danger); }
+        .badge--buy { background: var(--uk-app-success-bg); color: var(--uk-app-success); }
+        .badge--hold { background: var(--uk-app-surface-sunken); color: var(--uk-app-text-muted); }
+        .badge--over { background: var(--uk-app-warning-bg); color: var(--uk-app-warning); }
+        .badge--under { background: var(--uk-app-info-bg); color: var(--uk-app-info); }
+        .badge--ok { background: var(--uk-app-success-bg); color: var(--uk-app-success); }
+
+        /* ============================================================
+         * CONFIRMATION PANEL
+         * ============================================================ */
+        .confirm-panel {
+            background: var(--uk-app-warning-bg);
+            border: 1px solid var(--uk-app-warning);
+            border-radius: var(--uk-app-radius-sm);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .confirm-panel__text {
+            font-size: 14px;
+            margin-bottom: 16px;
+            color: var(--uk-app-text);
+        }
+
+        .confirm-panel__actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        /* ============================================================
+         * EMPTY STATE
+         * ============================================================ */
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: var(--uk-app-text-muted);
+        }
+
+        .empty-state__icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+
+        .empty-state__text {
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+
+        /* ============================================================
+         * LOADING SKELETON + ERROR BANNER + EMPTY STATE
+         * ============================================================ */
+        .kpi-strip,
+        .workflow-content { position: relative; }
+
+        .skeleton-overlay {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, var(--uk-app-surface-sunken) 25%, var(--uk-app-border) 50%, var(--uk-app-surface-sunken) 75%);
+            background-size: 200% 100%;
+            animation: ukShimmer 1.2s infinite;
+            border-radius: var(--uk-app-radius-lg);
+            z-index: 5;
+        }
+
+        .is-loading .skeleton-overlay { display: block; }
+
+        @keyframes ukShimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .error-banner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: var(--uk-app-danger-bg);
+            border: 1px solid var(--uk-app-danger);
+            border-radius: var(--uk-app-radius-sm);
+            color: var(--uk-app-danger);
+            font-size: 13px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: var(--uk-app-text-muted);
+        }
+
+        .empty-state__icon { font-size: 48px; margin-bottom: 12px; }
+        .empty-state__title { font-size: 14px; font-weight: 600; margin-bottom: 8px; color: var(--uk-app-text); }
+        .empty-state__text { font-size: 13px; }
+
+        /* ============================================================
+         * RESPONSIVE
+         * ============================================================ */
+        @media (max-width: 1200px) {
+            .kpi-strip { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+            .stepper { flex-direction: column; }
+            .step__connector { width: 2px; height: 20px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- Z-CMD: COMMAND BAR -->
+    <header class="cmd-bar">
+        <div class="cmd-bar__left">
+            <h1 class="cmd-bar__title" id="anl002-title"></h1>
+        </div>
+        <div class="cmd-bar__right">
+            <button class="btn btn--outline" id="anl002-btn-cancel" data-i18n="ANL002_29">Huỷ</button>
+            <button class="btn btn--outline" id="anl002-btn-update-target" data-i18n="ANL002_30">Cập nhật Target</button>
+            <button class="btn btn--success" id="anl002-btn-execute" data-i18n="ANL002_31">Thực hiện</button>
+        </div>
+    </header>
+
+    <!-- Z-SUB: PORTFOLIO SELECTOR -->
+    <div class="portfolio-bar">
+        <span class="portfolio-bar__label" data-i18n="ANL002_2">Danh mục:</span>
+        <select class="form-select" id="anl002-portfolio-select">
+            <option value="main" data-i18n="ANL002_3">Danh mục chính</option>
+            <option value="longterm" data-i18n="ANL002_4">Danh mục dài hạn</option>
+        </select>
+    </div>
+
+    <!-- Z-WORK: KPI STRIP (5 KPIs) -->
+    <section class="kpi-strip" id="anl002-kpi-strip">
+        <div class="skeleton-overlay" aria-hidden="true"></div>
+        <div class="kpi-card">
+            <div class="kpi-card__label" data-i18n="ANL002_5">Nợ/Vốn hiện tại</div>
+            <div class="kpi-card__value" id="anl002-kpi-current-de">35%</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-card__label" data-i18n="ANL002_6">Nợ/Vốn mục tiêu</div>
+            <div class="kpi-card__value" id="anl002-kpi-target-de">30%</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-card__label" data-i18n="ANL002_7">Độ lệch</div>
+            <div class="kpi-card__value kpi-card__value--warning" id="anl002-kpi-drift">+5%</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-card__label" data-i18n="ANL002_8">Trades cần thực hiện</div>
+            <div class="kpi-card__value" id="anl002-kpi-trades">2</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-card__label" data-i18n="ANL002_9">Tổng phí ước tính</div>
+            <div class="kpi-card__value" id="anl002-kpi-fee">20.250 đ</div>
+        </div>
+    </section>
+
+    <!-- ERROR BANNER (SPEC §8 ERROR state) -->
+    <div class="error-banner" id="anl002-error-banner" role="alert" style="display: none;">
+        <span id="anl002-error-text">Đã xảy ra lỗi khi tải dữ liệu rebalance.</span>
+        <button class="btn btn--outline btn--icon" id="anl002-btn-retry" data-i18n="ANL002_36">Thử lại</button>
+    </div>
+
+    <!-- WORKFLOW STEPPER -->
+    <div class="stepper" id="anl002-stepper">
+        <button class="step step--active" data-step="1">
+            <span class="step__number">1</span>
+            <span data-i18n="ANL002_44">Xem Drift</span>
+        </button>
+        <div class="step__connector" id="connector-1-2"></div>
+        <button class="step" data-step="2">
+            <span class="step__number">2</span>
+            <span data-i18n="ANL002_45">Xem Trades</span>
+        </button>
+        <div class="step__connector" id="connector-2-3"></div>
+        <button class="step" data-step="3">
+            <span class="step__number">3</span>
+            <span data-i18n="ANL002_46">Xác nhận</span>
+        </button>
+    </div>
+
+    <!-- WORKFLOW CONTENT -->
+    <div class="workflow-content" id="anl002-workflow">
+        <div class="skeleton-overlay" aria-hidden="true"></div>
+        <!-- EMPTY STATE (SPEC §8: no trades needed) -->
+        <div class="empty-state" id="anl002-empty-state" style="display: none;">
+            <div class="empty-state__icon">✅</div>
+            <div class="empty-state__title" data-i18n="ANL002_32">Danh mục đã cân bằng</div>
+            <div class="empty-state__text" data-i18n="ANL002_33">Không có giao dịch nào cần thực hiện.</div>
+        </div>
+        <!-- STEP 1: ALLOCATION COMPARISON -->
+        <div class="workflow-panel active" id="panel-1">
+            <div class="card">
+                <div class="card__header">
+                    <h2 class="card__title" data-i18n="ANL002_37">So sánh phân bổ</h2>
+                </div>
+                <div class="card__body">
+                    <table class="data-table">
+                        <thead>
+                        <tr>
+                            <th data-i18n="ANL002_10">Ngành</th>
+                            <th style="text-align: right;" data-i18n="ANL002_11">Hiện tại</th>
+                            <th style="text-align: right;" data-i18n="ANL002_12">Mục tiêu</th>
+                            <th data-i18n="ANL002_13">Chênh lệch</th>
+                            <th style="text-align: center;" data-i18n="ANL002_14">Trạng thái</th>
+                        </tr>
+                        </thead>
+                        <tbody id="anl002-allocation-tbody">
+                        <tr>
+                            <td><strong>Ngân hàng</strong></td>
+                            <td style="text-align: right;">35%</td>
+                            <td style="text-align: right;">30%</td>
+                            <td>
+                                <div class="drift-bar">
+                                    <div class="drift-bar__track">
+                                        <div class="drift-bar__fill drift-bar__fill--over" style="width: 35%;"></div>
+                                    </div>
+                                    <span class="drift-value drift-value--positive">+5%</span>
+                                </div>
+                            </td>
+                            <td style="text-align: center;"><span class="badge badge--over" data-i18n="ANL002_15">Vượt mục tiêu</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bảo hiểm</strong></td>
+                            <td style="text-align: right;">20%</td>
+                            <td style="text-align: right;">25%</td>
+                            <td>
+                                <div class="drift-bar">
+                                    <div class="drift-bar__track">
+                                        <div class="drift-bar__fill drift-bar__fill--under" style="width: 20%;"></div>
+                                    </div>
+                                    <span class="drift-value drift-value--negative">-5%</span>
+                                </div>
+                            </td>
+                            <td style="text-align: center;"><span class="badge badge--under" data-i18n="ANL002_16">Dưới mục tiêu</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Công nghệ</strong></td>
+                            <td style="text-align: right;">25%</td>
+                            <td style="text-align: right;">25%</td>
+                            <td>
+                                <div class="drift-bar">
+                                    <div class="drift-bar__track"></div>
+                                    <span class="drift-value">0%</span>
+                                </div>
+                            </td>
+                            <td style="text-align: center;"><span class="badge badge--ok" data-i18n="ANL002_17">Cân bằng</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tài chính</strong></td>
+                            <td style="text-align: right;">20%</td>
+                            <td style="text-align: right;">20%</td>
+                            <td>
+                                <div class="drift-bar">
+                                    <div class="drift-bar__track"></div>
+                                    <span class="drift-value">0%</span>
+                                </div>
+                            </td>
+                            <td style="text-align: center;"><span class="badge badge--ok" data-i18n="ANL002_17">Cân bằng</span></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 2: PROPOSED TRADES -->
+        <div class="workflow-panel" id="panel-2">
+            <div class="card">
+                <div class="card__header">
+                    <h2 class="card__title" data-i18n="ANL002_38">Trades đề xuất</h2>
+                </div>
+                <div class="card__body">
+                    <table class="data-table">
+                        <thead>
+                        <tr>
+                            <th data-i18n="ANL002_18">Hành động</th>
+                            <th data-i18n="ANL002_22">Mã CK</th>
+                            <th data-i18n="ANL002_28">Tên chứng khoán</th>
+                            <th data-i18n="ANL002_10">Ngành</th>
+                            <th style="text-align: right;" data-i18n="ANL002_23">Khối lượng</th>
+                            <th style="text-align: right;" data-i18n="ANL002_24">Giá</th>
+                            <th style="text-align: right;" data-i18n="ANL002_25">Giá trị</th>
+                            <th style="text-align: right;" data-i18n="ANL002_26">Phí ước tính</th>
+                            <th data-i18n="ANL002_27">Lý do</th>
+                        </tr>
+                        </thead>
+                        <tbody id="anl002-trades-tbody">
+                        <tr>
+                            <td><span class="badge badge--sell" data-i18n="ANL002_19">Bán</span></td>
+                            <td><strong style="color: var(--uk-app-primary);">VCB</strong></td>
+                            <td>Vietcombank</td>
+                            <td>Ngân hàng</td>
+                            <td style="text-align: right;">50</td>
+                            <td style="text-align: right;">85.000 đ</td>
+                            <td style="text-align: right;">4.25M đ</td>
+                            <td style="text-align: right;">12.750 đ</td>
+                            <td>Overweight: +5%</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge--buy" data-i18n="ANL002_20">Mua</span></td>
+                            <td><strong style="color: var(--uk-app-primary);">BVH</strong></td>
+                            <td>Bảo hiểm Vietinbank</td>
+                            <td>Bảo hiểm</td>
+                            <td style="text-align: right;">40</td>
+                            <td style="text-align: right;">62.500 đ</td>
+                            <td style="text-align: right;">2.50M đ</td>
+                            <td style="text-align: right;">7.500 đ</td>
+                            <td>Underweight: -5%</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 3: CONFIRMATION -->
+        <div class="workflow-panel" id="panel-3">
+            <div class="confirm-panel">
+                <p class="confirm-panel__text" id="anl002-confirm-text"></p>
+                <div class="confirm-panel__actions">
+                    <button class="btn btn--outline" id="anl002-btn-confirm-cancel" data-i18n="ANL002_29">Huỷ</button>
+                    <button class="btn btn--success" id="anl002-btn-confirm-execute" data-i18n="ANL002_40">Xác nhận thực hiện</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+/* ============================================================
+ * LAYER 1: I18N SERVICE
+ * ============================================================ */
+var i18n = (function() {
+    var _messages = {
+        vi: {
+            'ANL002_1': 'Cân bằng lại danh mục',
+            'ANL002_2': 'Danh mục:',
+            'ANL002_3': 'Danh mục chính',
+            'ANL002_4': 'Danh mục dài hạn',
+            'ANL002_5': 'Nợ/Vốn hiện tại',
+            'ANL002_6': 'Nợ/Vốn mục tiêu',
+            'ANL002_7': 'Độ lệch',
+            'ANL002_8': 'Trades cần thực hiện',
+            'ANL002_9': 'Tổng phí ước tính',
+            'ANL002_10': 'Ngành',
+            'ANL002_11': 'Hiện tại',
+            'ANL002_12': 'Mục tiêu',
+            'ANL002_13': 'Chênh lệch',
+            'ANL002_14': 'Trạng thái',
+            'ANL002_15': 'Vượt mục tiêu',
+            'ANL002_16': 'Dưới mục tiêu',
+            'ANL002_17': 'Cân bằng',
+            'ANL002_18': 'Hành động',
+            'ANL002_19': 'Bán',
+            'ANL002_20': 'Mua',
+            'ANL002_21': 'Giữ',
+            'ANL002_22': 'Mã CK',
+            'ANL002_23': 'Khối lượng',
+            'ANL002_24': 'Giá',
+            'ANL002_25': 'Giá trị',
+            'ANL002_26': 'Phí ước tính',
+            'ANL002_27': 'Lý do',
+            'ANL002_28': 'Tên chứng khoán',
+            'ANL002_29': 'Huỷ',
+            'ANL002_30': 'Cập nhật Target',
+            'ANL002_31': 'Thực hiện',
+            'ANL002_32': 'Danh mục đã cân bằng',
+            'ANL002_33': 'Không có giao dịch nào cần thực hiện.',
+            'ANL002_34': 'Thực hiện thành công',
+            'ANL002_35': 'Đã thực hiện {n} giao dịch.',
+            'ANL002_36': 'Thử lại',
+            'ANL002_37': 'So sánh phân bổ',
+            'ANL002_38': 'Trades đề xuất',
+            'ANL002_39': 'Giá trị chênh lệch',
+            'ANL002_40': 'Xác nhận thực hiện',
+            'ANL002_41': 'Bước 1',
+            'ANL002_42': 'Bước 2',
+            'ANL002_43': 'Bước 3',
+            'ANL002_44': 'Xem Drift',
+            'ANL002_45': 'Xem Trades',
+            'ANL002_46': 'Xác nhận',
+            'ANL002_47': 'Xong',
+            'ANL002_48': 'Đang phát triển',
+            'ANL002_49': 'Đã xảy ra lỗi khi tải dữ liệu rebalance.'
+        },
+        en: {
+            'ANL002_1': 'Portfolio Rebalance',
+            'ANL002_2': 'Portfolio:',
+            'ANL002_3': 'Main Portfolio',
+            'ANL002_4': 'Long-term Portfolio',
+            'ANL002_5': 'Current D/E',
+            'ANL002_6': 'Target D/E',
+            'ANL002_7': 'Drift',
+            'ANL002_8': 'Trades Needed',
+            'ANL002_9': 'Total Est. Fee',
+            'ANL002_10': 'Sector',
+            'ANL002_11': 'Current',
+            'ANL002_12': 'Target',
+            'ANL002_13': 'Diff',
+            'ANL002_14': 'Status',
+            'ANL002_15': 'Over',
+            'ANL002_16': 'Under',
+            'ANL002_17': 'OK',
+            'ANL002_18': 'Action',
+            'ANL002_19': 'Sell',
+            'ANL002_20': 'Buy',
+            'ANL002_21': 'Hold',
+            'ANL002_22': 'Symbol',
+            'ANL002_23': 'Qty',
+            'ANL002_24': 'Price',
+            'ANL002_25': 'Amount',
+            'ANL002_26': 'Est. Fee',
+            'ANL002_27': 'Reason',
+            'ANL002_28': 'Security Name',
+            'ANL002_29': 'Cancel',
+            'ANL002_30': 'Update Target',
+            'ANL002_31': 'Execute',
+            'ANL002_32': 'Portfolio Balanced',
+            'ANL002_33': 'No trades needed.',
+            'ANL002_34': 'Execution successful',
+            'ANL002_35': 'Executed {n} trades.',
+            'ANL002_36': 'Retry',
+            'ANL002_37': 'Allocation Comparison',
+            'ANL002_38': 'Proposed Trades',
+            'ANL002_39': 'Diff Value',
+            'ANL002_40': 'Confirm Execution',
+            'ANL002_41': 'Step 1',
+            'ANL002_42': 'Step 2',
+            'ANL002_43': 'Step 3',
+            'ANL002_44': 'View Drift',
+            'ANL002_45': 'View Trades',
+            'ANL002_46': 'Confirm',
+            'ANL002_47': 'Done',
+            'ANL002_48': 'In development',
+            'ANL002_49': 'An error occurred while loading rebalance data.'
+        }
+    };
+    var _lang = 'vi';
+    return {
+        getText: function(key) { return _messages[_lang]?.[key] || key; },
+        setLanguage: function(lang) { if (_messages[lang]) _lang = lang; this._applyAll(); },
+        _applyAll: function() {
+            document.querySelectorAll('[data-i18n]').forEach(function(el) {
+                var key = el.getAttribute('data-i18n');
+                el.textContent = this.getText(key);
+            }.bind(this));
+        }
+    };
+})();
+
+/* ============================================================
+ * LAYER 2: DOMAIN DATA SOURCE
+ * ============================================================ */
+var DomainData = {
+    kpi: {
+        currentDE: 35,
+        targetDE: 30,
+        drift: 5,
+        tradesNeeded: 2,
+        totalFee: 20250
+    },
+    allocations: [
+        { sector: 'Ngân hàng', current: 35, target: 30, drift: 5, status: 'over' },
+        { sector: 'Bảo hiểm', current: 20, target: 25, drift: -5, status: 'under' },
+        { sector: 'Công nghệ', current: 25, target: 25, drift: 0, status: 'ok' },
+        { sector: 'Tài chính', current: 20, target: 20, drift: 0, status: 'ok' }
+    ],
+    trades: [
+        { action: 'SELL', symbol: 'VCB', name: 'Vietcombank', sector: 'Ngân hàng', qty: 50, price: 85000, amount: 4250000, fee: 12750, reason: 'Overweight: +5%' },
+        { action: 'BUY', symbol: 'BVH', name: 'Bảo hiểm Vietinbank', sector: 'Bảo hiểm', qty: 40, price: 62500, amount: 2500000, fee: 7500, reason: 'Underweight: -5%' }
+    ]
+};
+
+function fmtMoney(amount) {
+    if (Math.abs(amount) >= 1000000) {
+        return (amount / 1000000).toFixed(2) + 'M đ';
+    }
+    return amount.toLocaleString('vi-VN') + ' đ';
+}
+
+/* ============================================================
+ * LAYER 3: DIALOG SERVICE
+ * ============================================================ */
+var DialogService = {
+    showSuccess: function(msg) {
+        var t = document.createElement('div');
+        t.setAttribute('role', 'status');
+        t.setAttribute('aria-live', 'polite');
+        t.style.cssText = 'position:fixed;top:20px;right:20px;background:var(--uk-app-success);color:#fff;padding:12px 20px;border-radius:8px;font-size:13px;z-index:9999;box-shadow:0 4px 12px rgba(0,0,0,0.15);animation:dlgFadeIn 0.3s';
+        t.textContent = msg;
+        document.body.appendChild(t);
+        setTimeout(function() { t.style.animation = 'dlgFadeOut 0.3s'; setTimeout(function() { t.remove(); }, 300); }, 3000);
+    },
+    showError: function(msg) {
+        var t = document.createElement('div');
+        t.setAttribute('role', 'alert');
+        t.style.cssText = 'position:fixed;top:20px;right:20px;background:var(--uk-app-danger);color:#fff;padding:12px 20px;border-radius:8px;font-size:13px;z-index:9999;box-shadow:0 4px 12px rgba(0,0,0,0.15);animation:dlgFadeIn 0.3s';
+        t.textContent = msg;
+        document.body.appendChild(t);
+        setTimeout(function() { t.style.animation = 'dlgFadeOut 0.3s'; setTimeout(function() { t.remove(); }, 300); }, 4000);
+    }
+};
+
+var _s = document.createElement('style');
+_s.textContent = '@keyframes dlgFadeIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}@keyframes dlgFadeOut{from{opacity:1}to{opacity:0}}';
+document.head.appendChild(_s);
+
+/* ============================================================
+ * LAYER 4: MOCK SERVICE
+ * ============================================================ */
+var MockService = {
+    getKPI: function() {
+        return new Promise(function(resolve) {
+            setTimeout(function() { resolve(DomainData.kpi); }, 300);
+        });
+    },
+    getAllocations: function() {
+        return new Promise(function(resolve) {
+            setTimeout(function() { resolve(DomainData.allocations); }, 400);
+        });
+    },
+    getTrades: function() {
+        return new Promise(function(resolve) {
+            setTimeout(function() { resolve(DomainData.trades); }, 350);
+        });
+    },
+    executeRebalance: function() {
+        return new Promise(function(resolve) {
+            setTimeout(function() { resolve({ ok: true, trades: 2 }); }, 500);
+        });
+    }
+};
+
+/* ============================================================
+ * LAYER 5: COMPONENT FACTORY
+ * ============================================================ */
+var CF = {
+    btn: function(cfg) {
+        var b = document.createElement('button');
+        b.className = 'btn btn--' + (cfg.variant || 'outline');
+        if (cfg.size) b.classList.add('btn--' + cfg.size);
+        b.id = cfg.id || '';
+        b.type = cfg.type || 'button';
+        b.disabled = !!cfg.disabled;
+        if (cfg.label) b.textContent = cfg.label;
+        if (cfg.onclick) b.addEventListener('click', cfg.onclick);
+        return b;
+    }
+};
+
+/* ============================================================
+ * SCREEN CONTROLLER
+ * ============================================================ */
+var ScreenApp = {
+    state: 'INITIAL',
+    currentStep: 1,
+
+    init: function() {
+        this._applyI18n();
+        this._bindEvents();
+        this.loadData();
+    },
+
+    _applyI18n: function() {
+        i18n._applyAll();
+        // Update confirmation text
+        var confirmText = i18n.getText('ANL002_35').replace('{n}', DomainData.kpi.tradesNeeded);
+        document.getElementById('anl002-confirm-text').textContent = confirmText;
+    },
+
+    _bindEvents: function() {
+        var self = this;
+
+        // Stepper clicks
+        document.querySelectorAll('.step').forEach(function(step) {
+            step.addEventListener('click', function() {
+                var stepNum = parseInt(this.getAttribute('data-step'));
+                self.goToStep(stepNum);
+            });
+        });
+
+        // Buttons
+        document.getElementById('anl002-btn-cancel').addEventListener('click', function() {
+            // SPEC §6: Huỷ → navigate back to ANL-001
+            DialogService.showSuccess(i18n.getText('ANL002_29') + ' → ANL-001');
+        });
+
+        document.getElementById('anl002-btn-update-target').addEventListener('click', function() {
+            DialogService.showSuccess(i18n.getText('ANL002_30') + ' — ' + i18n.getText('ANL002_48'));
+        });
+
+        document.getElementById('anl002-btn-execute').addEventListener('click', function() {
+            self.goToStep(3);
+        });
+
+        document.getElementById('anl002-btn-confirm-cancel').addEventListener('click', function() {
+            self.goToStep(2);
+        });
+
+        document.getElementById('anl002-btn-confirm-execute').addEventListener('click', function() {
+            self.state = 'SUBMITTING';
+            MockService.executeRebalance().then(function(result) {
+                self.state = 'TRADED';
+                DialogService.showSuccess(i18n.getText('ANL002_35').replace('{n}', result.trades));
+            }).catch(function() {
+                self.state = 'ERROR';
+                self._showError();
+            });
+        });
+
+        // Retry button (error banner)
+        document.getElementById('anl002-btn-retry').addEventListener('click', function() {
+            self.loadData();
+        });
+
+        // Portfolio selector
+        document.getElementById('anl002-portfolio-select').addEventListener('change', function() {
+            self.loadData();
+        });
+    },
+
+    goToStep: function(step) {
+        this.currentStep = step;
+
+        // Update step buttons
+        document.querySelectorAll('.step').forEach(function(s, i) {
+            var stepNum = i + 1;
+            s.classList.remove('step--active', 'step--done');
+            if (stepNum === step) {
+                s.classList.add('step--active');
+            } else if (stepNum < step) {
+                s.classList.add('step--done');
+            }
+        });
+
+        // Update connectors
+        document.getElementById('connector-1-2').classList.toggle('step__connector--done', step >= 2);
+        document.getElementById('connector-2-3').classList.toggle('step__connector--done', step >= 3);
+
+        // Update panels
+        document.querySelectorAll('.workflow-panel').forEach(function(panel) {
+            panel.classList.remove('active');
+        });
+        document.getElementById('panel-' + step).classList.add('active');
+    },
+
+    loadData: function() {
+        var self = this;
+        this.state = 'LOADING';
+        var container = document.querySelector('.container');
+        if (container) container.classList.add('is-loading');
+        this._hideError();
+
+        Promise.all([
+            MockService.getKPI(),
+            MockService.getAllocations(),
+            MockService.getTrades()
+        ]).then(function(results) {
+            self.state = 'LOADED';
+            if (container) container.classList.remove('is-loading');
+            self._renderKPI(results[0]);
+            self._renderAllocations(results[1]);
+            self._renderTrades(results[2]);
+        }).catch(function() {
+            self.state = 'ERROR';
+            if (container) container.classList.remove('is-loading');
+            self._showError();
+        });
+    },
+
+    _showError: function() {
+        var banner = document.getElementById('anl002-error-banner');
+        var text = document.getElementById('anl002-error-text');
+        if (text) text.textContent = i18n.getText('ANL002_49');
+        if (banner) banner.style.display = 'flex';
+    },
+
+    _hideError: function() {
+        var banner = document.getElementById('anl002-error-banner');
+        if (banner) banner.style.display = 'none';
+    },
+
+    _renderKPI: function(data) {
+        document.getElementById('anl002-kpi-current-de').textContent = data.currentDE + '%';
+        document.getElementById('anl002-kpi-target-de').textContent = data.targetDE + '%';
+
+        var driftEl = document.getElementById('anl002-kpi-drift');
+        driftEl.textContent = (data.drift >= 0 ? '+' : '') + data.drift + '%';
+        driftEl.className = 'kpi-card__value' + (data.drift >= 0 ? ' kpi-card__value--warning' : '');
+
+        document.getElementById('anl002-kpi-trades').textContent = data.tradesNeeded;
+        document.getElementById('anl002-kpi-fee').textContent = fmtMoney(data.totalFee);
+
+        // SPEC §4.4 enable rule: executeBtn enabled only when trades.length > 0
+        var executeBtn = document.getElementById('anl002-btn-execute');
+        if (executeBtn) executeBtn.disabled = !(data.tradesNeeded > 0);
+
+        // SPEC §4.4: stepper steps 2/3 gated on trades existing
+        var hasTrades = data.tradesNeeded > 0;
+        document.querySelectorAll('.step').forEach(function(s) {
+            var stepNum = parseInt(s.getAttribute('data-step'));
+            if (stepNum > 1) s.disabled = !hasTrades;
+        });
+
+        // Update confirmation text
+        var confirmText = i18n.getText('ANL002_35').replace('{n}', data.tradesNeeded);
+        document.getElementById('anl002-confirm-text').textContent = confirmText;
+    },
+
+    _renderAllocations: function(allocations) {
+        var tbody = document.getElementById('anl002-allocation-tbody');
+        tbody.innerHTML = '';
+
+        var self = this;
+        allocations.forEach(function(a) {
+            var tr = document.createElement('tr');
+            var driftClass = a.drift > 0 ? 'drift-value--positive' : a.drift < 0 ? 'drift-value--negative' : '';
+            var driftSign = a.drift > 0 ? '+' : '';
+            var fillClass = a.drift > 0 ? 'drift-bar__fill--over' : a.drift < 0 ? 'drift-bar__fill--under' : '';
+            var badgeClass = a.status === 'over' ? 'badge--over' : a.status === 'under' ? 'badge--under' : 'badge--ok';
+            var badgeText = a.status === 'over' ? i18n.getText('ANL002_15') : a.status === 'under' ? i18n.getText('ANL002_16') : i18n.getText('ANL002_17');
+
+            tr.innerHTML =
+                '<td><strong>' + a.sector + '</strong></td>' +
+                '<td style="text-align: right;">' + a.current + '%</td>' +
+                '<td style="text-align: right;">' + a.target + '%</td>' +
+                '<td>' +
+                    '<div class="drift-bar">' +
+                        '<div class="drift-bar__track">' +
+                            '<div class="drift-bar__fill ' + fillClass + '" style="width: ' + Math.abs(a.current) + '%;"></div>' +
+                        '</div>' +
+                        '<span class="drift-value ' + driftClass + '">' + driftSign + a.drift + '%</span>' +
+                    '</div>' +
+                '</td>' +
+                '<td style="text-align: center;"><span class="badge ' + badgeClass + '">' + badgeText + '</span></td>';
+            tbody.appendChild(tr);
+        });
+    },
+
+    _renderTrades: function(trades) {
+        var tbody = document.getElementById('anl002-trades-tbody');
+        var emptyState = document.getElementById('anl002-empty-state');
+        tbody.innerHTML = '';
+
+        // SPEC §8 EMPTY state: no trades needed — keep Step 1 (allocation) visible, hide L2/L3
+        if (!trades || trades.length === 0) {
+            if (emptyState) emptyState.style.display = 'block';
+            document.querySelectorAll('.workflow-panel').forEach(function(panel) {
+                panel.classList.remove('active');
+            });
+            var panel1 = document.getElementById('panel-1');
+            if (panel1) panel1.classList.add('active');
+            return;
+        }
+        if (emptyState) emptyState.style.display = 'none';
+
+        var self = this;
+        trades.forEach(function(t) {
+            var tr = document.createElement('tr');
+            var badgeClass = t.action === 'SELL' ? 'badge--sell' : 'badge--buy';
+            var badgeText = t.action === 'SELL' ? i18n.getText('ANL002_19') : i18n.getText('ANL002_20');
+
+            tr.innerHTML =
+                '<td><span class="badge ' + badgeClass + '">' + badgeText + '</span></td>' +
+                '<td><strong style="color: var(--uk-app-primary);">' + t.symbol + '</strong></td>' +
+                '<td>' + t.name + '</td>' +
+                '<td>' + t.sector + '</td>' +
+                '<td style="text-align: right;">' + t.qty + '</td>' +
+                '<td style="text-align: right;">' + t.price.toLocaleString('vi-VN') + ' đ</td>' +
+                '<td style="text-align: right;">' + fmtMoney(t.amount) + '</td>' +
+                '<td style="text-align: right;">' + t.fee.toLocaleString('vi-VN') + ' đ</td>' +
+                '<td>' + (t.reason || '') + '</td>';
+            tbody.appendChild(tr);
+        });
+    }
+};
+
+/* ============================================================
+ * INIT
+ * ============================================================ */
+document.addEventListener('DOMContentLoaded', function() {
+    ScreenApp.init();
+});
+</script>
+</body>
+</html>

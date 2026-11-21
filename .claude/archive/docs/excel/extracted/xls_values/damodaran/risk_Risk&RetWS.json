@@ -1,0 +1,218 @@
+{
+  "sheet": "Risk&RetWS",
+  "nrows": 94,
+  "ncols": 11,
+  "cells_count": 621,
+  "sample": [
+    [
+      "A1",
+      {
+        "v": "Current riskfree rate =",
+        "t": "text"
+      }
+    ],
+    [
+      "C1",
+      {
+        "v": "0.065",
+        "t": "number"
+      }
+    ],
+    [
+      "E1",
+      {
+        "v": "Risk premium for stocks=",
+        "t": "text"
+      }
+    ],
+    [
+      "G1",
+      {
+        "v": "0.055",
+        "t": "number"
+      }
+    ],
+    [
+      "I1",
+      {
+        "v": "Current stock price=",
+        "t": "text"
+      }
+    ],
+    [
+      "J1",
+      {
+        "v": "35.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A2",
+      {
+        "v": "Number of periods of data=",
+        "t": "text"
+      }
+    ],
+    [
+      "C2",
+      {
+        "v": "53.0",
+        "t": "number"
+      }
+    ],
+    [
+      "E2",
+      {
+        "v": "Riskfree rate during period =",
+        "t": "text"
+      }
+    ],
+    [
+      "G2",
+      {
+        "v": "0.06",
+        "t": "number"
+      }
+    ],
+    [
+      "I2",
+      {
+        "v": "Current Annual DPS =",
+        "t": "text"
+      }
+    ],
+    [
+      "A3",
+      {
+        "v": "Time period",
+        "t": "text"
+      }
+    ],
+    [
+      "B3",
+      {
+        "v": "Index",
+        "t": "text"
+      }
+    ],
+    [
+      "C3",
+      {
+        "v": "Price(Stock)",
+        "t": "text"
+      }
+    ],
+    [
+      "D3",
+      {
+        "v": "DPS(Stock)",
+        "t": "text"
+      }
+    ],
+    [
+      "E3",
+      {
+        "v": "Split Factor",
+        "t": "text"
+      }
+    ],
+    [
+      "F3",
+      {
+        "v": "Index Level",
+        "t": "text"
+      }
+    ],
+    [
+      "G3",
+      {
+        "v": "Return(Stock)",
+        "t": "text"
+      }
+    ],
+    [
+      "H3",
+      {
+        "v": "Return(Mkt)",
+        "t": "text"
+      }
+    ],
+    [
+      "I3",
+      {
+        "v": "(R(jt)-Rj)^2",
+        "t": "text"
+      }
+    ],
+    [
+      "J3",
+      {
+        "v": "(R(mt)-R(m))^2",
+        "t": "text"
+      }
+    ],
+    [
+      "K3",
+      {
+        "v": "(R(jt)-R(j))",
+        "t": "text"
+      }
+    ],
+    [
+      "A4",
+      {
+        "v": "1.0",
+        "t": "number"
+      }
+    ],
+    [
+      "B4",
+      {
+        "v": "1.0",
+        "t": "number"
+      }
+    ],
+    [
+      "C4",
+      {
+        "v": "30.75",
+        "t": "number"
+      }
+    ],
+    [
+      "E4",
+      {
+        "v": "1.0",
+        "t": "number"
+      }
+    ],
+    [
+      "F4",
+      {
+        "v": "179.63",
+        "t": "number"
+      }
+    ],
+    [
+      "K4",
+      {
+        "v": "(R(mt)-R(m))",
+        "t": "text"
+      }
+    ],
+    [
+      "A5",
+      {
+        "v": "2.0",
+        "t": "number"
+      }
+    ],
+    [
+      "B5",
+      {
+        "v": "1.0",
+        "t": "number"
+      }
+    ]
+  ]
+}

@@ -1,0 +1,8 @@
+python : Watching for file changes with StatReloader
+At line:4 char:65
++ ... p\uk.core"; python manage.py runserver 127.0.0.1:8082 > "C:\Users\PC\ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Watching for fi...th StatReloader:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Watching for file changes with StatReloader

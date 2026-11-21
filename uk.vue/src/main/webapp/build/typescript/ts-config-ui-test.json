@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM"],
+    "module": "CommonJS",
+    "moduleResolution": "node",
+    "downlevelIteration": true,
+    "outDir": "../../vue-ui/src/test-dist/compiled",
+    "rootDir": "../../vue-ui/src",
+    "strict": false,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "declaration": false,
+    "types": ["node"],
+    "baseUrl": "../../vue-ui/src",
+    "paths": {
+      "@/*": ["./*"]
+    }
+  },
+  "include": [
+    "../../vue-ui/src/**/*.test.ts"
+  ],
+  "exclude": [
+    "../../vue-ui/src/test-dist/**",
+    "../../vue-ui/src/vue/tgrid/**",
+    "../../vue-ui/src/vue/datepicker/test/datepicker-validation.test.ts",
+    "../../vue-ui/src/**/*.component.test.ts"
+  ]
+}

@@ -1,0 +1,1 @@
+"""ffr.infra.repository"""

@@ -1,0 +1,99 @@
+{
+  "sheet": "Bottom-up Beta",
+  "nrows": 8,
+  "ncols": 14,
+  "cells_count": 13,
+  "sample": [
+    [
+      "A1",
+      {
+        "v": "Bottom-up Beta Calculator",
+        "t": "text"
+      }
+    ],
+    [
+      "A2",
+      {
+        "v": "Unlevered beta for sector =",
+        "t": "text"
+      }
+    ],
+    [
+      "D2",
+      {
+        "v": "1.49",
+        "t": "number"
+      }
+    ],
+    [
+      "E2",
+      {
+        "v": "! Look up industry averages",
+        "t": "text"
+      }
+    ],
+    [
+      "A4",
+      {
+        "v": "Output",
+        "t": "text"
+      }
+    ],
+    [
+      "A5",
+      {
+        "v": "Firm's Current market value D/E ratio =",
+        "t": "text"
+      }
+    ],
+    [
+      "D5",
+      {
+        "v": "0.006690033054940087",
+        "t": "number"
+      }
+    ],
+    [
+      "E5",
+      {
+        "v": "! Reverted back to conventional debt to equity ratio",
+        "t": "text"
+      }
+    ],
+    [
+      "A6",
+      {
+        "v": "Firm's Current tax rate =",
+        "t": "text"
+      }
+    ],
+    [
+      "D6",
+      {
+        "v": "0.275",
+        "t": "number"
+      }
+    ],
+    [
+      "N7",
+      {
+        "v": "1.6363636363636362",
+        "t": "number"
+      }
+    ],
+    [
+      "A8",
+      {
+        "v": "Bottom-up beta for firm =",
+        "t": "text"
+      }
+    ],
+    [
+      "D8",
+      {
+        "v": "1.4972269082075988",
+        "t": "number"
+      }
+    ]
+  ]
+}

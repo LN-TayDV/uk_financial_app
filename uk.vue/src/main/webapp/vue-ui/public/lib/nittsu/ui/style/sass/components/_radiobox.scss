@@ -1,0 +1,277 @@
+﻿$checkbox_border_color: #aaa;
+$checkbox_back_color_off: #fff;
+$checkbox_back_color_on_disabled: #aaa;
+$checkbox_back_color_off_disabled: #d5d5d5;
+$checkbox_box_border: 1px solid $checkbox_border_color;
+$checkbox_border_check_sign: 2px solid #fff;
+
+%checkbox_check_sign {
+	box-sizing: border-box;
+	width: 11px;
+	height: 6px;
+	transform: rotate(-59deg);
+	border: $checkbox_border_check_sign;
+	border-top: none;
+	border-right: none;
+}
+
+.radio-wrapper,
+.checkbox-wrapper {
+	&s {
+		outline: none;
+
+		&.error {
+			input[type="radio"],
+			input[type="checkbox"] {
+				+ span {
+					color: #ff6666;
+					&::before {
+						border-color: #ff6666;
+					}
+				}
+
+				&:checked {
+					& + span {
+						&::after {
+							background-color: #ff6666;
+						}
+					}
+				}
+
+				&:focus {
+					& + span {
+						&::before {
+							box-shadow: 0 0 0 2px lighten($color: #ff6666, $amount: 15);
+						}
+					}
+				}
+			}
+		}
+	}
+
+	&.outline {
+		color: #fff;
+	}
+
+	outline: none;
+	position: relative;
+	display: inline-flex;
+	padding: 5px 10px 5px 30px;
+
+	&.style-warnpanel {
+		background-color: #FED3C6;
+		border-radius: 2px;
+	}
+
+	input[type="radio"],
+	input[type="checkbox"] {
+		margin: 0;
+		padding: 0;
+		width: 0;
+		height: 0;
+		transform: scale(0);
+		border: none;
+		position: absolute;
+
+		& + span {
+			cursor: pointer;
+			line-height: 20px;
+
+			&::before {
+				content: "";
+				top: 5px;
+				left: 3px;
+				width: 20px;
+				height: 20px;
+				box-sizing: border-box;
+				display: block;
+				position: absolute;
+				border: $checkbox_box_border;
+				background-color: $checkbox_back_color_off;
+			}
+
+			&::after {
+				content: "";
+				position: absolute;
+				box-sizing: border-box;
+				top: 9px;
+				left: 7px;
+				width: 12px;
+				height: 12px;
+			}
+		}
+
+		&:focus {
+			& + span {
+				&::before {
+					box-shadow: 0 0 0 2px lighten($color: $checkbox_border_color, $amount: 25);
+				}
+			}
+		}
+
+		&:checked {
+			& + span {
+				&::before {
+					background-color: $checkbox_back_color_on;
+				}
+			}
+		}
+
+		&:disabled {
+			& + span {
+				color: #aaa;
+				cursor: not-allowed;
+
+				&::before {
+					border-color: #aaa;
+					background-color: $checkbox_back_color_off_disabled;
+				}
+			}
+
+			&:checked {
+				& + span {
+					&::before {
+						background-color: $checkbox_back_color_on_disabled;
+					}
+				}
+			}
+		}
+	}
+
+	input[type="radio"] {
+		& + span {
+			background-color: #fff;
+			
+			&::before,
+			&::after {
+				border-radius: 50%;
+			}
+		}
+	}
+
+	input[type="checkbox"] {
+		& + span {
+			&::before {
+				background-color: $checkbox_back_color_off;
+			}
+		}
+
+		&:checked {
+			& + span {
+				&::after {
+					@extend %checkbox_check_sign;
+					top: 11px;
+					left: 7px;
+				}
+			}
+		}
+
+		&:disabled {
+			& + span {
+				color: #aaa;
+				cursor: not-allowed;
+
+				&::before {
+					border-color: #aaa;
+				}
+			}
+
+			&:checked {
+				& + span {
+					&::before,
+					&::after {
+						border-color: #fff;
+					}
+				}
+			}
+		}
+	}
+
+	&.error {
+		input[type="radio"],
+		input[type="checkbox"] {
+			+ span {
+				color: #ff6666;
+				&::before {
+					border-color: #ff6666;
+				}
+			}
+
+			&:checked {
+				& + span {
+					&::after {
+						background-color: #ff6666;
+					}
+				}
+			}
+
+			&:focus {
+				& + span {
+					&::before {
+						box-shadow: 0 0 0 2px lighten($color: #ff6666, $amount: 15);
+					}
+				}
+			}
+		}
+	}
+
+	&.no-text,
+	&.without-text {
+		padding: 0;
+		display: inline-block;
+		width: 20px;
+		height: 20px;
+
+		input[type="radio"],
+		input[type="checkbox"] {
+			& + span {
+				&::before {
+					top: 0px;
+					left: 0px;
+				}
+			}
+		}
+
+		input[type="radio"] {
+			& + span {
+				&::after {
+					top: 4px;
+					left: 4px;
+				}
+			}
+		}
+
+		input[type="checkbox"] {
+			& + span {
+				&::after {
+					top: 6px;
+					left: 4px;
+				}
+			}
+		}
+	}
+}
+
+.outline .ntsRadioBox {
+	color: #fff;
+
+	input[type="radio"] {
+		+ span {
+			background: $base-formlabel-color;
+			border-color: #fff;
+			&:after {
+				background: #fff;
+			}
+		}
+
+		&[disabled] {
+			+ span {
+				background: transparent;
+				border-color: #ddd;
+				&:after {
+					background-color: #ddd;
+				}
+			}
+		}
+	}
+}

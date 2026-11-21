@@ -1,0 +1,218 @@
+{
+  "sheet": "Synthetic rating",
+  "nrows": 53,
+  "ncols": 8,
+  "cells_count": 190,
+  "sample": [
+    [
+      "A1",
+      {
+        "v": "Inputs for synthetic rating estimation",
+        "t": "text"
+      }
+    ],
+    [
+      "A2",
+      {
+        "v": "Please read the special cases worksheet (see below) before you use this spreadsheet.",
+        "t": "text"
+      }
+    ],
+    [
+      "A3",
+      {
+        "v": "Before you use this spreadsheet, make sure that the iteration box (under calculation options in excel) is checked.",
+        "t": "text"
+      }
+    ],
+    [
+      "A4",
+      {
+        "v": "Enter the type of firm =",
+        "t": "text"
+      }
+    ],
+    [
+      "C4",
+      {
+        "v": "1.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A5",
+      {
+        "v": "Enter current Earnings before interest and taxes (EBIT) =",
+        "t": "text"
+      }
+    ],
+    [
+      "F5",
+      {
+        "v": "1554.6754958901458",
+        "t": "number"
+      }
+    ],
+    [
+      "G5",
+      {
+        "v": "(Add back only long term interest expense for financial firms)",
+        "t": "text"
+      }
+    ],
+    [
+      "A6",
+      {
+        "v": "Enter current interest expenses =",
+        "t": "text"
+      }
+    ],
+    [
+      "F6",
+      {
+        "v": "95.47721879460406",
+        "t": "number"
+      }
+    ],
+    [
+      "G6",
+      {
+        "v": "(Use only long term interest expense for financial firms)",
+        "t": "text"
+      }
+    ],
+    [
+      "A7",
+      {
+        "v": "Enter long term risk free rate  =",
+        "t": "text"
+      }
+    ],
+    [
+      "F7",
+      {
+        "v": "0.025",
+        "t": "number"
+      }
+    ],
+    [
+      "A8",
+      {
+        "v": "Output",
+        "t": "text"
+      }
+    ],
+    [
+      "A9",
+      {
+        "v": "Interest  coverage ratio =",
+        "t": "text"
+      }
+    ],
+    [
+      "D9",
+      {
+        "v": "16.28320886927646",
+        "t": "number"
+      }
+    ],
+    [
+      "A10",
+      {
+        "v": "Estimated Bond Rating =",
+        "t": "text"
+      }
+    ],
+    [
+      "D10",
+      {
+        "v": "Aaa/AAA",
+        "t": "text"
+      }
+    ],
+    [
+      "F10",
+      {
+        "v": "Note: If you get REF! All over the place, set the operating lease commitment question in cell F5",
+        "t": "text"
+      }
+    ],
+    [
+      "A11",
+      {
+        "v": "Estimated Company Default Spread =",
+        "t": "text"
+      }
+    ],
+    [
+      "D11",
+      {
+        "v": "0.004",
+        "t": "number"
+      }
+    ],
+    [
+      "F11",
+      {
+        "v": "to No, and then reset it to Yes. It should work.",
+        "t": "text"
+      }
+    ],
+    [
+      "A12",
+      {
+        "v": "Estimated County Default Spread (if any) =",
+        "t": "text"
+      }
+    ],
+    [
+      "A13",
+      {
+        "v": "Estimated Cost of Debt =",
+        "t": "text"
+      }
+    ],
+    [
+      "D13",
+      {
+        "v": "0.029",
+        "t": "number"
+      }
+    ],
+    [
+      "A15",
+      {
+        "v": " If you want to update the spreads listed below, please visit http://www.bondsonline.com",
+        "t": "text"
+      }
+    ],
+    [
+      "A16",
+      {
+        "v": "For large manufacturing firms",
+        "t": "text"
+      }
+    ],
+    [
+      "A17",
+      {
+        "v": "If interest coverage ratio is",
+        "t": "text"
+      }
+    ],
+    [
+      "A18",
+      {
+        "v": ">",
+        "t": "text"
+      }
+    ],
+    [
+      "B18",
+      {
+        "v": "≤ to",
+        "t": "text"
+      }
+    ]
+  ]
+}

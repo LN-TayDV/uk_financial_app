@@ -1,0 +1,76 @@
+/* SET003-A — chỉ giữ layout riêng; form dùng .uk-app-form-row chuẩn. */
+.set003-a-page {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.set003-a-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.set003-state {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+}
+
+.set003-state__text {
+    margin: 0;
+    font-size: 13px;
+    opacity: 0.75;
+}
+
+.set003-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.set003-section__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--uk-app-border, #c8ced6);
+}
+
+.set003-section__title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.set003-section__hint {
+    font-size: 12px;
+    opacity: 0.7;
+    font-variant-numeric: tabular-nums;
+}
+
+.set003-toggles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 10px 20px;
+}
+
+.set003-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 28px;
+}
+
+.set003-toggle__dirty {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--uk-app-primary, #007c58);
+    flex: 0 0 auto;
+}

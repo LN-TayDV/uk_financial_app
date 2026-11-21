@@ -1,0 +1,616 @@
+{
+  "sheet": "Chapter 10-12 Top Model",
+  "state": "visible",
+  "sheet_type": "Worksheet",
+  "max_row": 63,
+  "max_column": 15,
+  "cells_count": 345,
+  "formulas_count": 138,
+  "constants_count": 207,
+  "merged_count": 5,
+  "tables": [],
+  "sample_formulas": [
+    [
+      "H5",
+      "=+G8"
+    ],
+    [
+      "C6",
+      "=+C4-C5"
+    ],
+    [
+      "D6",
+      "=+D4-D5"
+    ],
+    [
+      "G6",
+      "=+C4"
+    ],
+    [
+      "H6",
+      "=+D4"
+    ],
+    [
+      "K6",
+      "=+C45"
+    ],
+    [
+      "L6",
+      "=+D45"
+    ],
+    [
+      "K7",
+      "=+G8"
+    ],
+    [
+      "L7",
+      "=+H8"
+    ],
+    [
+      "G8",
+      "=+G5+G6-G7"
+    ],
+    [
+      "H8",
+      "=+H5+H6-H7"
+    ],
+    [
+      "K8",
+      "=+G33"
+    ],
+    [
+      "L8",
+      "=+H30"
+    ],
+    [
+      "K9",
+      "=SUM(K6:K8)"
+    ],
+    [
+      "L9",
+      "=SUM(L6:L8)"
+    ],
+    [
+      "G10",
+      "=+G7"
+    ],
+    [
+      "H10",
+      "=+H7"
+    ],
+    [
+      "G11",
+      "=+G8-G5"
+    ],
+    [
+      "H11",
+      "=+H8-H5"
+    ],
+    [
+      "C12",
+      "=SUM(C8:C11)"
+    ],
+    [
+      "D12",
+      "=SUM(D8:D11)"
+    ],
+    [
+      "K12",
+      "=+G58"
+    ],
+    [
+      "L12",
+      "=+H58"
+    ],
+    [
+      "K13",
+      "=+G61"
+    ],
+    [
+      "L13",
+      "=+H61"
+    ],
+    [
+      "C14",
+      "=+C13+C12"
+    ],
+    [
+      "D14",
+      "=+D13+D12"
+    ],
+    [
+      "K14",
+      "=+K12-K13"
+    ],
+    [
+      "L14",
+      "=+L12-L13"
+    ],
+    [
+      "C15",
+      "=+C6-C14"
+    ],
+    [
+      "D15",
+      "=+D6-D14"
+    ],
+    [
+      "H16",
+      "=+G19"
+    ],
+    [
+      "K16",
+      "=+K9+K14"
+    ],
+    [
+      "L16",
+      "=+L14+L9"
+    ],
+    [
+      "G17",
+      "=+G28"
+    ],
+    [
+      "H17",
+      "=+H28"
+    ],
+    [
+      "G18",
+      "=+G17*0.75"
+    ],
+    [
+      "H18",
+      "=+H17*0.8"
+    ],
+    [
+      "G19",
+      "=+G16+G17-G18"
+    ],
+    [
+      "H19",
+      "=+H16+H17-H18"
+    ],
+    [
+      "C20",
+      "=+C15"
+    ],
+    [
+      "D20",
+      "=+D15"
+    ],
+    [
+      "K20",
+      "=+G19+G42"
+    ],
+    [
+      "L20",
+      "=+H19+H42"
+    ],
+    [
+      "G21",
+      "=+G18*-1"
+    ],
+    [
+      "H21",
+      "=+H18*-1"
+    ],
+    [
+      "K21",
+      "=+K20"
+    ],
+    [
+      "L21",
+      "=+L20"
+    ],
+    [
+      "G22",
+      "=+G19-G16"
+    ],
+    [
+      "H22",
+      "=+H19-H16"
+    ]
+  ],
+  "sample_constants": [
+    [
+      "B2",
+      "Statement of Profit and Loss"
+    ],
+    [
+      "C2",
+      "Month 1"
+    ],
+    [
+      "D2",
+      "Month 2"
+    ],
+    [
+      "F2",
+      "Accounts Receivable (AR)"
+    ],
+    [
+      "J2",
+      "BALANCE SHEET"
+    ],
+    [
+      "G3",
+      "Month 1"
+    ],
+    [
+      "H3",
+      "Month 2"
+    ],
+    [
+      "K3",
+      "Month 1"
+    ],
+    [
+      "L3",
+      "Month 2"
+    ],
+    [
+      "N3",
+      "Source of Data"
+    ],
+    [
+      "O3",
+      "Figure"
+    ],
+    [
+      "B4",
+      "Sales"
+    ],
+    [
+      "C4",
+      "15000"
+    ],
+    [
+      "D4",
+      "25000"
+    ],
+    [
+      "J4",
+      "ASSETS"
+    ],
+    [
+      "B5",
+      "Cost of Goods Sold (COGS)"
+    ],
+    [
+      "C5",
+      "3500"
+    ],
+    [
+      "D5",
+      "5000"
+    ],
+    [
+      "F5",
+      "Beg Balance"
+    ],
+    [
+      "G5",
+      ""
+    ],
+    [
+      "J5",
+      "Current Assets"
+    ],
+    [
+      "B6",
+      "Gross Margin"
+    ],
+    [
+      "F6",
+      "Sales"
+    ],
+    [
+      "J6",
+      "Cash"
+    ],
+    [
+      "N6",
+      "Statement of Cash Flows"
+    ],
+    [
+      "O6",
+      "Figure 12-3"
+    ],
+    [
+      "F7",
+      "Collections"
+    ],
+    [
+      "G7",
+      "2500"
+    ],
+    [
+      "H7",
+      "9000"
+    ],
+    [
+      "J7",
+      "Accounts Receivable"
+    ],
+    [
+      "N7",
+      "Accounts Receivable (AR)"
+    ],
+    [
+      "O7",
+      "Figure 10-2"
+    ],
+    [
+      "B8",
+      "Cost of Sales & Mkt"
+    ],
+    [
+      "C8",
+      "1500"
+    ],
+    [
+      "D8",
+      "2000"
+    ],
+    [
+      "F8",
+      "Ending Balance"
+    ],
+    [
+      "J8",
+      "Inventory"
+    ],
+    [
+      "N8",
+      "Inventory"
+    ],
+    [
+      "O8",
+      "Figure 10-3"
+    ],
+    [
+      "B9",
+      "Cost of Product Dev"
+    ],
+    [
+      "C9",
+      "1000"
+    ],
+    [
+      "D9",
+      "1000"
+    ],
+    [
+      "J9",
+      "Total Current Assets"
+    ],
+    [
+      "B10",
+      "Cost of Sal-Wages-Benefits"
+    ],
+    [
+      "C10",
+      "2500"
+    ],
+    [
+      "D10",
+      "2500"
+    ],
+    [
+      "F10",
+      "Direct Method - Cash "
+    ],
+    [
+      "J10",
+      ""
+    ],
+    [
+      "B11",
+      "Other Operation Expense"
+    ],
+    [
+      "C11",
+      "1500"
+    ],
+    [
+      "D11",
+      "2500"
+    ],
+    [
+      "F11",
+      "Indirect - Change in AR "
+    ],
+    [
+      "J11",
+      "Property and Equipment"
+    ],
+    [
+      "B12",
+      "Total Operating Expense"
+    ],
+    [
+      "J12",
+      "Fixed Assets"
+    ],
+    [
+      "N12",
+      "Fixed Assets Summary"
+    ],
+    [
+      "O12",
+      "Figure 12-2"
+    ],
+    [
+      "B13",
+      "Depreciation"
+    ],
+    [
+      "C13",
+      "500"
+    ],
+    [
+      "D13",
+      "500"
+    ],
+    [
+      "F13",
+      "Accounts Payable (AP) - Inventory"
+    ],
+    [
+      "J13",
+      "Accumulated Depreciation"
+    ],
+    [
+      "N13",
+      "Fixed Assets Summary"
+    ],
+    [
+      "O13",
+      "Figure 12-2"
+    ],
+    [
+      "B14",
+      "Total Expenses"
+    ],
+    [
+      "G14",
+      "Month 1"
+    ],
+    [
+      "H14",
+      "Month 2"
+    ],
+    [
+      "J14",
+      "Total Property and Equipment"
+    ],
+    [
+      "B15",
+      "Net Income"
+    ],
+    [
+      "F16",
+      "Beg Balance"
+    ],
+    [
+      "G16",
+      ""
+    ],
+    [
+      "J16",
+      "TOTAL ASSETS"
+    ],
+    [
+      "B17",
+      "Statement of Cash Flows"
+    ],
+    [
+      "F17",
+      "Inventory Purchased"
+    ],
+    [
+      "F18",
+      "Inventory Payment"
+    ],
+    [
+      "J18",
+      "LIABILITIES AND EQUITY"
+    ],
+    [
+      "B19",
+      "Operating Activities"
+    ],
+    [
+      "F19",
+      "Ending Balance"
+    ],
+    [
+      "J19",
+      "Current Liabilities"
+    ],
+    [
+      "B20",
+      "Net Income"
+    ],
+    [
+      "J20",
+      "Accounts Payable"
+    ],
+    [
+      "N20",
+      "Accounts Payable - Inv + Exp"
+    ],
+    [
+      "O20",
+      "Figure 10-4 &10-5"
+    ],
+    [
+      "F21",
+      "Direct Method - Cash"
+    ],
+    [
+      "J21",
+      "Total Current Liabilities"
+    ],
+    [
+      "B22",
+      "Adjustment to Cash used by operating activities"
+    ],
+    [
+      "F22",
+      "Indirect - Change in Inventory AP "
+    ],
+    [
+      "J22",
+      ""
+    ],
+    [
+      "B23",
+      "Depreciation "
+    ],
+    [
+      "J23",
+      "Long-Term Liabilities"
+    ],
+    [
+      "B24",
+      "(Increase) decrease in A/R+Other Assets"
+    ],
+    [
+      "F24",
+      "Inventory"
+    ],
+    [
+      "J24",
+      "Total Long-Term Liabilities"
+    ],
+    [
+      "K24",
+      ""
+    ],
+    [
+      "L24",
+      ""
+    ],
+    [
+      "N24",
+      "n/a - none in example"
+    ],
+    [
+      "O24",
+      "n/a - none in exercise"
+    ],
+    [
+      "B25",
+      "(Increase) decrease in Inventory"
+    ],
+    [
+      "G25",
+      "Month 1"
+    ],
+    [
+      "H25",
+      "Month 2"
+    ]
+  ]
+}

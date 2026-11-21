@@ -1,0 +1,18 @@
+/**
+ * ntsgrid — HR jpm/com hr-grid.css 配色（uk.fn 標準）
+ */
+@use '../../style/theme/hr-tokens' as hr;
+
+$ntsgrid-selected-color: hr.$hr-selected-color;
+$ntsgrid-hover-item-color: hr.$hr-selected-row-bg;
+$ntsgrid-bg-reflect: hr.$hr-cell-reflect-bg;
+$ntsgrid-button-normal-base: hr.$hr-mgrid-button-normal;
+$ntsgrid-outline-button-border: hr.$hr-primary-outline;
+$ntsgrid-header-bg: hr.$hr-bg-muted;
+$ntsgrid-cell-disable-bg: hr.$hr-cell-disable-bg;
+$ntsgrid-cell-disable-fg: hr.$hr-cell-disable-fg;
+$ntsgrid-cell-calc-bg: hr.$hr-cell-calc-bg;
+$ntsgrid-cell-manual-edit-bg: hr.$hr-cell-manual-edit-bg;
+$ntsgrid-cell-info-bg: hr.$hr-cell-info-bg;
+$ntsgrid-cell-warn-bg: hr.$hr-cell-warn-bg;
+$ntsgrid-cell-error-bg: hr.$hr-cell-error-bg;

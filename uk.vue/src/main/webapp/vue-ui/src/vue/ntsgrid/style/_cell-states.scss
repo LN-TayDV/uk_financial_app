@@ -1,0 +1,81 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+/**
+ * ntsgrid — セル状態クラス（ntsgrid-* / igGrid 選択セル）
+ */
+
+@include ntsgrid-td('.ntsgrid-disable') {
+    background-color: $ntsgrid-cell-disable-bg;
+    color: $ntsgrid-cell-disable-fg;
+}
+
+@include ntsgrid-td-hover('.ntsgrid-disable') {
+    background-color: $ntsgrid-cell-disable-bg;
+    color: $ntsgrid-cell-disable-fg;
+}
+
+@include ntsgrid-td('.ntsgrid-calc') {
+    background-color: $ntsgrid-cell-calc-bg;
+}
+
+@include ntsgrid-td-hover('.ntsgrid-calc') {
+    background-color: $ntsgrid-cell-calc-bg;
+}
+
+@include ntsgrid-td('.ntsgrid-reflect') {
+    background-color: $ntsgrid-bg-reflect;
+}
+
+@include ntsgrid-td-hover('.ntsgrid-reflect') {
+    background-color: $ntsgrid-bg-reflect;
+}
+
+@include ntsgrid-td('.ntsgrid-manual-edit-other') {
+    background-color: $ntsgrid-cell-manual-edit-bg;
+}
+
+@include ntsgrid-td-hover('.ntsgrid-manual-edit-other') {
+    background-color: $ntsgrid-cell-manual-edit-bg;
+}
+
+@include ntsgrid-td('.ntsgrid-manual-edit-target') {
+    background-color: $ntsgrid-cell-info-bg;
+}
+
+@include ntsgrid-td-hover('.ntsgrid-manual-edit-target') {
+    background-color: $ntsgrid-cell-info-bg;
+}
+
+@include ntsgrid-td('.ntsgrid-alarm') {
+    background-color: $ntsgrid-cell-warn-bg;
+}
+
+@include ntsgrid-td-hover('.ntsgrid-alarm') {
+    background-color: $ntsgrid-cell-warn-bg;
+}
+
+@include ntsgrid-td('.ntsgrid-error') {
+    background-color: $ntsgrid-cell-error-bg;
+}
+
+@include ntsgrid-td-hover('.ntsgrid-error') {
+    background-color: $ntsgrid-cell-error-bg;
+}
+
+/* igGrid 選択セル — onclick 選択 */
+.nts-grid-wrapper table tr td.ui-iggrid-selectedcell,
+.nts-grid-wrapper table tr.ui-ig-altrecord td.ui-iggrid-selectedcell,
+.nts-grid tr td.ui-iggrid-selectedcell,
+.nts-grid tr.ui-ig-altrecord td.ui-iggrid-selectedcell {
+    background: $ntsgrid-hover-item-color;
+}
+
+.nts-grid-wrapper table tr td.ui-iggrid-selectedcell,
+.nts-grid tr td.ui-iggrid-selectedcell {
+    color: $ntsgrid-selected-color;
+}
+
+.ui-iggrid table tr.ui-state-focus td.ui-state-active:not(.ui-state-hover) {
+    color: $ntsgrid-selected-color;
+}

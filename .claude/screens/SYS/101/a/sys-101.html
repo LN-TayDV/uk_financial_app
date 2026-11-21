@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYS-101 — Cấu hình doanh nghiệp</title>
+    <!-- @screen SYS-101 | @pattern R-fin-L-10 Param/Settings + Z-AUX status strip | @density D2 | @anchor form | @domain SYS — System Configuration | @api GET/PUT /api/v1/sys/enterprise -->
+    <style>
+        :root {
+            --uk-app-primary: #2563eb;
+            --uk-app-primary-hover: #1d4ed8;
+            --uk-app-success: #16a34a;
+            --uk-app-error: #dc2626;
+            --uk-app-bg: #f8fafc;
+            --uk-app-card-bg: #ffffff;
+            --uk-app-border: #e2e8f0;
+            --uk-app-text: #1e293b;
+            --uk-app-text-light: #64748b;
+            --uk-app-radius: 8px;
+            --uk-app-radius-lg: 12px;
+            --uk-app-shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --uk-app-transition: 150ms ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--uk-app-bg);
+            color: var(--uk-app-text);
+            font-size: 14px;
+            min-height: 100vh;
+        }
+
+        /* ===== Z-CMD ===== */
+        .z-cmd {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            background: var(--uk-app-card-bg);
+            border-bottom: 1px solid var(--uk-app-border);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .z-cmd__title { font-size: 22px; font-weight: 700; }
+        .z-cmd__subtitle { font-size: 13px; color: var(--uk-app-text-light); margin-top: 2px; }
+
+        /* ===== Z-WORK ===== */
+        .z-work {
+            padding: 24px;
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .section {
+            background: var(--uk-app-card-bg);
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-lg);
+            padding: 24px;
+        }
+
+        .section__title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--uk-app-border);
+        }
+
+        /* ===== Z-AUX: status strip ===== */
+        .tiles {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+        }
+
+        .tile {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            align-items: flex-start;
+            text-align: left;
+            padding: 14px 16px;
+            border-radius: var(--uk-app-radius);
+            border: 1px solid var(--uk-app-border);
+            background: var(--uk-app-card-bg);
+            font-family: inherit;
+            cursor: pointer;
+            transition: all var(--uk-app-transition);
+        }
+
+        .tile:hover { border-color: var(--uk-app-primary); box-shadow: 0 2px 8px rgba(37, 99, 235, 0.12); }
+
+        .tile__label {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--uk-app-text-light);
+        }
+
+        .tile__value { font-size: 18px; font-weight: 700; }
+        .tile__detail { font-size: 12px; color: var(--uk-app-text-light); }
+        .tile__target { font-size: 10px; font-family: monospace; color: var(--uk-app-primary); margin-top: 2px; }
+
+        .tile--unavailable { opacity: 0.65; border-style: dashed; }
+
+        /* ===== Form ===== */
+        .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+        .field { display: flex; flex-direction: column; gap: 6px; }
+        .field--span2 { grid-column: span 2; }
+        .label { font-size: 13px; font-weight: 500; color: var(--uk-app-text-light); }
+        .required { color: var(--uk-app-error); }
+
+        .input {
+            width: 100%;
+            padding: 9px 12px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius);
+            font-size: 14px;
+            font-family: inherit;
+            color: var(--uk-app-text);
+            background: var(--uk-app-card-bg);
+        }
+
+        .input:focus { outline: none; border-color: var(--uk-app-primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
+        .input:disabled { background: var(--uk-app-bg); cursor: not-allowed; }
+        .input--error { border-color: var(--uk-app-error); }
+        .form-error { margin: 0; font-size: 12px; color: var(--uk-app-error); }
+        .hint { margin: 0; font-size: 11px; color: var(--uk-app-text-light); }
+
+        /* ===== Z-ACTION ===== */
+        .z-action {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 24px;
+            background: var(--uk-app-card-bg);
+            border-top: 1px solid var(--uk-app-border);
+            position: sticky;
+            bottom: 0;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .action-hint { font-size: 13px; color: var(--uk-app-text-light); }
+
+        /* ===== Buttons ===== */
+        .actions { display: flex; align-items: center; gap: 12px; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: var(--uk-app-radius);
+            font-weight: 500;
+            font-size: 14px;
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            transition: all var(--uk-app-transition);
+            white-space: nowrap;
+        }
+
+        .btn--outline { background: transparent; border: 1px solid var(--uk-app-border); color: var(--uk-app-text); }
+        .btn--outline:hover { background: var(--uk-app-bg); border-color: var(--uk-app-text-light); }
+        .btn--primary { background: var(--uk-app-primary); color: #fff; }
+        .btn--primary:hover { background: var(--uk-app-primary-hover); }
+        .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        /* ===== Z-AUX: toast + modal ===== */
+        .toast {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            z-index: 100;
+            padding: 12px 20px;
+            border-radius: var(--uk-app-radius);
+            font-weight: 500;
+            background: var(--uk-app-success);
+            color: #fff;
+            box-shadow: var(--uk-app-shadow-lg);
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .toast__sub { font-size: 12px; font-weight: 400; opacity: 0.9; }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+            padding: 24px;
+        }
+
+        .modal {
+            background: var(--uk-app-card-bg);
+            border-radius: var(--uk-app-radius-lg);
+            padding: 28px;
+            max-width: 480px;
+            width: 100%;
+            box-shadow: var(--uk-app-shadow-lg);
+        }
+
+        .modal__title { font-size: 18px; font-weight: 700; margin-bottom: 12px; }
+        .modal__body { font-size: 14px; line-height: 1.6; margin-bottom: 24px; }
+        .modal__actions { display: flex; justify-content: flex-end; gap: 12px; }
+
+        @media (max-width: 768px) {
+            .z-cmd { flex-direction: column; align-items: flex-start; }
+            .actions { width: 100%; justify-content: flex-end; }
+            .z-work { padding: 16px; }
+            .section { padding: 16px; }
+            .form-grid { grid-template-columns: 1fr; }
+            .field--span2 { grid-column: span 1; }
+            .z-action { flex-direction: column; align-items: stretch; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== Z-CMD ===== -->
+    <header class="z-cmd">
+        <div>
+            <h1 class="z-cmd__title">Cấu hình doanh nghiệp</h1>
+            <p class="z-cmd__subtitle">Danh tính pháp lý, chế độ BCTC và trạng thái cấu hình hệ thống</p>
+        </div>
+        <div class="actions">
+            <button class="btn btn--outline" type="button">Hủy</button>
+            <button class="btn btn--primary" type="button">Lưu</button>
+        </div>
+    </header>
+
+    <!-- ===== Z-WORK ===== -->
+    <main class="z-work">
+        <!-- Z-AUX: status strip (6 capability) -->
+        <section class="section">
+            <h2 class="section__title">Trạng thái cấu hình</h2>
+            <div class="tiles">
+                <button class="tile" type="button">
+                    <span class="tile__label">Tham số thuế mô hình</span>
+                    <span class="tile__value">20% (2026)</span>
+                    <span class="tile__detail">1−T = 0.80</span>
+                    <span class="tile__target">SYS-102</span>
+                </button>
+                <button class="tile" type="button">
+                    <span class="tile__label">Phân quyền màn hình</span>
+                    <span class="tile__value">4 vai trò</span>
+                    <span class="tile__detail">7 nhóm màn hình</span>
+                    <span class="tile__target">SYS-104</span>
+                </button>
+                <button class="tile" type="button">
+                    <span class="tile__label">Kỳ phân tích</span>
+                    <span class="tile__value">2026-Q2</span>
+                    <span class="tile__detail">Quý II/2026</span>
+                    <span class="tile__target">SYS-105</span>
+                </button>
+                <button class="tile" type="button">
+                    <span class="tile__label">Chính sách hiển thị</span>
+                    <span class="tile__value">vi-VN</span>
+                    <span class="tile__detail">dd/MM/yyyy · #.### ₫</span>
+                    <span class="tile__target">SYS-106</span>
+                </button>
+                <button class="tile" type="button">
+                    <span class="tile__label">TK thanh khoản mặc định</span>
+                    <span class="tile__value">VCB</span>
+                    <span class="tile__detail">VCB-0123456789</span>
+                    <span class="tile__target">SYS-103</span>
+                </button>
+                <!--
+                Biến thể "1 nguồn lỗi" (Promise.allSettled → ô đó mất dữ liệu, các ô khác vẫn hiện):
+                <button class="tile tile--unavailable" type="button">
+                    <span class="tile__label">Tham số thuế mô hình</span>
+                    <span class="tile__value">Không tải được</span>
+                    <span class="tile__detail"></span>
+                    <span class="tile__target">SYS-102</span>
+                </button>
+                -->
+            </div>
+        </section>
+
+        <!-- Section 1: legal identity -->
+        <section class="section">
+            <h2 class="section__title">Thông tin pháp lý</h2>
+            <div class="form-grid">
+                <div class="field field--span2">
+                    <label class="label" for="name">Tên pháp lý <span class="required">*</span></label>
+                    <input class="input" id="name" type="text" value="Công ty TNHH Demo ABC" maxlength="200">
+                </div>
+                <div class="field">
+                    <label class="label" for="tax-id">Mã số thuế <span class="required">*</span></label>
+                    <input class="input" id="tax-id" type="text" value="0123456789" maxlength="13">
+                </div>
+                <div class="field">
+                    <label class="label" for="entity-type">Loại hình doanh nghiệp</label>
+                    <select class="input" id="entity-type">
+                        <option value="SME" selected>Doanh nghiệp nhỏ và vừa</option>
+                        <option value="TNHH_2TV_PLUS">Công ty TNHH 2 thành viên trở lên</option>
+                        <option value="TNHH_1TV">Công ty TNHH 1 thành viên</option>
+                        <option value="CTCP">Công ty cổ phần</option>
+                        <option value="DNNN">Doanh nghiệp nhà nước</option>
+                        <option value="HOP_TAC">Hợp tác xã</option>
+                        <option value="TAM">Doanh nghiệp tư nhân</option>
+                        <option value="KHAC">Khác</option>
+                    </select>
+                    <p class="hint">Contract hiện chỉ hiểu giá trị "SME" (DOMAIN_GAP-04).</p>
+                </div>
+                <div class="field field--span2">
+                    <label class="label" for="address">Địa chỉ trụ sở</label>
+                    <input class="input" id="address" type="text" value="123 Nguyễn Huệ, Q.1, TP.HCM">
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: reporting regime -->
+        <section class="section">
+            <h2 class="section__title">Chế độ báo cáo tài chính</h2>
+            <div class="form-grid">
+                <div class="field">
+                    <label class="label" for="circular">Thông tư BCTC áp dụng</label>
+                    <select class="input" id="circular">
+                        <option value="TT99" selected>TT 99/2025/TT-BTC</option>
+                        <option value="TT200">TT 200/2014/TT-BTC</option>
+                        <option value="TT133">TT 133/2016/TT-BTC</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label class="label" for="fiscal-month">Tháng bắt đầu năm tài chính</label>
+                    <select class="input" id="fiscal-month">
+                        <option value="1" selected>Tháng 1</option>
+                        <option value="2">Tháng 2</option>
+                        <option value="3">Tháng 3</option>
+                        <option value="4">Tháng 4</option>
+                        <option value="5">Tháng 5</option>
+                        <option value="6">Tháng 6</option>
+                        <option value="7">Tháng 7</option>
+                        <option value="8">Tháng 8</option>
+                        <option value="9">Tháng 9</option>
+                        <option value="10">Tháng 10</option>
+                        <option value="11">Tháng 11</option>
+                        <option value="12">Tháng 12</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: industry -->
+        <section class="section">
+            <h2 class="section__title">Ngành nghề</h2>
+            <div class="form-grid">
+                <div class="field">
+                    <label class="label" for="industry-code">Mã ngành VSICP</label>
+                    <input class="input" id="industry-code" type="text" value="6201" maxlength="5">
+                </div>
+                <div class="field">
+                    <label class="label" for="industry-label">Tên ngành</label>
+                    <input class="input" id="industry-label" type="text" value="Lập trình máy vi tính">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== Z-ACTION ===== -->
+    <footer class="z-action">
+        <p class="action-hint">Cấu hình doanh nghiệp áp dụng cho toàn hệ thống.</p>
+        <div class="actions">
+            <button class="btn btn--outline" type="button">Hủy</button>
+            <button class="btn btn--primary" type="button">Lưu</button>
+        </div>
+    </footer>
+
+    <!-- ===== Z-AUX: toast SAVED (hiển thị khi state = SAVED) ===== -->
+    <!--
+    <div class="toast">
+        ✓ Đã lưu cấu hình doanh nghiệp
+        <span class="toast__sub">Các màn hình liên quan sẽ dùng cấu hình mới.</span>
+    </div>
+    -->
+
+    <!-- ===== Z-AUX: modal xác nhận đổi chế độ BCTC (BR-SYS101-02) ===== -->
+    <!--
+    <div class="modal-backdrop">
+        <div class="modal" role="dialog" aria-modal="true" aria-label="Xác nhận đổi chế độ BCTC">
+            <h2 class="modal__title">Xác nhận đổi chế độ BCTC</h2>
+            <p class="modal__body">Đổi thông tư BCTC sẽ ảnh hưởng mapping dòng BCTC trên DAT-002. Số liệu cũ không bị xoá.</p>
+            <div class="modal__actions">
+                <button class="btn btn--outline" type="button">Huỷ</button>
+                <button class="btn btn--primary" type="button">Áp dụng</button>
+            </div>
+        </div>
+    </div>
+    -->
+</body>
+</html>

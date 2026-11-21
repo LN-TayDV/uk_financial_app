@@ -1,0 +1,286 @@
+/*
+ * DAT-202 — FKB Formulas
+ * Styles using DAT design tokens
+ * Layout: Z-CMD (cmd-bar) → Z-SUB (kpi-strip) → Z-WORK (grid)
+ */
+.dat202 {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 0;
+    background: var(--color-surface);
+    min-height: 100%;
+}
+
+/* Z-CMD */
+.dat202 .z-cmd {
+    padding: 12px 16px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+}
+.dat202 .cmd-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    width: 100%;
+}
+.dat202 .cmd-bar__left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: var(--color-text-muted);
+}
+.dat202 .cmd-bar__right {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.dat202 .field {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--color-text-secondary);
+}
+.dat202 .field label {
+    font-weight: 600;
+    color: var(--color-text);
+    white-space: nowrap;
+}
+.dat202 .cert-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    border: 1px solid var(--color-border);
+}
+.dat202 .cert-badge.cert--draft { background: #f3f4f6; color: #374151; }
+.dat202 .cert-badge.cert--certified { background: #dbeafe; color: #1d4ed8; }
+
+/* Z-SUB */
+.dat202 .z-sub {
+    width: 100%;
+    margin-bottom: 16px;
+}
+.dat202 .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+}
+.dat202 .kpi {
+    background: linear-gradient(180deg, var(--color-surface, #fff), var(--surface-filter, #fcfdff));
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    box-shadow: var(--dat-card-shadow);
+}
+.dat202 .kpi--alert {
+    border-color: color-mix(in srgb, var(--color-danger, #dc2626) 25%, var(--color-border, #e5e7eb));
+    background: linear-gradient(180deg, #fff, var(--danger-bg, #fee2e2));
+}
+.dat202 .kpi__label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: var(--color-text-muted);
+    margin-bottom: 6px;
+}
+.dat202 .kpi__value {
+    font-size: clamp(18px, 2vw, 24px);
+    font-weight: 700;
+    color: var(--color-text);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
+}
+.dat202 .kpi__sub {
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--color-text-muted);
+}
+
+/* Z-WORK */
+.dat202 .z-work {
+    width: 100%;
+}
+.dat202 .work-card {
+    background: var(--color-surface, #fff);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    box-shadow: var(--dat-card-shadow);
+    display: flex;
+    flex-direction: column;
+}
+.dat202 .card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--color-border);
+}
+.dat202 .card__title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--color-text);
+}
+.dat202 .card__body {
+    padding: 14px 16px;
+    flex: 1;
+}
+
+/* Table */
+.dat202 .table-wrap {
+    overflow: auto;
+    border-radius: 10px;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface, #fff);
+}
+.dat202 .data-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 13px;
+}
+.dat202 .data-table th,
+.dat202 .data-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--color-border);
+    vertical-align: middle;
+}
+.dat202 .data-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--bg, #f9fafb);
+    color: var(--color-text-muted);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    text-align: left;
+}
+.dat202 .item-row:hover {
+    background: var(--surface-row-hover, #f8f9fb);
+}
+.dat202 .row--error td {
+    background: #fff7f7;
+}
+
+/* Badges */
+.dat202 .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    border: 1px solid transparent;
+    white-space: nowrap;
+}
+.dat202 .badge--ok { background: var(--success-bg, #dcfce7); color: #166534; }
+.dat202 .badge--error { background: #fee2e2; color: #991b1b; }
+
+/* Numeric */
+.dat202 .cell-mono {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 12px;
+}
+.dat202 .formula-cell {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 12px;
+    color: var(--color-text-secondary);
+}
+
+/* States */
+.dat202 .state-loading,
+.dat202 .state-error,
+.dat202 .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 160px;
+    padding: 24px;
+    text-align: center;
+    color: var(--color-text-muted);
+    background: var(--color-surface, #fff);
+    border: 1px dashed var(--color-border);
+    border-radius: 12px;
+}
+.dat202 .state-error {
+    border-style: solid;
+    border-color: #fecaca;
+    background: #fff7f7;
+    color: #991b1b;
+}
+
+/* Banners */
+.dat202 .publish-disabled-notice {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    margin: 0 0 12px;
+    font-size: 13px;
+    font-weight: 600;
+    background: var(--danger-bg, #fee2e2);
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+/* Skeleton */
+.dat202 .skeleton-line {
+    height: 12px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #eef2f7, #f8fafc, #eef2f7);
+    background-size: 200% 100%;
+    animation: dat-skeleton 1.2s ease-in-out infinite;
+    margin-bottom: 10px;
+}
+.dat202 .skeleton-line.skeleton-title { width: 42%; }
+.dat202 .skeleton-line.skeleton-short { width: 58%; }
+@keyframes dat-skeleton {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* Toast */
+.dat202 .toasts {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.dat202 .toast {
+    min-width: 240px;
+    max-width: 360px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    box-shadow: var(--shadow-xl);
+    font-size: 14px;
+    color: #fff;
+    background: var(--color-success);
+    animation: dat-toast-in 150ms ease;
+}
+.dat202 .toast--error { background: var(--color-danger); }
+
+@media (max-width: 720px) {
+    .dat202 .cmd-bar { align-items: stretch; flex-direction: column; }
+    .dat202 .cmd-bar__right { width: 100%; justify-content: space-between; }
+    .dat202 .kpi-strip { grid-template-columns: 1fr 1fr; }
+}

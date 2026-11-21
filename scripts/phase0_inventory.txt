@@ -1,0 +1,361 @@
+
+=== DAMODARAN FILES ===
+
+  --- README.md (.md, 6565 bytes) ---
+
+  --- abandon.xls (.xls, 31232 bytes) ---
+  Sheets (1): ['ProjectDelay']
+  [0] ProjectDelay: 25r x 8c = 200 cells
+
+  --- capbudg.xls (.xls, 30720 bytes) ---
+  Sheets (1): ['CapBudgWS']
+  [0] CapBudgWS: 62r x 12c = 744 cells
+
+  --- capstru.xlsx (.xlsx, 100960 bytes) ---
+  Sheets (14): ['READ ME 1ST', 'FAQs', 'Inputs', 'Optimal CS Worksheet', 'Marginal tax rate by country', 'Operating leases', 'Default Spreads and Ratios', 'ERP Calculator', 'Country ERP ', 'Repurchase price Worksheet', 'Value&WACC Chart', 'Summary Table', 'Input choices page', 'Sheet1']
+  ERROR: 'Chartsheet' object has no attribute 'iter_rows'
+
+  --- capstruo.xls (.xls, 103424 bytes) ---
+  Sheets (6): ['READ ME 1ST', 'FAQs', 'Inputs', 'Default Spreads and Ratios', 'Optimal Capital Structure', 'Summary Table']
+  [0] READ ME 1ST: 43r x 2c = 86 cells
+  [1] FAQs: 29r x 2c = 58 cells
+  [2] Inputs: 28r x 3c = 84 cells
+  [3] Default Spreads and Ratios: 48r x 7c = 336 cells
+  [4] Optimal Capital Structure: 92r x 11c = 1012 cells
+  [5] Summary Table: 11r x 9c = 99 cells
+
+  --- ddm2st.xls (.xls, 23040 bytes) ---
+  Sheets (1): ['ddm2st.xls']
+  [0] ddm2st.xls: 132r x 12c = 1584 cells
+
+  --- ddm3st.xls (.xls, 28160 bytes) ---
+  Sheets (1): ['ddm3st.xls']
+  [0] ddm3st.xls: 121r x 12c = 1452 cells
+
+  --- ddmst.xls (.xls, 14336 bytes) ---
+  Sheets (1): ['ddmst.xls']
+  [0] ddmst.xls: 56r x 6c = 336 cells
+
+  --- delay.xls (.xls, 10752 bytes) ---
+  Sheets (1): ['delay.xls']
+  [0] delay.xls: 25r x 7c = 175 cells
+
+  --- dividends.xls (.xls, 91648 bytes) ---
+  Sheets (6): ['Read me first', 'Inputs', 'Analysis of past dividends', 'Forecasted Dividends & FCFE', 'Historical Stock and T.Bills', 'Sheet1']
+  [0] Read me first: 30r x 2c = 60 cells
+  [1] Inputs: 66r x 6c = 396 cells
+  [2] Analysis of past dividends: 49r x 12c = 588 cells
+  [3] Forecasted Dividends & FCFE: 14r x 6c = 84 cells
+  [4] Historical Stock and T.Bills: 99r x 4c = 396 cells
+  [5] Sheet1: 11r x 2c = 22 cells
+
+  --- eqmult.xls (.xls, 59904 bytes) ---
+  Sheets (16): ['Sheet1', 'Sheet2', 'Sheet3', 'Sheet4', 'Sheet5', 'Sheet6', 'Sheet7', 'Sheet8', 'Sheet9', 'Sheet10', 'Sheet11', 'Sheet12', 'Sheet13', 'Sheet14', 'Sheet15', 'Sheet16']
+  [0] Sheet1: 35r x 7c = 245 cells
+  [1] Sheet2: 9r x 3c = 27 cells
+  [2] Sheet3: 9r x 3c = 27 cells
+  [3] Sheet4: 0r x 0c = 0 cells
+  [4] Sheet5: 0r x 0c = 0 cells
+  [5] Sheet6: 0r x 0c = 0 cells
+  [6] Sheet7: 0r x 0c = 0 cells
+  [7] Sheet8: 0r x 0c = 0 cells
+  [8] Sheet9: 0r x 0c = 0 cells
+  [9] Sheet10: 0r x 0c = 0 cells
+  [10] Sheet11: 0r x 0c = 0 cells
+  [11] Sheet12: 0r x 0c = 0 cells
+  [12] Sheet13: 0r x 0c = 0 cells
+  [13] Sheet14: 0r x 0c = 0 cells
+  [14] Sheet15: 0r x 0c = 0 cells
+  [15] Sheet16: 0r x 0c = 0 cells
+
+  --- equity.xls (.xls, 58368 bytes) ---
+  Sheets (3): ['Equity as an Option', 'Industry average standard dev', 'Inputs']
+  [0] Equity as an Option: 59r x 7c = 413 cells
+  [1] Industry average standard dev: 97r x 6c = 582 cells
+  [2] Inputs: 4r x 2c = 8 cells
+
+  --- evavaln.xls (.xls, 39424 bytes) ---
+  Sheets (16): ['FCFF Valuation', 'EVA Valuation', 'Sheet3', 'Sheet4', 'Sheet5', 'Sheet6', 'Sheet7', 'Sheet8', 'Sheet9', 'Sheet10', 'Sheet11', 'Sheet12', 'Sheet13', 'Sheet14', 'Sheet15', 'Sheet16']
+  [0] FCFF Valuation: 66r x 12c = 792 cells
+  [1] EVA Valuation: 22r x 14c = 308 cells
+  [2] Sheet3: 0r x 0c = 0 cells
+  [3] Sheet4: 0r x 0c = 0 cells
+  [4] Sheet5: 0r x 0c = 0 cells
+  [5] Sheet6: 0r x 0c = 0 cells
+  [6] Sheet7: 0r x 0c = 0 cells
+  [7] Sheet8: 0r x 0c = 0 cells
+  [8] Sheet9: 0r x 0c = 0 cells
+  [9] Sheet10: 0r x 0c = 0 cells
+  [10] Sheet11: 0r x 0c = 0 cells
+  [11] Sheet12: 0r x 0c = 0 cells
+  [12] Sheet13: 0r x 0c = 0 cells
+  [13] Sheet14: 0r x 0c = 0 cells
+  [14] Sheet15: 0r x 0c = 0 cells
+  [15] Sheet16: 0r x 0c = 0 cells
+
+  --- expand.xls (.xls, 12800 bytes) ---
+  Sheets (1): ['ProjectDelay']
+  [0] ProjectDelay: 26r x 8c = 208 cells
+
+  --- fcfe2st.xls (.xls, 28160 bytes) ---
+  Sheets (1): ['NewFCFE2Stage']
+  [0] NewFCFE2Stage: 139r x 14c = 1946 cells
+
+  --- fcfe3st.xls (.xls, 43008 bytes) ---
+  Sheets (1): ['NewFCFE3Stage']
+  [0] NewFCFE3Stage: 163r x 14c = 2282 cells
+
+  --- fcfeginzu.xls (.xls, 240128 bytes) ---
+  Sheets (12): ['Read me first', 'Inputs', 'FCFE Valuation', 'Normalized Earnings', 'Normalized Reinvestment', 'R&D converter', 'Beta calculator', 'ERP calculator', 'US Industry averages', 'Global Industry averages', 'Country ERP', 'Input Choices']
+  [0] Read me first: 32r x 2c = 64 cells
+  [1] Inputs: 57r x 4c = 228 cells
+  [2] FCFE Valuation: 32r x 17c = 544 cells
+  [3] Normalized Earnings: 8r x 7c = 56 cells
+  [4] Normalized Reinvestment: 27r x 7c = 189 cells
+  [5] R&D converter: 40r x 7c = 280 cells
+  [6] Beta calculator: 15r x 5c = 75 cells
+  [7] ERP calculator: 29r x 8c = 232 cells
+  [8] US Industry averages: 97r x 27c = 2619 cells
+  [9] Global Industry averages: 97r x 27c = 2619 cells
+  [10] Country ERP: 228r x 6c = 1368 cells
+  [11] Input Choices: 16r x 2c = 32 cells
+
+  --- fcfest.xls (.xls, 36864 bytes) ---
+  Sheets (1): ['NewFCFEStableGrowth']
+  [0] NewFCFEStableGrowth: 73r x 8c = 584 cells
+
+  --- fcff2st.xls (.xls, 49152 bytes) ---
+  Sheets (1): ['NewFCFF2Stage']
+  [0] NewFCFF2Stage: 156r x 14c = 2184 cells
+
+  --- fcff3st.xls (.xls, 36352 bytes) ---
+  Sheets (16): ['Sheet1', 'Sheet2', 'Sheet3', 'Sheet4', 'Sheet5', 'Sheet6', 'Sheet7', 'Sheet8', 'Sheet9', 'Sheet10', 'Sheet11', 'Sheet12', 'Sheet13', 'Sheet14', 'Sheet15', 'Sheet16']
+  [0] Sheet1: 73r x 12c = 876 cells
+  [1] Sheet2: 0r x 0c = 0 cells
+  [2] Sheet3: 0r x 0c = 0 cells
+  [3] Sheet4: 0r x 0c = 0 cells
+  [4] Sheet5: 0r x 0c = 0 cells
+  [5] Sheet6: 0r x 0c = 0 cells
+  [6] Sheet7: 0r x 0c = 0 cells
+  [7] Sheet8: 0r x 0c = 0 cells
+  [8] Sheet9: 0r x 0c = 0 cells
+  [9] Sheet10: 0r x 0c = 0 cells
+  [10] Sheet11: 0r x 0c = 0 cells
+  [11] Sheet12: 0r x 0c = 0 cells
+  [12] Sheet13: 0r x 0c = 0 cells
+  [13] Sheet14: 0r x 0c = 0 cells
+  [14] Sheet15: 0r x 0c = 0 cells
+  [15] Sheet16: 0r x 0c = 0 cells
+
+  --- fcffeva.xls (.xls, 38912 bytes) ---
+  Sheets (16): ['FCFF Valuation', 'EVA Valuation', 'Sheet3', 'Sheet4', 'Sheet5', 'Sheet6', 'Sheet7', 'Sheet8', 'Sheet9', 'Sheet10', 'Sheet11', 'Sheet12', 'Sheet13', 'Sheet14', 'Sheet15', 'Sheet16']
+  [0] FCFF Valuation: 66r x 12c = 792 cells
+  [1] EVA Valuation: 22r x 14c = 308 cells
+  [2] Sheet3: 0r x 0c = 0 cells
+  [3] Sheet4: 0r x 0c = 0 cells
+  [4] Sheet5: 0r x 0c = 0 cells
+  [5] Sheet6: 0r x 0c = 0 cells
+  [6] Sheet7: 0r x 0c = 0 cells
+  [7] Sheet8: 0r x 0c = 0 cells
+  [8] Sheet9: 0r x 0c = 0 cells
+  [9] Sheet10: 0r x 0c = 0 cells
+  [10] Sheet11: 0r x 0c = 0 cells
+  [11] Sheet12: 0r x 0c = 0 cells
+  [12] Sheet13: 0r x 0c = 0 cells
+  [13] Sheet14: 0r x 0c = 0 cells
+  [14] Sheet15: 0r x 0c = 0 cells
+  [15] Sheet16: 0r x 0c = 0 cells
+
+  --- fcffgen.xls (.xls, 67584 bytes) ---
+  Sheets (4): ['Sheet1', 'Option Valuation', 'What-If', 'The Valuation of Amazon']
+  [0] Sheet1: 12r x 4c = 48 cells
+  [1] Option Valuation: 28r x 6c = 168 cells
+  [2] What-If: 11r x 2c = 22 cells
+  [3] The Valuation of Amazon: 136r x 13c = 1768 cells
+
+  --- fcffginzu.xlsx (.xlsx, 172200 bytes) ---
+  Sheets (16): ['Read me first', 'Master Inputs Start here', 'Valuation Model', 'Input Summary', 'Earnings Normalizer', 'R&D converter', 'Operating lease converter', 'Stories to Numbers', 'Option Value', 'Cost of capital worksheet', 'Ratings estimator', 'US Industry averages', 'Global Industry averages', 'Country ERP', 'Trailing 12-month numbers', 'Answers']
+  Formulas: 0
+
+  --- fcffginzulambda.xls (.xls, 215552 bytes) ---
+  Sheets (14): ['Read me first', 'Master Inputs Start here', 'Historical Numbers', 'Cross Holdings Valuation', 'Business Breakdown', 'Earnings Normalizer', 'R&D converter', 'Operating lease converter', 'Terminal Value', 'Valuation Model', 'Option Value', 'Bottom-up Beta', 'Ratings estimator', 'Industry averages']
+  [0] Read me first: 22r x 2c = 44 cells
+  [1] Master Inputs Start here: 88r x 9c = 792 cells
+  [2] Historical Numbers: 13r x 8c = 104 cells
+  [3] Cross Holdings Valuation: 11r x 7c = 77 cells
+  [4] Business Breakdown: 8r x 6c = 48 cells
+  [5] Earnings Normalizer: 35r x 7c = 245 cells
+  [6] R&D converter: 142r x 7c = 994 cells
+  [7] Operating lease converter: 35r x 7c = 245 cells
+  [8] Terminal Value: 16r x 5c = 80 cells
+  [9] Valuation Model: 75r x 19c = 1425 cells
+  [10] Option Value: 27r x 6c = 162 cells
+  [11] Bottom-up Beta: 8r x 14c = 112 cells
+  [12] Ratings estimator: 48r x 10c = 480 cells
+  [13] Industry averages: 101r x 19c = 1919 cells
+
+  --- fcffneg.xls (.xls, 62976 bytes) ---
+  Sheets (3): ['Valuation', 'Summary', 'Option Valuation']
+  [0] Valuation: 140r x 13c = 1820 cells
+  [1] Summary: 15r x 12c = 180 cells
+  [2] Option Valuation: 28r x 6c = 168 cells
+
+  --- fcffsimpleginzu.xlsx (.xlsx, 285953 bytes) ---
+  Sheets (17): ['Input sheet', 'Valuation output', 'Stories to Numbers', 'Valuation as picture', 'Diagnostics', 'Option value', 'Synthetic rating', 'R& D converter', 'Operating lease converter', 'Cost of capital worksheet', 'Failure Rate worksheet', 'Country equity risk premiums', 'Industry Averages(US)', 'Industry Averages (Global)', 'Input Stat Distributioons', 'Trailing 12 month Worskheet', 'Answer keys']
+  Formulas: 0
+
+  --- fcffst.xls (.xls, 19456 bytes) ---
+  Sheets (2): ['Sheet1', 'NewFCFFStableGrowth']
+  [0] Sheet1: 0r x 0c = 0 cells
+  [1] NewFCFFStableGrowth: 71r x 7c = 497 cells
+
+  --- firmmult.xls (.xls, 48128 bytes) ---
+  Sheets (16): ['Sheet1', 'Sheet2', 'Sheet3', 'Sheet4', 'Sheet5', 'Sheet6', 'Sheet7', 'Sheet8', 'Sheet9', 'Sheet10', 'Sheet11', 'Sheet12', 'Sheet13', 'Sheet14', 'Sheet15', 'Sheet16']
+  [0] Sheet1: 47r x 6c = 282 cells
+  [1] Sheet2: 9r x 3c = 27 cells
+  [2] Sheet3: 0r x 0c = 0 cells
+  [3] Sheet4: 0r x 0c = 0 cells
+  [4] Sheet5: 0r x 0c = 0 cells
+  [5] Sheet6: 0r x 0c = 0 cells
+  [6] Sheet7: 0r x 0c = 0 cells
+  [7] Sheet8: 0r x 0c = 0 cells
+  [8] Sheet9: 0r x 0c = 0 cells
+  [9] Sheet10: 0r x 0c = 0 cells
+  [10] Sheet11: 0r x 0c = 0 cells
+  [11] Sheet12: 0r x 0c = 0 cells
+  [12] Sheet13: 0r x 0c = 0 cells
+  [13] Sheet14: 0r x 0c = 0 cells
+  [14] Sheet15: 0r x 0c = 0 cells
+  [15] Sheet16: 0r x 0c = 0 cells
+
+  --- flexval.xls (.xls, 19456 bytes) ---
+  Sheets (2): ['Reinvestment Needs', 'Value of Flexibility']
+  [0] Reinvestment Needs: 14r x 5c = 70 cells
+  [1] Value of Flexibility: 47r x 7c = 329 cells
+
+  --- implprem.xls (.xls, 35840 bytes) ---
+  Sheets (16): ['Sheet1', 'Sheet2', 'Sheet3', 'Sheet4', 'Sheet5', 'Sheet6', 'Sheet7', 'Sheet8', 'Sheet9', 'Sheet10', 'Sheet11', 'Sheet12', 'Sheet13', 'Sheet14', 'Sheet15', 'Sheet16']
+  [0] Sheet1: 26r x 7c = 182 cells
+  [1] Sheet2: 0r x 0c = 0 cells
+  [2] Sheet3: 0r x 0c = 0 cells
+  [3] Sheet4: 0r x 0c = 0 cells
+  [4] Sheet5: 0r x 0c = 0 cells
+  [5] Sheet6: 0r x 0c = 0 cells
+  [6] Sheet7: 0r x 0c = 0 cells
+  [7] Sheet8: 0r x 0c = 0 cells
+  [8] Sheet9: 0r x 0c = 0 cells
+  [9] Sheet10: 0r x 0c = 0 cells
+  [10] Sheet11: 0r x 0c = 0 cells
+  [11] Sheet12: 0r x 0c = 0 cells
+  [12] Sheet13: 0r x 0c = 0 cells
+  [13] Sheet14: 0r x 0c = 0 cells
+  [14] Sheet15: 0r x 0c = 0 cells
+  [15] Sheet16: 0r x 0c = 0 cells
+
+  --- lboval.xls (.xls, 41511 bytes) ---
+  Sheets (1): ['Sheet 1']
+  [0] Sheet 1: 122r x 13c = 1586 cells
+
+  --- levbeta.xls (.xls, 24064 bytes) ---
+  Sheets (16): ['Sheet1', 'Sheet2', 'Sheet3', 'Sheet4', 'Sheet5', 'Sheet6', 'Sheet7', 'Sheet8', 'Sheet9', 'Sheet10', 'Sheet11', 'Sheet12', 'Sheet13', 'Sheet14', 'Sheet15', 'Sheet16']
+  [0] Sheet1: 35r x 6c = 210 cells
+  [1] Sheet2: 0r x 0c = 0 cells
+  [2] Sheet3: 0r x 0c = 0 cells
+  [3] Sheet4: 0r x 0c = 0 cells
+  [4] Sheet5: 0r x 0c = 0 cells
+  [5] Sheet6: 0r x 0c = 0 cells
+  [6] Sheet7: 0r x 0c = 0 cells
+  [7] Sheet8: 0r x 0c = 0 cells
+  [8] Sheet9: 0r x 0c = 0 cells
+  [9] Sheet10: 0r x 0c = 0 cells
+  [10] Sheet11: 0r x 0c = 0 cells
+  [11] Sheet12: 0r x 0c = 0 cells
+  [12] Sheet13: 0r x 0c = 0 cells
+  [13] Sheet14: 0r x 0c = 0 cells
+  [14] Sheet15: 0r x 0c = 0 cells
+  [15] Sheet16: 0r x 0c = 0 cells
+
+  --- macrodur.xls (.xls, 276992 bytes) ---
+  Sheets (7): ['Read me first', 'Inputs for top down', 'Duration Calculator', 'Bottom up Estimator', 'Annual Data', 'Quarterly Data', 'Sector Averages by SIC']
+  [0] Read me first: 17r x 2c = 34 cells
+  [1] Inputs for top down: 16r x 6c = 96 cells
+  [2] Duration Calculator: 58r x 7c = 406 cells
+  [3] Bottom up Estimator: 77r x 15c = 1155 cells
+  [4] Annual Data: 43r x 13c = 559 cells
+  [5] Quarterly Data: 166r x 21c = 3486 cells
+  [6] Sector Averages by SIC: 404r x 10c = 4040 cells
+
+  --- natres.xls (.xls, 19456 bytes) ---
+  Sheets (1): ['NewNatResOption']
+  [0] NewNatResOption: 43r x 7c = 301 cells
+
+  --- optlt.xls (.xls, 45056 bytes) ---
+  Sheets (2): ['LT Option ', 'Variance by Industry Grouping']
+  [0] LT Option : 14r x 7c = 98 cells
+  [1] Variance by Industry Grouping: 97r x 6c = 582 cells
+
+  --- optst.xls (.xls, 25600 bytes) ---
+  Sheets (1): ['NewShTermOptions']
+  [0] NewShTermOptions: 54r x 8c = 432 cells
+
+  --- project.xls (.xls, 15872 bytes) ---
+  Sheets (1): ['project.xls']
+  [0] project.xls: 47r x 7c = 329 cells
+
+  --- ratings.xls (.xls, 48640 bytes) ---
+  Sheets (15): ['Start here Ratings sheet', 'Operating Leases', 'Sheet4', 'Sheet5', 'Sheet6', 'Sheet7', 'Sheet8', 'Sheet9', 'Sheet10', 'Sheet11', 'Sheet12', 'Sheet13', 'Sheet14', 'Sheet15', 'Sheet16']
+  [0] Start here Ratings sheet: 52r x 16c = 832 cells
+  [1] Operating Leases: 40r x 6c = 240 cells
+  [2] Sheet4: 0r x 0c = 0 cells
+  [3] Sheet5: 0r x 0c = 0 cells
+  [4] Sheet6: 0r x 0c = 0 cells
+  [5] Sheet7: 0r x 0c = 0 cells
+  [6] Sheet8: 0r x 0c = 0 cells
+  [7] Sheet9: 0r x 0c = 0 cells
+  [8] Sheet10: 0r x 0c = 0 cells
+  [9] Sheet11: 0r x 0c = 0 cells
+  [10] Sheet12: 0r x 0c = 0 cells
+  [11] Sheet13: 0r x 0c = 0 cells
+  [12] Sheet14: 0r x 0c = 0 cells
+  [13] Sheet15: 0r x 0c = 0 cells
+  [14] Sheet16: 0r x 0c = 0 cells
+
+  --- risk.xls (.xls, 40960 bytes) ---
+  Sheets (1): ['Risk&RetWS']
+  [0] Risk&RetWS: 94r x 11c = 1034 cells
+
+  --- synergyvaluation.xls (.xls, 24064 bytes) ---
+  Sheets (3): ['Sheet1', 'Sheet2', 'Sheet3']
+  [0] Sheet1: 38r x 5c = 190 cells
+  [1] Sheet2: 0r x 0c = 0 cells
+  [2] Sheet3: 0r x 0c = 0 cells
+
+  --- wacccalc.xls (.xls, 248832 bytes) ---
+  Sheets (8): ['Cost of Capital worksheet', 'Operating lease converter', 'Synthetic rating', 'Industry Averages(US)', 'Global industry averages', 'Country risk and taxes', 'Country equity risk premiums', 'Answer keys']
+  [0] Cost of Capital worksheet: 68r x 12c = 816 cells
+  [1] Operating lease converter: 34r x 7c = 238 cells
+  [2] Synthetic rating: 53r x 8c = 424 cells
+  [3] Industry Averages(US): 97r x 26c = 2522 cells
+  [4] Global industry averages: 97r x 26c = 2522 cells
+  [5] Country risk and taxes: 175r x 5c = 875 cells
+  [6] Country equity risk premiums: 158r x 6c = 948 cells
+  [7] Answer keys: 6r x 6c = 36 cells
+
+  --- warrant.xls (.xls, 26624 bytes) ---
+  Sheets (1): ['Warrant Valuation']
+  [0] Warrant Valuation: 32r x 6c = 192 cells
+
+=== CBM JSON COVERAGE ===
+Total JSON files: 72
+Expected sheets: 15
+
+=== DAMODARAN EXTRACTED COVERAGE ===
+Single-wb JSON: 40
+
+=== SOURCE INVENTORY SUMMARY ===
+CBM workbook: 1 xlsx (openpyxl readable)
+CBM JSON: 72 files (sheet-level extracts)
+Damodaran xls: 41 files (xlrd, values only)
+Damodaran xlsx: 4 files (openpyxl, formulas available)
+Damodaran converted xlsx: 4 files (fresh LibreOffice conversion)
+Damodaran extracted JSON: 40 + xls_values/

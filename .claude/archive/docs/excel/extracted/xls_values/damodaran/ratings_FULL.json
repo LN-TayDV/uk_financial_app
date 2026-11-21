@@ -1,0 +1,1326 @@
+{
+  "Start here Ratings sheet": {
+    "nrows": 52,
+    "ncols": 16,
+    "cells_count": 233,
+    "cells": {
+      "A1": {
+        "v": "Inputs for synthetic rating estimation",
+        "t": "text"
+      },
+      "O1": {
+        "v": "Yes",
+        "t": "text"
+      },
+      "P1": {
+        "v": "1.0",
+        "t": "number"
+      },
+      "A2": {
+        "v": "Please read the special cases worksheet (see below) before you use this spreadsheet.",
+        "t": "text"
+      },
+      "O2": {
+        "v": "No",
+        "t": "text"
+      },
+      "P2": {
+        "v": "2.0",
+        "t": "number"
+      },
+      "A3": {
+        "v": "Before you use this spreadsheet, make sure that the iteration box (under calculation options in excel) is checked.",
+        "t": "text"
+      },
+      "P3": {
+        "v": "3.0",
+        "t": "number"
+      },
+      "A4": {
+        "v": "Enter the type of firm =",
+        "t": "text"
+      },
+      "C4": {
+        "v": "2.0",
+        "t": "number"
+      },
+      "D4": {
+        "v": "(Enter 1 if large manufacturing firm, 2 if smaller or riskier firm, 3 if financial service firm)",
+        "t": "text"
+      },
+      "I4": {
+        "v": "Small: <$5 billion",
+        "t": "text"
+      },
+      "A5": {
+        "v": "Do you have any operating lease or rental commitments?",
+        "t": "text"
+      },
+      "F5": {
+        "v": "No",
+        "t": "text"
+      },
+      "G5": {
+        "v": "Yes or No",
+        "t": "text"
+      },
+      "A6": {
+        "v": "Enter current Earnings before interest and taxes (EBIT) =",
+        "t": "text"
+      },
+      "F6": {
+        "v": "50.0",
+        "t": "number"
+      },
+      "G6": {
+        "v": "(Add back only long term interest expense for financial firms)",
+        "t": "text"
+      },
+      "A7": {
+        "v": "Enter current interest expenses =",
+        "t": "text"
+      },
+      "F7": {
+        "v": "8.0",
+        "t": "number"
+      },
+      "G7": {
+        "v": "(Use only long term interest expense for financial firms)",
+        "t": "text"
+      },
+      "A8": {
+        "v": "Enter current long term government bond rate =",
+        "t": "text"
+      },
+      "F8": {
+        "v": "0.03",
+        "t": "number"
+      },
+      "A9": {
+        "v": "Output",
+        "t": "text"
+      },
+      "A10": {
+        "v": "Interest  coverage ratio =",
+        "t": "text"
+      },
+      "D10": {
+        "v": "6.25",
+        "t": "number"
+      },
+      "A11": {
+        "v": "Estimated Bond Rating =",
+        "t": "text"
+      },
+      "D11": {
+        "v": "A2/A",
+        "t": "text"
+      },
+      "F11": {
+        "v": "Note: If you get REF! All over the place, set the operating lease commitment question in cell F5",
+        "t": "text"
+      },
+      "A12": {
+        "v": "Estimated Default Spread =",
+        "t": "text"
+      },
+      "D12": {
+        "v": "0.0078",
+        "t": "number"
+      },
+      "F12": {
+        "v": "to No, and then reset it to Yes. It should work.",
+        "t": "text"
+      },
+      "A13": {
+        "v": "Estimated Cost of Debt =",
+        "t": "text"
+      },
+      "D13": {
+        "v": "0.0378",
+        "t": "number"
+      },
+      "A15": {
+        "v": " If you want to update the spreads listed below, please visit http://www.bondsonline.com",
+        "t": "text"
+      },
+      "A16": {
+        "v": "For large non-financial service firms",
+        "t": "text"
+      },
+      "F16": {
+        "v": "For financial service firms (default spreads are slighty different)",
+        "t": "text"
+      },
+      "A17": {
+        "v": "If interest coverage ratio is",
+        "t": "text"
+      },
+      "F17": {
+        "v": "If long term interest coverage ratio is",
+        "t": "text"
+      },
+      "A18": {
+        "v": ">",
+        "t": "text"
+      },
+      "B18": {
+        "v": "≤ to",
+        "t": "text"
+      },
+      "C18": {
+        "v": "Rating is",
+        "t": "text"
+      },
+      "D18": {
+        "v": "Spread is",
+        "t": "text"
+      },
+      "F18": {
+        "v": "greater than",
+        "t": "text"
+      },
+      "G18": {
+        "v": "≤ to",
+        "t": "text"
+      },
+      "H18": {
+        "v": "Rating is",
+        "t": "text"
+      },
+      "I18": {
+        "v": "Spread is",
+        "t": "text"
+      },
+      "A19": {
+        "v": "-100000.0",
+        "t": "number"
+      },
+      "B19": {
+        "v": "0.199999",
+        "t": "number"
+      },
+      "C19": {
+        "v": "D2/D",
+        "t": "text"
+      },
+      "D19": {
+        "v": "0.19",
+        "t": "number"
+      },
+      "F19": {
+        "v": "-100000.0",
+        "t": "number"
+      },
+      "G19": {
+        "v": "0.049999",
+        "t": "number"
+      },
+      "H19": {
+        "v": "D2/D",
+        "t": "text"
+      },
+      "I19": {
+        "v": "0.19",
+        "t": "number"
+      },
+      "A20": {
+        "v": "0.2",
+        "t": "number"
+      },
+      "B20": {
+        "v": "0.649999",
+        "t": "number"
+      },
+      "C20": {
+        "v": "C2/C",
+        "t": "text"
+      },
+      "D20": {
+        "v": "0.16",
+        "t": "number"
+      },
+      "F20": {
+        "v": "0.05",
+        "t": "number"
+      },
+      "G20": {
+        "v": "0.099999",
+        "t": "number"
+      },
+      "H20": {
+        "v": "C2/C",
+        "t": "text"
+      },
+      "I20": {
+        "v": "0.16",
+        "t": "number"
+      },
+      "A21": {
+        "v": "0.65",
+        "t": "number"
+      },
+      "B21": {
+        "v": "0.799999",
+        "t": "number"
+      },
+      "C21": {
+        "v": "Ca2/CC",
+        "t": "text"
+      },
+      "D21": {
+        "v": "0.1261",
+        "t": "number"
+      },
+      "F21": {
+        "v": "0.1",
+        "t": "number"
+      },
+      "G21": {
+        "v": "0.199999",
+        "t": "number"
+      },
+      "H21": {
+        "v": "Ca2/CC",
+        "t": "text"
+      },
+      "I21": {
+        "v": "0.1261",
+        "t": "number"
+      },
+      "A22": {
+        "v": "0.8",
+        "t": "number"
+      },
+      "B22": {
+        "v": "1.249999",
+        "t": "number"
+      },
+      "C22": {
+        "v": "Caa/CCC",
+        "t": "text"
+      },
+      "D22": {
+        "v": "0.0885",
+        "t": "number"
+      },
+      "F22": {
+        "v": "0.2",
+        "t": "number"
+      },
+      "G22": {
+        "v": "0.299999",
+        "t": "number"
+      },
+      "H22": {
+        "v": "Caa/CCC",
+        "t": "text"
+      },
+      "I22": {
+        "v": "0.0885",
+        "t": "number"
+      },
+      "A23": {
+        "v": "1.25",
+        "t": "number"
+      },
+      "B23": {
+        "v": "1.499999",
+        "t": "number"
+      },
+      "C23": {
+        "v": "B3/B-",
+        "t": "text"
+      },
+      "D23": {
+        "v": "0.0509",
+        "t": "number"
+      },
+      "F23": {
+        "v": "0.3",
+        "t": "number"
+      },
+      "G23": {
+        "v": "0.399999",
+        "t": "number"
+      },
+      "H23": {
+        "v": "B3/B-",
+        "t": "text"
+      },
+      "I23": {
+        "v": "0.0509",
+        "t": "number"
+      },
+      "A24": {
+        "v": "1.5",
+        "t": "number"
+      },
+      "B24": {
+        "v": "1.749999",
+        "t": "number"
+      },
+      "C24": {
+        "v": "B2/B",
+        "t": "text"
+      },
+      "D24": {
+        "v": "0.0321",
+        "t": "number"
+      },
+      "F24": {
+        "v": "0.4",
+        "t": "number"
+      },
+      "G24": {
+        "v": "0.499999",
+        "t": "number"
+      },
+      "H24": {
+        "v": "B2/B",
+        "t": "text"
+      },
+      "I24": {
+        "v": "0.0321",
+        "t": "number"
+      },
+      "A25": {
+        "v": "1.75",
+        "t": "number"
+      },
+      "B25": {
+        "v": "1.999999",
+        "t": "number"
+      },
+      "C25": {
+        "v": "B1/B+",
+        "t": "text"
+      },
+      "D25": {
+        "v": "0.0275",
+        "t": "number"
+      },
+      "F25": {
+        "v": "0.5",
+        "t": "number"
+      },
+      "G25": {
+        "v": "0.599999",
+        "t": "number"
+      },
+      "H25": {
+        "v": "B1/B+",
+        "t": "text"
+      },
+      "I25": {
+        "v": "0.0275",
+        "t": "number"
+      },
+      "A26": {
+        "v": "2.0",
+        "t": "number"
+      },
+      "B26": {
+        "v": "2.2499999",
+        "t": "number"
+      },
+      "C26": {
+        "v": "Ba2/BB",
+        "t": "text"
+      },
+      "D26": {
+        "v": "0.0184",
+        "t": "number"
+      },
+      "F26": {
+        "v": "0.6",
+        "t": "number"
+      },
+      "G26": {
+        "v": "0.749999",
+        "t": "number"
+      },
+      "H26": {
+        "v": "Ba2/BB",
+        "t": "text"
+      },
+      "I26": {
+        "v": "0.0184",
+        "t": "number"
+      },
+      "A27": {
+        "v": "2.25",
+        "t": "number"
+      },
+      "B27": {
+        "v": "2.49999",
+        "t": "number"
+      },
+      "C27": {
+        "v": "Ba1/BB+",
+        "t": "text"
+      },
+      "D27": {
+        "v": "0.0138",
+        "t": "number"
+      },
+      "F27": {
+        "v": "0.75",
+        "t": "number"
+      },
+      "G27": {
+        "v": "0.899999",
+        "t": "number"
+      },
+      "H27": {
+        "v": "Ba1/BB+",
+        "t": "text"
+      },
+      "I27": {
+        "v": "0.0138",
+        "t": "number"
+      },
+      "A28": {
+        "v": "2.5",
+        "t": "number"
+      },
+      "B28": {
+        "v": "2.999999",
+        "t": "number"
+      },
+      "C28": {
+        "v": "Baa2/BBB",
+        "t": "text"
+      },
+      "D28": {
+        "v": "0.0111",
+        "t": "number"
+      },
+      "F28": {
+        "v": "0.9",
+        "t": "number"
+      },
+      "G28": {
+        "v": "1.199999",
+        "t": "number"
+      },
+      "H28": {
+        "v": "Baa2/BBB",
+        "t": "text"
+      },
+      "I28": {
+        "v": "0.0111",
+        "t": "number"
+      },
+      "A29": {
+        "v": "3.0",
+        "t": "number"
+      },
+      "B29": {
+        "v": "4.249999",
+        "t": "number"
+      },
+      "C29": {
+        "v": "A3/A-",
+        "t": "text"
+      },
+      "D29": {
+        "v": "0.0089",
+        "t": "number"
+      },
+      "F29": {
+        "v": "1.2",
+        "t": "number"
+      },
+      "G29": {
+        "v": "1.49999",
+        "t": "number"
+      },
+      "H29": {
+        "v": "A3/A-",
+        "t": "text"
+      },
+      "I29": {
+        "v": "0.0089",
+        "t": "number"
+      },
+      "A30": {
+        "v": "4.25",
+        "t": "number"
+      },
+      "B30": {
+        "v": "5.499999",
+        "t": "number"
+      },
+      "C30": {
+        "v": "A2/A",
+        "t": "text"
+      },
+      "D30": {
+        "v": "0.0078",
+        "t": "number"
+      },
+      "F30": {
+        "v": "1.5",
+        "t": "number"
+      },
+      "G30": {
+        "v": "1.99999",
+        "t": "number"
+      },
+      "H30": {
+        "v": "A2/A",
+        "t": "text"
+      },
+      "I30": {
+        "v": "0.0078",
+        "t": "number"
+      },
+      "A31": {
+        "v": "5.5",
+        "t": "number"
+      },
+      "B31": {
+        "v": "6.499999",
+        "t": "number"
+      },
+      "C31": {
+        "v": "A1/A+",
+        "t": "text"
+      },
+      "D31": {
+        "v": "0.007",
+        "t": "number"
+      },
+      "F31": {
+        "v": "2.0",
+        "t": "number"
+      },
+      "G31": {
+        "v": "2.49999",
+        "t": "number"
+      },
+      "H31": {
+        "v": "A1/A+",
+        "t": "text"
+      },
+      "I31": {
+        "v": "0.007",
+        "t": "number"
+      },
+      "A32": {
+        "v": "6.5",
+        "t": "number"
+      },
+      "B32": {
+        "v": "8.499999",
+        "t": "number"
+      },
+      "C32": {
+        "v": "Aa2/AA",
+        "t": "text"
+      },
+      "D32": {
+        "v": "0.0055",
+        "t": "number"
+      },
+      "F32": {
+        "v": "2.5",
+        "t": "number"
+      },
+      "G32": {
+        "v": "2.99999",
+        "t": "number"
+      },
+      "H32": {
+        "v": "Aa2/AA",
+        "t": "text"
+      },
+      "I32": {
+        "v": "0.0055",
+        "t": "number"
+      },
+      "A33": {
+        "v": "8.5",
+        "t": "number"
+      },
+      "B33": {
+        "v": "100000.0",
+        "t": "number"
+      },
+      "C33": {
+        "v": "Aaa/AAA",
+        "t": "text"
+      },
+      "D33": {
+        "v": "0.004",
+        "t": "number"
+      },
+      "F33": {
+        "v": "3.0",
+        "t": "number"
+      },
+      "G33": {
+        "v": "100000.0",
+        "t": "number"
+      },
+      "H33": {
+        "v": "Aaa/AAA",
+        "t": "text"
+      },
+      "I33": {
+        "v": "0.004",
+        "t": "number"
+      },
+      "A35": {
+        "v": "For smaller and riskier firms",
+        "t": "text"
+      },
+      "A36": {
+        "v": "If interest coverage ratio is",
+        "t": "text"
+      },
+      "A37": {
+        "v": "greater than",
+        "t": "text"
+      },
+      "B37": {
+        "v": "≤ to",
+        "t": "text"
+      },
+      "C37": {
+        "v": "Rating is",
+        "t": "text"
+      },
+      "D37": {
+        "v": "Spread is",
+        "t": "text"
+      },
+      "A38": {
+        "v": "-100000.0",
+        "t": "number"
+      },
+      "B38": {
+        "v": "0.499999",
+        "t": "number"
+      },
+      "C38": {
+        "v": "D2/D",
+        "t": "text"
+      },
+      "D38": {
+        "v": "0.19",
+        "t": "number"
+      },
+      "A39": {
+        "v": "0.5",
+        "t": "number"
+      },
+      "B39": {
+        "v": "0.799999",
+        "t": "number"
+      },
+      "C39": {
+        "v": "C2/C",
+        "t": "text"
+      },
+      "D39": {
+        "v": "0.16",
+        "t": "number"
+      },
+      "A40": {
+        "v": "0.8",
+        "t": "number"
+      },
+      "B40": {
+        "v": "1.249999",
+        "t": "number"
+      },
+      "C40": {
+        "v": "Ca2/CC",
+        "t": "text"
+      },
+      "D40": {
+        "v": "0.1261",
+        "t": "number"
+      },
+      "A41": {
+        "v": "1.25",
+        "t": "number"
+      },
+      "B41": {
+        "v": "1.499999",
+        "t": "number"
+      },
+      "C41": {
+        "v": "Caa/CCC",
+        "t": "text"
+      },
+      "D41": {
+        "v": "0.0885",
+        "t": "number"
+      },
+      "A42": {
+        "v": "1.5",
+        "t": "number"
+      },
+      "B42": {
+        "v": "1.999999",
+        "t": "number"
+      },
+      "C42": {
+        "v": "B3/B-",
+        "t": "text"
+      },
+      "D42": {
+        "v": "0.0509",
+        "t": "number"
+      },
+      "A43": {
+        "v": "2.0",
+        "t": "number"
+      },
+      "B43": {
+        "v": "2.499999",
+        "t": "number"
+      },
+      "C43": {
+        "v": "B2/B",
+        "t": "text"
+      },
+      "D43": {
+        "v": "0.0321",
+        "t": "number"
+      },
+      "A44": {
+        "v": "2.5",
+        "t": "number"
+      },
+      "B44": {
+        "v": "2.999999",
+        "t": "number"
+      },
+      "C44": {
+        "v": "B1/B+",
+        "t": "text"
+      },
+      "D44": {
+        "v": "0.0275",
+        "t": "number"
+      },
+      "A45": {
+        "v": "3.0",
+        "t": "number"
+      },
+      "B45": {
+        "v": "3.499999",
+        "t": "number"
+      },
+      "C45": {
+        "v": "Ba2/BB",
+        "t": "text"
+      },
+      "D45": {
+        "v": "0.0184",
+        "t": "number"
+      },
+      "A46": {
+        "v": "3.5",
+        "t": "number"
+      },
+      "B46": {
+        "v": "3.9999999",
+        "t": "number"
+      },
+      "C46": {
+        "v": "Ba1/BB+",
+        "t": "text"
+      },
+      "D46": {
+        "v": "0.0138",
+        "t": "number"
+      },
+      "A47": {
+        "v": "4.0",
+        "t": "number"
+      },
+      "B47": {
+        "v": "4.499999",
+        "t": "number"
+      },
+      "C47": {
+        "v": "Baa2/BBB",
+        "t": "text"
+      },
+      "D47": {
+        "v": "0.0111",
+        "t": "number"
+      },
+      "A48": {
+        "v": "4.5",
+        "t": "number"
+      },
+      "B48": {
+        "v": "5.999999",
+        "t": "number"
+      },
+      "C48": {
+        "v": "A3/A-",
+        "t": "text"
+      },
+      "D48": {
+        "v": "0.0089",
+        "t": "number"
+      },
+      "A49": {
+        "v": "6.0",
+        "t": "number"
+      },
+      "B49": {
+        "v": "7.499999",
+        "t": "number"
+      },
+      "C49": {
+        "v": "A2/A",
+        "t": "text"
+      },
+      "D49": {
+        "v": "0.0078",
+        "t": "number"
+      },
+      "A50": {
+        "v": "7.5",
+        "t": "number"
+      },
+      "B50": {
+        "v": "9.499999",
+        "t": "number"
+      },
+      "C50": {
+        "v": "A1/A+",
+        "t": "text"
+      },
+      "D50": {
+        "v": "0.007",
+        "t": "number"
+      },
+      "A51": {
+        "v": "9.5",
+        "t": "number"
+      },
+      "B51": {
+        "v": "12.499999",
+        "t": "number"
+      },
+      "C51": {
+        "v": "Aa2/AA",
+        "t": "text"
+      },
+      "D51": {
+        "v": "0.0055",
+        "t": "number"
+      },
+      "A52": {
+        "v": "12.5",
+        "t": "number"
+      },
+      "B52": {
+        "v": "100000.0",
+        "t": "number"
+      },
+      "C52": {
+        "v": "Aaa/AAA",
+        "t": "text"
+      },
+      "D52": {
+        "v": "0.004",
+        "t": "number"
+      }
+    }
+  },
+  "Operating Leases": {
+    "nrows": 40,
+    "ncols": 6,
+    "cells_count": 75,
+    "cells": {
+      "A1": {
+        "v": "Operating lease inputs",
+        "t": "text"
+      },
+      "A2": {
+        "v": "Operating lease expense in current year =",
+        "t": "text"
+      },
+      "E2": {
+        "v": "25.0",
+        "t": "number"
+      },
+      "A3": {
+        "v": "Operating Lease Commitments (From footnote to financials)",
+        "t": "text"
+      },
+      "A4": {
+        "v": "Year",
+        "t": "text"
+      },
+      "B4": {
+        "v": "Commitment",
+        "t": "text"
+      },
+      "C4": {
+        "v": "! Year 1 is next year, ….",
+        "t": "text"
+      },
+      "A5": {
+        "v": "1.0",
+        "t": "number"
+      },
+      "B5": {
+        "v": "24.0",
+        "t": "number"
+      },
+      "A6": {
+        "v": "2.0",
+        "t": "number"
+      },
+      "B6": {
+        "v": "22.0",
+        "t": "number"
+      },
+      "A7": {
+        "v": "3.0",
+        "t": "number"
+      },
+      "B7": {
+        "v": "22.0",
+        "t": "number"
+      },
+      "A8": {
+        "v": "4.0",
+        "t": "number"
+      },
+      "B8": {
+        "v": "21.0",
+        "t": "number"
+      },
+      "A9": {
+        "v": "5.0",
+        "t": "number"
+      },
+      "B9": {
+        "v": "20.0",
+        "t": "number"
+      },
+      "A10": {
+        "v": "6 and beyond",
+        "t": "text"
+      },
+      "B10": {
+        "v": "111.0",
+        "t": "number"
+      },
+      "A12": {
+        "v": "Pre-tax Cost of Debt =",
+        "t": "text"
+      },
+      "C12": {
+        "v": "0.0378",
+        "t": "number"
+      },
+      "D12": {
+        "v": "! If you do not have a cost of debt, use the attached ratings estimator",
+        "t": "text"
+      },
+      "A14": {
+        "v": "From the current financial statements, enter the following",
+        "t": "text"
+      },
+      "A15": {
+        "v": "Reported Operating Income (EBIT) =",
+        "t": "text"
+      },
+      "D15": {
+        "v": "50.0",
+        "t": "number"
+      },
+      "E15": {
+        "v": "! This is the EBIT reported in the current income statement",
+        "t": "text"
+      },
+      "A16": {
+        "v": "Reported Debt =",
+        "t": "text"
+      },
+      "D16": {
+        "v": "92.97",
+        "t": "number"
+      },
+      "E16": {
+        "v": "! This is the interest-bearing debt reported on the balance sheet",
+        "t": "text"
+      },
+      "A17": {
+        "v": "Reported Interest Expenses =",
+        "t": "text"
+      },
+      "D17": {
+        "v": "8.0",
+        "t": "number"
+      },
+      "A18": {
+        "v": "Output",
+        "t": "text"
+      },
+      "A19": {
+        "v": "Number of years embedded in yr 6 estimate =",
+        "t": "text"
+      },
+      "D19": {
+        "v": "5.0",
+        "t": "number"
+      },
+      "E19": {
+        "v": "! I use the average lease expense over the first five years",
+        "t": "text"
+      },
+      "E20": {
+        "v": "to estimate the number of years of expenses in yr 6",
+        "t": "text"
+      },
+      "A21": {
+        "v": "Converting Operating Leases into debt",
+        "t": "text"
+      },
+      "A22": {
+        "v": "Year",
+        "t": "text"
+      },
+      "B22": {
+        "v": "Commitment",
+        "t": "text"
+      },
+      "C22": {
+        "v": "Present Value",
+        "t": "text"
+      },
+      "A23": {
+        "v": "1.0",
+        "t": "number"
+      },
+      "B23": {
+        "v": "24.0",
+        "t": "number"
+      },
+      "C23": {
+        "v": "23.125843129697436",
+        "t": "number"
+      },
+      "A24": {
+        "v": "2.0",
+        "t": "number"
+      },
+      "B24": {
+        "v": "22.0",
+        "t": "number"
+      },
+      "C24": {
+        "v": "20.42656536476776",
+        "t": "number"
+      },
+      "A25": {
+        "v": "3.0",
+        "t": "number"
+      },
+      "B25": {
+        "v": "22.0",
+        "t": "number"
+      },
+      "C25": {
+        "v": "19.682564429338754",
+        "t": "number"
+      },
+      "A26": {
+        "v": "4.0",
+        "t": "number"
+      },
+      "B26": {
+        "v": "21.0",
+        "t": "number"
+      },
+      "C26": {
+        "v": "18.103586827734972",
+        "t": "number"
+      },
+      "A27": {
+        "v": "5.0",
+        "t": "number"
+      },
+      "B27": {
+        "v": "20.0",
+        "t": "number"
+      },
+      "C27": {
+        "v": "16.613520200914913",
+        "t": "number"
+      },
+      "A28": {
+        "v": "6 and beyond",
+        "t": "text"
+      },
+      "B28": {
+        "v": "22.2",
+        "t": "number"
+      },
+      "C28": {
+        "v": "82.60595120743427",
+        "t": "number"
+      },
+      "D28": {
+        "v": "! Commitment beyond year 6 converted into an annuity for ten years",
+        "t": "text"
+      },
+      "A29": {
+        "v": "Debt Value of leases =",
+        "t": "text"
+      },
+      "C29": {
+        "v": "180.55803115988812",
+        "t": "number"
+      },
+      "A31": {
+        "v": "Restated Financials",
+        "t": "text"
+      },
+      "A32": {
+        "v": "Operating Income with Operating leases reclassified as debt =",
+        "t": "text"
+      },
+      "F32": {
+        "v": "56.94419688401119",
+        "t": "number"
+      },
+      "A33": {
+        "v": "Debt with Operating leases reclassified as debt =",
+        "t": "text"
+      },
+      "F33": {
+        "v": "273.5280311598881",
+        "t": "number"
+      },
+      "A36": {
+        "v": "Full Operating lease adjustment",
+        "t": "text"
+      },
+      "A37": {
+        "v": "Reported Operating income =",
+        "t": "text"
+      },
+      "D37": {
+        "v": "50.0",
+        "t": "number"
+      },
+      "A38": {
+        "v": " + Current year's operating lease expense =",
+        "t": "text"
+      },
+      "D38": {
+        "v": "25.0",
+        "t": "number"
+      },
+      "A39": {
+        "v": " - Depreciation on leased asset =",
+        "t": "text"
+      },
+      "D39": {
+        "v": "18.055803115988812",
+        "t": "number"
+      },
+      "A40": {
+        "v": "Adjusted Operating Income",
+        "t": "text"
+      },
+      "D40": {
+        "v": "56.94419688401119",
+        "t": "number"
+      }
+    }
+  },
+  "Sheet4": {
+    "nrows": 0,
+    "ncols": 0,
+    "cells_count": 0,
+    "cells": {}
+  },
+  "Sheet5": {
+    "nrows": 0,
+    "ncols": 0,
+    "cells_count": 0,
+    "cells": {}
+  },
+  "Sheet6": {
+    "nrows": 0,
+    "ncols": 0,
+    "cells_count": 0,
+    "cells": {}
+  },
+  "Sheet7": {
+    "nrows": 0,
+    "ncols": 0,
+    "cells_count": 0,
+    "cells": {}
+  },
+  "Sheet8": {
+    "nrows": 0,
+    "ncols": 0,
+    "cells_count": 0,
+    "cells": {}
+  },
+  "Sheet9": {
+    "nrows": 0,
+    "ncols": 0,
+    "cells_count": 0,
+    "cells": {}
+  },
+  "Sheet10": {
+    "nrows": 0,
+    "ncols": 0,
+    "cells_count": 0,
+    "cells": {}
+  },
+  "Sheet11": {
+    "nrows": 0,
+    "ncols": 0,
+    "cells_count": 0,
+    "cells": {}
+  },
+  "Sheet12": {
+    "nrows": 0,
+    "ncols": 0,
+    "cells_count": 0,
+    "cells": {}
+  },
+  "Sheet13": {
+    "nrows": 0,
+    "ncols": 0,
+    "cells_count": 0,
+    "cells": {}
+  },
+  "Sheet14": {
+    "nrows": 0,
+    "ncols": 0,
+    "cells_count": 0,
+    "cells": {}
+  },
+  "Sheet15": {
+    "nrows": 0,
+    "ncols": 0,
+    "cells_count": 0,
+    "cells": {}
+  },
+  "Sheet16": {
+    "nrows": 0,
+    "ncols": 0,
+    "cells_count": 0,
+    "cells": {}
+  }
+}

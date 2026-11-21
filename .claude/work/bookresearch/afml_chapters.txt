@@ -1,0 +1,53 @@
+574: Chapter 1: Financial Machine Learning as a Distinct Subject, 3
+579: CHAPTER 1
+1354: Chapter 2: Financial Data Structures, 23
+1355: Chapter 3: Labeling, 43
+1356: Chapter 4: Sample Weights, 59
+1357: Chapter 5: Fractionally Differentiated Features, 75
+1362: CHAPTER 2
+2197: CHAPTER 3
+2210: Chapter 2, Section 2.5 discussed sampling methods that produce the set of features
+2779: CHAPTER 4
+2782: Chapter 3 presented several new methods for labeling financial observations. We
+2852: Chapter 3. Second, we compute the number of labels concurrent att, ct = ∑I
+2963: Chapter 6.
+3197: Chapter 20. For example, it will take about 6 hours for a 24-cores server to carry out
+3471: CHAPTER 5
+4141: Chapter 6: Ensemble Methods, 93
+4142: Chapter 7: Cross-V alidation in Finance, 103
+4143: Chapter 8: Feature Importance, 113
+4144: Chapter 9: Hyper-Parameter Tuning with Cross-V alidation, 129
+4149: CHAPTER 6
+4573: CHAPTER 7
+4870: CHAPTER 8
+5416: CHAPTER 9
+5473: Chapter 14, Section 14.8).
+5768: Chapter 10: Bet Sizing, 141
+5769: Chapter 11: The Dangers of Backtesting, 151
+5770: Chapter 12: Backtesting through Cross-V alidation, 161
+5771: Chapter 13: Backtesting on Synthetic Data, 169
+5772: Chapter 14: Backtest Statistics, 195
+5773: Chapter 15: Understanding Strategy Risk, 211
+5774: Chapter 16: Machine Learning Asset Allocation, 221
+5779: CHAPTER 10
+6118: CHAPTER 11
+6200: Chapter 8 discussed substitution effects, joint effects, masking, MDI, MDA, SFI,
+6517: CHAPTER 12
+6868: CHAPTER 13
+8803: Chapter 20.
+8823: CHAPTER 14
+9528: CHAPTER 15
+9904: CHAPTER 16
+11139: Chapter 17: Structural Breaks, 249
+11140: Chapter 18: Entropy Features, 263
+11141: Chapter 19: Microstructural Features, 281
+11146: CHAPTER 17
+11402: Chapter 20 will present some parallelization strategies useful in these situations.
+11704: CHAPTER 18
+12543: CHAPTER 19
+13440: Chapter 20: Multiprocessing and V ectorization, 303
+13441: Chapter 21: Brute Force and Quantum Computers, 319
+13442: Chapter 22: High-Performance Computational Intelligence and Forecasting
+13448: CHAPTER 20
+14064: CHAPTER 21
+14443: CHAPTER 22

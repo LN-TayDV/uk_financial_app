@@ -1,0 +1,9 @@
+/**
+ * UK Design System entry — variant standard / joobee (CSS variable)
+ * L2 only — L3 hr-base-overrides: index.scss（Bước 8 · sau uk-app-theme）
+ * Lite: theme/index-lite.scss（build:s6 / HR_L3_LITE=1）
+ */
+@use 'hr-tokens-shared';
+@use 'hr-theme-palettes';
+@use 'hr-tokens';
+@use 'hr-theme';

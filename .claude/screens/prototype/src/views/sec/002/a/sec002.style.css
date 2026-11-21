@@ -1,0 +1,556 @@
+/*
+ * SEC002 — Chi tiết chứng khoán (Security Detail)
+ * Styles using global design system variables
+ * Screen Type: S2 — Detail
+ * Pattern: R-sec-D-01 (Security Detail), Density: D2, Anchor: priceHeader (primary)
+ */
+
+/* ============================================================
+   Design Tokens (component-scoped fallbacks to global)
+   ============================================================ */
+.sec002 {
+    --sec002-primary: var(--primary, #2563eb);
+    --sec002-primary-hover: var(--primary-hover, #1d4ed8);
+    --sec002-success: var(--success, #16a34a);
+    --sec002-success-bg: var(--success-bg, #dcfce7);
+    --sec002-success-fg: var(--success-fg, #166534);
+    --sec002-danger: var(--danger, #dc2626);
+    --sec002-danger-bg: var(--danger-bg, #fee2e2);
+    --sec002-danger-fg: var(--danger-fg, #dc2626);
+    --sec002-warning: var(--warning, #d97706);
+    --sec002-warning-bg: var(--warning-bg, #fef3c7);
+    --sec002-warning-fg: var(--warning-fg, #92400e);
+    --sec002-info: var(--info, #3b82f6);
+    --sec002-info-bg: var(--info-bg, #dbeafe);
+    --sec002-surface: var(--card-bg, #ffffff);
+    --sec002-surface-sunken: var(--surface-sunken, #f8fafc);
+    --sec002-border: var(--border, #e2e8f0);
+    --sec002-border-hover: var(--border-hover, #cbd5e1);
+    --sec002-text: var(--text, #1e293b);
+    --sec002-text-muted: var(--text-muted, #64748b);
+    --sec002-text-lv3: var(--text-lv3, #94a3b8);
+    --sec002-radius-lg: var(--radius-lg, 10px);
+    --sec002-radius-sm: var(--radius-sm, 6px);
+    --sec002-shadow-sm: var(--shadow-sm, 0 1px 3px rgba(0, 0, 0, 0.1));
+    --sec002-gap-xs: var(--space-xs, 8px);
+    --sec002-gap-sm: var(--space-sm, 12px);
+    --sec002-gap: var(--space-md, 15px);
+    --sec002-gap-lg: var(--space-lg, 24px);
+    --sec002-action-height: var(--action-height, 36px);
+    --sec002-card-pad: var(--card-pad, 16px);
+    --sec002-font-sans: var(--font-family, system-ui, sans-serif);
+}
+
+/* ============================================================
+   Screen Header
+   ============================================================ */
+.sec002 .screen-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: var(--sec002-gap-lg);
+    flex-wrap: wrap;
+    gap: var(--sec002-gap-sm);
+}
+
+.sec002 .screen-header__left {
+    display: flex;
+    align-items: center;
+    gap: var(--sec002-gap-sm);
+    flex-wrap: wrap;
+}
+
+.sec002 .header__info {
+    display: flex;
+    flex-direction: column;
+}
+
+.sec002 .header__symbol {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--sec002-primary);
+}
+
+.sec002 .header__name {
+    font-size: 14px;
+    color: var(--sec002-text-muted);
+}
+
+.sec002 .screen-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--sec002-gap-sm);
+    flex-wrap: wrap;
+}
+
+/* ============================================================
+   Buttons (extend global)
+   ============================================================ */
+.sec002 .btn {
+    height: var(--sec002-action-height);
+    padding: 0 20px;
+    border-radius: var(--sec002-radius-sm);
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    font-size: 14px;
+    transition: all 0.2s;
+    font-family: var(--sec002-font-sans);
+}
+
+.sec002 .btn--primary {
+    background: var(--sec002-primary);
+    color: white;
+}
+
+.sec002 .btn--primary:hover {
+    background: var(--sec002-primary-hover);
+}
+
+.sec002 .btn--success {
+    background: var(--sec002-success);
+    color: white;
+}
+
+.sec002 .btn--success:hover {
+    opacity: 0.9;
+}
+
+.sec002 .btn--danger {
+    background: var(--sec002-danger);
+    color: white;
+}
+
+.sec002 .btn--danger:hover {
+    opacity: 0.9;
+}
+
+.sec002 .btn--outline {
+    background: transparent;
+    border: 1px solid var(--sec002-border);
+    color: var(--sec002-text);
+}
+
+.sec002 .btn--outline:hover {
+    background: var(--sec002-surface-sunken);
+    border-color: var(--sec002-border-hover);
+}
+
+.sec002 .btn:focus {
+    outline: 2px solid var(--sec002-primary);
+    outline-offset: 2px;
+}
+
+/* ============================================================
+   Watchlist toggle
+   ============================================================ */
+.sec002 .watchlist-btn {
+    padding: 10px 12px;
+    border-radius: var(--sec002-radius-sm);
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    color: var(--sec002-text-muted);
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s, color 0.15s;
+}
+
+.sec002 .watchlist-btn:hover {
+    background: var(--sec002-surface-sunken);
+}
+
+.sec002 .watchlist-btn:focus {
+    outline: 2px solid var(--sec002-primary);
+    outline-offset: 2px;
+}
+
+.sec002 .watchlist-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sec002 .watchlist-icon svg {
+    stroke: currentColor;
+}
+
+.sec002 .watchlist-icon.filled svg {
+    fill: currentColor;
+    stroke: currentColor;
+}
+
+.sec002 .watchlist-btn.active {
+    color: var(--sec002-warning);
+}
+
+.sec002 .watchlist-btn.active .watchlist-icon {
+    color: var(--sec002-warning);
+}
+
+/* ============================================================
+   Price header (anchor)
+   ============================================================ */
+.sec002 .price-header {
+    background: var(--sec002-surface);
+    border-radius: var(--sec002-radius-lg);
+    padding: var(--sec002-gap-lg);
+    margin-bottom: var(--sec002-gap-lg);
+    box-shadow: var(--sec002-shadow-sm);
+}
+
+.sec002 .price-header__main {
+    display: flex;
+    align-items: baseline;
+    gap: var(--sec002-gap-sm);
+    margin-bottom: 12px;
+}
+
+.sec002 .price-header__price {
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--sec002-text);
+}
+
+.sec002 .price-header__change {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.sec002 .price-header__change--positive {
+    color: var(--sec002-success);
+}
+
+.sec002 .price-header__change--negative {
+    color: var(--sec002-danger);
+}
+
+.sec002 .price-header__meta {
+    display: flex;
+    gap: var(--sec002-gap-lg);
+    color: var(--sec002-text-muted);
+    font-size: 14px;
+    flex-wrap: wrap;
+}
+
+/* ============================================================
+   Tabs
+   ============================================================ */
+.sec002 .tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: var(--sec002-gap-lg);
+    background: var(--sec002-surface);
+    padding: 4px;
+    border-radius: var(--sec002-radius-lg);
+    width: fit-content;
+}
+
+.sec002 .tab {
+    padding: 10px 20px;
+    border-radius: var(--sec002-radius-sm);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    color: var(--sec002-text-muted);
+    transition: all 0.2s;
+    font-family: var(--sec002-font-sans);
+}
+
+.sec002 .tab:hover {
+    background: var(--sec002-surface-sunken);
+    color: var(--sec002-text);
+}
+
+.sec002 .tab.active {
+    background: var(--sec002-primary);
+    color: white;
+}
+
+.sec002 .tab:focus {
+    outline: 2px solid var(--sec002-primary);
+    outline-offset: 2px;
+}
+
+/* ============================================================
+   Cards
+   ============================================================ */
+.sec002 .card {
+    background: var(--sec002-surface);
+    border-radius: var(--sec002-radius-lg);
+    box-shadow: var(--sec002-shadow-sm);
+    overflow: hidden;
+    margin-bottom: var(--sec002-gap-lg);
+}
+
+.sec002 .card__header {
+    padding: var(--sec002-card-pad);
+    border-bottom: 1px solid var(--sec002-border);
+}
+
+.sec002 .card__title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--sec002-text);
+}
+
+.sec002 .card__body {
+    padding: var(--sec002-card-pad);
+}
+
+.sec002 .card__body--flush {
+    padding: 0;
+}
+
+/* ============================================================
+   Overview: Key Statistics grid
+   ============================================================ */
+.sec002 .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--sec002-gap-lg);
+}
+
+.sec002 .stat-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.sec002 .stat-item__label {
+    font-size: 13px;
+    color: var(--sec002-text-muted);
+    margin-bottom: 4px;
+}
+
+.sec002 .stat-item__value {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--sec002-text);
+}
+
+/* ============================================================
+   Overview: About Company
+   ============================================================ */
+.sec002 .about-text {
+    line-height: 1.6;
+    color: var(--sec002-text);
+}
+
+/* ============================================================
+   Statistics: metrics grid
+   ============================================================ */
+.sec002 .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--sec002-gap-sm);
+}
+
+.sec002 .metric-card {
+    background: var(--sec002-surface-sunken);
+    border-radius: var(--sec002-radius-sm);
+    padding: var(--sec002-card-pad);
+}
+
+.sec002 .metric-card__title {
+    font-size: 12px;
+    color: var(--sec002-text-muted);
+    margin-bottom: var(--sec002-gap-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.sec002 .metric-card__row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+    font-size: 14px;
+}
+
+.sec002 .metric-card__row:last-child {
+    margin-bottom: 0;
+}
+
+.sec002 .metric-card__label {
+    color: var(--sec002-text-muted);
+}
+
+.sec002 .metric-card__value {
+    font-weight: 500;
+    color: var(--sec002-text);
+}
+
+/* ============================================================
+   Chart tab
+   ============================================================ */
+.sec002 .period-selector {
+    display: flex;
+    gap: var(--sec002-gap-xs);
+    margin-bottom: var(--sec002-gap-sm);
+    margin-top: var(--sec002-gap-xs);
+}
+
+.sec002 .period-btn {
+    padding: 6px 12px;
+    border: 1px solid var(--sec002-border);
+    border-radius: var(--sec002-radius-sm);
+    background: var(--sec002-surface);
+    font-size: 13px;
+    cursor: pointer;
+    font-family: var(--sec002-font-sans);
+    color: var(--sec002-text);
+    transition: all 0.15s;
+}
+
+.sec002 .period-btn:hover {
+    background: var(--sec002-surface-sunken);
+    border-color: var(--sec002-border-hover);
+}
+
+.sec002 .period-btn.active {
+    background: var(--sec002-primary);
+    color: white;
+    border-color: var(--sec002-primary);
+}
+
+.sec002 .period-btn:focus {
+    outline: 2px solid var(--sec002-primary);
+    outline-offset: 2px;
+}
+
+/* ============================================================
+   Corporate Actions table
+   ============================================================ */
+.sec002 .corp-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.sec002 .corp-table__th {
+    padding: 14px 20px;
+    text-align: left;
+    font-size: 13px;
+    color: var(--sec002-text-muted);
+    font-weight: 500;
+    background: var(--sec002-surface-sunken);
+}
+
+.sec002 .corp-table__th--right {
+    text-align: right;
+}
+
+.sec002 .corp-table__td {
+    padding: 14px 20px;
+    font-size: 14px;
+    color: var(--sec002-text);
+}
+
+.sec002 .corp-table__td--right {
+    text-align: right;
+    font-weight: 500;
+}
+
+.sec002 .corp-table__row {
+    border-bottom: 1px solid var(--sec002-border);
+}
+
+.sec002 .corp-table__row:last-child {
+    border-bottom: none;
+}
+
+/* ============================================================
+   Toast Container
+   ============================================================ */
+.sec002__toasts {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+}
+
+.sec002__toast {
+    pointer-events: auto;
+    min-width: 240px;
+    max-width: 360px;
+    padding: 12px 16px;
+    border-radius: var(--sec002-radius-md, 8px);
+    box-shadow: var(--shadow-lg, 0 10px 25px rgba(0,0,0,0.15));
+    font-size: var(--font-size-base, 14px);
+    color: #fff;
+    background: var(--sec002-success);
+    animation: sec002__toast-in 0.25s ease;
+}
+
+.sec002__toast--error {
+    background: var(--sec002-danger);
+}
+
+@keyframes sec002__toast-in {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ============================================================
+   Accessibility
+   ============================================================ */
+.sec002 .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 1024px) {
+    .sec002 .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sec002 .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .sec002 .screen-header {
+        flex-direction: column;
+        gap: var(--sec002-gap-sm);
+        align-items: flex-start;
+    }
+
+    .sec002 .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sec002 .metrics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sec002 .price-header__price {
+        font-size: 32px;
+    }
+
+    .sec002 .price-header__change {
+        font-size: 16px;
+    }
+}

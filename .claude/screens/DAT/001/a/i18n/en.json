@@ -1,0 +1,23 @@
+{
+  "screenId": "DAT001A",
+  "screenName": "DAT-001",
+  "DAT001A_1": "Analysis Period",
+  "DAT001A_10": "Current Period",
+  "DAT001A_11": "Readiness Matrix pack×source",
+  "DAT001A_12": "Error occurred",
+  "DAT001A_13": "Ready",
+  "DAT001A_14": "% Pack Ready",
+  "DAT001A_15": "Todo List",
+  "DAT001A_16": "Draft / Certified",
+  "DAT001A_17": "Ready / Missing / Stale / Error / Missing Period",
+  "DAT001A_18": "Multi-Period History",
+  "DAT001A_19": "Refresh Matrix",
+  "DAT001A_2": "Load / Open Source",
+  "DAT001A_3": "Load History",
+  "DAT001A_4": "Publish Draft",
+  "DAT001A_5": "Certify Period",
+  "DAT001A_6": "Download Template",
+  "DAT001A_7": "SYS not configured",
+  "DAT001A_8": "No data for this period",
+  "DAT001A_9": "Cell Stale"
+}

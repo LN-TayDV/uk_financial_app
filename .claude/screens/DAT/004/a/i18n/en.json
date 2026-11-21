@@ -1,0 +1,23 @@
+{
+  "screenId": "DAT004A",
+  "screenName": "DAT-004",
+  "DAT004A_1": "AR/AP",
+  "DAT004A_10": "Accounts Receivable",
+  "DAT004A_11": "Accounts Payable",
+  "DAT004A_12": "All Partners",
+  "DAT004A_13": "Total AR Open",
+  "DAT004A_14": "Total AP Open",
+  "DAT004A_15": "Overdue Amount",
+  "DAT004A_16": "Overdue Items",
+  "DAT004A_17": "AR Item List",
+  "DAT004A_18": "Draft",
+  "DAT004A_19": "Certified",
+  "DAT004A_2": "AP Item List",
+  "DAT004A_3": "Document No",
+  "DAT004A_4": "Partner",
+  "DAT004A_5": "Aging",
+  "DAT004A_6": "Export Aging",
+  "DAT004A_7": "Mark Paid",
+  "DAT004A_8": "No items.",
+  "DAT004A_9": "Error occurred"
+}

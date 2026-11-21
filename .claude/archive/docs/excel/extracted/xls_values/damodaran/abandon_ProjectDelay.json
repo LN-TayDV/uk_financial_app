@@ -1,0 +1,218 @@
+{
+  "sheet": "ProjectDelay",
+  "nrows": 25,
+  "ncols": 8,
+  "cells_count": 47,
+  "sample": [
+    [
+      "A1",
+      {
+        "v": "VALUING AN OPTION TO ABANDON A PROJECT",
+        "t": "text"
+      }
+    ],
+    [
+      "A2",
+      {
+        "v": "This program calculates the value of an abandonment option.",
+        "t": "text"
+      }
+    ],
+    [
+      "B3",
+      {
+        "v": "Inputs relating the underlying asset",
+        "t": "text"
+      }
+    ],
+    [
+      "B4",
+      {
+        "v": "Enter the present value of cash flows from continuing project =",
+        "t": "text"
+      }
+    ],
+    [
+      "F4",
+      {
+        "v": "254.0",
+        "t": "number"
+      }
+    ],
+    [
+      "G4",
+      {
+        "v": "(in currency)",
+        "t": "text"
+      }
+    ],
+    [
+      "B5",
+      {
+        "v": "Entet the annualized standard deviation in ln(present value of CF) ",
+        "t": "text"
+      }
+    ],
+    [
+      "F5",
+      {
+        "v": "0.3",
+        "t": "number"
+      }
+    ],
+    [
+      "G5",
+      {
+        "v": "(in %)",
+        "t": "text"
+      }
+    ],
+    [
+      "B6",
+      {
+        "v": "Enter the remaining life of the project =",
+        "t": "text"
+      }
+    ],
+    [
+      "F6",
+      {
+        "v": "25.0",
+        "t": "number"
+      }
+    ],
+    [
+      "G6",
+      {
+        "v": "(in years)",
+        "t": "text"
+      }
+    ],
+    [
+      "B7",
+      {
+        "v": "Enter the value received on abandonment =",
+        "t": "text"
+      }
+    ],
+    [
+      "F7",
+      {
+        "v": "150.0",
+        "t": "number"
+      }
+    ],
+    [
+      "G7",
+      {
+        "v": "(in currency)",
+        "t": "text"
+      }
+    ],
+    [
+      "H7",
+      {
+        "v": "(Net out any abandonment costs)",
+        "t": "text"
+      }
+    ],
+    [
+      "B8",
+      {
+        "v": "Enter the number of years that you have rights to abandon project",
+        "t": "text"
+      }
+    ],
+    [
+      "F8",
+      {
+        "v": "10.0",
+        "t": "number"
+      }
+    ],
+    [
+      "G8",
+      {
+        "v": "(in years)",
+        "t": "text"
+      }
+    ],
+    [
+      "H8",
+      {
+        "v": "(< or = project life)",
+        "t": "text"
+      }
+    ],
+    [
+      "B10",
+      {
+        "v": "General Inputs",
+        "t": "text"
+      }
+    ],
+    [
+      "B11",
+      {
+        "v": "Enter the riskless rate that corresponds to the option lifetime =",
+        "t": "text"
+      }
+    ],
+    [
+      "F11",
+      {
+        "v": "0.07",
+        "t": "number"
+      }
+    ],
+    [
+      "G11",
+      {
+        "v": "(in %)",
+        "t": "text"
+      }
+    ],
+    [
+      "A13",
+      {
+        "v": "VALUING A LONG TERM OPTION/WARRANT",
+        "t": "text"
+      }
+    ],
+    [
+      "A14",
+      {
+        "v": "Stock Price=",
+        "t": "text"
+      }
+    ],
+    [
+      "C14",
+      {
+        "v": "254.0",
+        "t": "number"
+      }
+    ],
+    [
+      "E14",
+      {
+        "v": "T.Bond rate=",
+        "t": "text"
+      }
+    ],
+    [
+      "G14",
+      {
+        "v": "0.07",
+        "t": "number"
+      }
+    ],
+    [
+      "A15",
+      {
+        "v": "Strike Price=",
+        "t": "text"
+      }
+    ]
+  ]
+}

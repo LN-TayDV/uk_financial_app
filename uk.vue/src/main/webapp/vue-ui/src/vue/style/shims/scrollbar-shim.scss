@@ -1,0 +1,18 @@
+/**
+ * L1 — scrollbar pill 10px xám. L4 scrollbar-bullet ghi đè base.css — toàn common.
+ */
+
+@use '../theme/hr-mixins' as hr;
+
+
+html,
+* {
+
+    @include hr.hr-scrollbar-moz($important: true);
+
+}
+
+
+@include hr.hr-scrollbar-webkit($global: true, $important: true);
+
+

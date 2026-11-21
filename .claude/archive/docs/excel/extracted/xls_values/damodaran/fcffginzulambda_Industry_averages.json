@@ -1,0 +1,218 @@
+{
+  "sheet": "Industry averages",
+  "nrows": 101,
+  "ncols": 19,
+  "cells_count": 1916,
+  "sample": [
+    [
+      "A1",
+      {
+        "v": "Industry Name",
+        "t": "text"
+      }
+    ],
+    [
+      "B1",
+      {
+        "v": "Number of firms",
+        "t": "text"
+      }
+    ],
+    [
+      "C1",
+      {
+        "v": "Levered Beta",
+        "t": "text"
+      }
+    ],
+    [
+      "D1",
+      {
+        "v": "Unlevered Beta",
+        "t": "text"
+      }
+    ],
+    [
+      "E1",
+      {
+        "v": "Std Dev: Equity",
+        "t": "text"
+      }
+    ],
+    [
+      "F1",
+      {
+        "v": "Market D/E",
+        "t": "text"
+      }
+    ],
+    [
+      "G1",
+      {
+        "v": "Market Debt/Capital",
+        "t": "text"
+      }
+    ],
+    [
+      "H1",
+      {
+        "v": "ROE",
+        "t": "text"
+      }
+    ],
+    [
+      "I1",
+      {
+        "v": "ROC",
+        "t": "text"
+      }
+    ],
+    [
+      "J1",
+      {
+        "v": "Effective Tax Rate",
+        "t": "text"
+      }
+    ],
+    [
+      "K1",
+      {
+        "v": "Pre-tax Operating Margin",
+        "t": "text"
+      }
+    ],
+    [
+      "L1",
+      {
+        "v": "After-tax Operating Margin",
+        "t": "text"
+      }
+    ],
+    [
+      "M1",
+      {
+        "v": "Net Margin",
+        "t": "text"
+      }
+    ],
+    [
+      "N1",
+      {
+        "v": "Cap Ex/ Depreciation",
+        "t": "text"
+      }
+    ],
+    [
+      "O1",
+      {
+        "v": "Non-cash WC/ Revenues",
+        "t": "text"
+      }
+    ],
+    [
+      "P1",
+      {
+        "v": "Payout Ratio",
+        "t": "text"
+      }
+    ],
+    [
+      "Q1",
+      {
+        "v": "Reinvestment Rate",
+        "t": "text"
+      }
+    ],
+    [
+      "R1",
+      {
+        "v": "Sales/Capital",
+        "t": "text"
+      }
+    ],
+    [
+      "S1",
+      {
+        "v": "EV/Sales",
+        "t": "text"
+      }
+    ],
+    [
+      "A2",
+      {
+        "v": "Advertising",
+        "t": "text"
+      }
+    ],
+    [
+      "B2",
+      {
+        "v": "31.0",
+        "t": "number"
+      }
+    ],
+    [
+      "C2",
+      {
+        "v": "2.02",
+        "t": "number"
+      }
+    ],
+    [
+      "D2",
+      {
+        "v": "1.75",
+        "t": "number"
+      }
+    ],
+    [
+      "E2",
+      {
+        "v": "1.0129",
+        "t": "number"
+      }
+    ],
+    [
+      "F2",
+      {
+        "v": "0.4326",
+        "t": "number"
+      }
+    ],
+    [
+      "G2",
+      {
+        "v": "0.302",
+        "t": "number"
+      }
+    ],
+    [
+      "H2",
+      {
+        "v": "0.0889",
+        "t": "number"
+      }
+    ],
+    [
+      "I2",
+      {
+        "v": "0.1054",
+        "t": "number"
+      }
+    ],
+    [
+      "J2",
+      {
+        "v": "0.1073",
+        "t": "number"
+      }
+    ],
+    [
+      "K2",
+      {
+        "v": "0.1027",
+        "t": "number"
+      }
+    ]
+  ]
+}

@@ -1,0 +1,415 @@
+www.rasabourse.com
+
+MODERN
+PORTFOLIO THEORY
+AND INVESTMENT
+ANALYSIS
+NINTH EDITION
+
+EDWIN J. ELTON
+Leonard N. Stern School of Business
+New York University
+
+MARTIN J. GRUBER
+Leonard N. Stern School of Business
+New York University
+
+STEPHEN J. BROWN
+Leonard N. Stern School of Business
+New York University
+
+WILLIAM N. GOETZMANN
+School of Management Yale University
+
+www.rasabourse.com
+
+Vice President and Executive Publisher
+Executive Editor
+Content Editor
+Assistant Editor
+Senior Editorial Assistant
+Director of Marketing
+Assistant Marketing Manager
+Marketing Assistant
+Senior Production Manager
+Associate Production Manager
+Production Editor
+Cover Designer
+Cover Credit
+
+George Hoffman
+Joel Hollenbeck
+Jennifer Manias
+Courtney Luzzi
+Erica Horowitz
+Amy Scholz
+Puja Katariwala
+Mia Brady
+Janis Soo
+Joel Balbin
+Yee Lyn Song
+Kenji Ngieng
+© TommL/iStockphoto
+
+This book was set in Times Roman by Thomson Digital and printed and bound by Lightning Source. The cover
+was printed by Lightning Source.
+This book is printed on acid-free paper.
+Founded in 1807, John Wiley & Sons, Inc. has been a valued source of knowledge and understanding for more than
+200 years, helping people around the world meet their needs and fulfill their aspirations. Our company is built on a
+foundation of principles that include responsibility to the communities we serve and where we live and work. In 2008,
+we launched a Corporate Citizenship Initiative, a global effort to address the environmental, social, economic, and
+ethical challenges we face in our business. Among the issues we are addressing are carbon impact, paper specifications and procurement, ethical conduct within our business and among our vendors, and community and charitable
+support. For more information, please visit our website: www.wiley.com/go/citizenship.
+Copyright © 2014, 2010, 2007, 2003 John Wiley & Sons, Inc. All rights reserved. No part of this publication may
+be reproduced, stored in a retrieval system or transmitted in any form or by any means, electronic, mechanical,
+photocopying, recording, scanning or otherwise, except as permitted under Sections 107 or 108 of the 1976 United
+States Copyright Act, without either the prior written permission of the Publisher, or authorization through
+payment of the appropriate per-copy fee to the Copyright Clearance Center, Inc. 222 Rosewood Drive, Danvers,
+MA 01923, website www.copyright.com. Requests to the Publisher for permission should be addressed to the
+Permissions Department, John Wiley & Sons, Inc., 111 River Street, Hoboken, NJ 07030-5774, (201) 748-6011,
+fax (201) 748-6008, website http://www.wiley.com/go/permissions.
+Evaluation copies are provided to qualified academics and professionals for review purposes only, for use in their
+courses during the next academic year. These copies are licensed and may not be sold or transferred to a third
+party. Upon completion of the review period, please return the evaluation copy to Wiley. Return instructions and
+a free of charge return mailing label are available at www.wiley.com/go/returnlabel. If you have chosen to adopt
+this textbook for use in your course, please accept this book as your complimentary desk copy. Outside of the
+United States, please contact your local sales representative
+Library of Congress Cataloging-in-Publication Data
+Elton, Edwin J.
+Modern portfolio theory and investment analysis / Edwin J. Elton, Leonard N. Stern School of Business, New York
+University, Martin J. Gruber, Leonard N. Stern School of Business, New York University, Stephen J. Brown, Leonard
+N. Stern School of Business, New York University, William N. Goetzmann, Yale University.—Ninth edition.
+pages cm
+Includes bibliographical references and index.
+ISBN 978-1-118-46994-1 (pbk.)
+1. Portfolio management. 2. Investment analysis. I. Title.
+HG4529.5.E47 2014
+332.6–dc23
+2013022155
+Printed in the United States of America
+10 9 8 7 6 5 4 3 2 1
+
+www.rasabourse.com
+
+To some of the future generation of our readers: Ned’s grandchildren Erik
+Beitel, Sophia Beitel, Miranda Beitel, Chloe Elton, Jean Paul Elton, Petra
+Elton, Johanna Elton, and Klara Elton, and Marty’s grandchildren Samuel
+Gruber, Jack Gruber, and Ava Gruber.
+
+www.rasabourse.com
+
+About the Authors
+
+Edwin J. Elton is Scholar in Residence and Professor Emeritus of Finance at the Stern
+School of Business of New York University. He has authored or coauthored eight books
+and more than 110 articles. These articles have appeared in journals such as the Journal of
+Finance, the Review of Financial Studies, Review of Economics and Statistics,
+Management Science, Journal of Financial Economics, Journal of Business, Oxford
+Economic Papers, and Journal of Financial and Quantitative Analysis. He has been coeditor of the Journal of Finance. Professor Elton has been a member of the board of directors of the American Finance Association and an Associate Editor of Management Science.
+Professor Elton has served as a consultant for many major financial institutions. A compendium of articles by Professor Elton and Professor Gruber has been published in two
+volumes by MIT Press and one volume by World Scientific Press. Professor Elton is a past
+president of the American Finance Association, a fellow of that association, a recipient of
+a distinguished research award by the Eastern Finance Association, and a recipient of the
+James Vertin Award from the Financial Analyst Association.
+Martin J. Gruber is Scholar in Residence and Professor Emeritus of Finance, as well as past
+chairman of the Finance Department, at the Stern School of Business of New York
+University. He is a fellow of the American Finance Association. He has published nine books
+and more than 100 journal articles in journals such as the Journal of Finance, the Review of
+Financial Studies, Review of Economics and Statistics, Journal of Financial Economics,
+Journal of Business, Management Science, Journal of Financial and Quantitative Analysis,
+Operations Research, Oxford Economic Papers, and the Journal of Portfolio Management.
+He has been coeditor of the Journal of Finance. He has been president of the American
+Finance Association, a director of the European Finance Association, a director of the
+American Finance Association, and a director of both the Computer Applications Committee
+and the Investment Technology Symposium of the New York Society of Security Analysts.
+He was formerly Finance Department editor for Management Science and an Associate
+Editor of the Financial Analysts Journal. Professor Gruber has consulted in the areas of
+investment analysis and portfolio management with many major financial institutions. He is
+currently a Director of the Daiwa closed-end funds and the Aberdeen Singapore Fund. He is
+formerly a Director of TIAA, Director and Chairman of CREF, Director of DWS Mutual
+Funds, and Director of the SQ Cowen Mutual Funds.
+Stephen J. Brown is David S. Loeb Professor of Finance at the Leonard N. Stern School
+of Business, New York University. Following successive appointments at Bell Laboratories
+and Yale, he joined the faculty of New York University in 1986. In 2002 he was appointed
+Professorial Fellow at the University of Melbourne. He has served as President of the
+Western Finance Association and Secretary/Treasurer of that organization, has served on
+iv
+
+www.rasabourse.com
+
+v
+
+ABOUT THE AUTHORS
+
+the Board of Directors of the American Finance Association, and was a founding editor of
+the Review of Financial Studies. He is a Managing Editor of the Journal of Financial and
+Quantitative Analysis and has served on the editorial board of the Journal of Finance and
+other journals. He has published numerous articles and five books on finance and economics related areas. He has served as an expert witness for the U.S. Department of Justice
+and testified on his research before a Full Committee Hearing of the U.S. Congress House
+Financial Services Committee in March 2007. In 2010 he served as a member of the
+Research Evaluation Committee of the Excellence in Research Australia initiative on
+behalf of the Commonwealth Government of Australia.
+William N. Goetzmann is the Edwin J. Beinecke Professor of Finance and Management
+Studies and the Director of the International Center for Finance at the Yale School of
+Management. He has served as the president of the Western Finance Association and the
+European Finance Association. His published research includes work on portfolio management, investment funds, equity markets, real estate, global investing, endowment management,
+and the economics of the arts. He has served on the board or investment committee of various
+financial institutions, funds, and endowments. His other coauthored books include The Great
+Mirror of Folly: Finance, Culture, and the Great Crash of 1720 (2013), The Origins of Value:
+The Financial Innovations That Created Modern Capital Markets (2005), and The Equity Risk
+Premium: Essays and Explorations (2006). He served on the Financial and Valuation Advisory
+Committee to the Congressional Oversight Panel to Review the Current State of Financial
+Markets and the Regulatory System in 2008–2009 and was the coauthor of a study on the
+Norwegian sovereign fund, Evaluation of Active Management of the Norwegian Government
+Pension Fund—Global, for the Norwegian Ministry of Finance in 2009.
+
+www.rasabourse.com
+
+New to the 9th Edition
+
+There has been a renewed interest in the science of investment management in the years since
+the global financial crisis. The volatility of world markets and the shock to its financial institutions has caused a profound reexamination of risk, research into the methods of effective
+diversification, and exploration of the fundamental expected returns from financial assets.
+Rather than causing a rejection of modern portfolio theory, however, the financial crisis highlighted the validity of its fundamental tenants: higher expected returns require a willingness
+to accept higher risks; the methodology of diversification is extremely important; a longerterm perspective and an understanding of the broader scope of financial history is vital.
+National and world events together with important new theoretical and empirical research
+have motivated a major revision of this book.
+Almost all of the chapters have been revised, while more than half have been substantially rewritten. Modern developments in the theoretical and empirical literature have been
+incorporated into the text. All examples in the text have been brought up to date. A new
+chapter had been added to describe changing conditions in the mutual fund industry.
+Some of the key changes in the text include the following:
+• Recognizing the structural changes that have occurred in the markets in which securities are traded
+• Recognizing the causes of the financial crisis of 2008 and the financial instruments that
+effected the crisis
+• Recognizing new ways of estimating returns
+• Incorporating recent developments in multiperiod consumption and investment models
+• Recognizing the increased importance of international investing and diversification and
+the advances made in understanding emerging market investing
+• Incorporating a new mode of investing: factor-based investing
+• Incorporating the new theoretical and empirical literature, which helps us understand
+and diagnose mutual fund performance
+• Incorporating new research on the efficient market theory and its origins
+• Incorporating current research and applications of Bayesian methods in finance
+The authors would like to thank our colleagues Joel Hasbrouck, Paul Zarowin, and
+Steve Figlewski for major contributions to the chapters on market structure, earnings
+estimation, and futures. We would also like to thank Nancy Mack and Jude Warne for
+assistance in preparing this manuscript.
+
+vi
+
+www.rasabourse.com
+
+Preface
+
+This book, as the title suggests, is concerned with the characteristics and analysis of individual securities, as well as with the theory and practice of optimally combining securities into portfolios. Part 1 of the book provides a description of securities and markets.
+Two chapters provide the reader with the institutional background to place the analytics
+that follow in perspective.
+The second, and longest, part of the book discusses modern portfolio theory. We begin
+Part 2 with a detailed presentation of the theory of modern portfolio analysis and show
+that the characteristics of portfolios are significantly different from those of the individual securities from which they are formed. In fact, portfolio analysis is the recipe for one
+of the few “free lunches” in economics. By the end of Chapter 6, the reader will have
+learned the basis of portfolio theory from the relationship of portfolio characteristics to
+security characteristics to the method of computing sets of portfolios that investors will
+find desirable.
+The theory presented at the beginning of the book has been around long enough that major
+breakthroughs have occurred in its implementation. These breakthroughs involve simplification of the amount and type of inputs to the portfolio problem (Chapters 7 and 8), as well as
+simplification of the computational procedure to find sets of desirable portfolios (Chapter 9).
+The major advantage in the latter simplification is that the portfolio selection process and the
+final portfolios selected have a structure with a clear-cut economic rationale, one to which
+both the practicing security analyst and the economist can relate. Chapter 10 discusses the
+all-important input to portfolio management expected return.
+The reader might note that up to now we have discussed sets of portfolios. These sets contain portfolios that would be desirable to any investor. In Chapter 11, we examine how an individual investor might choose the one optimal portfolio (for him or her) from among the sets of
+portfolios designed to appeal to any investor. We conclude Part 2 with a discussion of the potential benefits derived from diversifying portfolios internationally.
+Part 3 provides a discussion of equilibrium in the capital markets. This material usually
+is included under the rubric of the capital asset pricing model or arbitrage pricing theory
+and shows how portfolio theory can be used to infer what equilibrium returns and prices
+will be for individual securities. This area is changing rapidly. But, as the reader will see,
+empirical tests suggest that the theory as it now stands provides great insight into the functioning of security markets and the pricing of individual issues. It also suggests ways that
+equilibrium theory can be used to manage portfolios more meaningfully.
+Part 4 of this book deals with the characteristics and evaluation of individual securities.
+In this part we discuss whether security markets are efficient, the valuation of common
+stocks, the characteristics of earnings and their role in the valuation process, the valuation
+of bonds, the nature of and valuation of options, and finally the valuation and uses of
+futures. In addition, we explore the new field of behavioral finance and its implications for
+investor action and asset prices.
+vii
+
+www.rasabourse.com
+
+viii
+
+PREFACE
+
+Part 5 is a discussion of the evaluation of the investment analysis and portfolio management process. In writing this part we have stressed techniques for evaluating every
+stage of the process, from the forecasting of earnings by security analysts to the performance of portfolios that are finally selected. It seems fitting that a book that deals primarily
+with investment analysis and portfolio management should end with a discussion of how
+to tell if these functions are performed well.
+The book was designed to serve as a text for courses both in portfolio theory and in
+investment analysis that have an emphasis on portfolio theory. We have used it for these
+purposes at New York University for several years. For the course in portfolio analysis, we
+use Chapters 4–16 plus Chapters 25, 26, and 28. This thoroughly introduces the students
+to modern portfolio theory and general equilibrium models (capital asset pricing models
+and arbitrage pricing models).
+The book can also be used in a course in investments where both portfolio analysis and
+security analysis are discussed. For these purposes, the institutional material in Chapters 1
+and 2, the security analysis chapters of Part 4, as well as Chapter 26 on the evaluation of
+security analysis, are appropriate, and some of the advanced portfolio theory and general
+equilibrium chapters of Parts 2 and 3 can be deleted. Each professor’s preference and the
+dictates of the course will ultimately determine the final choice. One possible choice that
+has been successfully used was the replacement of much of Chapter 6 and Chapters 8, 11,
+14, 15, and 16 with the chapters on security analysis contained in Part 4. Courses covering portfolio theory and investments vary greatly in their content. We have included in this
+book those areas that we view as most relevant.
+We believe that this book will be an aid to the practicing security analyst and portfolio manager. It is remarkable how quickly the ideas of modern portfolio theory have found their way
+into investment practice. The manager who wishes an overview of modern portfolio theory and
+investment analysis will find that Chapters 4, 5, 7, 9, 12, and 17–26 will provide a thorough and
+readable understanding of the issues. Specialists who are concerned with issues on implementation will find that the other chapters will equip them with the most modern tools available.
+As the reader may know, New York University has not only the normal MBA and undergraduate student courses but also courses intended for full-time portfolio managers and
+securities analysts. The professional reader can be assured that the book has been used in
+these courses and that some of our most enthusiastic responses came from practicing managers who learned not only the ideas of modern portfolio theory and investment analysis
+but also its strengths and weaknesses.
+In writing this book, our purpose has been to make all the material accessible to students
+of portfolio analysis and investment management, at both the undergraduate and the graduate levels. To the extent possible, the text stresses the economic intuition behind the subject
+matter. Mathematical proofs involving more than simple algebra are placed in footnotes,
+appendices, or specially noted sections of the text. They can be deleted without losing the
+general thrust of the subject matter. In addition, we have included problems both in the text
+and at the end of each chapter. We have tried to capture in this book the frontier of the state
+of the art of modern portfolio analysis, general equilibrium theory, and investment analysis,
+while presenting it in a form that is accessible and has intuitive appeal.
+A book must, of necessity, present material in a certain order. We have tried to present
+the material so that much of it can be used in alternative sequences. For example, we tend
+to teach formal utility analysis after many of the concepts of portfolio analysis. However,
+we realize that many professors prefer to begin with a discussion of utility analysis. Thus
+this chapter in particular could be read immediately after the introductory chapter.
+We wish to thank Professor Chris Blake for his help in preparing the problem sets
+included in this book.
+
+www.rasabourse.com
+
+ix
+
+PREFACE
+
+Finally, we wish to acknowledge Dr. Watson. We have noted her contribution to utility analysis and security valuation in previous books. Her contribution to earlier versions of this book
+were substantial. Her untimely death meant that we did not have the benefit of her excellent
+advice on this latest edition, though her help is still reflected in the book you have before you.
+
+Final Thoughts
+More than 35 years have passed since we began to write the first edition of this book.
+Progress has been made in several areas, and yet new changes have occurred that reopen old
+questions. The acceptance of quantitative techniques by the investment community both here
+and overseas has grown at a rate we would not have dreamed of then. The use of modern
+portfolio techniques for stocks and bonds, dividend discount models, concepts of passive
+portfolios, the incorporation of international assets in portfolios, and the use of futures and
+options as risk control techniques are very widespread. Yet the world of investments continues to change. No sooner do we begin to believe that the capital asset pricing model (CAPM)
+describes reality than the arbitrage pricing theory (APT) comes along. No sooner do we convince ourselves that markets are efficient than market anomalies become hot topics. No
+sooner do we say that security analysis does not pay than we justify the cost of analysis in a
+world of partially revealing prices. No sooner is market timing discredited than it arises again
+under the name of tactical asset allocation.
+Will the field continue to evolve and will today’s truths become less true tomorrow?
+Probably. We will continue to learn. We know more about the capital markets now than we
+did 20 years ago. There is still a lot more to learn. That is why there will no doubt be a tenth
+edition of this book and why there are securities and strategies that have expected returns
+above the riskless rate.
+E. J. Elton
+M. J. Gruber
+S. J. Brown
+W. N. Goetzmann
+
+www.rasabourse.com
+
+Contents
+
+Part 1
+
+INTRODUCTION 1
+
+Chapter 1
+INTRODUCTION
+
+The Return Characteristics of Alternative
+Security Types 19
+Stock Market Indexes 21
+Bond Market Indexes 22
+Conclusion 23
+
+2
+
+Outline of the Book 2
+The Economic Theory of Choice: An
+Illustration under Certainty 4
+Conclusion 8
+Multiple Assets and Risk 8
+Questions and Problems 9
+Bibliography 10
+
+Chapter 3
+FINANCIAL MARKETS 24
+Trading Mechanics 24
+Margin 27
+Markets 30
+Trade Types and Costs 36
+Conclusion 38
+
+Chapter 2
+FINANCIAL SECURITIES 11
+Types of Marketable Financial Securities
+
+Part 2
+
+11
+
+PORTFOLIO ANALYSIS 39
+
+Section 1
+
+MEAN VARIANCE PORTFOLIO THEORY 41
+Examples and Applications 85
+Three Examples 89
+Conclusion 92
+Questions and Problems 92
+Bibliography 93
+
+Chapter 4
+THE CHARACTERISTICS OF THE
+OPPORTUNITY SET UNDER RISK 42
+Determining the Average Outcome 43
+A Measure of Dispersion 44
+Variance of Combinations of Assets 47
+Characteristics of Portfolios in General 50
+Two Concluding Examples 59
+Conclusion 62
+Questions and Problems 62
+Bibliography 64
+Chapter 5
+DELINEATING EFFICIENT PORTFOLIOS
+
+Chapter 6
+TECHNIQUES FOR CALCULATING
+THE EFFICIENT FRONTIER 95
+Short Sales Allowed with Riskless
+Lending and Borrowing 96
+Short Sales Allowed: No Riskless
+Lending and Borrowing 100
+Riskless Lending and Borrowing
+with Short Sales Not Allowed 100
+No Short Selling and No Riskless
+Lending and Borrowing 101
+The Incorporation of Additional
+Constraints 102
+An Example 103
+Conclusion 106
+
+65
+
+Combinations of Two Risky Assets
+Revisited: Short Sales Not Allowed 65
+The Shape of the Portfolio Possibilities
+Curve 74
+The Efficient Frontier with Riskless
+Lending and Borrowing 81
+
+x
+
+www.rasabourse.com
+
+

@@ -1,0 +1,93 @@
+/*
+ * PFL-001 — Danh sách danh mục đầu tư (Portfolio List)
+ * Pattern A — Financial Data Table / Ledger (KB_UI_UX_REDESIGN §1)
+ *
+ * Base dùng chung: `src/assets/css/pfl-common.css` (marker `.pfl-root`).
+ * File này CHỈ chứa phần đặc thù của màn — không lặp lại button/card/table/
+ * badge/toast/modal (đã có trong shared system).
+ */
+
+.pfl-root .pfl001 {
+    gap: 16px;
+}
+
+/* KPI sparkline — chỉ PFL-001 có */
+.pfl-root .kpi-card__spark {
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 16px;
+    margin-top: 6px;
+}
+
+.pfl-root .kpi-card__spark span {
+    flex: 1 1 0;
+    min-width: 2px;
+    background: var(--pfl-primary-soft);
+    border-radius: 2px 2px 0 0;
+}
+
+.pfl-root .kpi-card__spark span:last-child { background: var(--pfl-primary); }
+
+/* Allocation bar trong cell — chỉ PFL-001 */
+.pfl-root .allocation-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.pfl-root .allocation-bar {
+    width: 100%;
+    height: 6px;
+    overflow: hidden;
+    background: var(--pfl-surface-sunken);
+    border-radius: 3px;
+}
+
+.pfl-root .allocation-bar__fill {
+    height: 100%;
+    background: var(--pfl-primary);
+    transition: width 0.3s ease;
+}
+
+.pfl-root .allocation-bar--low .allocation-bar__fill { background: var(--pfl-negative); }
+
+/* Skeleton table wrapper — chỉ PFL-001 có (PFL-002c/002d cũng định nghĩa riêng cho context của mình) */
+.pfl-root .skeleton-table {
+    overflow: hidden;
+    background: var(--pfl-surface);
+    border: 1px solid var(--pfl-border);
+    border-radius: var(--pfl-radius-lg);
+}
+
+/* Loading state container — PFL-001 */
+.pfl-root .pfl001__loading {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pfl-gap-md);
+    min-height: 300px;
+    padding: var(--pfl-gap-lg);
+    text-align: center;
+    color: var(--pfl-text-muted);
+    background: var(--pfl-surface);
+    border: 1px dashed var(--pfl-border);
+    border-radius: var(--pfl-radius-lg);
+}
+/* FinoraTable: bảng dùng chung, chỉ override header/row cho pattern ledger */
+.pfl-root .pfl001__table-wrap .data-table th {
+    text-align: right;
+    background: var(--pfl-surface-sunken);
+}
+
+.pfl-root .pfl001__table-wrap .data-table th:first-child { text-align: left; }
+
+.pfl-root .pfl001__table-wrap .data-table td { padding: 9px 12px; }
+
+.pfl-root .pfl001__table-wrap .data-table tbody tr { cursor: pointer; }
+
+.pfl-root .pfl001__table-wrap input[type='checkbox'] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    accent-color: var(--pfl-primary);
+}

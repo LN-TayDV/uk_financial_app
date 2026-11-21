@@ -1,0 +1,25 @@
+/**
+ * ui-screen-error-popup — 画面名直下のエラーボタン（functions-area 行なし）
+ * pill chrome: feedback-shim.scss（共通）
+ */
+@use './layout-vars' as layout;
+
+.ui-screen-error-popup {
+    position: fixed;
+    left: 50px;
+    top: layout.$uk_header_height;
+    z-index: 10005;
+    pointer-events: none;
+
+    &.with-pg-area {
+        top: layout.$uk_header_height + layout.$uk_header_pg_area_height;
+    }
+
+    .btn-error {
+        position: static;
+        left: auto;
+        bottom: auto;
+        pointer-events: auto;
+    }
+}
+

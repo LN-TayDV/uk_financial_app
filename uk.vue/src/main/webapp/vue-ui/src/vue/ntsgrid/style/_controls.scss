@@ -1,0 +1,54 @@
+/**
+ * ntsgrid — セル内コントロール（通貨記号・エディタ・画像）
+ */
+.nts-grid-wrapper td.currency-symbol:before,
+.nts-grid td.currency-symbol:before {
+    content: '\00a5';
+    top: 6px;
+    color: #999;
+    padding-right: 4px;
+}
+
+.nts-grid-wrapper span.input-currency-symbol:before,
+.nts-grid span.input-currency-symbol:before {
+    position: absolute;
+    content: '\00a5';
+    top: 4px;
+    left: 2px;
+    color: #999;
+}
+
+.nts-image-container,
+.nts-fleximage-container {
+    height: 100%;
+    text-align: center;
+}
+
+.nts-editor-container {
+    height: 100%;
+    margin-left: -1px;
+}
+
+.nts-editor-wrapper {
+    width: 100%;
+    margin: 1px;
+}
+
+.text-limited {
+    white-space: nowrap;
+}
+
+input.nts-editor::-ms-clear {
+    display: none;
+}
+
+.nts-grid-wrapper,
+.nts-grid {
+    .ntsControl:not(.error) {
+        input.nts-editor:focus,
+        input.nts-input:focus {
+            border-color: transparent !important;
+            box-shadow: none !important;
+        }
+    }
+}

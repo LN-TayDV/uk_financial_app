@@ -1,0 +1,9760 @@
+[
+ {
+  "screen": "ACC/001/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/acc/001/a",
+  "files": [
+   "acc001.vm.ts",
+   "index.vue"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 2,
+   "local": [],
+   "shared": [
+    "CashFlowStatement",
+    "CashMovement"
+   ],
+   "global": [],
+   "miss": []
+  },
+  "vo": {
+   "n": 2,
+   "local": [],
+   "shared": [
+    "MonetaryAmount",
+    "ReportingPeriod"
+   ],
+   "global": [],
+   "miss": []
+  },
+  "enum": {
+   "n": 3,
+   "local": [
+    "MovementStatus",
+    "FlowCategory"
+   ],
+   "shared": [
+    "MovementType"
+   ],
+   "global": [],
+   "miss": []
+  },
+  "ev": {
+   "n": 4,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "CashPositionUpdated",
+    "CashMovementCreated",
+    "BreachDetected",
+    "FlowCategoryChanged"
+   ]
+  },
+  "svc": {
+   "n": 4,
+   "local": [
+    "getCashFlowMovements"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "getCategoryAnalysis",
+    "exportCashFlow",
+    "updateFlowCategory"
+   ]
+  },
+  "dto": {
+   "n": 38,
+   "local": [
+    "amount",
+    "breachDate",
+    "category",
+    "cumulative",
+    "date",
+    "filters",
+    "isBreachDate",
+    "netAmount",
+    "netFlow",
+    "pagination",
+    "period",
+    "reference",
+    "safetyThreshold",
+    "statements",
+    "status",
+    "totalInflow",
+    "totalOutflow",
+    "type"
+   ],
+   "shared": [],
+   "global": [
+    "screenTitle"
+   ],
+   "miss": [
+    "CashFlowRequest.filters",
+    "CashFlowRequest.period",
+    "CashFlowResponse.breachDate",
+    "CashFlowResponse.netFlow",
+    "CashFlowResponse.pagination",
+    "CashFlowResponse.safetyThreshold",
+    "CashFlowResponse.statements",
+    "CashFlowResponse.totalInflow",
+    "CashFlowResponse.totalOutflow",
+    "CashFlowStatement.amount",
+    "CashFlowStatement.category",
+    "CashFlowStatement.cumulative",
+    "CashFlowStatement.date",
+    "CashFlowStatement.isBreachDate",
+    "CashFlowStatement.netAmount",
+    "CashFlowStatement.reference",
+    "CashFlowStatement.status",
+    "CashFlowStatement.type",
+    "HomeDecisionCenterResponse.screenTitle"
+   ]
+  },
+  "dtype": {
+   "n": 1,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "CashFlowAnalysisService"
+   ]
+  },
+  "efld": {
+   "n": 7,
+   "local": [
+    "category",
+    "cumulative",
+    "period",
+    "quarter",
+    "reference",
+    "statements",
+    "year"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": []
+  }
+ },
+ {
+  "screen": "ACC/002/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/acc/002/a",
+  "files": [
+   "acc002.test.ts",
+   "acc002.vm.ts",
+   "index.vue"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 4,
+   "local": [
+    "Account",
+    "account",
+    "account_transaction"
+   ],
+   "shared": [
+    "Transaction"
+   ],
+   "global": [],
+   "miss": []
+  },
+  "vo": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "enum": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "ev": {
+   "n": 6,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "DepositRequested",
+    "DepositCompleted",
+    "DepositFailed",
+    "WithdrawalRequested",
+    "WithdrawalCompleted",
+    "WithdrawalFailed"
+   ]
+  },
+  "svc": {
+   "n": 12,
+   "local": [
+    "getAccountSummary",
+    "deposit",
+    "withdraw",
+    "getTransactions",
+    "getTransaction"
+   ],
+   "shared": [],
+   "global": [
+    "validateDeposit",
+    "validateWithdrawal"
+   ],
+   "miss": [
+    "getAccount",
+    "getAccounts",
+    "calculateFee",
+    "calculateDailyLimit",
+    "reconcileCashPosition"
+   ]
+  },
+  "dto": {
+   "n": 23,
+   "local": [
+    "accountNumber",
+    "amount",
+    "availableBalance",
+    "bankName",
+    "createdAt",
+    "fee",
+    "netAmount",
+    "pendingBalance",
+    "status",
+    "totalBalance",
+    "type"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "AccountSummary.accountNumber",
+    "AccountSummary.availableBalance",
+    "AccountSummary.bankName",
+    "AccountSummary.pendingBalance",
+    "AccountSummary.status",
+    "AccountSummary.totalBalance",
+    "Transaction.amount",
+    "Transaction.createdAt",
+    "Transaction.fee",
+    "Transaction.netAmount",
+    "Transaction.status",
+    "Transaction.type"
+   ]
+  },
+  "dtype": {
+   "n": 13,
+   "local": [
+    "Account",
+    "AccountService"
+   ],
+   "shared": [
+    "AccountStatus",
+    "AccountType",
+    "Transaction",
+    "TransactionStatus",
+    "TransactionType"
+   ],
+   "global": [
+    "AccountSummary",
+    "PaymentMethod"
+   ],
+   "miss": [
+    "CashReconciliationService",
+    "DepositRequest",
+    "TransactionFilters",
+    "WithdrawRequest"
+   ]
+  },
+  "efld": {
+   "n": 26,
+   "local": [
+    "fee",
+    "reference"
+   ],
+   "shared": [],
+   "global": [
+    "payment_method"
+   ],
+   "miss": [
+    "account_id",
+    "account_number",
+    "available_balance",
+    "balance_after",
+    "balance_before",
+    "bank_account_name",
+    "bank_account_number",
+    "bank_branch",
+    "bank_code",
+    "bank_name",
+    "bank_transaction_id",
+    "completed_at",
+    "created_at",
+    "daily_deposit_limit",
+    "daily_withdraw_limit",
+    "net_amount",
+    "pending_balance",
+    "processed_at",
+    "today_deposit_amount",
+    "today_withdraw_amount",
+    "total_balance",
+    "updated_at",
+    "user_id"
+   ]
+  }
+ },
+ {
+  "screen": "ACC/002/b",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/acc/002/b",
+  "files": [
+   "acc002b.vm.ts",
+   "index.vue"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 2,
+   "local": [
+    "Transaction"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "DepositRequest"
+   ]
+  },
+  "vo": {
+   "n": 2,
+   "local": [],
+   "shared": [
+    "MonetaryAmount"
+   ],
+   "global": [],
+   "miss": [
+    "DepositResponse"
+   ]
+  },
+  "enum": {
+   "n": 3,
+   "local": [
+    "PaymentMethod"
+   ],
+   "shared": [
+    "TransactionStatus",
+    "TransactionType"
+   ],
+   "global": [],
+   "miss": []
+  },
+  "ev": {
+   "n": 3,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "DepositRequested",
+    "DepositCompleted",
+    "DepositFailed"
+   ]
+  },
+  "svc": {
+   "n": 2,
+   "local": [
+    "deposit",
+    "validateDeposit"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "dto": {
+   "n": 8,
+   "local": [
+    "accountNumber",
+    "amount",
+    "paymentMethod",
+    "reference"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "Account.accountNumber",
+    "DepositRequestVO.amount",
+    "DepositRequestVO.paymentMethod",
+    "DepositRequestVO.reference"
+   ]
+  },
+  "dtype": {
+   "n": 8,
+   "local": [
+    "DepositRequestVO",
+    "DepositResponseVO",
+    "DepositService",
+    "PaymentMethod"
+   ],
+   "shared": [
+    "MonetaryAmount",
+    "TransactionStatus",
+    "TransactionType"
+   ],
+   "global": [],
+   "miss": [
+    "DepositResponse"
+   ]
+  },
+  "efld": {
+   "n": 2,
+   "local": [
+    "fee",
+    "reference"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": []
+  }
+ },
+ {
+  "screen": "ACC/002/c",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/acc/002/c",
+  "files": [
+   "acc002c.vm.ts",
+   "index.vue"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 3,
+   "local": [],
+   "shared": [
+    "Transaction"
+   ],
+   "global": [
+    "BankAccount"
+   ],
+   "miss": [
+    "WithdrawRequest"
+   ]
+  },
+  "vo": {
+   "n": 3,
+   "local": [
+    "FeeBreakdown"
+   ],
+   "shared": [
+    "MonetaryAmount"
+   ],
+   "global": [],
+   "miss": [
+    "WithdrawResponse"
+   ]
+  },
+  "enum": {
+   "n": 2,
+   "local": [],
+   "shared": [
+    "TransactionType",
+    "TransactionStatus"
+   ],
+   "global": [],
+   "miss": []
+  },
+  "ev": {
+   "n": 3,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "WithdrawalRequested",
+    "WithdrawalCompleted",
+    "WithdrawalFailed"
+   ]
+  },
+  "svc": {
+   "n": 3,
+   "local": [
+    "validateWithdrawal"
+   ],
+   "shared": [],
+   "global": [
+    "withdraw"
+   ],
+   "miss": [
+    "computeFee"
+   ]
+  },
+  "dto": {
+   "n": 14,
+   "local": [
+    "accountNumber",
+    "amount",
+    "availableBalance",
+    "bankAccountName",
+    "bankAccountNumber",
+    "fee",
+    "netAmount"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "Account.accountNumber",
+    "Account.availableBalance",
+    "FeeBreakdown.fee",
+    "FeeBreakdown.netAmount",
+    "WithdrawRequestVO.amount",
+    "WithdrawRequestVO.bankAccountName",
+    "WithdrawRequestVO.bankAccountNumber"
+   ]
+  },
+  "dtype": {
+   "n": 7,
+   "local": [
+    "BankAccountVO",
+    "FeeBreakdown",
+    "WithdrawRequestVO",
+    "WithdrawResponseVO",
+    "WithdrawService"
+   ],
+   "shared": [
+    "MonetaryAmount"
+   ],
+   "global": [],
+   "miss": [
+    "WithdrawResponse"
+   ]
+  },
+  "efld": {
+   "n": 2,
+   "local": [
+    "fee",
+    "reference"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": []
+  }
+ },
+ {
+  "screen": "ACC/003/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/acc/003/a",
+  "files": [
+   "acc003.vm.ts",
+   "index.vue"
+  ],
+  "has_domain": true,
+  "has_entity": false,
+  "ent": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "vo": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "enum": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "ev": {
+   "n": 3,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "CashFlowExportRequested",
+    "CashFlowExportCompleted",
+    "CashFlowExportFailed"
+   ]
+  },
+  "svc": {
+   "n": 3,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "exportCashFlow",
+    "validateExportRequest",
+    "getSupportedFormats"
+   ]
+  },
+  "dto": {
+   "n": 6,
+   "local": [
+    "dateFrom",
+    "dateTo"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "ExportRequest.dateFrom",
+    "ExportRequest.dateTo",
+    "ExportResponse.downloadUrl",
+    "downloadUrl"
+   ]
+  },
+  "dtype": {
+   "n": 7,
+   "local": [
+    "ExportFormat"
+   ],
+   "shared": [
+    "FlowCategory",
+    "MovementStatus",
+    "MovementType"
+   ],
+   "global": [],
+   "miss": [
+    "CashFlowExportService",
+    "ExportRequest",
+    "ExportResponse"
+   ]
+  },
+  "efld": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  }
+ },
+ {
+  "screen": "ACC/005/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/acc/005/a",
+  "files": [
+   "acc005.vm.ts",
+   "index.vue"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 2,
+   "local": [],
+   "shared": [],
+   "global": [
+    "Entity"
+   ],
+   "miss": [
+    "Aggregate"
+   ]
+  },
+  "vo": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "enum": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "ev": {
+   "n": 4,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "DescriptionCodeCreated",
+    "DescriptionCodeUpdated",
+    "DescriptionCodeDeactivated",
+    "DescriptionCodeReactivated"
+   ]
+  },
+  "svc": {
+   "n": 13,
+   "local": [
+    "list",
+    "create",
+    "update",
+    "deactivate",
+    "reactivate",
+    "nextCode",
+    "exists",
+    "existsLabelIn",
+    "countActiveByCategory"
+   ],
+   "shared": [],
+   "global": [
+    "all"
+   ],
+   "miss": [
+    "getUsageCount",
+    "findById",
+    "countByStatus"
+   ]
+  },
+  "dto": {
+   "n": 6,
+   "local": [
+    "id",
+    "items",
+    "label"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "CreateDescriptionCodeInput.id",
+    "DescriptionCodeListVM.items",
+    "UpdateDescriptionCodePatch.label"
+   ]
+  },
+  "dtype": {
+   "n": 11,
+   "local": [
+    "DescriptionCode"
+   ],
+   "shared": [
+    "FlowCategory"
+   ],
+   "global": [],
+   "miss": [
+    "CreateDescriptionCodeInput",
+    "DescriptionCodeBook",
+    "DescriptionCodeId",
+    "DescriptionCodeListItemVM",
+    "DescriptionCodeListQuery",
+    "DescriptionCodeListVM",
+    "DescriptionCodeService",
+    "DescriptionCodeStatus",
+    "UpdateDescriptionCodePatch"
+   ]
+  },
+  "efld": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  }
+ },
+ {
+  "screen": "ACC/101/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/acc/101/a",
+  "files": [
+   "acc101.vm.ts",
+   "index.vue"
+  ],
+  "has_domain": true,
+  "has_entity": false,
+  "ent": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "vo": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "enum": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "ev": {
+   "n": 3,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "AccountSettingsUpdated",
+    "DailyLimitChanged",
+    "NotificationPreferenceChanged"
+   ]
+  },
+  "svc": {
+   "n": 3,
+   "local": [
+    "getSettings",
+    "updateSettings"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "validateSettings"
+   ]
+  },
+  "dto": {
+   "n": 4,
+   "local": [
+    "accountNumber",
+    "status"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "Account.accountNumber",
+    "Account.status"
+   ]
+  },
+  "dtype": {
+   "n": 6,
+   "local": [
+    "AccountSettingsVO"
+   ],
+   "shared": [
+    "AccountStatus"
+   ],
+   "global": [],
+   "miss": [
+    "AccountSettingsService",
+    "NotificationPrefs",
+    "UpdateSettingsRequest",
+    "UpdateSettingsResponse"
+   ]
+  },
+  "efld": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  }
+ },
+ {
+  "screen": "ACC/102/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/acc/102/a",
+  "files": [
+   "acc102.test.ts",
+   "acc102.vm.ts",
+   "index.vue"
+  ],
+  "has_domain": true,
+  "has_entity": false,
+  "ent": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "vo": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "enum": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "ev": {
+   "n": 1,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "TransactionViewed"
+   ]
+  },
+  "svc": {
+   "n": 2,
+   "local": [
+    "getTransactionDetail"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "authorizeView"
+   ]
+  },
+  "dto": {
+   "n": 2,
+   "local": [
+    "transactionId"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "TransactionDetailVM.transactionId"
+   ]
+  },
+  "dtype": {
+   "n": 5,
+   "local": [
+    "TransactionStatus",
+    "TransactionType"
+   ],
+   "shared": [],
+   "global": [
+    "PaymentMethod"
+   ],
+   "miss": [
+    "TransactionDetailService",
+    "TransactionDetailVM"
+   ]
+  },
+  "efld": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  }
+ },
+ {
+  "screen": "ANL/001/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/anl/001/a",
+  "files": [
+   "anl001.vm.ts",
+   "index.vue"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 7,
+   "local": [],
+   "shared": [
+    "PortfolioAnalytics",
+    "portfolio_analytics"
+   ],
+   "global": [],
+   "miss": [
+    "PerformanceMetrics",
+    "AllocationMetrics",
+    "RiskMetrics",
+    "sector_allocation",
+    "security_allocation"
+   ]
+  },
+  "vo": {
+   "n": 4,
+   "local": [
+    "HoldingVO"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "PerformanceKPIVO",
+    "AllocationSegmentVO",
+    "RiskMetricVO"
+   ]
+  },
+  "enum": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "ev": {
+   "n": 7,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "PortfolioSelected",
+    "PerformanceLoaded",
+    "AllocationLoaded",
+    "RiskMetricsLoaded",
+    "TabChanged",
+    "PeriodChanged",
+    "RebalanceTriggered"
+   ]
+  },
+  "svc": {
+   "n": 10,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "getPerformance",
+    "getAllocation",
+    "getRiskMetrics",
+    "comparePortfolios",
+    "checkRebalanceNeeded",
+    "getRecommendations",
+    "calculateDrift",
+    "isOverweight",
+    "isUnderweight",
+    "needsRebalancing"
+   ]
+  },
+  "dto": {
+   "n": 32,
+   "local": [
+    "alpha",
+    "beta",
+    "maxDrawdown",
+    "totalReturn",
+    "trackingError",
+    "trend",
+    "volatility"
+   ],
+   "shared": [
+    "sharpeRatio",
+    "ytdReturn"
+   ],
+   "global": [
+    "dates"
+   ],
+   "miss": [
+    "AllocationDTO.bySector",
+    "HoldingDTO.trend",
+    "PerformanceDTO.alpha",
+    "PerformanceDTO.benchmarkValues",
+    "PerformanceDTO.beta",
+    "PerformanceDTO.dates",
+    "PerformanceDTO.portfolioValues",
+    "PerformanceDTO.totalReturn",
+    "PerformanceDTO.ytdReturn",
+    "RiskDTO.informationRatio",
+    "RiskDTO.maxDrawdown",
+    "RiskDTO.sharpeRatio",
+    "RiskDTO.sortinoRatio",
+    "RiskDTO.trackingError",
+    "RiskDTO.var_95",
+    "RiskDTO.volatility",
+    "benchmarkValues",
+    "bySector",
+    "informationRatio",
+    "portfolioValues",
+    "sortinoRatio",
+    "var_95"
+   ]
+  },
+  "dtype": {
+   "n": 10,
+   "local": [
+    "HoldingVO"
+   ],
+   "shared": [
+    "PortfolioAnalytics"
+   ],
+   "global": [],
+   "miss": [
+    "AllocationMetrics",
+    "AllocationSegmentVO",
+    "AnalyticsService",
+    "PerformanceKPIVO",
+    "PerformanceMetrics",
+    "RebalanceService",
+    "RiskMetricVO",
+    "RiskMetrics"
+   ]
+  },
+  "efld": {
+   "n": 17,
+   "local": [
+    "alpha",
+    "beta",
+    "percentage",
+    "volatility"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "calculated_at",
+    "max_drawdown",
+    "portfolio_id",
+    "sector_id",
+    "security_id",
+    "sharpe_ratio",
+    "target_percentage",
+    "total_return",
+    "updated_at",
+    "var_95",
+    "year_1_return",
+    "year_3_return",
+    "ytd_return"
+   ]
+  }
+ },
+ {
+  "screen": "ANL/002/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/anl/002/a",
+  "files": [
+   "anl002.test.ts",
+   "anl002.vm.ts",
+   "index.vue"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 5,
+   "local": [],
+   "shared": [],
+   "global": [
+    "rebalance_trade"
+   ],
+   "miss": [
+    "TargetAllocation",
+    "RebalanceAnalysis",
+    "target_allocation",
+    "rebalance_analysis"
+   ]
+  },
+  "vo": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "enum": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "ev": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "svc": {
+   "n": 8,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "analyzeRebalance",
+    "calculateDrift",
+    "getTargetAllocation",
+    "generateRebalanceTrades",
+    "calculateTradeAmount",
+    "executeRebalance",
+    "updateTargetAllocation",
+    "setThreshold"
+   ]
+  },
+  "dto": {
+   "n": 16,
+   "local": [
+    "allocations",
+    "currentDE",
+    "portfolio",
+    "targetDE",
+    "tradesNeeded"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "DriftSummaryVO.currentDE",
+    "DriftSummaryVO.maxDriftPct",
+    "DriftSummaryVO.targetDE",
+    "DriftSummaryVO.totalEstFee",
+    "DriftSummaryVO.tradesNeeded",
+    "RebalanceVM.allocations",
+    "RebalanceVM.portfolio",
+    "RebalanceVM.proposedTrades",
+    "maxDriftPct",
+    "proposedTrades",
+    "totalEstFee"
+   ]
+  },
+  "dtype": {
+   "n": 13,
+   "local": [],
+   "shared": [],
+   "global": [
+    "AllocationItem"
+   ],
+   "miss": [
+    "DriftItem",
+    "ProposedTrade",
+    "RebalanceAnalysis",
+    "RebalanceAnalysisCompleted",
+    "RebalanceExecuted",
+    "RebalanceRequest",
+    "RebalanceResult",
+    "RebalanceService",
+    "RebalanceSummary",
+    "TargetAllocation",
+    "TargetAllocationUpdated",
+    "TradeCalculationParams"
+   ]
+  },
+  "efld": {
+   "n": 18,
+   "local": [
+    "executed",
+    "quantity"
+   ],
+   "shared": [],
+   "global": [
+    "threshold"
+   ],
+   "miss": [
+    "analysis_date",
+    "analysis_id",
+    "created_at",
+    "estimated_fee",
+    "estimated_price",
+    "estimated_value",
+    "max_drift",
+    "order_id",
+    "portfolio_id",
+    "security_id",
+    "target_id",
+    "target_name",
+    "target_percent",
+    "trades_needed",
+    "updated_at"
+   ]
+  }
+ },
+ {
+  "screen": "APA/001/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/apa/001/a",
+  "files": [
+   "apa001.vm.ts",
+   "index.vue"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 8,
+   "local": [
+    "DSO"
+   ],
+   "shared": [],
+   "global": [
+    "AROpenItem",
+    "DataFreshness",
+    "CertStatus"
+   ],
+   "miss": [
+    "AccountsReceivable",
+    "ARBuckets",
+    "DSOSeries",
+    "CreditLimitStatus"
+   ]
+  },
+  "vo": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "enum": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "ev": {
+   "n": 8,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "PortfolioSelected",
+    "AgingSnapshotLoaded",
+    "BucketFiltered",
+    "PeriodChanged",
+    "ExportTriggered",
+    "PaymentReceived",
+    "ARItemFullySettled",
+    "ARItemPartiallySettled"
+   ]
+  },
+  "svc": {
+   "n": 4,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "getARAging",
+    "getDSOSeries",
+    "getCCC",
+    "reloadAging"
+   ]
+  },
+  "dto": {
+   "n": 4,
+   "local": [
+    "asOf",
+    "range"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "ARAgingRequest.asOf",
+    "ARAgingRequest.range"
+   ]
+  },
+  "dtype": {
+   "n": 3,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "ARAgingRequest",
+    "ARAgingResponse",
+    "ARAgingService"
+   ]
+  },
+  "efld": {
+   "n": 42,
+   "local": [
+    "buckets",
+    "current",
+    "pd90p",
+    "period"
+   ],
+   "shared": [],
+   "global": [
+    "aging_bucket",
+    "cert_status",
+    "data_freshness",
+    "pd1_30",
+    "pd31_60",
+    "pd61_90"
+   ],
+   "miss": [
+    "as_of_date",
+    "average_ar",
+    "beginning_ar",
+    "ccc_days",
+    "company_id",
+    "credit_limit",
+    "credit_limit_status",
+    "credit_limit_utilization_pct",
+    "customer_id",
+    "customer_name",
+    "days_in_period",
+    "days_past_due",
+    "delta_vs_previous_month",
+    "delta_vs_same_month_last_year",
+    "dso_days",
+    "dso_yoy",
+    "due_date",
+    "ending_ar",
+    "generated_at",
+    "invoice_id",
+    "invoice_number",
+    "issue_date",
+    "net_credit_sales",
+    "open_amount",
+    "original_amount",
+    "overdue_rate",
+    "overdue_receivables",
+    "period_end",
+    "period_start",
+    "snapshot_at",
+    "total_receivables",
+    "utilization"
+   ]
+  }
+ },
+ {
+  "screen": "APA/002/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/apa/002/a",
+  "files": [
+   "apa002.test.ts",
+   "apa002.vm.ts",
+   "index.vue"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 9,
+   "local": [
+    "APBuckets",
+    "DPO",
+    "ScheduleItem",
+    "DataFreshness"
+   ],
+   "shared": [],
+   "global": [
+    "CertStatus"
+   ],
+   "miss": [
+    "PaymentSchedule",
+    "APOpenItem",
+    "AccountsPayable",
+    "DPOSeries"
+   ]
+  },
+  "vo": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "enum": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "ev": {
+   "n": 6,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "PortfolioSelected",
+    "APSnapshotLoaded",
+    "ScheduleLoaded",
+    "BucketFiltered",
+    "FeedCFRequested",
+    "ExportTriggered"
+   ]
+  },
+  "svc": {
+   "n": 6,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "getAPAnalysis",
+    "getDPO",
+    "getCCC",
+    "getSchedule",
+    "calculateSavings",
+    "feedCF"
+   ]
+  },
+  "dto": {
+   "n": 4,
+   "local": [
+    "range"
+   ],
+   "shared": [],
+   "global": [
+    "asOf"
+   ],
+   "miss": [
+    "APAnalysisRequest.asOf",
+    "APAnalysisRequest.range"
+   ]
+  },
+  "dtype": {
+   "n": 4,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "APAnalysisRequest",
+    "APAnalysisResponse",
+    "APAnalysisService",
+    "PaymentScheduleService"
+   ]
+  },
+  "efld": {
+   "n": 48,
+   "local": [
+    "aging_bucket",
+    "bucket",
+    "current",
+    "data_freshness",
+    "pd1_30",
+    "pd31_60",
+    "pd61_90",
+    "pd90p",
+    "period",
+    "week"
+   ],
+   "shared": [],
+   "global": [
+    "buckets",
+    "cert_status"
+   ],
+   "miss": [
+    "as_of_date",
+    "average_ap",
+    "beginning_ap",
+    "company_id",
+    "contract_id",
+    "cost_of_sales",
+    "days_in_period",
+    "days_past_due",
+    "days_to_early_discount",
+    "delta_vs_previous_month",
+    "delta_vs_same_month_last_year",
+    "dpo_days",
+    "dpo_yoy",
+    "due_date",
+    "due_in_7_days",
+    "early_discount_amount",
+    "early_discount_available",
+    "early_discount_pct",
+    "early_payment_savings",
+    "ending_ap",
+    "generated_at",
+    "invoice_id",
+    "invoice_number",
+    "is_past_due",
+    "issue_date",
+    "open_amount",
+    "original_amount",
+    "overdue_payables",
+    "payment_terms",
+    "period_end",
+    "period_start",
+    "saving_amount",
+    "snapshot_at",
+    "supplier_id",
+    "supplier_name",
+    "total_payables"
+   ]
+  }
+ },
+ {
+  "screen": "APA/003/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/apa/003/a",
+  "files": [
+   "apa003.test.ts",
+   "apa003.vm.ts",
+   "index.vue"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 7,
+   "local": [
+    "PaymentReceipt",
+    "ReceiptLine",
+    "payment_receipt",
+    "receipt_line"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "WriteOff",
+    "write_off",
+    "ar_open_item"
+   ]
+  },
+  "vo": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "enum": {
+   "n": 5,
+   "local": [],
+   "shared": [],
+   "global": [
+    "PaymentMethod",
+    "AgingBucket"
+   ],
+   "miss": [
+    "ReceiptStatus",
+    "OpenItemStatus",
+    "WriteOffReason"
+   ]
+  },
+  "ev": {
+   "n": 8,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "PaymentReceived",
+    "ARItemFullySettled",
+    "ARItemPartiallySettled",
+    "ReceiptFullyApplied",
+    "UnappliedReceiptCreated",
+    "WriteOffCreated",
+    "AROpenItemReceived",
+    "PartnerCreated"
+   ]
+  },
+  "svc": {
+   "n": 13,
+   "local": [
+    "autoMatch",
+    "cancelReceipt",
+    "getCashPositionSummary"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "applyToInvoice",
+    "undoApplication",
+    "writeOff",
+    "recalculateUnapplied",
+    "validateReceipt",
+    "createReceipt",
+    "updateReceipt",
+    "postToGL",
+    "getTotalOpenAR",
+    "getARAgingSummary"
+   ]
+  },
+  "dto": {
+   "n": 12,
+   "local": [
+    "id",
+    "receiptDate",
+    "receiptNumber",
+    "totalAmount",
+    "unappliedAmount"
+   ],
+   "shared": [
+    "name"
+   ],
+   "global": [],
+   "miss": [
+    "Partner.name",
+    "PaymentReceipt.id",
+    "PaymentReceipt.receiptDate",
+    "PaymentReceipt.receiptNumber",
+    "PaymentReceipt.totalAmount",
+    "PaymentReceipt.unappliedAmount"
+   ]
+  },
+  "dtype": {
+   "n": 6,
+   "local": [
+    "AutoMatchResult",
+    "CashPositionSummary"
+   ],
+   "shared": [
+    "MonetaryAmount"
+   ],
+   "global": [],
+   "miss": [
+    "ARSummaryService",
+    "CashApplicationService",
+    "ReceiptRecordingService"
+   ]
+  },
+  "efld": {
+   "n": 26,
+   "local": [
+    "bucket",
+    "reference"
+   ],
+   "shared": [
+    "reason"
+   ],
+   "global": [
+    "payment_method"
+   ],
+   "miss": [
+    "applied_amount",
+    "applied_at",
+    "approved_by",
+    "company_id",
+    "created_at",
+    "created_by",
+    "customer_id",
+    "customer_name",
+    "discount_taken",
+    "due_date",
+    "invoice_date",
+    "invoice_id",
+    "invoice_number",
+    "open_amount",
+    "receipt_date",
+    "receipt_id",
+    "receipt_line_id",
+    "receipt_number",
+    "total_amount",
+    "unapplied_amount",
+    "updated_at",
+    "write_off_amount"
+   ]
+  }
+ },
+ {
+  "screen": "APA/101/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/apa/101/a",
+  "files": [
+   "apa101.test.ts",
+   "apa101.vm.ts",
+   "index.vue"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 2,
+   "local": [
+    "Partner"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "AgingBucketStandard"
+   ]
+  },
+  "vo": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "enum": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "ev": {
+   "n": 5,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "PartnerCreated",
+    "PartnerUpdated",
+    "PartnerDeleted",
+    "CreditLimitChanged",
+    "APARSettingsUpdated"
+   ]
+  },
+  "svc": {
+   "n": 6,
+   "local": [
+    "deletePartner",
+    "getAgingBuckets"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "listPartners",
+    "createPartner",
+    "updatePartner",
+    "importPartners"
+   ]
+  },
+  "dto": {
+   "n": 23,
+   "local": [
+    "creditLimit",
+    "days",
+    "earlyDiscountRate",
+    "id",
+    "name",
+    "partnerType",
+    "paymentDays",
+    "warningPct"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "Partner.name",
+    "PartnerDto.creditLimit",
+    "PartnerDto.earlyDiscountRate",
+    "PartnerDto.id",
+    "PartnerDto.name",
+    "PartnerDto.partnerType",
+    "PartnerDto.paymentDays",
+    "PartnerDto.warningPct",
+    "PaymentTerms.days",
+    "UpsertPartnerDto.creditLimit",
+    "UpsertPartnerDto.earlyDiscountRate",
+    "UpsertPartnerDto.name",
+    "UpsertPartnerDto.partnerType",
+    "UpsertPartnerDto.paymentDays",
+    "UpsertPartnerDto.warningPct"
+   ]
+  },
+  "dtype": {
+   "n": 6,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "AgingBucketDto",
+    "PaginatedList",
+    "PartnerDto",
+    "PartnerManagementService",
+    "PartnerSearchDto",
+    "UpsertPartnerDto"
+   ]
+  },
+  "efld": {
+   "n": 11,
+   "local": [
+    "bucketId",
+    "companyId",
+    "createdAt",
+    "creditLimit",
+    "earlyDiscountRate",
+    "maxDays",
+    "minDays",
+    "partnerType",
+    "paymentDays",
+    "updatedAt",
+    "warningPct"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": []
+  }
+ },
+ {
+  "screen": "APA/102/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/apa/102/a",
+  "files": [
+   "apa102.test.ts",
+   "apa102.vm.ts",
+   "index.vue"
+  ],
+  "has_domain": true,
+  "has_entity": false,
+  "ent": {
+   "n": 1,
+   "local": [
+    "APARSettings"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "vo": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "enum": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "ev": {
+   "n": 1,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "APARSettingsUpdated"
+   ]
+  },
+  "svc": {
+   "n": 3,
+   "local": [
+    "getSettings"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "saveSettings",
+    "resetToDefaults"
+   ]
+  },
+  "dto": {
+   "n": 14,
+   "local": [
+    "defaultCreditLimit",
+    "defaultPaymentDays",
+    "freshMaxDays",
+    "label",
+    "recipients",
+    "staleMaxDays",
+    "warningMaxDays"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "AgingBucket.label",
+    "DefaultParameters.defaultCreditLimit",
+    "DefaultParameters.defaultPaymentDays",
+    "NotificationSettings.recipients",
+    "StaleThresholds.freshMaxDays",
+    "StaleThresholds.staleMaxDays",
+    "StaleThresholds.warningMaxDays"
+   ]
+  },
+  "dtype": {
+   "n": 4,
+   "local": [
+    "APARSettingsService"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "APARSettingsDto",
+    "AgingBucketDefinitionDto",
+    "UpsertAPARSettingsDto"
+   ]
+  },
+  "efld": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  }
+ },
+ {
+  "screen": "CAS/001/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/cas/001/a",
+  "files": [
+   "cas001.test.ts",
+   "cas001.vm.ts",
+   "index.vue"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 3,
+   "local": [],
+   "shared": [],
+   "global": [
+    "CashPositionSummary"
+   ],
+   "miss": [
+    "CashPosition",
+    "BankTransaction"
+   ]
+  },
+  "vo": {
+   "n": 3,
+   "local": [
+    "Currency"
+   ],
+   "shared": [
+    "MonetaryAmount"
+   ],
+   "global": [],
+   "miss": [
+    "DateRange"
+   ]
+  },
+  "enum": {
+   "n": 3,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "TransactionSource",
+    "ReconStatus",
+    "CurrencyCode"
+   ]
+  },
+  "ev": {
+   "n": 5,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "CashPositionRefreshed",
+    "CashPositionImported",
+    "BankAccountLinked",
+    "BankAccountUnlinked",
+    "LiquidityRatiosComputed"
+   ]
+  },
+  "svc": {
+   "n": 4,
+   "local": [],
+   "shared": [],
+   "global": [
+    "getSummary",
+    "getTransactions"
+   ],
+   "miss": [
+    "refreshPosition",
+    "exportCashData"
+   ]
+  },
+  "dto": {
+   "n": 20,
+   "local": [
+    "cashRatio",
+    "currency",
+    "from",
+    "netCashFlow",
+    "quickRatio",
+    "to"
+   ],
+   "shared": [],
+   "global": [
+    "asOf",
+    "errors",
+    "totalAvailable"
+   ],
+   "miss": [
+    "BankTransactionDTO.reconciliationStatus",
+    "CashPositionQuery.currency",
+    "CashPositionQuery.from",
+    "CashPositionQuery.to",
+    "CashSummaryDTO.asOf",
+    "CashSummaryDTO.cashRatio",
+    "CashSummaryDTO.netCashFlow",
+    "CashSummaryDTO.quickRatio",
+    "CashSummaryDTO.totalAvailable",
+    "RefreshResult.errors",
+    "reconciliationStatus"
+   ]
+  },
+  "dtype": {
+   "n": 5,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "CashPositionService",
+    "CashSummaryDTO",
+    "RefreshCommand",
+    "RefreshResult",
+    "TransactionQuery"
+   ]
+  },
+  "efld": {
+   "n": 4,
+   "local": [
+    "inflow",
+    "outflow"
+   ],
+   "shared": [],
+   "global": [
+    "decimals",
+    "symbol"
+   ],
+   "miss": []
+  }
+ },
+ {
+  "screen": "CAS/002/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/cas/002/a",
+  "files": [
+   "cas002.vm.ts",
+   "index.vue"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 3,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "CashForecastScenario",
+    "ForecastVersion",
+    "ForecastWeekRow"
+   ]
+  },
+  "vo": {
+   "n": 14,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "KyDuBao",
+    "KichBan",
+    "SoDuDauKy",
+    "TongThuDuKien",
+    "TongChiDuKien",
+    "SoDuCuoiKyDuKien",
+    "NgayChamNguong",
+    "TienThieuHutToiDa",
+    "NguongAnToan",
+    "ScenarioRunId",
+    "LockStatus",
+    "PublishToHome",
+    "FeedFromApAr",
+    "HomeAlertPayload"
+   ]
+  },
+  "enum": {
+   "n": 1,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "LockStatusEnum"
+   ]
+  },
+  "ev": {
+   "n": 6,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "ForecastRun",
+    "ForecastVersionSaved",
+    "ForecastVersionLocked",
+    "HomeAlertPublished",
+    "HomeAlertRevoked",
+    "ForecastUnlocked"
+   ]
+  },
+  "svc": {
+   "n": 6,
+   "local": [
+    "runForecast",
+    "saveVersion",
+    "lockVersion"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "compareVersions",
+    "unlockVersion",
+    "getHomeAlert"
+   ]
+  },
+  "dto": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "dtype": {
+   "n": 4,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "CashForecastService",
+    "ForecastRunCommand",
+    "HomeAlertPayload",
+    "ScenarioVersionDTO"
+   ]
+  },
+  "efld": {
+   "n": 6,
+   "local": [
+    "version"
+   ],
+   "shared": [],
+   "global": [
+    "days",
+    "href",
+    "runs"
+   ],
+   "miss": [
+    "inflows",
+    "outflows"
+   ]
+  }
+ },
+ {
+  "screen": "CAS/003/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/cas/003/a",
+  "files": [
+   "cas003.test.ts",
+   "cas003.vm.ts",
+   "index.vue"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 3,
+   "local": [
+    "B03Row"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "B03Report",
+    "B03FiveYearMatrix"
+   ]
+  },
+  "vo": {
+   "n": 9,
+   "local": [
+    "ViewMode"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "KyBaoCao",
+    "PhuongPhap",
+    "CheDoKeToan",
+    "DongTienKD",
+    "TienDauKy",
+    "TienCuoiKy",
+    "DongTienThuan",
+    "MucLoiNhuanKeToan"
+   ]
+  },
+  "enum": {
+   "n": 4,
+   "local": [
+    "B03Group"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "PhuongPhapEnum",
+    "ViewModeEnum",
+    "CheDoKeToanEnum"
+   ]
+  },
+  "ev": {
+   "n": 3,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "B03Imported",
+    "B03CrossChecked",
+    "B03Exported"
+   ]
+  },
+  "svc": {
+   "n": 6,
+   "local": [
+    "crossCheck"
+   ],
+   "shared": [],
+   "global": [
+    "exportPDF"
+   ],
+   "miss": [
+    "getFiling",
+    "getRange",
+    "generateIndirect",
+    "validateReconciliation"
+   ]
+  },
+  "dto": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "dtype": {
+   "n": 5,
+   "local": [
+    "B03FilingDTO"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "B03ReportService",
+    "B03RowDTO",
+    "ReconciliationResult",
+    "ReconciliationService"
+   ]
+  },
+  "efld": {
+   "n": 4,
+   "local": [
+    "method",
+    "years"
+   ],
+   "shared": [],
+   "global": [
+    "formula",
+    "grain"
+   ],
+   "miss": []
+  }
+ },
+ {
+  "screen": "CAS/101/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/cas/101/a",
+  "files": [
+   "cas101.a.test.ts",
+   "cas101.a.vm.ts",
+   "index.vue"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 1,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "BankAccountLink"
+   ]
+  },
+  "vo": {
+   "n": 8,
+   "local": [
+    "TaiKhoanKeToan"
+   ],
+   "shared": [
+    "accountId"
+   ],
+   "global": [],
+   "miss": [
+    "TenNganHang",
+    "SoTaiKhoan",
+    "TenChuTK",
+    "MaAPI",
+    "TrangThaiKetNoi",
+    "LanDongBoCuoi"
+   ]
+  },
+  "enum": {
+   "n": 2,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "TrangThaiKetNoiEnum",
+    "TaiKhoanKeToanEnum"
+   ]
+  },
+  "ev": {
+   "n": 4,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "BankAccountLinked",
+    "BankAccountUpdated",
+    "BankAccountUnlinked",
+    "BankConnectionTested"
+   ]
+  },
+  "svc": {
+   "n": 5,
+   "local": [],
+   "shared": [],
+   "global": [
+    "deleteAccount",
+    "testConnection"
+   ],
+   "miss": [
+    "linkAccount",
+    "updateAccount",
+    "getAccounts"
+   ]
+  },
+  "dto": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "dtype": {
+   "n": 6,
+   "local": [
+    "BankAccountDTO"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "BankAccountService",
+    "ConnectionTestResult",
+    "LinkBankAccountCommand",
+    "TestConnectionCommand",
+    "UpdateBankAccountCommand"
+   ]
+  },
+  "efld": {
+   "n": 2,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "logo",
+    "masked"
+   ]
+  }
+ },
+ {
+  "screen": "CAS/102/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/cas/102/a",
+  "files": [
+   "cas102.vm.ts",
+   "index.vue"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 1,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "ForecastScenario"
+   ]
+  },
+  "vo": {
+   "n": 8,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "TenKichBan",
+    "HeSoGiamDoanhThu",
+    "SoNgayTreThu",
+    "BienDongLaiSuat",
+    "NguongTienMatAnToan",
+    "MacDinh",
+    "HeSoThanCao",
+    "scenarioId"
+   ]
+  },
+  "enum": {
+   "n": 1,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "ScenarioStatus"
+   ]
+  },
+  "ev": {
+   "n": 4,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "ForecastScenarioCreated",
+    "ForecastScenarioUpdated",
+    "ForecastScenarioDeleted",
+    "DefaultScenarioChanged"
+   ]
+  },
+  "svc": {
+   "n": 4,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "listScenarios",
+    "upsertScenarios",
+    "deleteScenario",
+    "setDefault"
+   ]
+  },
+  "dto": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "dtype": {
+   "n": 3,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "ForecastScenarioDTO",
+    "ScenarioManagementService",
+    "UpdateScenariosCommand"
+   ]
+  },
+  "efld": {
+   "n": 2,
+   "local": [],
+   "shared": [],
+   "global": [
+    "usage"
+   ],
+   "miss": [
+    "effect"
+   ]
+  }
+ },
+ {
+  "screen": "CFN/001/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/cfn/001/a",
+  "files": [
+   "cfn001.test.ts",
+   "cfn001.vm.ts",
+   "index.vue"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 3,
+   "local": [],
+   "shared": [],
+   "global": [
+    "MetricRow"
+   ],
+   "miss": [
+    "DupontAnalysis",
+    "ROICAnalysis"
+   ]
+  },
+  "vo": {
+   "n": 14,
+   "local": [
+    "ROE",
+    "EVA"
+   ],
+   "shared": [
+    "CAGR"
+   ],
+   "global": [
+    "ROIC",
+    "NOPAT"
+   ],
+   "miss": [
+    "BienLoiNhuanRong",
+    "VongQuayTaiSan",
+    "HeSoDonBay",
+    "EconomicSpread",
+    "RevGrowth",
+    "SGR",
+    "DeltaQoQ",
+    "DeltaYoY",
+    "OnlyCertified"
+   ]
+  },
+  "enum": {
+   "n": 2,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "AnalysisModeEnum",
+    "GrainEnum"
+   ]
+  },
+  "ev": {
+   "n": 3,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "DupontAnalysisRun",
+    "ROICComputed",
+    "EVAComputed"
+   ]
+  },
+  "svc": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "dto": {
+   "n": 4,
+   "local": [
+    "from"
+   ],
+   "shared": [],
+   "global": [
+    "rows"
+   ],
+   "miss": [
+    "MatrixDTO.rows",
+    "MatrixQuery.from"
+   ]
+  },
+  "dtype": {
+   "n": 3,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "MatrixDTO",
+    "MatrixQuery",
+    "MatrixRowDTO"
+   ]
+  },
+  "efld": {
+   "n": 8,
+   "local": [
+    "formula"
+   ],
+   "shared": [],
+   "global": [
+    "cagr",
+    "direction",
+    "grain",
+    "metrics",
+    "periods",
+    "values"
+   ],
+   "miss": [
+    "interpretation"
+   ]
+  }
+ },
+ {
+  "screen": "CFN/002/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/cfn/002/a",
+  "files": [
+   "cfn002.test.ts",
+   "cfn002.vm.ts",
+   "index.vue"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 3,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "ZScoreAnalysis",
+    "ZScoreRow",
+    "CovenantHeadroom"
+   ]
+  },
+  "vo": {
+   "n": 13,
+   "local": [
+    "ICR",
+    "DSCR"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "ZScore",
+    "VungRuiRo",
+    "X1_WC_TA",
+    "X2_RE_TA",
+    "X3_EBIT_TA",
+    "X4_BV_TD",
+    "X5_S_TA",
+    "BoTrongSo",
+    "GaugeZ",
+    "DebtEBITDA",
+    "HeadroomPct"
+   ]
+  },
+  "enum": {
+   "n": 4,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "VungRuiRoEnum",
+    "BoTrongSoEnum",
+    "CovenantStatusEnum",
+    "GrainEnum"
+   ]
+  },
+  "ev": {
+   "n": 3,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "ZScoreComputed",
+    "CovenantHeadroomComputed",
+    "CovenantBreachDetected"
+   ]
+  },
+  "svc": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "dto": {
+   "n": 10,
+   "local": [
+    "from",
+    "status"
+   ],
+   "shared": [],
+   "global": [
+    "rows"
+   ],
+   "miss": [
+    "CovenantHeadroomDTO.status",
+    "ZScoreMatrixDTO.rows",
+    "ZScoreMatrixDTO.zones",
+    "ZScoreQuery.from",
+    "ZScoreQuery.weightingScheme",
+    "weightingScheme",
+    "zones"
+   ]
+  },
+  "dtype": {
+   "n": 3,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "CovenantHeadroomDTO",
+    "ZScoreMatrixDTO",
+    "ZScoreQuery"
+   ]
+  },
+  "efld": {
+   "n": 10,
+   "local": [
+    "period",
+    "threshold",
+    "thresholds",
+    "zone"
+   ],
+   "shared": [],
+   "global": [
+    "formula",
+    "grain",
+    "periods",
+    "values"
+   ],
+   "miss": [
+    "weights",
+    "zones"
+   ]
+  }
+ },
+ {
+  "screen": "CFN/003/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/cfn/003/a",
+  "files": [
+   "cfn003.vm.ts",
+   "index.vue"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 3,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "InvestmentProject",
+    "CashFlowEntry",
+    "CashFlowSchedule"
+   ]
+  },
+  "vo": {
+   "n": 9,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "TenDuAn",
+    "MoTaDuAn",
+    "ChiPhiDauTu",
+    "LaiSuatChietKhau",
+    "DongTienNamN",
+    "NPV",
+    "IRR",
+    "ThoiGianHoanVon",
+    "KetLuan"
+   ]
+  },
+  "enum": {
+   "n": 2,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "KetLuanEnum",
+    "ProjectStatusEnum"
+   ]
+  },
+  "ev": {
+   "n": 3,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "ProjectEvaluated",
+    "ProjectSaved",
+    "ProjectDeleted"
+   ]
+  },
+  "svc": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "dto": {
+   "n": 16,
+   "local": [],
+   "shared": [],
+   "global": [
+    "irr",
+    "npv"
+   ],
+   "miss": [
+    "EvaluateCommand.cashFlows",
+    "EvaluateCommand.discountRate",
+    "EvaluateCommand.initialInvestment",
+    "EvaluateCommand.projectName",
+    "EvaluateResult.cashFlowSchedule",
+    "EvaluateResult.irr",
+    "EvaluateResult.npv",
+    "EvaluateResult.paybackPeriod",
+    "cashFlowSchedule",
+    "cashFlows",
+    "discountRate",
+    "initialInvestment",
+    "paybackPeriod",
+    "projectName"
+   ]
+  },
+  "dtype": {
+   "n": 3,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "EvaluateCommand",
+    "EvaluateResult",
+    "ProjectDTO"
+   ]
+  },
+  "efld": {
+   "n": 8,
+   "local": [],
+   "shared": [
+    "cumulative",
+    "year"
+   ],
+   "global": [
+    "entries",
+    "formula",
+    "irr",
+    "npv"
+   ],
+   "miss": [
+    "conclusion",
+    "logic"
+   ]
+  }
+ },
+ {
+  "screen": "CFN/004/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/cfn/004/a",
+  "files": [
+   "cfn004.vm.ts",
+   "index.vue"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 4,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "StrategicSimulation",
+    "SimulationAssumptions",
+    "SimulationResults",
+    "StrategicPlan"
+   ]
+  },
+  "vo": {
+   "n": 11,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "GiaDinhDSO",
+    "GiaDinhDPO",
+    "GiaDinhTyLeVay",
+    "ROEMoPhong",
+    "WACCMoPhong",
+    "FCFEMoPhong",
+    "ScenarioId",
+    "EbitStress",
+    "MaxApv",
+    "HeatmapNhay",
+    "DeXuatChienLuoc"
+   ]
+  },
+  "enum": {
+   "n": 2,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "SimulationTypeEnum",
+    "PlanStatusEnum"
+   ]
+  },
+  "ev": {
+   "n": 3,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "WC_SimulationRun",
+    "StrategicPlanSaved",
+    "APVComputed"
+   ]
+  },
+  "svc": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "dto": {
+   "n": 14,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "SimulateCommand.scenarioId",
+    "SimulateResult.economicSpread",
+    "SimulateResult.fcfeMoPhong",
+    "SimulateResult.heatmap",
+    "SimulateResult.maxApv",
+    "SimulateResult.roeMoPhong",
+    "SimulateResult.waccMoPhong",
+    "economicSpread",
+    "fcfeMoPhong",
+    "heatmap",
+    "maxApv",
+    "roeMoPhong",
+    "scenarioId",
+    "waccMoPhong"
+   ]
+  },
+  "dtype": {
+   "n": 2,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "SimulateCommand",
+    "SimulateResult"
+   ]
+  },
+  "efld": {
+   "n": 12,
+   "local": [
+    "category"
+   ],
+   "shared": [],
+   "global": [
+    "cols",
+    "delta",
+    "formula",
+    "grid",
+    "limit",
+    "range",
+    "results",
+    "values"
+   ],
+   "miss": [
+    "assumptions",
+    "baseline",
+    "presets"
+   ]
+  }
+ },
+ {
+  "screen": "CFN/101/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/cfn/101/a",
+  "files": [
+   "cfn101.vm.ts",
+   "index.vue"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 1,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "WACCParameters"
+   ]
+  },
+  "vo": {
+   "n": 10,
+   "local": [
+    "Beta",
+    "WACC",
+    "paramHash"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "LaiSuatPhiRuiRo",
+    "PhanBuRuiRoTM",
+    "TyLeNoVCSH",
+    "ChiPhiVayTruocThue",
+    "ThueSuatTNDN",
+    "ChiPhiVonCoPhan",
+    "ChiPhiVaySauThue"
+   ]
+  },
+  "enum": {
+   "n": 1,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "WACCValidationRange"
+   ]
+  },
+  "ev": {
+   "n": 2,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "WACCParamsUpdated",
+    "WACCParamHashComputed"
+   ]
+  },
+  "svc": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "dto": {
+   "n": 27,
+   "local": [
+    "beta",
+    "chiPhiVaySauThue",
+    "chiPhiVayTruocThue",
+    "chiPhiVonCoPhan",
+    "laiSuatPhiRuiRo",
+    "paramHash",
+    "phanBuRuiRo",
+    "thueSuatTNDN",
+    "tyLeNoVCSH",
+    "wacc"
+   ],
+   "shared": [
+    "updatedAt"
+   ],
+   "global": [
+    "updatedBy"
+   ],
+   "miss": [
+    "PreviewWACCCommand.beta",
+    "PreviewWACCCommand.chiPhiVayTruocThue",
+    "PreviewWACCCommand.laiSuatPhiRuiRo",
+    "PreviewWACCCommand.phanBuRuiRo",
+    "PreviewWACCCommand.tyLeNoVCSH",
+    "WACCDTO.chiPhiVaySauThue",
+    "WACCDTO.chiPhiVonCoPhan",
+    "WACCDTO.paramHash",
+    "WACCDTO.thueSuatTNDN",
+    "WACCDTO.updatedAt",
+    "WACCDTO.updatedBy",
+    "WACCDTO.wacc",
+    "WACCPreviewDTO.chiPhiVaySauThue",
+    "WACCPreviewDTO.chiPhiVonCoPhan",
+    "WACCPreviewDTO.wacc"
+   ]
+  },
+  "dtype": {
+   "n": 2,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "PreviewWACCCommand",
+    "WACCDTO"
+   ]
+  },
+  "efld": {
+   "n": 7,
+   "local": [
+    "beta",
+    "formula",
+    "wacc",
+    "warning"
+   ],
+   "shared": [],
+   "global": [
+    "purpose",
+    "range",
+    "usage"
+   ],
+   "miss": []
+  }
+ },
+ {
+  "screen": "CFN/102/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/cfn/102/a",
+  "files": [
+   "cfn102.vm.ts",
+   "index.vue"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 2,
+   "local": [],
+   "shared": [
+    "Covenant"
+   ],
+   "global": [],
+   "miss": [
+    "CovenantHeadroom"
+   ]
+  },
+  "vo": {
+   "n": 7,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "TenNganHangVay",
+    "ICRToiThieu",
+    "NoTrenEBITDAToiDa",
+    "HeSoThanhToanToiThieu",
+    "NguongCanhBao",
+    "HeadroomPct",
+    "covenantId"
+   ]
+  },
+  "enum": {
+   "n": 1,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "CovenantStatusEnum"
+   ]
+  },
+  "ev": {
+   "n": 3,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "CovenantCreated",
+    "CovenantUpdated",
+    "CovenantDeleted"
+   ]
+  },
+  "svc": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "dto": {
+   "n": 12,
+   "local": [],
+   "shared": [
+    "status"
+   ],
+   "global": [],
+   "miss": [
+    "CovenantHeadroomDTO.status",
+    "UpdateCovenantCommand.heSoThanhToanToiThieu",
+    "UpdateCovenantCommand.icrToiThieu",
+    "UpdateCovenantCommand.nguongCanhBao",
+    "UpdateCovenantCommand.noTrenEbitdaToiDa",
+    "UpdateCovenantCommand.tenNganHangVay",
+    "heSoThanhToanToiThieu",
+    "icrToiThieu",
+    "nguongCanhBao",
+    "noTrenEbitdaToiDa",
+    "tenNganHangVay"
+   ]
+  },
+  "dtype": {
+   "n": 2,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "CovenantDTO",
+    "CovenantHeadroomDTO"
+   ]
+  },
+  "efld": {
+   "n": 5,
+   "local": [
+    "active"
+   ],
+   "shared": [],
+   "global": [
+    "example",
+    "icr",
+    "usage"
+   ],
+   "miss": [
+    "logic"
+   ]
+  }
+ },
+ {
+  "screen": "DAT/001/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/dat/001/a",
+  "files": [
+   "dat001.test.ts",
+   "dat001.vm.ts",
+   "index.vue"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 4,
+   "local": [
+    "Pack"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "ReadinessMatrix",
+    "PackReadiness",
+    "SourceReadiness"
+   ]
+  },
+  "vo": {
+   "n": 7,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "CertificationBadge",
+    "TrangThaiO",
+    "DanhSachViecThieu",
+    "BangSanSang",
+    "TabLichSu",
+    "TyLeSanSang",
+    "PackReadiness"
+   ]
+  },
+  "enum": {
+   "n": 3,
+   "local": [
+    "PackStatus"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "CertificationStatus",
+    "SourceStatus"
+   ]
+  },
+  "ev": {
+   "n": 3,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "ReadinessMatrixRefreshed",
+    "DraftPublished",
+    "PeriodCertified"
+   ]
+  },
+  "svc": {
+   "n": 8,
+   "local": [
+    "publishDraft"
+   ],
+   "shared": [],
+   "global": [
+    "getHistory",
+    "refresh",
+    "canCertify"
+   ],
+   "miss": [
+    "getMatrix",
+    "getTyLeSanSang",
+    "getViecThieu",
+    "canPublishDraft"
+   ]
+  },
+  "dto": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "dtype": {
+   "n": 13,
+   "local": [
+    "ReadinessMatrixDTO"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "IReadinessService",
+    "PackReadinessDTO",
+    "PublishDraftCommand",
+    "ReadinessHistoryDTO",
+    "ReadinessHistoryQuery",
+    "ReadinessMatrix",
+    "ReadinessMatrixQuery",
+    "RefreshCommand",
+    "SourceReadinessDTO",
+    "TodoItemDTO",
+    "TrangThaiO",
+    "TyLeSanSang"
+   ]
+  },
+  "efld": {
+   "n": 7,
+   "local": [
+    "cells",
+    "priority",
+    "sources"
+   ],
+   "shared": [
+    "spine"
+   ],
+   "global": [
+    "cols",
+    "grain",
+    "tooltip"
+   ],
+   "miss": []
+  }
+ },
+ {
+  "screen": "DAT/002/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/dat/002/a",
+  "files": [
+   "dat002.test.ts",
+   "dat002.vm.ts",
+   "index.vue"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 4,
+   "local": [
+    "BCTC"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "BCTCItem",
+    "BCTCReport",
+    "Mandatory"
+   ]
+  },
+  "vo": {
+   "n": 6,
+   "local": [],
+   "shared": [],
+   "global": [
+    "ValidationError"
+   ],
+   "miss": [
+    "KyBaoCao",
+    "CheDoKeToan",
+    "DeltaKyTruoc",
+    "LoiValidate",
+    "BCTCItem"
+   ]
+  },
+  "enum": {
+   "n": 2,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "AccountingStandard",
+    "CertificationStatus"
+   ]
+  },
+  "ev": {
+   "n": 3,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "BCTCImported",
+    "BCTCPublished",
+    "BCTCCertified"
+   ]
+  },
+  "svc": {
+   "n": 8,
+   "local": [],
+   "shared": [
+    "validate"
+   ],
+   "global": [
+    "publishDraft",
+    "compare"
+   ],
+   "miss": [
+    "getBCTC",
+    "importBCTC",
+    "getVersions",
+    "getMandatoryItems",
+    "computeDeltaKyTruoc"
+   ]
+  },
+  "dto": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "dtype": {
+   "n": 11,
+   "local": [],
+   "shared": [],
+   "global": [
+    "ValidationErrorDTO"
+   ],
+   "miss": [
+    "BCTCDTO",
+    "BCTCImportResult",
+    "BCTCItemDTO",
+    "BCTCReport",
+    "CheDoKeToan",
+    "CompareDTO",
+    "CompareQuery",
+    "IBCTCService",
+    "ImportBCTCCommand",
+    "PublishDraftCommand"
+   ]
+  },
+  "efld": {
+   "n": 6,
+   "local": [],
+   "shared": [
+    "message"
+   ],
+   "global": [
+    "direction",
+    "grain",
+    "hash",
+    "standard",
+    "version"
+   ],
+   "miss": []
+  }
+ },
+ {
+  "screen": "DAT/003/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/dat/003/a",
+  "files": [
+   "dat003.test.ts",
+   "dat003.vm.ts",
+   "index.vue"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 3,
+   "local": [
+    "BankAccount"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "BankBalance",
+    "BankTransaction"
+   ]
+  },
+  "vo": {
+   "n": 6,
+   "local": [
+    "totalAvailable"
+   ],
+   "shared": [
+    "MonetaryAmount"
+   ],
+   "global": [],
+   "miss": [
+    "LechBctcNh",
+    "BankBalance",
+    "BankTransaction",
+    "ReconciliationResult"
+   ]
+  },
+  "enum": {
+   "n": 3,
+   "local": [],
+   "shared": [],
+   "global": [
+    "SourceType"
+   ],
+   "miss": [
+    "CurrencyCode",
+    "ChannelStatus"
+   ]
+  },
+  "ev": {
+   "n": 3,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "BankStatementImported",
+    "BankStatementSynced",
+    "BankStatementPublished"
+   ]
+  },
+  "svc": {
+   "n": 8,
+   "local": [
+    "publishDraft"
+   ],
+   "shared": [],
+   "global": [
+    "getTransactions",
+    "isStale"
+   ],
+   "miss": [
+    "getBalances",
+    "importBank",
+    "syncBank",
+    "reconcileWithBCTC",
+    "getRunningBalance"
+   ]
+  },
+  "dto": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "dtype": {
+   "n": 12,
+   "local": [
+    "BankAccount"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "BankBalanceDTO",
+    "BankBalanceQuery",
+    "BankTransactionDTO",
+    "IBankCashService",
+    "ImportBankCommand",
+    "ImportResult",
+    "PublishDraftCommand",
+    "ReconciliationResult",
+    "SyncCommand",
+    "SyncResult",
+    "TransactionQuery"
+   ]
+  },
+  "efld": {
+   "n": 4,
+   "local": [
+    "balance"
+   ],
+   "shared": [],
+   "global": [
+    "inflow",
+    "outflow",
+    "threshold"
+   ],
+   "miss": []
+  }
+ },
+ {
+  "screen": "DAT/004/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/dat/004/a",
+  "files": [
+   "dat004.vm.ts",
+   "index.vue"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 4,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "ARAPSnapshot",
+    "OpenItem",
+    "OpenItemRecord",
+    "ARAPAggregate"
+   ]
+  },
+  "vo": {
+   "n": 6,
+   "local": [],
+   "shared": [
+    "MonetaryAmount"
+   ],
+   "global": [
+    "AgingBucket"
+   ],
+   "miss": [
+    "EARTag",
+    "OpenItem",
+    "BucketSummary",
+    "EarTag"
+   ]
+  },
+  "enum": {
+   "n": 5,
+   "local": [],
+   "shared": [],
+   "global": [
+    "AgingBucket"
+   ],
+   "miss": [
+    "LoaiCongNo",
+    "EARTag",
+    "NguonLoai",
+    "CertificationStatus"
+   ]
+  },
+  "ev": {
+   "n": 5,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "ARAPImported",
+    "ARAPItemAdded",
+    "ARAPItemDeleted",
+    "ARAPPublished",
+    "ARAPCertified"
+   ]
+  },
+  "svc": {
+   "n": 13,
+   "local": [
+    "getOpenItems",
+    "publishDraft"
+   ],
+   "shared": [],
+   "global": [
+    "isValid"
+   ],
+   "miss": [
+    "addOpenItem",
+    "deleteOpenItem",
+    "importARAP",
+    "getSummaryByBucket",
+    "getBucket",
+    "getEarTag",
+    "getSoNgayQuaHan",
+    "getTotalOutstanding",
+    "getOverdueCount",
+    "getBreachCount"
+   ]
+  },
+  "dto": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "dtype": {
+   "n": 12,
+   "local": [
+    "BucketSummaryDTO",
+    "OpenItemDTO"
+   ],
+   "shared": [],
+   "global": [
+    "AgingBucket"
+   ],
+   "miss": [
+    "ARAPAggregate",
+    "ARAPQuery",
+    "AddOpenItemCommand",
+    "EarTag",
+    "IARAPService",
+    "ImportARAPCommand",
+    "ImportResult",
+    "OpenItemRecord",
+    "PublishDraftCommand"
+   ]
+  },
+  "efld": {
+   "n": 1,
+   "local": [
+    "bucket"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": []
+  }
+ },
+ {
+  "screen": "DAT/005/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/dat/005/a",
+  "files": [
+   "dat005.vm.ts",
+   "index.vue"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 4,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "ForecastDriver",
+    "LoanDriver",
+    "RecurringDriver",
+    "ForecastDriverRecord"
+   ]
+  },
+  "vo": {
+   "n": 4,
+   "local": [],
+   "shared": [
+    "MonetaryAmount"
+   ],
+   "global": [],
+   "miss": [
+    "Preview13W",
+    "ForecastDriver",
+    "DriverImportResult"
+   ]
+  },
+  "enum": {
+   "n": 3,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "DriverType",
+    "LoanStatus",
+    "CertificationStatus"
+   ]
+  },
+  "ev": {
+   "n": 3,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "ForecastDriversUpdated",
+    "ForecastDriversImported",
+    "ForecastDriversPublished"
+   ]
+  },
+  "svc": {
+   "n": 7,
+   "local": [
+    "publishDraft"
+   ],
+   "shared": [],
+   "global": [
+    "isValid"
+   ],
+   "miss": [
+    "getDrivers",
+    "updateDriver",
+    "importDrivers",
+    "computeTyLeTangTruong",
+    "computeDeltaBaseline"
+   ]
+  },
+  "dto": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "dtype": {
+   "n": 8,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "DriverImportResult",
+    "DriverQuery",
+    "ForecastDriverDTO",
+    "ForecastDriverRecord",
+    "IForecastDriverService",
+    "ImportDriverCommand",
+    "PublishDraftCommand",
+    "UpdateDriverCommand"
+   ]
+  },
+  "efld": {
+   "n": 5,
+   "local": [
+    "active",
+    "interest",
+    "preview13w",
+    "principal"
+   ],
+   "shared": [
+    "horizon"
+   ],
+   "global": [],
+   "miss": []
+  }
+ },
+ {
+  "screen": "DAT/006/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/dat/006/a",
+  "files": [
+   "dat006.test.ts",
+   "dat006.vm.ts",
+   "index.vue"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 3,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "BulkImportBatch",
+    "BulkPeriodRow",
+    "ImportBatch"
+   ]
+  },
+  "vo": {
+   "n": 7,
+   "local": [
+    "BulkImportCommand",
+    "BulkImportResult"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "SpineKy",
+    "PreviewMatrix",
+    "PeriodRow",
+    "BulkError",
+    "BulkHistory"
+   ]
+  },
+  "enum": {
+   "n": 4,
+   "local": [
+    "SourceType",
+    "GrainType",
+    "RowStatus"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "BatchStatus"
+   ]
+  },
+  "ev": {
+   "n": 3,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "BulkHistoryImported",
+    "BulkBatchDeleted",
+    "BulkImportFailed"
+   ]
+  },
+  "svc": {
+   "n": 7,
+   "local": [
+    "getHistory",
+    "getBatchDetail"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "importBulk",
+    "deleteBatch",
+    "previewBulk",
+    "getStatus",
+    "getSuccessRate"
+   ]
+  },
+  "dto": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "dtype": {
+   "n": 9,
+   "local": [
+    "BulkBatchDetailDTO",
+    "BulkErrorDTO",
+    "BulkHistoryDTO",
+    "BulkImportCommand",
+    "BulkImportResult"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "BulkRowDTO",
+    "DeleteResult",
+    "IBulkImportService",
+    "ImportBatch"
+   ]
+  },
+  "efld": {
+   "n": 2,
+   "local": [
+    "grain",
+    "periods"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": []
+  }
+ },
+ {
+  "screen": "DAT/101/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/dat/101/a",
+  "files": [
+   "dat101.vm.ts",
+   "index.vue"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 2,
+   "local": [
+    "SourceConnection"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "SourceConnectionConfig"
+   ]
+  },
+  "vo": {
+   "n": 5,
+   "local": [
+    "SourceConnection"
+   ],
+   "shared": [],
+   "global": [
+    "SourceSystem"
+   ],
+   "miss": [
+    "CronExpression",
+    "ChannelStatus",
+    "LoadFrequency"
+   ]
+  },
+  "enum": {
+   "n": 3,
+   "local": [],
+   "shared": [],
+   "global": [
+    "SourceSystem"
+   ],
+   "miss": [
+    "ChannelStatus",
+    "LoadFrequency"
+   ]
+  },
+  "ev": {
+   "n": 4,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "SourceConnectionUpdated",
+    "LoadRunStarted",
+    "LoadRunCompleted",
+    "LoadRunFailed"
+   ]
+  },
+  "svc": {
+   "n": 9,
+   "local": [],
+   "shared": [],
+   "global": [
+    "getHistory",
+    "isActive",
+    "isStale"
+   ],
+   "miss": [
+    "getSources",
+    "updateSource",
+    "runNow",
+    "recordSuccess",
+    "recordError",
+    "autoDisableIfThreshold"
+   ]
+  },
+  "dto": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "dtype": {
+   "n": 5,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "IIntegrationService",
+    "LoadRunResult",
+    "SourceConnectionConfig",
+    "SourceConnectionDTO",
+    "UpdateSourceConnectionDTO"
+   ]
+  },
+  "efld": {
+   "n": 3,
+   "local": [],
+   "shared": [],
+   "global": [
+    "expression",
+    "hint"
+   ],
+   "miss": [
+    "frequency"
+   ]
+  }
+ },
+ {
+  "screen": "DAT/102/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/dat/102/a",
+  "files": [
+   "dat102.vm.ts",
+   "index.vue"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 3,
+   "local": [
+    "MappingRow"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "BCTCMapping",
+    "PackFieldRule"
+   ]
+  },
+  "vo": {
+   "n": 4,
+   "local": [
+    "MappingRow"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "ValidationRule",
+    "MappingStatus",
+    "ThongTu"
+   ]
+  },
+  "enum": {
+   "n": 3,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "ThongTu",
+    "MappingStatus",
+    "ValidationRule"
+   ]
+  },
+  "ev": {
+   "n": 3,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "MappingUpdated",
+    "ValidationRuleUpdated",
+    "ImportValidated"
+   ]
+  },
+  "svc": {
+   "n": 5,
+   "local": [
+    "validate"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "getMapping",
+    "updateMapping",
+    "validateImport",
+    "getActiveRows"
+   ]
+  },
+  "dto": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "dtype": {
+   "n": 7,
+   "local": [],
+   "shared": [],
+   "global": [
+    "ValidationErrorDTO"
+   ],
+   "miss": [
+    "BCTCMapping",
+    "IMappingService",
+    "MappingRowDTO",
+    "UpdateMappingRequest",
+    "ValidationRequest",
+    "ValidationResultDTO"
+   ]
+  },
+  "efld": {
+   "n": 1,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "rule"
+   ]
+  }
+ },
+ {
+  "screen": "DAT/103/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/dat/103/a",
+  "files": [
+   "dat103.vm.ts",
+   "index.vue"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 2,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "StaleThresholdSettings",
+    "StaleThresholdConfig"
+   ]
+  },
+  "vo": {
+   "n": 5,
+   "local": [
+    "StaleThresholdVO"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "StaleNgay",
+    "EmailCanhBao",
+    "KenhCanhBaoVO",
+    "AlertRecipientVO"
+   ]
+  },
+  "enum": {
+   "n": 1,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "KenhCanhBao"
+   ]
+  },
+  "ev": {
+   "n": 5,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "StaleThresholdsLoaded",
+    "StaleThresholdsSaved",
+    "AlertConfigurationSaved",
+    "TestNotificationSent",
+    "StaleAlertTriggered"
+   ]
+  },
+  "svc": {
+   "n": 5,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "getStaleThresholds",
+    "saveStaleThresholds",
+    "sendTestNotification",
+    "evaluateStaleness",
+    "evaluateCashDeviation"
+   ]
+  },
+  "dto": {
+   "n": 10,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "StaleThresholdDTO.emailCanhBao",
+    "StaleThresholdDTO.nguongLechTienBctcNh",
+    "StaleThresholdDTO.soNgayStaleARAP",
+    "StaleThresholdDTO.soNgayStaleBANK",
+    "StaleThresholdDTO.soNgayStaleBCTC",
+    "emailCanhBao",
+    "nguongLechTienBctcNh",
+    "soNgayStaleARAP",
+    "soNgayStaleBANK",
+    "soNgayStaleBCTC"
+   ]
+  },
+  "dtype": {
+   "n": 7,
+   "local": [
+    "StaleThresholdVO"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "AlertRecipientVO",
+    "DeviationResult",
+    "KenhCanhBao",
+    "StaleThresholdConfig",
+    "StaleThresholdService",
+    "TestNotificationDTO"
+   ]
+  },
+  "efld": {
+   "n": 4,
+   "local": [],
+   "shared": [
+    "email",
+    "role"
+   ],
+   "global": [
+    "default"
+   ],
+   "miss": [
+    "nguon"
+   ]
+  }
+ },
+ {
+  "screen": "DAT/104/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/dat/104/a",
+  "files": [
+   "dat104.vm.ts",
+   "index.vue"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "vo": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "enum": {
+   "n": 3,
+   "local": [
+    "SourceSystem",
+    "DataType",
+    "ValidationSeverity"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "ev": {
+   "n": 5,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "ValidationErrorAccepted",
+    "ValidationErrorCorrected",
+    "ValidationErrorSkipped",
+    "ValidationRuleApplied",
+    "BatchValidationCompleted"
+   ]
+  },
+  "svc": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "dto": {
+   "n": 19,
+   "local": [
+    "correctedValue",
+    "dataType",
+    "errorDescription",
+    "invalidValue",
+    "recordData",
+    "recordId",
+    "severity",
+    "sourceSystem",
+    "suggestedCorrection",
+    "validationRuleId"
+   ],
+   "shared": [
+    "createdAt",
+    "dateFrom",
+    "dateTo"
+   ],
+   "global": [
+    "createdBy"
+   ],
+   "miss": [
+    "errorDescriptionContains",
+    "recordIdContains",
+    "ruleId",
+    "validationErrorId",
+    "validationErrorIds"
+   ]
+  },
+  "dtype": {
+   "n": 7,
+   "local": [
+    "HistoricalValue",
+    "ValidationErrorDTO"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "ValidationAcceptDTO",
+    "ValidationBulkActionDTO",
+    "ValidationCorrectionDTO",
+    "ValidationRuleApplyDTO",
+    "ValidationSkipDTO"
+   ]
+  },
+  "efld": {
+   "n": 1,
+   "local": [
+    "severity"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": []
+  }
+ },
+ {
+  "screen": "FRM/001/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/frm/001/a",
+  "files": [
+   "frm001.test.ts",
+   "frm001.vm.ts",
+   "index.vue"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 1,
+   "local": [
+    "Formula"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "vo": {
+   "n": 3,
+   "local": [
+    "TheLoai"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "BieuThuc",
+    "MoTa"
+   ]
+  },
+  "enum": {
+   "n": 2,
+   "local": [
+    "TheLoai",
+    "FormulaStatus"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "ev": {
+   "n": 4,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "FormulaCreated",
+    "FormulaUpdated",
+    "FormulaDeprecated",
+    "FormulaCatalogRefreshed"
+   ]
+  },
+  "svc": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "dto": {
+   "n": 8,
+   "local": [
+    "bieuThuc",
+    "q",
+    "theLoai"
+   ],
+   "shared": [],
+   "global": [
+    "page"
+   ],
+   "miss": [
+    "FormulaDTO.bieuThuc",
+    "FormulaQuery.page",
+    "FormulaQuery.q",
+    "FormulaQuery.theLoai"
+   ]
+  },
+  "dtype": {
+   "n": 2,
+   "local": [
+    "FormulaCatalogDTO"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "FormulaDTO"
+   ]
+  },
+  "efld": {
+   "n": 3,
+   "local": [
+    "en",
+    "expression"
+   ],
+   "shared": [],
+   "global": [
+    "vn"
+   ],
+   "miss": []
+  }
+ },
+ {
+  "screen": "FRM/002/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/frm/002/a",
+  "files": [
+   "frm002.test.ts",
+   "frm002.vm.ts",
+   "index.vue"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 1,
+   "local": [
+    "Formula"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "vo": {
+   "n": 4,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "BieuThuc",
+    "ParseTreeNode",
+    "ErrorToken",
+    "KetQuaMau"
+   ]
+  },
+  "enum": {
+   "n": 2,
+   "local": [
+    "TheLoai",
+    "FormulaStatus"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "ev": {
+   "n": 3,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "FormulaSyntaxValidated",
+    "FormulaExecuted",
+    "FormulaSaved"
+   ]
+  },
+  "svc": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "dto": {
+   "n": 16,
+   "local": [
+    "bieuThuc",
+    "error",
+    "result",
+    "tenCongThuc",
+    "theLoai",
+    "variables"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "CreateFormulaCommand.tenCongThuc",
+    "CreateFormulaCommand.theLoai",
+    "ExecuteCommand.variables",
+    "ExecuteResult.error",
+    "ExecuteResult.result",
+    "ValidateCommand.bieuThuc",
+    "ValidateResult.circularRefDetected",
+    "ValidateResult.undefinedVariables",
+    "circularRefDetected",
+    "undefinedVariables"
+   ]
+  },
+  "dtype": {
+   "n": 5,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "ErrorTokenDTO",
+    "ExecuteCommand",
+    "ExecuteResult",
+    "ValidateCommand",
+    "ValidateResult"
+   ]
+  },
+  "efld": {
+   "n": 8,
+   "local": [
+    "errors",
+    "expression",
+    "message"
+   ],
+   "shared": [],
+   "global": [
+    "args",
+    "left",
+    "line",
+    "operator",
+    "right"
+   ],
+   "miss": []
+  }
+ },
+ {
+  "screen": "FRM/101/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/frm/101/a",
+  "files": [
+   "frm101.test.ts",
+   "frm101.vm.ts",
+   "index.vue"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 1,
+   "local": [
+    "SystemVariable"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "vo": {
+   "n": 1,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "GiaTriHienTai"
+   ]
+  },
+  "enum": {
+   "n": 3,
+   "local": [
+    "LoaiBienSo",
+    "NguonDuLieu",
+    "DonVi"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "ev": {
+   "n": 3,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "VariableCreated",
+    "VariableUpdated",
+    "VariableValueRefreshed"
+   ]
+  },
+  "svc": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "dto": {
+   "n": 20,
+   "local": [
+    "congThucNguon",
+    "donVi",
+    "loaiBienSo",
+    "maBienSo",
+    "nguonDuLieu",
+    "q",
+    "tenBienSo",
+    "variables"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "CreateVariableCommand.congThucNguon",
+    "CreateVariableCommand.donVi",
+    "CreateVariableCommand.loaiBienSo",
+    "CreateVariableCommand.maBienSo",
+    "CreateVariableCommand.nguonDuLieu",
+    "CreateVariableCommand.tenBienSo",
+    "RefreshResult.refreshedAt",
+    "VariableCatalogDTO.variables",
+    "VariableQuery.loaiBienSo",
+    "VariableQuery.nguonDuLieu",
+    "VariableQuery.q",
+    "refreshedAt"
+   ]
+  },
+  "dtype": {
+   "n": 3,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "RefreshResult",
+    "VariableCatalogDTO",
+    "VariableDTO"
+   ]
+  },
+  "efld": {
+   "n": 1,
+   "local": [],
+   "shared": [],
+   "global": [
+    "ky"
+   ],
+   "miss": []
+  }
+ },
+ {
+  "screen": "FRM/102/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/frm/102/a",
+  "files": [
+   "frm102.test.ts",
+   "frm102.vm.ts",
+   "index.vue"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 2,
+   "local": [
+    "TestCase"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "TestSuite"
+   ]
+  },
+  "vo": {
+   "n": 3,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "InputMap",
+    "KetQuaTest",
+    "LogTungBuoc"
+   ]
+  },
+  "enum": {
+   "n": 1,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "TestResult"
+   ]
+  },
+  "ev": {
+   "n": 4,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "TestExecuted",
+    "TestSuiteRun",
+    "TestCaseSaved",
+    "FormulaRegressionFailed"
+   ]
+  },
+  "svc": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "dto": {
+   "n": 17,
+   "local": [
+    "actual",
+    "error",
+    "maCongThuc",
+    "tolerance"
+   ],
+   "shared": [],
+   "global": [
+    "results",
+    "tolerancePct"
+   ],
+   "miss": [
+    "BatchTestResultDTO.results",
+    "TestCaseDTO.giaTriExpected",
+    "TestCaseDTO.giaTriInput",
+    "TestCaseDTO.tolerance",
+    "TestCaseDTO.tolerancePct",
+    "TestResultDTO.actual",
+    "TestResultDTO.error",
+    "TestResultDTO.giaTriExpected",
+    "TestSuiteDTO.maCongThuc",
+    "giaTriExpected",
+    "giaTriInput"
+   ]
+  },
+  "dtype": {
+   "n": 4,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "BatchTestResultDTO",
+    "TestCaseDTO",
+    "TestResultDTO",
+    "TestSuiteDTO"
+   ]
+  },
+  "efld": {
+   "n": 9,
+   "local": [
+    "actual",
+    "diff",
+    "expected",
+    "expression",
+    "result",
+    "tolerance",
+    "variables"
+   ],
+   "shared": [],
+   "global": [
+    "step",
+    "values"
+   ],
+   "miss": []
+  }
+ },
+ {
+  "screen": "GOV/001/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/gov/001/a",
+  "files": [
+   "gov001.test.ts",
+   "gov001.vm.ts",
+   "index.vue"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 3,
+   "local": [
+    "Certification"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "KpiFreezeItem",
+    "SourceVersion"
+   ]
+  },
+  "vo": {
+   "n": 3,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "ChuKySo",
+    "ReadinessChecklist",
+    "ChecklistItem"
+   ]
+  },
+  "enum": {
+   "n": 2,
+   "local": [],
+   "shared": [],
+   "global": [
+    "SourceType"
+   ],
+   "miss": [
+    "CertificationStatus"
+   ]
+  },
+  "ev": {
+   "n": 4,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "PeriodCertified",
+    "PeriodReopened",
+    "WACCParamHashComputed",
+    "DataIntegrityVerified"
+   ]
+  },
+  "svc": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "dto": {
+   "n": 2,
+   "local": [],
+   "shared": [
+    "reason"
+   ],
+   "global": [],
+   "miss": [
+    "ReopenCommand.reason"
+   ]
+  },
+  "dtype": {
+   "n": 5,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "CertResultDTO",
+    "CertifyCommand",
+    "PeriodDetailDTO",
+    "PeriodStatusDTO",
+    "VerifyResultDTO"
+   ]
+  },
+  "efld": {
+   "n": 2,
+   "local": [],
+   "shared": [
+    "category"
+   ],
+   "global": [
+    "version"
+   ],
+   "miss": []
+  }
+ },
+ {
+  "screen": "HOM/001/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/hom/001/a",
+  "files": [
+   "hom001.test.ts",
+   "hom001.vm.ts",
+   "index.vue"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 5,
+   "local": [],
+   "shared": [
+    "Covenant"
+   ],
+   "global": [
+    "Company"
+   ],
+   "miss": [
+    "FinancialPosition",
+    "DecisionAlert",
+    "CashShortfall"
+   ]
+  },
+  "vo": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "enum": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "ev": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "svc": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "dto": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "dtype": {
+   "n": 2,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "HomeDecisionCenterRequest",
+    "HomeDecisionCenterResponse"
+   ]
+  },
+  "efld": {
+   "n": 51,
+   "local": [
+    "breachDate",
+    "ccc",
+    "certification",
+    "cfLocked",
+    "headroom",
+    "isForecast",
+    "payables",
+    "period",
+    "receivables",
+    "scenario",
+    "severity",
+    "shortfallAmount",
+    "threshold"
+   ],
+   "shared": [
+    "createdAt",
+    "currentValue",
+    "industry",
+    "safetyThreshold"
+   ],
+   "global": [
+    "cashPosition",
+    "companyId",
+    "dpo",
+    "dso",
+    "fiscalYear",
+    "lastUpdated",
+    "percentage",
+    "positionId",
+    "roe",
+    "warningThreshold"
+   ],
+   "miss": [
+    "actionLabel",
+    "alertId",
+    "alertType",
+    "benchmarkValue",
+    "covenantId",
+    "covenantType",
+    "criticalThreshold",
+    "currentRatio",
+    "dio",
+    "displayName",
+    "endDate",
+    "feedSource",
+    "fiscalQuarter",
+    "isResolved",
+    "isSafe",
+    "lastChecked",
+    "liquidityAmount",
+    "maxShortfall",
+    "portfolioValue",
+    "ratios",
+    "resolvedAt",
+    "shortfallId",
+    "startDate",
+    "targetScreenId"
+   ]
+  }
+ },
+ {
+  "screen": "ORD/001/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/ord/001/a",
+  "files": [
+   "index.vue",
+   "ord001.test.ts",
+   "ord001.vm.ts"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 4,
+   "local": [
+    "Order",
+    "order"
+   ],
+   "shared": [
+    "Transaction"
+   ],
+   "global": [
+    "transaction"
+   ],
+   "miss": []
+  },
+  "vo": {
+   "n": 5,
+   "local": [],
+   "shared": [
+    "OrderTypeVO",
+    "OrderStatusVO",
+    "OrderSideVO"
+   ],
+   "global": [
+    "MoneyVO"
+   ],
+   "miss": [
+    "OrderRequestVO"
+   ]
+  },
+  "enum": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "ev": {
+   "n": 5,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "OrderCreated",
+    "OrderFilled",
+    "OrderCancelled",
+    "OrderRejected",
+    "TransactionCreated"
+   ]
+  },
+  "svc": {
+   "n": 13,
+   "local": [
+    "cancelOrder"
+   ],
+   "shared": [],
+   "global": [
+    "fill",
+    "cancel",
+    "reject",
+    "canCancel"
+   ],
+   "miss": [
+    "createBuyOrder",
+    "createSellOrder",
+    "getOrders",
+    "getOrder",
+    "getOrderHistory",
+    "applyFill",
+    "canFill",
+    "canReject"
+   ]
+  },
+  "dto": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "dtype": {
+   "n": 9,
+   "local": [
+    "Order"
+   ],
+   "shared": [
+    "OrderSide",
+    "OrderStatus",
+    "OrderType",
+    "Transaction"
+   ],
+   "global": [
+    "MoneyVO"
+   ],
+   "miss": [
+    "OrderFilters",
+    "OrderRequestVO",
+    "OrderService"
+   ]
+  },
+  "efld": {
+   "n": 13,
+   "local": [
+    "price",
+    "quantity"
+   ],
+   "shared": [
+    "fee",
+    "order_type"
+   ],
+   "global": [],
+   "miss": [
+    "created_at",
+    "executed_at",
+    "filled_price",
+    "filled_quantity",
+    "order_id",
+    "portfolio_id",
+    "security_id",
+    "updated_at",
+    "user_id"
+   ]
+  }
+ },
+ {
+  "screen": "ORD/002/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/ord/002/a",
+  "files": [
+   "index.vue",
+   "ord002.test.ts",
+   "ord002.vm.ts"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 3,
+   "local": [
+    "Order",
+    "order",
+    "fill"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "vo": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "enum": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "ev": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "svc": {
+   "n": 15,
+   "local": [
+    "fill",
+    "cancel",
+    "canCancel",
+    "canModify"
+   ],
+   "shared": [],
+   "global": [
+    "cancelOrder"
+   ],
+   "miss": [
+    "createOrder",
+    "getOrder",
+    "getOrders",
+    "validateOrderRequest",
+    "checkBalance",
+    "checkPosition",
+    "processFill",
+    "calculateFee",
+    "calculateTotal",
+    "calculateRemainingQuantity"
+   ]
+  },
+  "dto": {
+   "n": 2,
+   "local": [
+    "fills"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "OrderResponse.fills"
+   ]
+  },
+  "dtype": {
+   "n": 14,
+   "local": [
+    "Fill",
+    "Order",
+    "OrderStatus"
+   ],
+   "shared": [],
+   "global": [
+    "ValidationError"
+   ],
+   "miss": [
+    "OrderCancelled",
+    "OrderCreated",
+    "OrderFilters",
+    "OrderFullyFilled",
+    "OrderPartiallyFilled",
+    "OrderRequest",
+    "OrderResponse",
+    "OrderService",
+    "OrderSummary",
+    "OrderValidation"
+   ]
+  },
+  "efld": {
+   "n": 19,
+   "local": [
+    "fee",
+    "order_type",
+    "price",
+    "quantity",
+    "side"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "cancellation_reason",
+    "created_at",
+    "current_price",
+    "executed_at",
+    "filled_amount",
+    "filled_quantity",
+    "order_id",
+    "order_number",
+    "portfolio_id",
+    "remaining_quantity",
+    "security_id",
+    "total_amount",
+    "updated_at",
+    "user_id"
+   ]
+  }
+ },
+ {
+  "screen": "ORD/002/b",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/ord/002/b",
+  "files": [
+   "index.vue",
+   "ord002b.vm.ts"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "vo": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "enum": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "ev": {
+   "n": 2,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "OrderCreated",
+    "OrderFilled"
+   ]
+  },
+  "svc": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "dto": {
+   "n": 16,
+   "local": [
+    "orderType",
+    "price",
+    "quantity",
+    "side",
+    "symbol"
+   ],
+   "shared": [
+    "portfolioId",
+    "securityId"
+   ],
+   "global": [],
+   "miss": [
+    "CreateOrderDTO.orderType",
+    "CreateOrderDTO.portfolioId",
+    "CreateOrderDTO.price",
+    "CreateOrderDTO.quantity",
+    "CreateOrderDTO.securityId",
+    "CreateOrderDTO.side",
+    "Order.price",
+    "Order.quantity",
+    "Security.symbol"
+   ]
+  },
+  "dtype": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "efld": {
+   "n": 3,
+   "local": [
+    "price",
+    "quantity",
+    "side"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": []
+  }
+ },
+ {
+  "screen": "PFL/001/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/pfl/001/a",
+  "files": [
+   "index.vue",
+   "pfl001.component.test.ts",
+   "pfl001.test.ts",
+   "pfl001.vm.ts"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 5,
+   "local": [
+    "Portfolio",
+    "portfolio",
+    "position"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "target_allocation",
+    "target_allocation_entry"
+   ]
+  },
+  "vo": {
+   "n": 3,
+   "local": [],
+   "shared": [
+    "PortfolioStatusVO"
+   ],
+   "global": [
+    "MoneyVO"
+   ],
+   "miss": [
+    "PerformanceMetricsVO"
+   ]
+  },
+  "enum": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "ev": {
+   "n": 4,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "PortfolioCreated",
+    "PortfolioDeleted",
+    "PortfolioListLoaded",
+    "PortfolioAggregateLoaded"
+   ]
+  },
+  "svc": {
+   "n": 4,
+   "local": [
+    "getPortfolioSummary",
+    "createPortfolio",
+    "deletePortfolio"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "getPortfolios"
+   ]
+  },
+  "dto": {
+   "n": 25,
+   "local": [
+    "currency",
+    "id",
+    "name",
+    "portfolioCount",
+    "status"
+   ],
+   "shared": [
+    "totalValue"
+   ],
+   "global": [
+    "totalUnrealizedGain"
+   ],
+   "miss": [
+    "Portfolio.currency",
+    "Portfolio.name",
+    "Portfolio.status",
+    "Portfolio.totalUnrealizedGain",
+    "Portfolio.totalUnrealizedGainPercent",
+    "Portfolio.totalValue",
+    "PortfolioAggregateDTO.portfolioCount",
+    "PortfolioAggregateDTO.totalGainLoss",
+    "PortfolioAggregateDTO.totalValue",
+    "PortfolioDTO.currency",
+    "PortfolioDTO.id",
+    "PortfolioDTO.name",
+    "PortfolioDTO.status",
+    "PortfolioDTO.totalUnrealizedGain",
+    "PortfolioDTO.totalUnrealizedGainPercent",
+    "PortfolioDTO.totalValue",
+    "totalGainLoss",
+    "totalUnrealizedGainPercent"
+   ]
+  },
+  "dtype": {
+   "n": 5,
+   "local": [
+    "Portfolio"
+   ],
+   "shared": [
+    "PortfolioStatus"
+   ],
+   "global": [
+    "MoneyVO",
+    "PortfolioService"
+   ],
+   "miss": [
+    "PerformanceMetricsVO"
+   ]
+  },
+  "efld": {
+   "n": 12,
+   "local": [],
+   "shared": [
+    "quantity"
+   ],
+   "global": [
+    "percentage"
+   ],
+   "miss": [
+    "average_cost",
+    "created_at",
+    "current_price",
+    "max_percentage",
+    "min_percentage",
+    "portfolio_id",
+    "security_id",
+    "target_allocation_id",
+    "updated_at",
+    "user_id"
+   ]
+  }
+ },
+ {
+  "screen": "PFL/002/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/pfl/002/a",
+  "files": [
+   "index.vue",
+   "pfl002.test.ts",
+   "pfl002.vm.ts",
+   "pfl002a.component.test.ts"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 5,
+   "local": [
+    "Portfolio",
+    "Position",
+    "portfolio",
+    "position",
+    "transaction"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "vo": {
+   "n": 4,
+   "local": [
+    "PositionVO"
+   ],
+   "shared": [],
+   "global": [
+    "MoneyVO"
+   ],
+   "miss": [
+    "PerformanceMetricsVO",
+    "AllocationBreakdownVO"
+   ]
+  },
+  "enum": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "ev": {
+   "n": 6,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "PortfolioLoaded",
+    "PositionAdded",
+    "PositionRemoved",
+    "PositionUpdated",
+    "CashBalanceUpdated",
+    "PerformanceMetricsLoaded"
+   ]
+  },
+  "svc": {
+   "n": 10,
+   "local": [
+    "addPosition"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "getPortfolioDetail",
+    "getPerformanceMetrics",
+    "closePosition",
+    "updateCashBalance",
+    "calculatePerformance",
+    "removePosition",
+    "updateCash",
+    "adjustAverageCost",
+    "recalculateMarketValue"
+   ]
+  },
+  "dto": {
+   "n": 71,
+   "local": [
+    "alpha",
+    "beta",
+    "cashBalance",
+    "costBasis",
+    "currency",
+    "currentPrice",
+    "id",
+    "marketValue",
+    "maxDrawdown",
+    "name",
+    "quantity",
+    "symbol",
+    "totalValue",
+    "unrealizedGain"
+   ],
+   "shared": [
+    "sharpeRatio"
+   ],
+   "global": [
+    "allocationPercent",
+    "averageCost",
+    "cagr",
+    "securityName",
+    "totalCostBasis",
+    "totalUnrealizedGain",
+    "unrealizedGainPercent"
+   ],
+   "miss": [
+    "PerformanceMetrics.alpha",
+    "PerformanceMetrics.beta",
+    "PerformanceMetrics.cagr",
+    "PerformanceMetrics.maxDrawdown",
+    "PerformanceMetrics.sharpeRatio",
+    "PerformanceMetrics.xirr",
+    "PerformanceMetricsDTO.alpha",
+    "PerformanceMetricsDTO.beta",
+    "PerformanceMetricsDTO.cagr",
+    "PerformanceMetricsDTO.maxDrawdown",
+    "PerformanceMetricsDTO.sharpeRatio",
+    "PerformanceMetricsDTO.xirr",
+    "Portfolio.cashBalance",
+    "Portfolio.currency",
+    "Portfolio.name",
+    "Portfolio.totalCostBasis",
+    "Portfolio.totalUnrealizedGain",
+    "Portfolio.totalUnrealizedGainPercent",
+    "Portfolio.totalValue",
+    "PortfolioDTO.cashBalance",
+    "PortfolioDTO.currency",
+    "PortfolioDTO.name",
+    "PortfolioDTO.totalCostBasis",
+    "PortfolioDTO.totalUnrealizedGain",
+    "PortfolioDTO.totalUnrealizedGainPercent",
+    "PortfolioDTO.totalValue",
+    "Position.allocationPercent",
+    "Position.averageCost",
+    "Position.costBasis",
+    "Position.currentPrice",
+    "Position.marketValue",
+    "Position.quantity",
+    "Position.securityName",
+    "Position.symbol",
+    "Position.unrealizedGain",
+    "Position.unrealizedGainPercent",
+    "PositionDTO.allocationPercent",
+    "PositionDTO.averageCost",
+    "PositionDTO.costBasis",
+    "PositionDTO.currentPrice",
+    "PositionDTO.id",
+    "PositionDTO.marketValue",
+    "PositionDTO.quantity",
+    "PositionDTO.securityName",
+    "PositionDTO.symbol",
+    "PositionDTO.unrealizedGain",
+    "PositionDTO.unrealizedGainPercent",
+    "totalUnrealizedGainPercent",
+    "xirr"
+   ]
+  },
+  "dtype": {
+   "n": 7,
+   "local": [
+    "Portfolio",
+    "Position",
+    "PositionVO"
+   ],
+   "shared": [],
+   "global": [
+    "MoneyVO"
+   ],
+   "miss": [
+    "AllocationBreakdownVO",
+    "PerformanceMetricsVO",
+    "PortfolioDetailService"
+   ]
+  },
+  "efld": {
+   "n": 17,
+   "local": [
+    "fee",
+    "price",
+    "quantity"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "average_cost",
+    "cost_basis",
+    "created_at",
+    "current_price",
+    "deleted_at",
+    "executed_at",
+    "market_value",
+    "order_id",
+    "portfolio_id",
+    "security_id",
+    "unrealized_gain_loss",
+    "unrealized_gain_loss_percent",
+    "updated_at",
+    "user_id"
+   ]
+  }
+ },
+ {
+  "screen": "PFL/002/b",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/pfl/002/b",
+  "files": [
+   "index.vue",
+   "pfl002b.vm.ts"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 1,
+   "local": [
+    "Portfolio"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "vo": {
+   "n": 2,
+   "local": [
+    "PortfolioEditVO"
+   ],
+   "shared": [],
+   "global": [
+    "CashTransactionVO"
+   ],
+   "miss": []
+  },
+  "enum": {
+   "n": 1,
+   "local": [
+    "PortfolioStatus"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "ev": {
+   "n": 6,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "PortfolioEditLoaded",
+    "PortfolioUpdated",
+    "PortfolioNameChanged",
+    "PortfolioDescriptionChanged",
+    "CashDepositRecorded",
+    "CashWithdrawalRecorded"
+   ]
+  },
+  "svc": {
+   "n": 8,
+   "local": [
+    "updatePortfolio",
+    "recordCashDeposit",
+    "recordCashWithdrawal"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "getPortfolio",
+    "recordDeposit",
+    "recordWithdrawal",
+    "updateName",
+    "updateDescription"
+   ]
+  },
+  "dto": {
+   "n": 16,
+   "local": [
+    "amount",
+    "cashBalance",
+    "description",
+    "name",
+    "status"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "CashTransaction.amount",
+    "DepositDTO.amount",
+    "Portfolio.cashBalance",
+    "Portfolio.description",
+    "Portfolio.name",
+    "Portfolio.status",
+    "PortfolioEditDTO.cashBalance",
+    "PortfolioEditDTO.description",
+    "PortfolioEditDTO.name",
+    "PortfolioEditDTO.status",
+    "WithdrawalDTO.amount"
+   ]
+  },
+  "dtype": {
+   "n": 4,
+   "local": [
+    "Portfolio",
+    "PortfolioEditVO"
+   ],
+   "shared": [],
+   "global": [
+    "CashTransactionVO"
+   ],
+   "miss": [
+    "PortfolioEditService"
+   ]
+  },
+  "efld": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  }
+ },
+ {
+  "screen": "PFL/002/c",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/pfl/002/c",
+  "files": [
+   "index.vue",
+   "pfl002c.vm.ts"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 1,
+   "local": [
+    "Position"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "vo": {
+   "n": 2,
+   "local": [
+    "PositionVO",
+    "PositionSummaryVO"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "enum": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "ev": {
+   "n": 4,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "PositionsLoaded",
+    "PositionSelected",
+    "PositionQuantityUpdated",
+    "UnrealizedGainCalculated"
+   ]
+  },
+  "svc": {
+   "n": 7,
+   "local": [
+    "getPositionSummary"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "getPositions",
+    "calculateAverageCost",
+    "applyPartialSell",
+    "fetchCurrentPrices",
+    "recalculateAverageCost",
+    "updateMarketPrice"
+   ]
+  },
+  "dto": {
+   "n": 40,
+   "local": [
+    "averageCost",
+    "costBasis",
+    "currentPrice",
+    "id",
+    "marketValue",
+    "name",
+    "positionCount",
+    "quantity",
+    "securityName",
+    "symbol",
+    "totalCostBasis",
+    "totalMarketValue",
+    "totalUnrealizedGain",
+    "totalUnrealizedGainPct",
+    "unrealizedGain",
+    "unrealizedGainPct"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "Position.averageCost",
+    "Position.costBasis",
+    "Position.currentPrice",
+    "Position.marketValue",
+    "Position.quantity",
+    "Position.unrealizedGain",
+    "Position.unrealizedGainPct",
+    "PositionDTO.averageCost",
+    "PositionDTO.costBasis",
+    "PositionDTO.currentPrice",
+    "PositionDTO.id",
+    "PositionDTO.marketValue",
+    "PositionDTO.quantity",
+    "PositionDTO.securityName",
+    "PositionDTO.symbol",
+    "PositionDTO.unrealizedGain",
+    "PositionDTO.unrealizedGainPct",
+    "PositionSummaryVO.positionCount",
+    "PositionSummaryVO.totalCostBasis",
+    "PositionSummaryVO.totalMarketValue",
+    "PositionSummaryVO.totalUnrealizedGain",
+    "PositionSummaryVO.totalUnrealizedGainPct",
+    "Security.name",
+    "Security.symbol"
+   ]
+  },
+  "dtype": {
+   "n": 5,
+   "local": [
+    "Position",
+    "PositionService",
+    "PositionSummaryVO",
+    "PositionVO"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "PositionListQuery"
+   ]
+  },
+  "efld": {
+   "n": 4,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "cost_basis",
+    "market_value",
+    "unrealized_gain_loss",
+    "unrealized_gain_loss_percent"
+   ]
+  }
+ },
+ {
+  "screen": "PFL/002/d",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/pfl/002/d",
+  "files": [
+   "index.vue",
+   "pfl002d.vm.ts"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 1,
+   "local": [
+    "Transaction"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "vo": {
+   "n": 3,
+   "local": [
+    "TransactionType",
+    "TransactionFilterVO"
+   ],
+   "shared": [
+    "TransactionVO"
+   ],
+   "global": [],
+   "miss": []
+  },
+  "enum": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "ev": {
+   "n": 4,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "TransactionsLoaded",
+    "TransactionFiltered",
+    "TransactionExported",
+    "TransactionAdded"
+   ]
+  },
+  "svc": {
+   "n": 3,
+   "local": [
+    "exportTransactions"
+   ],
+   "shared": [],
+   "global": [
+    "getTransactions"
+   ],
+   "miss": [
+    "recordTransaction"
+   ]
+  },
+  "dto": {
+   "n": 33,
+   "local": [
+    "brokerFee",
+    "dateFrom",
+    "dateTo",
+    "dividendAmount",
+    "executedAt",
+    "executedPrice",
+    "executedValue",
+    "quantity",
+    "realizedGain",
+    "search",
+    "symbol",
+    "type"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "Security.symbol",
+    "Transaction.brokerFee",
+    "Transaction.dividendAmount",
+    "Transaction.executedAt",
+    "Transaction.executedPrice",
+    "Transaction.executedValue",
+    "Transaction.quantity",
+    "Transaction.realizedGain",
+    "TransactionDTO.brokerFee",
+    "TransactionDTO.dividendAmount",
+    "TransactionDTO.executedAt",
+    "TransactionDTO.executedPrice",
+    "TransactionDTO.executedValue",
+    "TransactionDTO.quantity",
+    "TransactionDTO.realizedGain",
+    "TransactionDTO.symbol",
+    "TransactionDTO.type",
+    "TransactionFilterVO.dateFrom",
+    "TransactionFilterVO.dateTo",
+    "TransactionFilterVO.search",
+    "TransactionFilterVO.type"
+   ]
+  },
+  "dtype": {
+   "n": 6,
+   "local": [
+    "Transaction",
+    "TransactionFilterVO",
+    "TransactionService",
+    "TransactionType"
+   ],
+   "shared": [
+    "TransactionVO"
+   ],
+   "global": [],
+   "miss": [
+    "TransactionListQuery"
+   ]
+  },
+  "efld": {
+   "n": 1,
+   "local": [
+    "fee"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": []
+  }
+ },
+ {
+  "screen": "SEC/001/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/sec/001/a",
+  "files": [
+   "index.vue",
+   "sec001.vm.ts"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 8,
+   "local": [
+    "Security",
+    "security",
+    "exchange"
+   ],
+   "shared": [
+    "Watchlist",
+    "sector"
+   ],
+   "global": [],
+   "miss": [
+    "PriceHistory",
+    "price_history",
+    "asset_class"
+   ]
+  },
+  "vo": {
+   "n": 6,
+   "local": [
+    "ExchangeVO"
+   ],
+   "shared": [],
+   "global": [
+    "SectorVO"
+   ],
+   "miss": [
+    "SecuritySymbolVO",
+    "PriceQuoteVO",
+    "AssetClassVO",
+    "OHLCVBarVO"
+   ]
+  },
+  "enum": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "ev": {
+   "n": 4,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "SecurityPriceUpdated",
+    "SecurityAddedToWatchlist",
+    "SecurityRemovedFromWatchlist",
+    "SecuritySearchCompleted"
+   ]
+  },
+  "svc": {
+   "n": 8,
+   "local": [
+    "search",
+    "addToWatchlist"
+   ],
+   "shared": [],
+   "global": [
+    "getPriceHistory"
+   ],
+   "miss": [
+    "getSecurity",
+    "removeFromWatchlist",
+    "getExchanges",
+    "getSectors",
+    "updatePrice"
+   ]
+  },
+  "dto": {
+   "n": 6,
+   "local": [
+    "exchange"
+   ],
+   "shared": [
+    "sector"
+   ],
+   "global": [],
+   "miss": [
+    "Security.assetClass",
+    "Security.exchange",
+    "Security.sector",
+    "assetClass"
+   ]
+  },
+  "dtype": {
+   "n": 11,
+   "local": [
+    "ExchangeVO",
+    "Security"
+   ],
+   "shared": [
+    "Watchlist"
+   ],
+   "global": [
+    "SectorVO"
+   ],
+   "miss": [
+    "AssetClass",
+    "OHLCVBarVO",
+    "PriceHistory",
+    "PriceQuoteVO",
+    "SecurityFilters",
+    "SecurityService",
+    "SecuritySymbolVO"
+   ]
+  },
+  "efld": {
+   "n": 17,
+   "local": [
+    "symbol",
+    "volume"
+   ],
+   "shared": [],
+   "global": [
+    "close",
+    "high",
+    "low",
+    "open"
+   ],
+   "miss": [
+    "adjusted_close",
+    "asset_class_id",
+    "created_at",
+    "current_price",
+    "day_change",
+    "day_change_percent",
+    "exchange_id",
+    "market_cap",
+    "sector_id",
+    "security_id",
+    "updated_at"
+   ]
+  }
+ },
+ {
+  "screen": "SEC/002/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/sec/002/a",
+  "files": [
+   "index.vue",
+   "sec002.test.ts",
+   "sec002.vm.ts"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 9,
+   "local": [
+    "Security",
+    "security",
+    "corporate_action",
+    "watchlist"
+   ],
+   "shared": [
+    "exchange",
+    "sector"
+   ],
+   "global": [],
+   "miss": [
+    "price_history",
+    "watchlist_security",
+    "asset_class"
+   ]
+  },
+  "vo": {
+   "n": 8,
+   "local": [
+    "CorporateActionVO"
+   ],
+   "shared": [],
+   "global": [
+    "MoneyVO"
+   ],
+   "miss": [
+    "QuoteVO",
+    "ValuationMetricsVO",
+    "ProfitabilityMetricsVO",
+    "FinancialHealthVO",
+    "SecurityStatisticsVO",
+    "PriceHistoryVO"
+   ]
+  },
+  "enum": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "ev": {
+   "n": 5,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "SecurityLoaded",
+    "SecurityPriceUpdated",
+    "PriceHistoryLoaded",
+    "StatisticsLoaded",
+    "WatchlistUpdated"
+   ]
+  },
+  "svc": {
+   "n": 7,
+   "local": [],
+   "shared": [],
+   "global": [
+    "getPriceHistory"
+   ],
+   "miss": [
+    "getSecurity",
+    "getStatistics",
+    "getValuationMetrics",
+    "getCorporateActions",
+    "subscribeQuote",
+    "updatePrice"
+   ]
+  },
+  "dto": {
+   "n": 57,
+   "local": [
+    "high",
+    "low",
+    "marketCap",
+    "name",
+    "open",
+    "pb",
+    "pe",
+    "symbol",
+    "volume"
+   ],
+   "shared": [
+    "beta",
+    "currentPrice",
+    "dividendYield"
+   ],
+   "global": [],
+   "miss": [
+    "Quote.bid",
+    "QuoteDTO.ask",
+    "QuoteDTO.bid",
+    "Security.assetClassId",
+    "Security.beta",
+    "Security.currentPrice",
+    "Security.dayChange",
+    "Security.dayChangePercent",
+    "Security.dividendYield",
+    "Security.exchangeId",
+    "Security.high",
+    "Security.low",
+    "Security.name",
+    "Security.open",
+    "Security.sectorId",
+    "Security.symbol",
+    "Security.volume",
+    "Security.week52High",
+    "SecurityDTO.assetClassId",
+    "SecurityDTO.beta",
+    "SecurityDTO.currentPrice",
+    "SecurityDTO.dayChange",
+    "SecurityDTO.dayChangePercent",
+    "SecurityDTO.dividendYield",
+    "SecurityDTO.exchangeId",
+    "SecurityDTO.high",
+    "SecurityDTO.low",
+    "SecurityDTO.name",
+    "SecurityDTO.open",
+    "SecurityDTO.sectorId",
+    "SecurityDTO.symbol",
+    "SecurityDTO.volume",
+    "SecurityDTO.week52High",
+    "ValuationMetrics.marketCap",
+    "ValuationMetricsDTO.marketCap",
+    "ValuationMetricsDTO.pb",
+    "ValuationMetricsDTO.pe",
+    "ask",
+    "assetClassId",
+    "bid",
+    "dayChange",
+    "dayChangePercent",
+    "exchangeId",
+    "sectorId",
+    "week52High"
+   ]
+  },
+  "dtype": {
+   "n": 12,
+   "local": [
+    "CorporateActionVO",
+    "Security"
+   ],
+   "shared": [
+    "Currency"
+   ],
+   "global": [
+    "MoneyVO"
+   ],
+   "miss": [
+    "CorporateActionType",
+    "FinancialHealthVO",
+    "PriceHistoryVO",
+    "ProfitabilityMetricsVO",
+    "QuoteVO",
+    "SecurityService",
+    "SecurityStatisticsVO",
+    "ValuationMetricsVO"
+   ]
+  },
+  "efld": {
+   "n": 53,
+   "local": [
+    "close",
+    "high",
+    "low",
+    "open",
+    "pb",
+    "pe",
+    "symbol",
+    "volume"
+   ],
+   "shared": [
+    "beta"
+   ],
+   "global": [
+    "roa",
+    "roe",
+    "roic",
+    "total_assets",
+    "total_debt"
+   ],
+   "miss": [
+    "added_at",
+    "adjusted_close",
+    "annual_dividend",
+    "ask",
+    "ask_size",
+    "asset_class_id",
+    "avg_volume",
+    "bid",
+    "bid_size",
+    "created_at",
+    "current_price",
+    "current_ratio",
+    "day_change",
+    "day_change_percent",
+    "debt_equity",
+    "dividend_yield",
+    "effective_date",
+    "enterprise_value",
+    "eps",
+    "ev_ebitda",
+    "ex_dividend_date",
+    "exchange_id",
+    "market_cap",
+    "operating_margin",
+    "payment_date",
+    "payout_ratio",
+    "previous_close",
+    "profit_margin",
+    "ps",
+    "quick_ratio",
+    "record_date",
+    "sector_id",
+    "security_id",
+    "total_cash",
+    "updated_at",
+    "user_id",
+    "watchlist_id",
+    "week_52_high",
+    "week_52_low"
+   ]
+  }
+ },
+ {
+  "screen": "SEC/002/b",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/sec/002/b",
+  "files": [
+   "index.vue",
+   "sec002b.vm.ts"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 1,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "PriceHistory"
+   ]
+  },
+  "vo": {
+   "n": 2,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "PriceHistoryVO",
+    "ChartConfigVO"
+   ]
+  },
+  "enum": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "ev": {
+   "n": 4,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "ChartDataLoaded",
+    "ChartTypeChanged",
+    "ChartPeriodChanged",
+    "VolumeToggled"
+   ]
+  },
+  "svc": {
+   "n": 6,
+   "local": [
+    "getPriceHistory",
+    "getAdjustedPriceSeries"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "getOHLCVSeries",
+    "getAdjustmentFactors",
+    "getOHLC",
+    "isBullish"
+   ]
+  },
+  "dto": {
+   "n": 10,
+   "local": [
+    "adjustedClose",
+    "chartType",
+    "open",
+    "period",
+    "showVolume"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "ChartConfigDTO.chartType",
+    "ChartConfigDTO.period",
+    "ChartConfigDTO.showVolume",
+    "PriceHistoryDTO.adjustedClose",
+    "PriceHistoryDTO.open"
+   ]
+  },
+  "dtype": {
+   "n": 7,
+   "local": [
+    "ChartType",
+    "Period"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "ChartConfigVO",
+    "ChartDataQuery",
+    "PriceChartService",
+    "PriceHistory",
+    "PriceHistoryVO"
+   ]
+  },
+  "efld": {
+   "n": 6,
+   "local": [
+    "close",
+    "high",
+    "low",
+    "open",
+    "volume"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "adjusted_close"
+   ]
+  }
+ },
+ {
+  "screen": "SEC/003/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/sec/003/a",
+  "files": [
+   "index.vue",
+   "sec003.vm.ts"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 3,
+   "local": [
+    "Watchlist",
+    "watchlist",
+    "watchlist_item"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "vo": {
+   "n": 2,
+   "local": [
+    "WatchlistVO",
+    "WatchlistItemVO"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "enum": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "ev": {
+   "n": 6,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "WatchlistCreated",
+    "WatchlistDeleted",
+    "WatchlistRenamed",
+    "SecurityAddedToWatchlist",
+    "SecurityRemovedFromWatchlist",
+    "WatchlistPriceUpdated"
+   ]
+  },
+  "svc": {
+   "n": 8,
+   "local": [
+    "createWatchlist",
+    "deleteWatchlist",
+    "addSecurity",
+    "removeSecurity"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "getWatchlists",
+    "getWatchlistItems",
+    "rename",
+    "getItemCount"
+   ]
+  },
+  "dto": {
+   "n": 27,
+   "local": [
+    "id",
+    "isDefault",
+    "length",
+    "name",
+    "symbol"
+   ],
+   "shared": [
+    "currentPrice"
+   ],
+   "global": [
+    "securityName"
+   ],
+   "miss": [
+    "CreateWatchlistDTO.name",
+    "Security.currentPrice",
+    "Security.dayChange",
+    "Security.dayChangePercent",
+    "Security.name",
+    "Security.symbol",
+    "Watchlist.name",
+    "WatchlistDTO.id",
+    "WatchlistDTO.isDefault",
+    "WatchlistDTO.securityCount",
+    "WatchlistItem.length",
+    "WatchlistItemDTO.currentPrice",
+    "WatchlistItemDTO.dayChange",
+    "WatchlistItemDTO.dayChangePercent",
+    "WatchlistItemDTO.id",
+    "WatchlistItemDTO.securityName",
+    "WatchlistItemDTO.symbol",
+    "dayChange",
+    "dayChangePercent",
+    "securityCount"
+   ]
+  },
+  "dtype": {
+   "n": 4,
+   "local": [
+    "Watchlist",
+    "WatchlistItemVO",
+    "WatchlistVO"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "WatchlistService"
+   ]
+  },
+  "efld": {
+   "n": 8,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "added_at",
+    "created_at",
+    "is_default",
+    "security_id",
+    "sort_order",
+    "updated_at",
+    "user_id",
+    "watchlist_id"
+   ]
+  }
+ },
+ {
+  "screen": "SET/001/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/set/001/a",
+  "files": [
+   "index.vue",
+   "set001.test.ts",
+   "set001.vm.ts"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 2,
+   "local": [],
+   "shared": [],
+   "global": [
+    "setting"
+   ],
+   "miss": [
+    "user_preference"
+   ]
+  },
+  "vo": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "enum": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "ev": {
+   "n": 2,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "PreferenceUpdated",
+    "SystemSettingUpdated"
+   ]
+  },
+  "svc": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "dto": {
+   "n": 2,
+   "local": [
+    "value"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "SettingDTO.value"
+   ]
+  },
+  "dtype": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "efld": {
+   "n": 9,
+   "local": [
+    "notification",
+    "security"
+   ],
+   "shared": [
+    "category"
+   ],
+   "global": [],
+   "miss": [
+    "created_at",
+    "general",
+    "is_system",
+    "updated_at",
+    "updated_by",
+    "user_id"
+   ]
+  }
+ },
+ {
+  "screen": "SET/001/b",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/set/001/b",
+  "files": [
+   "index.vue",
+   "set001b.vm.ts"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 6,
+   "local": [],
+   "shared": [
+    "User",
+    "user"
+   ],
+   "global": [
+    "notification_settings",
+    "session"
+   ],
+   "miss": [
+    "security_settings",
+    "password_history"
+   ]
+  },
+  "vo": {
+   "n": 2,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "UserProfileVO",
+    "ProfileUpdateVO"
+   ]
+  },
+  "enum": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "ev": {
+   "n": 5,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "ProfileLoaded",
+    "ProfileUpdated",
+    "AvatarChanged",
+    "EmailVerified",
+    "PhoneVerified"
+   ]
+  },
+  "svc": {
+   "n": 5,
+   "local": [
+    "getProfile",
+    "updateProfile",
+    "uploadAvatar"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "verifyEmail",
+    "verifyPhone"
+   ]
+  },
+  "dto": {
+   "n": 22,
+   "local": [
+    "address",
+    "avatarUrl",
+    "dateOfBirth",
+    "email",
+    "emailVerified",
+    "fullName",
+    "phone",
+    "phoneVerified"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "ProfileUpdateDTO.address",
+    "ProfileUpdateDTO.dateOfBirth",
+    "ProfileUpdateDTO.fullName",
+    "ProfileUpdateDTO.phone",
+    "User.address",
+    "User.avatarUrl",
+    "User.dateOfBirth",
+    "User.email",
+    "User.fullName",
+    "User.phone",
+    "UserProfileDTO.avatarUrl",
+    "UserProfileDTO.email",
+    "UserProfileDTO.emailVerified",
+    "UserProfileDTO.phoneVerified"
+   ]
+  },
+  "dtype": {
+   "n": 5,
+   "local": [
+    "UserProfileService",
+    "UserStatus"
+   ],
+   "shared": [
+    "User"
+   ],
+   "global": [],
+   "miss": [
+    "ProfileUpdateVO",
+    "UserProfileVO"
+   ]
+  },
+  "efld": {
+   "n": 36,
+   "local": [
+    "address",
+    "email",
+    "phone"
+   ],
+   "shared": [],
+   "global": [
+    "browser",
+    "device",
+    "os"
+   ],
+   "miss": [
+    "avatar_url",
+    "created_at",
+    "date_of_birth",
+    "email_dividend",
+    "email_monthly_report",
+    "email_order",
+    "email_promotions",
+    "email_verified",
+    "email_weekly_report",
+    "expires_at",
+    "full_name",
+    "ip_address",
+    "is_current",
+    "last_active_at",
+    "last_password_change",
+    "password_hash",
+    "phone_verified",
+    "push_dividend",
+    "push_news",
+    "push_order",
+    "push_price_alert",
+    "sms_otp",
+    "sms_security",
+    "two_factor_enabled",
+    "two_factor_method",
+    "two_factor_phone",
+    "two_factor_secret",
+    "updated_at",
+    "user_agent",
+    "user_id"
+   ]
+  }
+ },
+ {
+  "screen": "SET/001/c",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/set/001/c",
+  "files": [
+   "index.vue",
+   "set001c.vm.ts"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 1,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "NotificationPreferences"
+   ]
+  },
+  "vo": {
+   "n": 2,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "NotificationPreferencesVO",
+    "NotificationChannelVO"
+   ]
+  },
+  "enum": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "ev": {
+   "n": 5,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "NotificationSettingsLoaded",
+    "NotificationSettingToggled",
+    "EmailNotificationChanged",
+    "PushNotificationChanged",
+    "SmsNotificationChanged"
+   ]
+  },
+  "svc": {
+   "n": 5,
+   "local": [
+    "toggle"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "getNotificationPreferences",
+    "toggleNotificationPreference",
+    "updateNotificationPreferences",
+    "getChannel"
+   ]
+  },
+  "dto": {
+   "n": 22,
+   "local": [
+    "emailDividend",
+    "emailMonthlyReport",
+    "emailOrder",
+    "emailPromotions",
+    "emailWeeklyReport",
+    "pushDividend",
+    "pushNews",
+    "pushOrder",
+    "pushPriceAlert",
+    "smsOtp",
+    "smsSecurity"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "NotificationPreferencesDTO.emailDividend",
+    "NotificationPreferencesDTO.emailMonthlyReport",
+    "NotificationPreferencesDTO.emailOrder",
+    "NotificationPreferencesDTO.emailPromotions",
+    "NotificationPreferencesDTO.emailWeeklyReport",
+    "NotificationPreferencesDTO.pushDividend",
+    "NotificationPreferencesDTO.pushNews",
+    "NotificationPreferencesDTO.pushOrder",
+    "NotificationPreferencesDTO.pushPriceAlert",
+    "NotificationPreferencesDTO.smsOtp",
+    "NotificationPreferencesDTO.smsSecurity"
+   ]
+  },
+  "dtype": {
+   "n": 5,
+   "local": [
+    "NotificationPreferencesService"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "NotificationChannelVO",
+    "NotificationPreferences",
+    "NotificationPreferencesVO",
+    "NotificationSettingItemVO"
+   ]
+  },
+  "efld": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  }
+ },
+ {
+  "screen": "SET/001/d",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/set/001/d",
+  "files": [
+   "index.vue",
+   "set001d.vm.ts"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 2,
+   "local": [
+    "Session"
+   ],
+   "shared": [
+    "User"
+   ],
+   "global": [],
+   "miss": []
+  },
+  "vo": {
+   "n": 4,
+   "local": [
+    "SessionVO"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "ChangePasswordVO",
+    "TwoFactorSettingsVO",
+    "OtpRequestVO"
+   ]
+  },
+  "enum": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "ev": {
+   "n": 6,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "PasswordChanged",
+    "TwoFactorEnabled",
+    "TwoFactorDisabled",
+    "SessionRevoked",
+    "AllSessionsRevoked",
+    "OtpSent"
+   ]
+  },
+  "svc": {
+   "n": 12,
+   "local": [
+    "changePassword",
+    "revokeSession",
+    "revoke"
+   ],
+   "shared": [],
+   "global": [
+    "isActive"
+   ],
+   "miss": [
+    "getSecuritySettings",
+    "sendTwoFactorOtp",
+    "verifyAndEnableTwoFactor",
+    "disableTwoFactor",
+    "getSessions",
+    "revokeAllSessions",
+    "enableTwoFactor",
+    "isExpired"
+   ]
+  },
+  "dto": {
+   "n": 30,
+   "local": [
+    "browser",
+    "confirmPassword",
+    "currentPassword",
+    "device",
+    "enabled",
+    "id",
+    "ipAddress",
+    "isCurrent",
+    "lastActiveAt",
+    "method",
+    "newPassword",
+    "otp",
+    "phone"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "ChangePasswordDTO.confirmPassword",
+    "ChangePasswordDTO.currentPassword",
+    "ChangePasswordDTO.newPassword",
+    "Session.browser",
+    "Session.device",
+    "Session.ipAddress",
+    "Session.lastActiveAt",
+    "SessionDTO.browser",
+    "SessionDTO.device",
+    "SessionDTO.id",
+    "SessionDTO.ipAddress",
+    "SessionDTO.isCurrent",
+    "SessionDTO.lastActiveAt",
+    "TwoFactorSettingsDTO.enabled",
+    "TwoFactorSettingsDTO.method",
+    "TwoFactorSettingsDTO.phone",
+    "VerifyOTPRequest.otp"
+   ]
+  },
+  "dtype": {
+   "n": 7,
+   "local": [
+    "Session",
+    "SessionVO"
+   ],
+   "shared": [
+    "User"
+   ],
+   "global": [],
+   "miss": [
+    "ChangePasswordVO",
+    "OtpRequestVO",
+    "SecuritySettingsService",
+    "TwoFactorSettingsVO"
+   ]
+  },
+  "efld": {
+   "n": 10,
+   "local": [
+    "device"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "created_at",
+    "ip_address",
+    "is_current",
+    "last_active_at",
+    "password_hash",
+    "two_factor_enabled",
+    "two_factor_phone",
+    "updated_at",
+    "user_id"
+   ]
+  }
+ },
+ {
+  "screen": "SET/002/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/set/002/a",
+  "files": [
+   "index.vue",
+   "set002.test.ts",
+   "set002.vm.ts"
+  ],
+  "has_domain": true,
+  "has_entity": false,
+  "ent": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "vo": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "enum": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "ev": {
+   "n": 1,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "SystemSettingUpdated"
+   ]
+  },
+  "svc": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "dto": {
+   "n": 12,
+   "local": [
+    "baseCurrency",
+    "companyName",
+    "dateFormat",
+    "decimalPlaces",
+    "fiscalYear",
+    "taxId"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "SystemSetting.baseCurrency",
+    "SystemSetting.companyName",
+    "SystemSetting.dateFormat",
+    "SystemSetting.decimalPlaces",
+    "SystemSetting.fiscalYear",
+    "SystemSetting.taxId"
+   ]
+  },
+  "dtype": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "efld": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  }
+ },
+ {
+  "screen": "SET/003/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/set/003/a",
+  "files": [
+   "index.vue",
+   "set003.test.ts",
+   "set003.vm.ts"
+  ],
+  "has_domain": true,
+  "has_entity": false,
+  "ent": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "vo": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "enum": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "ev": {
+   "n": 1,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "PreferenceUpdated"
+   ]
+  },
+  "svc": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "dto": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "dtype": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "efld": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  }
+ },
+ {
+  "screen": "SET/004/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/set/004/a",
+  "files": [
+   "index.vue",
+   "set004.test.ts",
+   "set004.vm.ts"
+  ],
+  "has_domain": true,
+  "has_entity": false,
+  "ent": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "vo": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "enum": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "ev": {
+   "n": 1,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "SecuritySettingUpdated"
+   ]
+  },
+  "svc": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "dto": {
+   "n": 2,
+   "local": [
+    "value"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "SecuritySettingDTO.value"
+   ]
+  },
+  "dtype": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "efld": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  }
+ },
+ {
+  "screen": "SYS/101/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/sys/101/a",
+  "files": [
+   "index.vue",
+   "sys101.test.ts",
+   "sys101.vm.ts"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 2,
+   "local": [
+    "Entity"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "CompanyProfile"
+   ]
+  },
+  "vo": {
+   "n": 2,
+   "local": [
+    "EnterpriseProfileVO",
+    "StatusTileVO"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "enum": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "ev": {
+   "n": 5,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "CompanyProfileLoaded",
+    "CompanyProfileSaved",
+    "CircularRegimeChangeRequested",
+    "CircularRegimeChangeApplied",
+    "ConfigurationStatusLoaded"
+   ]
+  },
+  "svc": {
+   "n": 6,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "getCompanyProfile",
+    "saveCompanyProfile",
+    "applyCircularRegime",
+    "getStatusTiles",
+    "changeCircular",
+    "applyCircular"
+   ]
+  },
+  "dto": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "dtype": {
+   "n": 5,
+   "local": [
+    "EnterpriseProfileVO",
+    "StatusTileVO"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "CompanyProfile",
+    "CompanyProfileService",
+    "ConfigurationStatusService"
+   ]
+  },
+  "efld": {
+   "n": 3,
+   "local": [
+    "address",
+    "capability",
+    "unavailable"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": []
+  }
+ },
+ {
+  "screen": "SYS/102/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/sys/102/a",
+  "files": [
+   "index.vue",
+   "sys102.test.ts",
+   "sys102.vm.ts"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 2,
+   "local": [],
+   "shared": [],
+   "global": [
+    "Entity"
+   ],
+   "miss": [
+    "ModelTaxParams"
+   ]
+  },
+  "vo": {
+   "n": 5,
+   "local": [
+    "CitLadderEntryVO",
+    "VatReferenceVO"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "PolicyBaselineVO",
+    "AfterTaxFactorVO",
+    "ModelTaxParamsVO"
+   ]
+  },
+  "enum": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "ev": {
+   "n": 4,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "ModelTaxParamsLoaded",
+    "ModelTaxParamsSaved",
+    "TaxLadderGapDetected",
+    "WaccRecalculationRequested"
+   ]
+  },
+  "svc": {
+   "n": 8,
+   "local": [
+    "afterTaxFactor",
+    "addYear",
+    "removeYear"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "getModelTaxParams",
+    "saveModelTaxParams",
+    "getAfterTaxFactor",
+    "setRate",
+    "currentRate"
+   ]
+  },
+  "dto": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "dtype": {
+   "n": 6,
+   "local": [
+    "CitLadderEntryVO",
+    "VatReferenceVO"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "AfterTaxFactor",
+    "ModelTaxParams",
+    "ModelTaxParamsService",
+    "ModelTaxParamsVO"
+   ]
+  },
+  "efld": {
+   "n": 3,
+   "local": [
+    "current",
+    "method",
+    "year"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": []
+  }
+ },
+ {
+  "screen": "SYS/103/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/sys/103/a",
+  "files": [
+   "index.vue",
+   "sys103.test.ts",
+   "sys103.vm.ts"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 1,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "LiquidityDefault"
+   ]
+  },
+  "vo": {
+   "n": 3,
+   "local": [
+    "CashAccountVO"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "LiquidityDefaultVO",
+    "LiquidityDefault"
+   ]
+  },
+  "enum": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "ev": {
+   "n": 3,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "LiquidityDefaultLoaded",
+    "LiquidityDefaultSaved",
+    "DefaultAccountInvalidated"
+   ]
+  },
+  "svc": {
+   "n": 4,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "getLiquidityDefault",
+    "saveLiquidityDefault",
+    "getCashAccounts",
+    "setDefault"
+   ]
+  },
+  "dto": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "dtype": {
+   "n": 4,
+   "local": [
+    "CashAccountVO"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "LiquidityDefault",
+    "LiquidityDefaultService",
+    "LiquidityDefaultVO"
+   ]
+  },
+  "efld": {
+   "n": 2,
+   "local": [
+    "bank"
+   ],
+   "shared": [],
+   "global": [
+    "validation"
+   ],
+   "miss": []
+  }
+ },
+ {
+  "screen": "SYS/104/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/sys/104/a",
+  "files": [
+   "index.vue",
+   "sys104.test.ts",
+   "sys104.vm.ts"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 2,
+   "local": [],
+   "shared": [],
+   "global": [
+    "Entity"
+   ],
+   "miss": [
+    "PermissionMatrix"
+   ]
+  },
+  "vo": {
+   "n": 4,
+   "local": [
+    "RbacRowVO"
+   ],
+   "shared": [],
+   "global": [
+    "Chu"
+   ],
+   "miss": [
+    "PermissionLevelVO",
+    "RbacMatrixVO"
+   ]
+  },
+  "enum": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "ev": {
+   "n": 4,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "PermissionMatrixLoaded",
+    "PermissionMatrixSaved",
+    "PermissionLevelChanged",
+    "SessionInvalidationRequired"
+   ]
+  },
+  "svc": {
+   "n": 5,
+   "local": [
+    "setLevel"
+   ],
+   "shared": [],
+   "global": [
+    "restoreDefaults"
+   ],
+   "miss": [
+    "getPermissionMatrix",
+    "savePermissionMatrix",
+    "getLevel"
+   ]
+  },
+  "dto": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "dtype": {
+   "n": 5,
+   "local": [
+    "RbacRowVO"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "PermissionLevelVO",
+    "PermissionMatrix",
+    "PermissionMatrixService",
+    "RbacMatrixVO"
+   ]
+  },
+  "efld": {
+   "n": 8,
+   "local": [
+    "config",
+    "hint",
+    "matrix",
+    "none",
+    "partial",
+    "screen",
+    "view"
+   ],
+   "shared": [],
+   "global": [
+    "roles"
+   ],
+   "miss": []
+  }
+ },
+ {
+  "screen": "SYS/105/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/sys/105/a",
+  "files": [
+   "index.vue",
+   "sys105.test.ts",
+   "sys105.vm.ts"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 2,
+   "local": [],
+   "shared": [],
+   "global": [
+    "Entity"
+   ],
+   "miss": [
+    "CurrentPeriod"
+   ]
+  },
+  "vo": {
+   "n": 3,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "PeriodSettingsVO",
+    "DataReadinessVO",
+    "PeriodLabelVO"
+   ]
+  },
+  "enum": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "ev": {
+   "n": 3,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "CurrentPeriodLoaded",
+    "CurrentPeriodSaved",
+    "GlobalPeriodChanged"
+   ]
+  },
+  "svc": {
+   "n": 5,
+   "local": [
+    "getCurrentPeriod",
+    "select"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "saveCurrentPeriod",
+    "getDataReadiness",
+    "isAvailable"
+   ]
+  },
+  "dto": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "dtype": {
+   "n": 4,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "CurrentPeriod",
+    "CurrentPeriodService",
+    "DataReadiness",
+    "PeriodSettingsVO"
+   ]
+  },
+  "efld": {
+   "n": 2,
+   "local": [],
+   "shared": [],
+   "global": [
+    "grain",
+    "validation"
+   ],
+   "miss": []
+  }
+ },
+ {
+  "screen": "SYS/106/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/sys/106/a",
+  "files": [
+   "index.vue",
+   "sys106.test.ts",
+   "sys106.vm.ts"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 2,
+   "local": [],
+   "shared": [],
+   "global": [
+    "Entity"
+   ],
+   "miss": [
+    "DisplayPolicy"
+   ]
+  },
+  "vo": {
+   "n": 2,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "DisplayPolicyVO",
+    "NumberPatternVO"
+   ]
+  },
+  "enum": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "ev": {
+   "n": 4,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "DisplayPolicyLoaded",
+    "DisplayPolicySaved",
+    "LocaleLockedAtMvp",
+    "DisplayPolicyBroadcast"
+   ]
+  },
+  "svc": {
+   "n": 7,
+   "local": [
+    "getDisplayPolicy",
+    "previewNumber",
+    "previewDate",
+    "previewCurrency"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "saveDisplayPolicy",
+    "getPreview",
+    "setNumberPattern"
+   ]
+  },
+  "dto": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "dtype": {
+   "n": 4,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "DisplayPolicy",
+    "DisplayPolicyService",
+    "DisplayPolicyVO",
+    "NumberPatternVO"
+   ]
+  },
+  "efld": {
+   "n": 4,
+   "local": [
+    "decimal",
+    "language",
+    "locale",
+    "thousands"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": []
+  }
+ },
+ {
+  "screen": "TAX/001/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/tax/001/a",
+  "files": [
+   "index.vue",
+   "tax001.test.ts",
+   "tax001.vm.ts"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 5,
+   "local": [
+    "TaxLot",
+    "tax_lot"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "WashSale",
+    "TaxSummary",
+    "wash_sale"
+   ]
+  },
+  "vo": {
+   "n": 4,
+   "local": [
+    "TaxLotVO"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "TaxLiabilityVO",
+    "HarvestingOpportunityVO",
+    "WashSaleVO"
+   ]
+  },
+  "enum": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "ev": {
+   "n": 7,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "TaxSummaryLoaded",
+    "TaxLotCreated",
+    "TaxLotClosed",
+    "WashSaleDetected",
+    "HarvestingOpportunityFound",
+    "TaxReportGenerated",
+    "HarvestExecuted"
+   ]
+  },
+  "svc": {
+   "n": 11,
+   "local": [],
+   "shared": [],
+   "global": [
+    "close"
+   ],
+   "miss": [
+    "getTaxSummary",
+    "getTaxLots",
+    "calculateTaxSummary",
+    "getWashSales",
+    "getHarvestingOpportunities",
+    "executeHarvest",
+    "calculateGainLoss",
+    "calculateTerm",
+    "isLongTerm",
+    "markAsWashed"
+   ]
+  },
+  "dto": {
+   "n": 8,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "TaxSummaryDTO.paidTax",
+    "TaxSummaryDTO.realizedGains",
+    "TaxSummaryDTO.taxLiabilities",
+    "TaxSummaryDTO.unrealizedGains",
+    "paidTax",
+    "realizedGains",
+    "taxLiabilities",
+    "unrealizedGains"
+   ]
+  },
+  "dtype": {
+   "n": 8,
+   "local": [
+    "TaxLot",
+    "TaxLotVO"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "HarvestingOpportunityVO",
+    "TaxLiabilityVO",
+    "TaxService",
+    "TaxSummary",
+    "WashSale",
+    "WashSaleVO"
+   ]
+  },
+  "efld": {
+   "n": 15,
+   "local": [
+    "quantity",
+    "term"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "adjusted_cost_basis",
+    "cost_basis",
+    "created_at",
+    "disallowed_amount",
+    "disallowed_period_end",
+    "disallowed_period_start",
+    "original_lot_id",
+    "portfolio_id",
+    "purchase_date",
+    "replacement_lot_id",
+    "replacement_security_id",
+    "security_id",
+    "wash_status"
+   ]
+  }
+ },
+ {
+  "screen": "TAX/002/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/tax/002/a",
+  "files": [
+   "index.vue",
+   "tax002.vm.ts"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 5,
+   "local": [
+    "dividend"
+   ],
+   "shared": [],
+   "global": [
+    "tax_lot"
+   ],
+   "miss": [
+    "TaxReport",
+    "tax_report",
+    "wash_sale_record"
+   ]
+  },
+  "vo": {
+   "n": 2,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "TaxReportVO",
+    "TaxLotSummaryVO"
+   ]
+  },
+  "enum": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "ev": {
+   "n": 5,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "TaxReportGenerated",
+    "TaxReportExported",
+    "TaxLotIncluded",
+    "TaxLotExcluded",
+    "ReportPeriodSelected"
+   ]
+  },
+  "svc": {
+   "n": 6,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "generateTaxReport",
+    "getTaxLotsForYear",
+    "exportToPDF",
+    "exportToXLSX",
+    "generateReport",
+    "calculateTaxLiability"
+   ]
+  },
+  "dto": {
+   "n": 17,
+   "local": [],
+   "shared": [],
+   "global": [
+    "totalCostBasis"
+   ],
+   "miss": [
+    "TaxReport.outstandingTax",
+    "TaxReport.paidTax",
+    "TaxReport.taxLiability",
+    "TaxReport.totalCostBasis",
+    "TaxReport.totalGrossProceeds",
+    "TaxReportDTO.outstandingTax",
+    "TaxReportDTO.paidTax",
+    "TaxReportDTO.taxLiability",
+    "TaxReportDTO.taxYear",
+    "TaxReportDTO.totalCostBasis",
+    "TaxReportDTO.totalGrossProceeds",
+    "outstandingTax",
+    "paidTax",
+    "taxLiability",
+    "taxYear",
+    "totalGrossProceeds"
+   ]
+  },
+  "dtype": {
+   "n": 4,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "TaxLotSummaryVO",
+    "TaxReport",
+    "TaxReportService",
+    "TaxReportVO"
+   ]
+  },
+  "efld": {
+   "n": 32,
+   "local": [],
+   "shared": [
+    "quantity",
+    "tax_status"
+   ],
+   "global": [],
+   "miss": [
+    "amount_per_share",
+    "capital_gain",
+    "cost_basis",
+    "created_at",
+    "deferred_gain",
+    "disallowed_amount",
+    "ex_date",
+    "gross_amount",
+    "holding_period_days",
+    "is_long_term",
+    "net_amount",
+    "original_loss",
+    "original_lot_id",
+    "payment_date",
+    "proceeds",
+    "purchase_date",
+    "purchase_price",
+    "qualified",
+    "record_date",
+    "replacement_lot_id",
+    "sale_date",
+    "sale_price",
+    "security_id",
+    "tax_withheld",
+    "tax_year",
+    "total_shares",
+    "updated_at",
+    "user_id",
+    "wash_sale_adjustment",
+    "wash_sale_date"
+   ]
+  }
+ },
+ {
+  "screen": "TSX/001/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/tsx/001/a",
+  "files": [
+   "index.vue",
+   "tsx001.test.ts",
+   "tsx001.vm.ts"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 3,
+   "local": [
+    "MetricRow"
+   ],
+   "shared": [],
+   "global": [
+    "Entity"
+   ],
+   "miss": [
+    "MetricSeries"
+   ]
+  },
+  "vo": {
+   "n": 7,
+   "local": [
+    "InsightPeriodStatusVO",
+    "PeriodSpineVO",
+    "ExplainCardVO"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "MetricSeriesVO",
+    "MetricDefinitionVO",
+    "MetricScaleVO",
+    "MetricDetailVO"
+   ]
+  },
+  "enum": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "ev": {
+   "n": 6,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "MultiPeriodWorkspaceLoaded",
+    "PeriodRangeChanged",
+    "CertifiedOnlyToggled",
+    "MetricExplainRequested",
+    "MetricExplainLoaded",
+    "MetricExplainRejected"
+   ]
+  },
+  "svc": {
+   "n": 9,
+   "local": [
+    "latest",
+    "deltaPct"
+   ],
+   "shared": [],
+   "global": [
+    "valueAt",
+    "displayValue"
+   ],
+   "miss": [
+    "loadWorkspace",
+    "filterRange",
+    "getExplainCard",
+    "mergeAvailablePeriods",
+    "sortByTime"
+   ]
+  },
+  "dto": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "dtype": {
+   "n": 10,
+   "local": [
+    "ExplainCardVO",
+    "InsightPeriodStatusVO",
+    "MetricRow",
+    "PeriodSpineVO"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "MetricDefinitionVO",
+    "MetricScaleVO",
+    "MetricSeries",
+    "MetricSeriesVO",
+    "MultiPeriodWorkspaceService",
+    "PeriodAxisService"
+   ]
+  },
+  "efld": {
+   "n": 23,
+   "local": [
+    "formula",
+    "history",
+    "inputs",
+    "latest",
+    "matrix",
+    "metric",
+    "missing",
+    "phase",
+    "readiness",
+    "roic",
+    "scale",
+    "values",
+    "zscore"
+   ],
+   "shared": [
+    "model"
+   ],
+   "global": [
+    "comparisons",
+    "consistency",
+    "dependencies",
+    "dupont",
+    "feeds",
+    "grain",
+    "steps",
+    "version",
+    "warnings"
+   ],
+   "miss": []
+  }
+ },
+ {
+  "screen": "TSX/001/b",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/tsx/001/b",
+  "files": [
+   "index.vue",
+   "tsx001b.test.ts",
+   "tsx001b.vm.ts"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 4,
+   "local": [
+    "Conversion",
+    "FxPolicy"
+   ],
+   "shared": [],
+   "global": [
+    "Entity"
+   ],
+   "miss": [
+    "FxBaselineVO"
+   ]
+  },
+  "vo": {
+   "n": 7,
+   "local": [
+    "FxPolicyVO"
+   ],
+   "shared": [],
+   "global": [
+    "FxMidRateVO"
+   ],
+   "miss": [
+    "ConversionRequestVO",
+    "ConversionResultVO",
+    "CurrencyPairVO",
+    "RateStalenessVO",
+    "MetricDetailVO"
+   ]
+  },
+  "enum": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "ev": {
+   "n": 6,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "FxPolicyLoaded",
+    "FxPolicyLoadFailed",
+    "ConversionAmountChanged",
+    "ConversionPairChanged",
+    "ConversionDateChanged",
+    "RateStalenessDetected"
+   ]
+  },
+  "svc": {
+   "n": 4,
+   "local": [
+    "convert",
+    "isRateStale"
+   ],
+   "shared": [
+    "validate"
+   ],
+   "global": [],
+   "miss": [
+    "loadFxPolicy"
+   ]
+  },
+  "dto": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "dtype": {
+   "n": 7,
+   "local": [
+    "FxPolicyVO"
+   ],
+   "shared": [],
+   "global": [
+    "FxMidRateVO"
+   ],
+   "miss": [
+    "ConversionRequestVO",
+    "ConversionResultVO",
+    "CurrencyPairVO",
+    "FxConversionService",
+    "RateStalenessVO"
+   ]
+  },
+  "efld": {
+   "n": 20,
+   "local": [
+    "effective",
+    "metric",
+    "mock",
+    "pair",
+    "quality",
+    "rate",
+    "result"
+   ],
+   "shared": [
+    "inputs",
+    "model"
+   ],
+   "global": [
+    "comparisons",
+    "consistency",
+    "dependencies",
+    "history",
+    "how",
+    "live",
+    "matrix",
+    "override",
+    "request",
+    "steps",
+    "warnings"
+   ],
+   "miss": []
+  }
+ },
+ {
+  "screen": "TSX/001/c",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/tsx/001/c",
+  "files": [
+   "index.vue",
+   "tsx001c.test.ts",
+   "tsx001c.vm.ts"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 4,
+   "local": [],
+   "shared": [],
+   "global": [
+    "Entity"
+   ],
+   "miss": [
+    "ExportJob",
+    "ExportHistory",
+    "ExportFileContent"
+   ]
+  },
+  "vo": {
+   "n": 7,
+   "local": [
+    "JobDtoVO",
+    "ExportColumnVO",
+    "ExportRowVO",
+    "ExportHistoryEntryVO"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "EnqueueJobRequestVO",
+    "ExportFileContentVO",
+    "MetricDetailVO"
+   ]
+  },
+  "enum": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "ev": {
+   "n": 6,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "ExportJobEnqueued",
+    "ExportJobProgressed",
+    "ExportJobCompleted",
+    "ExportJobFailed",
+    "ExportConfigurationChanged",
+    "ExportFileDownloaded"
+   ]
+  },
+  "svc": {
+   "n": 7,
+   "local": [
+    "enqueueExportJob",
+    "refreshJob",
+    "buildExportContent"
+   ],
+   "shared": [
+    "validate",
+    "read"
+   ],
+   "global": [
+    "write"
+   ],
+   "miss": [
+    "loadExportSource"
+   ]
+  },
+  "dto": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "dtype": {
+   "n": 8,
+   "local": [
+    "ExportColumnVO",
+    "ExportHistoryEntryVO",
+    "ExportRowVO",
+    "JobDtoVO"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "EnqueueJobRequestVO",
+    "ExportFileContentVO",
+    "ExportHistoryService",
+    "ExportService"
+   ]
+  },
+  "efld": {
+   "n": 24,
+   "local": [
+    "content",
+    "entries",
+    "error",
+    "eva",
+    "format",
+    "history",
+    "metric",
+    "progress",
+    "roe",
+    "roic",
+    "spread",
+    "state",
+    "values",
+    "zscore"
+   ],
+   "shared": [
+    "inputs",
+    "model"
+   ],
+   "global": [
+    "comparisons",
+    "consistency",
+    "dependencies",
+    "matrix",
+    "payload",
+    "result",
+    "steps",
+    "warnings"
+   ],
+   "miss": []
+  }
+ },
+ {
+  "screen": "TSX/002/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/tsx/002/a",
+  "files": [
+   "index.vue",
+   "tsx002.test.ts",
+   "tsx002.vm.ts"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 3,
+   "local": [
+    "Entity"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "MetricRowDefinition",
+    "MetricMatrix"
+   ]
+  },
+  "vo": {
+   "n": 10,
+   "local": [
+    "InsightPeriodStatusVO",
+    "MatrixCellVO",
+    "PeriodSpineVO"
+   ],
+   "shared": [],
+   "global": [
+    "TsxSourceRefVO"
+   ],
+   "miss": [
+    "MetricDetailVO",
+    "ModelProvenanceVO",
+    "MetricRowDefinitionVO",
+    "MetricMatrixRowVO",
+    "HeatLegendVO",
+    "MetricSeriesVO"
+   ]
+  },
+  "enum": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "ev": {
+   "n": 4,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "MetricMatrixLoaded",
+    "MatrixPeriodRangeChanged",
+    "MatrixHeatNormalised",
+    "MatrixCellMissingMarked"
+   ]
+  },
+  "svc": {
+   "n": 6,
+   "local": [
+    "openMetricDetailFor",
+    "changeDetailPeriod"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "loadMatrixSource",
+    "buildMatrix",
+    "normaliseRow",
+    "sortPeriodIds"
+   ]
+  },
+  "dto": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "dtype": {
+   "n": 9,
+   "local": [
+    "InsightPeriodStatusVO",
+    "MatrixCellVO"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "HeatLegendVO",
+    "HeatNormalisationService",
+    "MetricDetailQuery",
+    "MetricMatrixRowVO",
+    "MetricMatrixService",
+    "MetricRowDefinitionVO",
+    "MetricSeriesVO"
+   ]
+  },
+  "efld": {
+   "n": 25,
+   "local": [
+    "cells",
+    "formula",
+    "limitations",
+    "matrix",
+    "metric",
+    "missing",
+    "model",
+    "pack",
+    "provenance",
+    "readiness",
+    "reason",
+    "scale",
+    "scope",
+    "taxonomy"
+   ],
+   "shared": [
+    "inputs"
+   ],
+   "global": [
+    "cik",
+    "comparisons",
+    "consistency",
+    "dependencies",
+    "grain",
+    "history",
+    "method",
+    "steps",
+    "warnings"
+   ],
+   "miss": [
+    "levels"
+   ]
+  }
+ },
+ {
+  "screen": "TSX/002/b",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/tsx/002/b",
+  "files": [
+   "index.vue",
+   "tsx002b.test.ts",
+   "tsx002b.vm.ts"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 3,
+   "local": [
+    "VarianceRow"
+   ],
+   "shared": [],
+   "global": [
+    "Entity"
+   ],
+   "miss": [
+    "VarianceMatrix"
+   ]
+  },
+  "vo": {
+   "n": 8,
+   "local": [
+    "InsightPeriodStatusVO",
+    "VarianceCellVO",
+    "VarianceRowVO",
+    "PeriodSpineVO"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "NotableVarianceVO",
+    "VarianceFormulaVO",
+    "MetricDetailVO",
+    "MetricSeriesVO"
+   ]
+  },
+  "enum": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "ev": {
+   "n": 5,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "VarianceSeriesLoaded",
+    "VarianceRangeChanged",
+    "VarianceComputed",
+    "VarianceNotComputable",
+    "NotableVarianceRanked"
+   ]
+  },
+  "svc": {
+   "n": 4,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "loadVarianceSource",
+    "computeVariance",
+    "rankNotable",
+    "classify"
+   ]
+  },
+  "dto": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "dtype": {
+   "n": 8,
+   "local": [
+    "InsightPeriodStatusVO",
+    "VarianceCellVO",
+    "VarianceRowVO"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "MetricSeriesVO",
+    "NotableVarianceVO",
+    "VarianceFormulaVO",
+    "VarianceRankingService",
+    "VarianceService"
+   ]
+  },
+  "efld": {
+   "n": 17,
+   "local": [
+    "cells",
+    "highlights",
+    "matrix",
+    "metric",
+    "missing",
+    "readiness",
+    "scale"
+   ],
+   "shared": [
+    "inputs",
+    "model"
+   ],
+   "global": [
+    "comparisons",
+    "consistency",
+    "dependencies",
+    "expression",
+    "grain",
+    "history",
+    "steps",
+    "warnings"
+   ],
+   "miss": []
+  }
+ },
+ {
+  "screen": "TSX/003/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/tsx/003/a",
+  "files": [
+   "index.vue",
+   "tsx003.test.ts",
+   "tsx003.vm.ts"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 3,
+   "local": [
+    "ComparisonRow"
+   ],
+   "shared": [],
+   "global": [
+    "Entity"
+   ],
+   "miss": [
+    "ComparisonMatrix"
+   ]
+  },
+  "vo": {
+   "n": 7,
+   "local": [
+    "InsightPeriodStatusVO",
+    "ComparisonCellVO",
+    "ComparisonRowVO",
+    "PeriodSpineVO"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "MetricDetailVO",
+    "MetricSeriesVO",
+    "ComparisonReasonVO"
+   ]
+  },
+  "enum": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "ev": {
+   "n": 8,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "ComparisonSeriesLoaded",
+    "BasePeriodChanged",
+    "ComparePeriodChanged",
+    "DeltaCompared",
+    "YearOverYearCompared",
+    "TrailingTwelveMonthComputed",
+    "CompoundGrowthComputed",
+    "ComparisonNotComputable"
+   ]
+  },
+  "svc": {
+   "n": 7,
+   "local": [
+    "delta",
+    "yoy",
+    "ttm",
+    "cagr",
+    "yoyPeriodId"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "loadComparisonSource",
+    "buildComparison"
+   ]
+  },
+  "dto": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "dtype": {
+   "n": 8,
+   "local": [
+    "ComparisonCellVO",
+    "ComparisonRowVO",
+    "InsightPeriodStatusVO",
+    "PeriodSpineVO"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "ComparisonCalculator",
+    "ComparisonReasonVO",
+    "MetricSeriesVO",
+    "PeriodComparisonService"
+   ]
+  },
+  "efld": {
+   "n": 20,
+   "local": [
+    "base",
+    "cagr",
+    "compare",
+    "delta",
+    "metric",
+    "readiness",
+    "reason",
+    "scale",
+    "ttm",
+    "yoy"
+   ],
+   "shared": [
+    "inputs",
+    "model"
+   ],
+   "global": [
+    "comparisons",
+    "consistency",
+    "dependencies",
+    "grain",
+    "history",
+    "matrix",
+    "steps",
+    "warnings"
+   ],
+   "miss": []
+  }
+ },
+ {
+  "screen": "TSX/101/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/tsx/101/a",
+  "files": [
+   "index.vue",
+   "tsx101.test.ts",
+   "tsx101.vm.ts"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 3,
+   "local": [
+    "SavedView"
+   ],
+   "shared": [],
+   "global": [
+    "Entity"
+   ],
+   "miss": [
+    "MetricCatalogSelection"
+   ]
+  },
+  "vo": {
+   "n": 6,
+   "local": [
+    "MetricCatalogVO",
+    "PeriodSpineVO",
+    "SavedViewVO"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "MetricDefinitionVO",
+    "MetricSelectabilityVO",
+    "MetricDetailVO"
+   ]
+  },
+  "enum": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "ev": {
+   "n": 10,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "MetricCatalogLoaded",
+    "PeriodSpineLoaded",
+    "LocalViewRestored",
+    "DefaultViewApplied",
+    "MetricToggled",
+    "DefaultRangeChanged",
+    "LocalViewSaved",
+    "LocalViewCleared",
+    "LocalViewDiscarded",
+    "StaleMetricDropped"
+   ]
+  },
+  "svc": {
+   "n": 7,
+   "local": [],
+   "shared": [
+    "reason"
+   ],
+   "global": [],
+   "miss": [
+    "loadSelectionSource",
+    "applySelection",
+    "saveLocalView",
+    "restoreLocalView",
+    "clearLocalView",
+    "isSelectable"
+   ]
+  },
+  "dto": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "dtype": {
+   "n": 7,
+   "local": [
+    "MetricCatalogVO",
+    "PeriodSpineVO",
+    "SavedViewVO"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "MetricDefinitionVO",
+    "MetricSelectabilityService",
+    "MetricSelectabilityVO",
+    "SavedViewService"
+   ]
+  },
+  "efld": {
+   "n": 18,
+   "local": [
+    "metric",
+    "metrics",
+    "phase"
+   ],
+   "shared": [
+    "inputs",
+    "model",
+    "reason"
+   ],
+   "global": [
+    "comparisons",
+    "consistency",
+    "dependencies",
+    "feeds",
+    "grain",
+    "history",
+    "links",
+    "matrix",
+    "steps",
+    "version",
+    "warnings"
+   ],
+   "miss": [
+    "selectable"
+   ]
+  }
+ },
+ {
+  "screen": "TSX/102/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/tsx/102/a",
+  "files": [
+   "index.vue",
+   "tsx102.test.ts",
+   "tsx102.vm.ts"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 3,
+   "local": [
+    "PeriodSpine",
+    "SpinePeriodRow"
+   ],
+   "shared": [],
+   "global": [
+    "Entity"
+   ],
+   "miss": []
+  },
+  "vo": {
+   "n": 5,
+   "local": [
+    "PeriodSpineVO",
+    "InsightPeriodStatusVO",
+    "SpinePeriodRowVO"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "UpdatePeriodSpineRequestVO",
+    "MetricDetailVO"
+   ]
+  },
+  "enum": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "ev": {
+   "n": 8,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "PeriodSpineLoaded",
+    "InsightPeriodsLoaded",
+    "BaseGrainChanged",
+    "ComparisonSpanChanged",
+    "HorizonSaved",
+    "HorizonDiscarded",
+    "PeriodSpineMismatchDetected",
+    "InvalidHorizonRejected"
+   ]
+  },
+  "svc": {
+   "n": 5,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "loadHorizonSource",
+    "validateHorizon",
+    "saveHorizon",
+    "discardChanges",
+    "hasMismatch"
+   ]
+  },
+  "dto": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "dtype": {
+   "n": 6,
+   "local": [
+    "InsightPeriodStatusVO",
+    "PeriodSpineVO",
+    "SpinePeriodRowVO"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "PeriodSpineReconciliation",
+    "PeriodSpineService",
+    "UpdatePeriodSpineRequestVO"
+   ]
+  },
+  "efld": {
+   "n": 12,
+   "local": [
+    "grain",
+    "metric",
+    "readiness"
+   ],
+   "shared": [
+    "inputs",
+    "model"
+   ],
+   "global": [
+    "comparisons",
+    "consistency",
+    "dependencies",
+    "history",
+    "matrix",
+    "steps",
+    "warnings"
+   ],
+   "miss": []
+  }
+ },
+ {
+  "screen": "UID/001/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/uid/001/a",
+  "files": [
+   "index.vue",
+   "uid001.test.ts",
+   "uid001.vm.ts"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 3,
+   "local": [
+    "InputComponent",
+    "LineageStep"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "KPIExplain"
+   ]
+  },
+  "vo": {
+   "n": 2,
+   "local": [
+    "KPIIdentity"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "ParamHash"
+   ]
+  },
+  "enum": {
+   "n": 2,
+   "local": [
+    "Scenario",
+    "Unit"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "ev": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "svc": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "dto": {
+   "n": 30,
+   "local": [
+    "certificationId",
+    "formula",
+    "inputs",
+    "kpiName",
+    "result",
+    "source",
+    "unit",
+    "value"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "ExplainDTO.certificationId",
+    "ExplainDTO.formula",
+    "ExplainDTO.inputs",
+    "ExplainDTO.kpiCategory",
+    "ExplainDTO.kpiName",
+    "ExplainDTO.lineageSteps",
+    "ExplainDTO.source",
+    "ExplainDTO.unit",
+    "ExplainDTO.value",
+    "ExplainVO.formula",
+    "ExplainVO.inputs",
+    "ExplainVO.kpiCategory",
+    "ExplainVO.kpiName",
+    "ExplainVO.lineageSteps",
+    "ExplainVO.source",
+    "ExplainVO.unit",
+    "ExplainVO.value",
+    "InputComponent.value",
+    "LineageStep.formula",
+    "LineageStep.result",
+    "kpiCategory",
+    "lineageSteps"
+   ]
+  },
+  "dtype": {
+   "n": 4,
+   "local": [
+    "ExplainDTO",
+    "InputComponent",
+    "LineageStep"
+   ],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "ExplainKPIRequest"
+   ]
+  },
+  "efld": {
+   "n": 7,
+   "local": [
+    "formula",
+    "inputs",
+    "period",
+    "result",
+    "scenario",
+    "step"
+   ],
+   "shared": [],
+   "global": [
+    "days"
+   ],
+   "miss": []
+  }
+ },
+ {
+  "screen": "UID/002/a",
+  "no_prototype": false,
+  "pdir": "prototype/src/views/uid/002/a",
+  "files": [
+   "index.vue",
+   "uid002.vm.ts"
+  ],
+  "has_domain": true,
+  "has_entity": true,
+  "ent": {
+   "n": 1,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "PeriodSelectorComponent"
+   ]
+  },
+  "vo": {
+   "n": 9,
+   "local": [
+    "PeriodVO",
+    "ScenarioVO"
+   ],
+   "shared": [],
+   "global": [
+    "GrainVO",
+    "ValidationErrorVO"
+   ],
+   "miss": [
+    "HorizonPresetVO",
+    "PeriodNavVO",
+    "CompareEnabledVO",
+    "PeriodQuery",
+    "PeriodQueryVO"
+   ]
+  },
+  "enum": {
+   "n": 4,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "GrainEnum",
+    "HorizonPresetEnum",
+    "AnalysisModeEnum",
+    "ScenarioEnum"
+   ]
+  },
+  "ev": {
+   "n": 7,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": [
+    "PeriodQueryEmitted",
+    "GrainChanged",
+    "PresetSelected",
+    "CustomRangeSet",
+    "CompareToggled",
+    "ScenarioChanged",
+    "ValidationFailed"
+   ]
+  },
+  "svc": {
+   "n": 13,
+   "local": [],
+   "shared": [
+    "validate"
+   ],
+   "global": [
+    "validateRange",
+    "emit"
+   ],
+   "miss": [
+    "resolvePreset",
+    "shiftPeriod",
+    "computeComparePeriod",
+    "isPresetAvailable",
+    "selectGrain",
+    "selectPreset",
+    "setCustomRange",
+    "toggleCompare",
+    "incrementPeriod",
+    "incrementComparePeriod"
+   ]
+  },
+  "dto": {
+   "n": 0,
+   "local": [],
+   "shared": [],
+   "global": [],
+   "miss": []
+  },
+  "dtype": {
+   "n": 6,
+   "local": [],
+   "shared": [],
+   "global": [
+    "GrainVO",
+    "ValidationErrorVO"
+   ],
+   "miss": [
+    "HorizonPresetVO",
+    "PeriodQueryService",
+    "PeriodQueryVO",
+    "PeriodSelectorComponent"
+   ]
+  },
+  "efld": {
+   "n": 5,
+   "local": [
+    "scenario"
+   ],
+   "shared": [
+    "year"
+   ],
+   "global": [
+    "enabled",
+    "grain"
+   ],
+   "miss": [
+    "preset"
+   ]
+  }
+ }
+]

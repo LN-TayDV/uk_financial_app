@@ -1,0 +1,32 @@
+/**
+ * Chuyển token MSN sang --hr-* để nút, header, grid HR cùng màu app
+ */
+@use 'sass:map';
+
+@mixin uk-app-hr-bridge($preset) {
+    --hr-primary: #{map.get($preset, primary)};
+    --hr-primary-hover: #{map.get($preset, primary-hover)};
+    --hr-primary-active: #{map.get($preset, primary-hover)};
+    --hr-primary-outline: #{map.get($preset, primary-hover)};
+    --hr-primary-light: #{map.get($preset, primary-soft)};
+    --hr-primary-tint: #{map.get($preset, primary-soft)};
+    --hr-primary-tint-strong: #{map.get($preset, primary-muted)};
+    --hr-primary-tint-hover: #{map.get($preset, primary-soft)};
+    --hr-primary-pill-hover: #{map.get($preset, primary-muted)};
+    --hr-accent: #{map.get($preset, accent)};
+    --hr-proceed-bg: #{map.get($preset, primary)};
+    --hr-proceed-hover: #{map.get($preset, primary-hover)};
+    --hr-proceed-active: #{map.get($preset, primary-hover)};
+    --hr-header-bg: #{map.get($preset, header-bg)};
+    --hr-dialog-header-bg: #{map.get($preset, header-bg)};
+    --hr-tab-active-bg: #{map.get($preset, primary)};
+    --hr-checkbox-checked: #{map.get($preset, primary)};
+    --hr-combo-active-bg: #{map.get($preset, primary-muted)};
+    --hr-combo-hover-bg: #{map.get($preset, primary-soft)};
+    --hr-status-badge-bg: #{map.get($preset, primary-soft)};
+    --hr-cell-reflect-bg: #{map.get($preset, primary-soft)};
+    --hr-radius-sm: #{map.get($preset, radius-sm)};
+    --hr-radius-md: #{map.get($preset, radius-md)};
+    --hr-radius-lg: #{map.get($preset, radius-lg)};
+    --hr-radius-xl: #{map.get($preset, radius-xl)};
+}

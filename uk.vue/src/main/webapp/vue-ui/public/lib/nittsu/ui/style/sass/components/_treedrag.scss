@@ -1,0 +1,41 @@
+@import "_ignitecommons.scss";
+
+.ui-igtree{
+	border: 1px solid #dddddd;
+}
+.ui-igtree .ui-igtree-root{
+	border: 0px white solid;
+}
+.ui-igtree .ui-igcheckbox-normal-on {
+	top: -2px;
+}
+.ui-igtree .ui-igcheckbox-normal-off {
+	top: -4px;
+    left: -2px;
+}
+.ui-igtree li{
+	list-style-type: none;
+}
+.ui-igtree .ui-igtree-dropindicator .ui-icon {
+	float: none !important;
+	top: 0;
+	margin-top: -1px;
+}
+
+.ui-igtree .ui-igtree-dropindicator .ui-icon-arrowthick-1-e{
+	margin-top: -5px;
+}
+
+.ui-igtree .ui-igtree-dropindicator p {
+	vertical-align: middle;
+}
+
+.ui-igtree .ui-igtree-node {
+    .ui-state-active {
+        border: 0px;
+        font-weight: 700;
+        color: #30CC40;
+        background: linear-gradient(0deg, rgba(68, 224, 140, 0.1), rgba(68, 224, 140, 0.1)), #FFFFFF;
+        box-shadow: 0px 8px 10px rgba(22, 154, 28, 0.1);
+    }
+}

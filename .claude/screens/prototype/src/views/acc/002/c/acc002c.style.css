@@ -1,0 +1,37 @@
+/* ACC002C - Empty screen, no additional styles needed */
+
+/* Input unit inside field (T12 P2-2) */
+.acc002c .input-with-suffix {
+    position: relative;
+}
+
+.acc002c .input-suffix {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--uk-app-text-muted, #64748b);
+    font-size: 14px;
+    pointer-events: none;
+}
+
+/* Screen Header */
+.acc002c .screen-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.acc002c .screen-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--uk-app-text, #1e293b);
+}
+
+.acc002c .screen-subtitle {
+    font-size: 14px;
+    color: var(--uk-app-text-muted, #64748b);
+}

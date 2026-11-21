@@ -1,0 +1,456 @@
+/**
+
+ * nts-accordion — khung widget + grid tách chevron / label / status
+
+ * ko-ext: .ui-accordion → .ntsAccordion
+
+ */
+
+@use '../theme/hr-tokens' as hr;
+
+
+$hr-accordion-panel-shadow: hr.$hr-shadow-panel;
+
+$hr-accordion-panel-radius: hr.$hr-radius-xl;
+
+$hr-accordion-panel-divider: hr.$hr-border-pale;
+
+$hr-accordion-chevron-size: 28px;
+
+$hr-accordion-chevron-gap: 16px;
+
+$hr-accordion-chevron-shadow: 0 1px 3px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(15, 23, 42, 0.05);
+
+
+.ui-accordion,
+.ntsAccordion {
+
+    border: none;
+
+    background: transparent;
+
+
+    .ui-accordion-header {
+
+        outline: none;
+
+        position: relative;
+
+        display: grid !important;
+
+        grid-template-columns: $hr-accordion-chevron-size minmax(0, 1fr) auto;
+
+        column-gap: $hr-accordion-chevron-gap;
+
+        align-items: center;
+
+        font-size: 1.2rem;
+
+        font-weight: normal;
+
+        line-height: 1.4;
+
+        color: hr.$hr-text-body;
+
+        padding: 0.7rem 14px !important;
+
+        margin: 12px 0 0;
+
+        border: none !important;
+
+        background: hr.$hr-bg-surface;
+
+        box-shadow: $hr-accordion-panel-shadow;
+
+        transition: box-shadow 0.15s ease;
+
+
+        &.ui-accordion-header-collapsed,
+        &.ui-corner-all {
+
+            border-radius: $hr-accordion-panel-radius;
+
+        }
+
+
+        &.ui-state-active,
+        &.ui-corner-top {
+
+            border-radius: $hr-accordion-panel-radius $hr-accordion-panel-radius 0 0;
+
+            box-shadow: none;
+
+            border-bottom: 1px solid $hr-accordion-panel-divider !important;
+
+        }
+
+
+        &:hover:not(.ui-state-disabled) {
+
+            box-shadow: hr.$hr-shadow-panel-hover;
+
+        }
+
+
+        &.ui-state-active:hover:not(.ui-state-disabled) {
+
+            box-shadow: none;
+
+        }
+
+
+        &:focus-visible {
+
+            box-shadow: $hr-accordion-panel-shadow,
+            0 0 0 2px hr.$hr-focus-input-ring;
+
+        }
+
+
+        &.ui-state-active:focus-visible {
+
+            box-shadow: 0 0 0 2px hr.$hr-focus-input-ring;
+
+        }
+
+
+        &:first-of-type {
+
+            margin-top: 0;
+
+        }
+
+
+        /* cột 1 — chevron tròn trắng */
+
+        .ui-accordion-header-icon {
+
+            grid-column: 1;
+
+            grid-row: 1;
+
+            position: relative !important;
+
+            margin: 0 !important;
+
+            width: $hr-accordion-chevron-size !important;
+
+            height: $hr-accordion-chevron-size !important;
+
+            border-radius: 50%;
+
+            background: hr.$hr-bg-surface !important;
+
+            border: none;
+
+            box-sizing: border-box;
+
+            box-shadow: $hr-accordion-chevron-shadow;
+
+            display: block !important;
+
+            float: none !important;
+
+            transform: none !important;
+
+            justify-self: center;
+
+            transition: box-shadow 0.15s ease;
+
+
+            &.ui-icon {
+
+                background-image: none !important;
+
+                text-indent: 0;
+
+                overflow: visible;
+
+            }
+
+
+            &::after {
+
+                content: '';
+
+                position: absolute;
+
+                top: 50%;
+
+                left: 50%;
+
+                width: 6px;
+
+                height: 6px;
+
+                margin-top: -1px;
+
+                border-right: 2px solid hr.$hr-text-secondary;
+
+                border-bottom: 2px solid hr.$hr-text-secondary;
+
+                transform: translate(-50%, -50%) rotate(45deg);
+
+                transition: transform 0.2s ease;
+
+            }
+
+        }
+
+
+        &:hover .ui-accordion-header-icon {
+
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16),
+            0 0 0 1px rgba(15, 23, 42, 0.06);
+
+        }
+
+
+        &.ui-state-active .ui-accordion-header-icon::after {
+
+            margin-top: 2px;
+
+            transform: translate(-50%, -50%) rotate(-135deg);
+
+        }
+
+
+        /* cột 2 — tiêu đề (nên dùng span label cho text node) */
+
+        .nts-accordion-header-label {
+
+            grid-column: 2;
+
+            grid-row: 1;
+
+            min-width: 0;
+
+        }
+
+
+        /* cột 3/4 — status + close (đổi số cột bằng :has) */
+
+        &:has(.status):has(.close-button) {
+
+            grid-template-columns:
+
+                $hr-accordion-chevron-size minmax(0, 1fr) auto $hr-accordion-chevron-size;
+
+        }
+
+
+        .status {
+
+            grid-column: 3;
+
+            grid-row: 1;
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            float: none;
+
+            padding: 0 hr.$hr-space-5;
+
+            margin: 0;
+
+            border-radius: hr.$hr-radius-xl;
+
+            line-height: 26px;
+
+            min-width: 0;
+
+            text-align: center;
+
+            font-size: hr.$hr-font-size-sm;
+
+            font-weight: 500;
+
+            white-space: nowrap;
+
+            cursor: pointer;
+
+            justify-self: end;
+
+            transition: background-color 0.15s ease, box-shadow 0.15s ease;
+
+        }
+
+
+        .close-button {
+
+            grid-column: 3;
+
+            grid-row: 1;
+
+            position: relative;
+
+            top: auto;
+
+            right: auto;
+
+            margin: 0;
+
+            float: none;
+
+            width: $hr-accordion-chevron-size;
+
+            height: $hr-accordion-chevron-size;
+
+            border-radius: 50%;
+
+            background: hr.$hr-bg-surface !important;
+
+            border: none;
+
+            box-sizing: border-box;
+
+            box-shadow: $hr-accordion-chevron-shadow;
+
+            display: inline-flex !important;
+
+            align-items: center;
+
+            justify-content: center;
+
+            justify-self: end;
+
+            cursor: pointer;
+
+            opacity: 1;
+
+            transition: box-shadow 0.15s ease, background-color 0.15s ease;
+
+
+            &.ui-icon {
+
+                background-image: none !important;
+
+                text-indent: 0;
+
+                overflow: visible;
+
+            }
+
+
+            &::before,
+            &::after {
+
+                content: '';
+
+                position: absolute;
+
+                top: 50%;
+
+                left: 50%;
+
+                width: 12px;
+
+                height: 2px;
+
+                margin: 0;
+
+                background: hr.$hr-text-secondary;
+
+                border-radius: 1px;
+
+            }
+
+
+            &::before {
+
+                transform: translate(-50%, -50%) rotate(45deg);
+
+            }
+
+
+            &::after {
+
+                transform: translate(-50%, -50%) rotate(-45deg);
+
+            }
+
+
+            &:hover {
+
+                box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16),
+                0 0 0 1px rgba(15, 23, 42, 0.06);
+
+            }
+
+        }
+
+
+        .status ~ .close-button {
+
+            grid-column: 4;
+
+        }
+
+    }
+
+
+    .ui-accordion-content {
+
+        margin: 0 0 12px;
+
+        padding: 0.85rem 1rem 1rem;
+
+        border: none !important;
+
+        border-radius: 0 0 $hr-accordion-panel-radius $hr-accordion-panel-radius;
+
+        background: hr.$hr-bg-surface;
+
+        box-shadow: $hr-accordion-panel-shadow;
+
+        color: hr.$hr-text-body;
+
+        line-height: 1.5;
+
+
+        &.ui-corner-bottom {
+
+            border-radius: 0 0 $hr-accordion-panel-radius $hr-accordion-panel-radius;
+
+        }
+
+
+        &.nts-accordion-content {
+
+            display: block !important;
+
+        }
+
+    }
+
+
+    .ui-accordion-content:not(.disappear) + .ui-accordion-header {
+
+        margin-top: 12px;
+
+    }
+
+}
+
+
+/** base.web _commons.scss */
+
+.disappear {
+
+    position: absolute !important;
+
+    visibility: hidden !important;
+
+    top: -99999px !important;
+
+    left: -99999px !important;
+
+    overflow: hidden !important;
+
+}
+
+
