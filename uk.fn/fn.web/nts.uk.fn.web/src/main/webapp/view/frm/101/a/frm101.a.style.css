@@ -1,0 +1,256 @@
+/* FRM 101 — A: Quản lý Biến Hệ thống — Styles */
+
+.frm101-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+}
+
+.frm101-a-page {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.screen-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid #e0e0e0;
+    margin-bottom: 0.5rem;
+}
+
+.screen-header__left {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.screen-header__right {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.screen-title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #1a1a1a;
+}
+
+.screen-subtitle {
+    margin: 0;
+    font-size: 0.875rem;
+    color: #666;
+}
+
+/* Z-SUB */
+.frm101-sub {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #e0e0e0;
+    margin-bottom: 1rem;
+}
+
+.frm101-search-filter {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* Z-WORK */
+.frm101-work {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.frm101-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1rem;
+    text-align: center;
+    color: #666;
+}
+
+.frm101-state__title {
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.frm101-state__message {
+    margin-bottom: 1rem;
+    font-size: 0.875rem;
+}
+
+.frm101-state__actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.frm101-state--loading,
+.frm101-state--empty,
+.frm101-state--error {
+    background: #fafafa;
+    border: 1px dashed #ccc;
+    border-radius: 6px;
+}
+
+/* Editor */
+.frm101-editor-wrap {
+    display: flex;
+    justify-content: center;
+}
+
+.frm101-editor {
+    width: 100%;
+    max-width: 600px;
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.frm101-editor__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+}
+
+.frm101-editor__header h2 {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #1a1a1a;
+}
+
+.frm101-editor__actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.frm101-editor__body {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.frm101-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+}
+
+.frm101-field__label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #333;
+}
+
+.frm101-field-row {
+    display: flex;
+    gap: 1rem;
+}
+
+.frm101-field-row .frm101-field {
+    flex: 1;
+}
+
+.frm101-field--toggle {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.frm101-field--toggle-label {
+    font-size: 0.875rem;
+    color: #333;
+}
+
+/* Table */
+.frm101-content-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.frm101-table-wrap {
+    overflow-x: auto;
+}
+
+.frm101-data-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+}
+
+.frm101-data-table th {
+    text-align: left;
+    padding: 0.75rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #333;
+    border-bottom: 1px solid #e0e0e0;
+    background: #fafafa;
+}
+
+.frm101-data-table td {
+    padding: 0.75rem;
+    font-size: 0.875rem;
+    color: #333;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.frm101-data-table tr:last-child td {
+    border-bottom: none;
+}
+
+.frm101-cell-actions {
+    display: flex;
+    gap: 0.25rem;
+}
+
+.frm101-delete-bar {
+    display: flex;
+    justify-content: flex-end;
+    padding: 0.75rem 0;
+    border-top: 1px solid #e0e0e0;
+}
+
+/* Toast */
+.frm101-toast-region {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 1050;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    pointer-events: none;
+}
+
+.frm101-toast {
+    pointer-events: auto;
+    padding: 0.75rem 1rem;
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    font-size: 0.875rem;
+    color: #333;
+    min-width: 200px;
+}
+
+.frm101-toast--error {
+    border-left: 4px solid #d32f2f;
+    background: #ffebee;
+    color: #b71c1c;
+}

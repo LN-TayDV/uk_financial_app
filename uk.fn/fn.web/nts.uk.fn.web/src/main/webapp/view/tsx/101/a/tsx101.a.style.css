@@ -1,0 +1,258 @@
+/* TSX 101 — A: Metric yêu thích & dải kỳ mặc định */
+.tsx101a-page {
+    display: flex;
+    flex-direction: column;
+}
+
+.tsx101a-container {
+    width: 100%;
+    padding: 1.5rem;
+}
+
+/* Header */
+.tsx101a-cmd {
+    margin-bottom: 1.5rem;
+}
+
+.tsx101a-header h1.tsx101a-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--uk-text-primary);
+    margin: 0;
+}
+
+.tsx101a-header p.tsx101a-subtitle {
+    color: var(--uk-text-secondary);
+    margin: 0.25rem 0 0 0;
+    font-size: 0.95rem;
+}
+
+/* Work section */
+.tsx101a-work {
+    width: 100%;
+}
+
+/* States */
+.tsx101a-state {
+    padding: 2rem;
+    text-align: center;
+    border-radius: 0.5rem;
+}
+
+.tsx101a-state--loading {
+    background: var(--uk-bg-surface);
+    border: 1px solid var(--uk-border-light);
+}
+
+.tsx101a-state--error {
+    background: var(--uk-bg-error-light);
+    border: 1px solid var(--uk-border-error);
+    color: var(--uk-text-error);
+}
+
+.tsx101a-state__title {
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+}
+
+.tsx101a-state__actions {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+/* Content */
+.tsx101a-content-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.tsx101a-section {
+    width: 100%;
+}
+
+.tsx101a-section__title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--uk-text-primary);
+    margin: 0 0 0.75rem 0;
+}
+
+.tsx101a-section--storage {
+    background: var(--uk-bg-surface);
+    border: 1px solid var(--uk-border-light);
+    border-radius: 0.5rem;
+    padding: 1rem;
+}
+
+.tsx101a-count {
+    font-size: 0.9rem;
+    color: var(--uk-text-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.tsx101a-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--uk-border-light);
+    border-radius: 0.5rem;
+}
+
+.tsx101a-metrics-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.tsx101a-metrics-table th,
+.tsx101a-metrics-table td {
+    padding: 0.625rem 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid var(--uk-border-light);
+}
+
+.tsx101a-metrics-table th {
+    font-weight: 600;
+    color: var(--uk-text-secondary);
+    background: var(--uk-bg-surface);
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.tsx101a-metrics-table tr:last-child td {
+    border-bottom: none;
+}
+
+.tsx101a-metric-row:hover {
+    background: var(--uk-bg-hover);
+}
+
+/* Cells */
+.tsx101a-checkbox-cell {
+    width: 40px;
+    text-align: center;
+}
+
+.tsx101a-code-cell {
+    font-family: var(--uk-font-mono);
+    font-weight: 600;
+    width: 70px;
+}
+
+.tsx101a-name-cell {
+    font-weight: 500;
+    color: var(--uk-text-primary);
+}
+
+.tsx101a-group-cell,
+.tsx101a-phase-cell {
+    color: var(--uk-text-secondary);
+    width: 140px;
+}
+
+.tsx101a-status-cell {
+    width: 120px;
+}
+
+.tsx101a-status-badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.125rem 0.5rem;
+    border-radius: 0.25rem;
+    display: inline-block;
+}
+
+.tsx101a-status--active {
+    background: var(--uk-bg-success-light);
+    color: var(--uk-text-success);
+}
+
+.tsx101a-status--frozen {
+    background: var(--uk-bg-error-light);
+    color: var(--uk-text-error);
+}
+
+.tsx101a-status--draft {
+    background: var(--uk-bg-surface);
+    color: var(--uk-text-muted);
+}
+
+/* Range row */
+.tsx101a-range-row {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.tsx101a-range-error {
+    font-size: 0.8rem;
+    color: var(--uk-text-error);
+    margin-top: 0.25rem;
+}
+
+/* Storage section */
+.tsx101a-storage-note {
+    font-size: 0.9rem;
+    color: var(--uk-text-primary);
+    margin: 0 0 0.25rem 0;
+}
+
+.tsx101a-storage-key {
+    font-size: 0.8rem;
+    font-family: var(--uk-font-mono);
+    color: var(--uk-text-muted);
+    margin: 0;
+}
+
+/* Action footer */
+.tsx101a-action {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--uk-border-light);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.tsx101a-action-group {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.tsx101a-mock-notice {
+    font-size: 0.8rem;
+    color: var(--uk-text-muted);
+}
+
+/* Toasts */
+.tsx101a-toast-region {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    pointer-events: none;
+}
+
+.tsx101a-toast {
+    pointer-events: auto;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    box-shadow: var(--uk-shadow-md);
+    font-size: 0.9rem;
+    background: var(--uk-bg-surface);
+    border: 1px solid var(--uk-border-light);
+    color: var(--uk-text-primary);
+}
+
+.tsx101a-toast--error {
+    background: var(--uk-bg-error-light);
+    border-color: var(--uk-border-error);
+    color: var(--uk-text-error);
+}

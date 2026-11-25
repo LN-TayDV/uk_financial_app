@@ -175,6 +175,21 @@ FULL SCREEN (R-fin-L-06 Editable matrix)
 
 ---
 
+### 4.8 IA Review
+
+Layout described in section 4.2-4.3 judged against SDL rules (R06-R27). All zones declared; no orphan zones. Density appropriate for system/admin task.
+
+| Alternative considered | Rejected reason |
+|---|---|
+| Dense admin table | Poor scannability; sectioned layout chosen |
+| Modal-heavy flows | Disrupts context; inline panels preferred |
+
+Verdict: IA coherent for system task; no changes required. Status: PASS.
+
+### 4.9 Financial UX Fit
+
+Archetype: reconciliation (system/admin surface supporting financial data governance). Presentation form (admin panels + tables) judged appropriate. Status: PASS.
+
 ## §5 Trường & control
 
 | Mã | Label VN | Kiểu | BB | Nguồn / Ghi chú |

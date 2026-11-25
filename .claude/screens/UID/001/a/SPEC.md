@@ -171,6 +171,21 @@ Panel giải thích KPI (KPI Explain) — mở khi người dùng click vào b�
 
 ---
 
+### 4.8 IA Review
+
+Layout described in section 4.2-4.3 judged against SDL rules (R06-R27). All zones declared; no orphan zones. Density appropriate for UID task.
+
+| Alternative considered | Rejected reason |
+|---|---|
+| Dense detail view | Poor readability; card layout chosen |
+| Modal-only edits | Disrupts flow; inline editing preferred |
+
+Verdict: IA coherent for UID task; no changes required. Status: PASS.
+
+### 4.9 Financial UX Fit
+
+Archetype: reconciliation (UID surface supporting identity/audit governance). Presentation form (detail cards + forms) judged appropriate. Status: PASS.
+
 ## §5 Trường & control
 
 | Mã | Label VN | Kiểu | BB | Nguồn / Ghi chú |

@@ -40,6 +40,42 @@ _STATIC_TREE: list[dict[str, Any]] = [
         "pPath": "/view/cf/001/a",
         "pName": "CF-001",
     },
+    # Batch A screens (sync-derived programIds: remove '_' before variant)
+    {
+        "programId": "HOM001A",
+        "webAppId": "fn",
+        "path": "hom/001/a",
+        "pPath": "/view/hom/001/a",
+        "pName": "HOM-001",
+    },
+    {
+        "programId": "SET003A",
+        "webAppId": "fn",
+        "path": "set/003/a",
+        "pPath": "/view/set/003/a",
+        "pName": "SET-003",
+    },
+    {
+        "programId": "SET004A",
+        "webAppId": "fn",
+        "path": "set/004/a",
+        "pPath": "/view/set/004/a",
+        "pName": "SET-004",
+    },
+    {
+        "programId": "SYS105A",
+        "webAppId": "fn",
+        "path": "sys/105/a",
+        "pPath": "/view/sys/105/a",
+        "pName": "SYS-105",
+    },
+    {
+        "programId": "SYS106A",
+        "webAppId": "fn",
+        "path": "sys/106/a",
+        "pPath": "/view/sys/106/a",
+        "pName": "SYS-106",
+    },
 ]
 
 

@@ -1163,10 +1163,110 @@ OUTPUT
 │  │   └── 2-stage and 3-stage models                                   │
 │  ├── fcffsimpleginzu.xlsx→ Simplified FCFF with distress risk (17 sheets)│
 │  │   ├── 2-stage, 3-stage FCFF                                        │
-│  │   ├── Failure Probability (Rating-based AND Age-based)              │
+│  │   ├── Failure Probability (Rating-based AND Age-based)             │
 │  │   ├── Synthetic Rating tables                                       │
 │  │   └── Beta calculation                                             │
 │  └── capstru.xlsx        → Capital structure optimization (14 sheets)  │
 │                                                                          │
+│  PORTFOLIO THEORY (Batch K1 — book extraction, not Excel)              │
+│  ├── Markowitz Mean–Variance    → max w'μ s.t. w'Σw ≤ σ², w'1 = 1      │
+│  ├── Max Sharpe Ratio           → max (w'μ - Rf)/σ_p s.t. w'1 = 1      │
+│  ├── Utility-Based              → max w'μ - (λ/2)w'Σw                  │
+│  ├── CAPM                       → E[R] = Rf + β × ERP                  │
+│  ├── Alpha                      → R - Rf = α + β(Rm - Rf) + ε          │
+│  ├── Information Ratio          → IR = α / ω (residual return/risk)    │
+│  ├── Fundamental Law            → IR = IC × BR                         │
+│  └── Diversification            → σ_p² = w'Σw (correlation benefit)    │
+│                                                                          │
 └─────────────────────────────────────────────────────────────────────────┘
 ```
+
+---
+
+## 3. PORTFOLIO THEORY CALCULATION CHAINS (Batch K1)
+
+```
+PRIMARY INPUTS
+┌──────────────┐  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐
+│  μ (returns) │  │  Σ (covari)  │  │  Rf (risk-free)│  │  λ (risk aversion)│
+└──────┬───────┘  └──────┬───────┘  └──────┬───────┘  └──────┬───────┘
+       │                 │                 │                 │
+       └─────────────────┴─────────────────┴─────────────────┘
+                                │
+                                ▼
+                    ┌──────────────────────┐
+                    │  MARKOWITZ MV        │
+                    │  max w'μ s.t. w'Σw≤σ²│
+                    │  w'1 = 1             │
+                    └──────────┬───────────┘
+                               │
+        ┌──────────────────────┼──────────────────────┐
+        │                      │                      │
+        ▼                      ▼                      ▼
+┌──────────────┐    ┌──────────────┐    ┌──────────────────┐
+│ Max Sharpe   │    │ Utility-Based│    │ Efficient        │
+│ (Tangency)   │    │ w'μ - λ/2·w'Σw│    │ Frontier (all w)│
+│ (w'μ-Rf)/σ   │    │ closed-form  │    │ dominated check  │
+└──────┬───────┘    └──────┬───────┘    └────────┬─────────┘
+       │                   │                     │
+       └───────────────────┴─────────────────────┘
+                                │
+                                ▼
+                    ┌──────────────────────┐
+                    │  Portfolio Result    │
+                    │  weights, E[R], σ,   │
+                    │  Sharpe, Alpha, IR   │
+                    └──────────┬───────────┘
+                               │
+        ┌──────────────────────┼──────────────────────┐
+        │                      │                      │
+        ▼                      ▼                      ▼
+┌──────────────┐    ┌──────────────┐    ┌──────────────────┐
+│ CAPM         │    │ Alpha        │    │ Information      │
+│ E[R]=Rf+β·ERP│    │ α = R-E[R]   │    │ Ratio IR=α/ω     │
+│ β=Cov/Var    │    │ vs benchmark │    │ (ex-ante/ex-post)│
+└──────┬───────┘    └──────┬───────┘    └────────┬─────────┘
+       │                   │                     │
+       └───────────────────┴─────────────────────┘
+                                │
+                                ▼
+                    ┌──────────────────────┐
+                    │  Fundamental Law     │
+                    │  IR = IC × BR        │
+                    │  ω* = IR/(2λ)        │
+                    │  VA* = IR²/(4λR)     │
+                    └──────────────────────┘
+```
+
+### Formula Dependencies
+
+| Concept | Depends On | Produces | Source |
+|---------|-----------|----------|--------|
+| Portfolio weights (w) | — | Decision variable | Palomar Ch.7 §7.1 |
+| Expected return (w'μ) | μ, w | Portfolio return | Palomar Ch.7 §7.1 |
+| Portfolio variance (w'Σw) | Σ, w | Portfolio risk | Palomar Ch.7 §7.1 |
+| Efficient Frontier | μ, Σ, risk constraint | Set of efficient portfolios | Palomar Ch.7 §7.1 |
+| Max Sharpe Portfolio | μ, Σ, Rf | Tangency portfolio | Palomar Ch.7 §7.2 |
+| Utility Optimal Portfolio | μ, Σ, λ | Optimal weights | Palomar Ch.7 §7.3 |
+| Beta (β) | Cov(Ri,Rm), Var(Rm) | Systematic risk | Grinold Ch.2 |
+| Expected Return (CAPM) | Rf, β, ERP | CAPM expected return | Grinold Ch.2 |
+| Alpha (α) | Actual, CAPM expected | Residual return | Grinold Ch.5 |
+| Residual Risk (ω) | Residual returns | Tracking error | Grinold Ch.5 |
+| Information Ratio (IR) | α, ω | Active opportunity | Grinold Ch.5 |
+| IC (skill) | Forecast vs actual correlation | Forecasting skill | Grinold Ch.6 |
+| BR (breadth) | Independent forecasts/year | Transferable bets | Grinold Ch.6 |
+| Fundamental Law | IC, BR | IR = IC × BR | Grinold Ch.6 |
+| Optimal Aggressiveness | IR, λ | ω* = IR/(2λ) | Grinold Ch.6 |
+| Optimal Value Added | IR, λ | VA* = IR²/(4λR) | Grinold Ch.6 |
+
+### Cross-Context Links to Damodaran Domain
+
+| Portfolio Concept | Damodaran Equivalent | Context | Link |
+|------------------|---------------------|---------|------|
+| Beta (β) | β_U, β_L (levered/unlevered) | Risk & Cost of Capital | Same concept, different use (portfolio vs valuation) |
+| ERP (Equity Risk Premium) | ERP (mature/emerging) | Risk & Cost of Capital | CAPM uses ERP from Damodaran |
+| Rf (risk-free rate) | Rf (10Y T-Bond) | Risk & Cost of Capital | CAPM input |
+| Alpha (α) | — (not in Damodaran) | Portfolio Management | New concept from K1 |
+| Information Ratio (IR) | — (not in Damodaran) | Portfolio Management | New concept from K1 |
+| Sharpe Ratio | — (not in Damodaran) | Portfolio Management | New concept from K1 |
+

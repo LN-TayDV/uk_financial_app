@@ -103,23 +103,11 @@ const vm = getModel('ACC003_A');
                         <div class="uk-app-form-row">
                             <nts-form-label :text="'ACC003A_12'" required />
                             <div class="uk-app-value-cell">
-                                <nts-radio-box
+                                <nts-radio-box-group
                                     :model-value="vm.format"
-                                    :enable="!vm.isLocked"
+                                    :options="vm.formatOptions.map((o) => ({id: String(o.value), title: i18n(String(o.text)), enable: !vm.isLocked}))"
                                     @update:model-value="(v: unknown) => vm.setFormat(v)"
-                                >
-                                    <label v-for="opt in vm.formatOptions" :key="String(opt.value)" class="acc003-radio">
-                                        <input
-                                            type="radio"
-                                            name="acc003-format"
-                                            :value="String(opt.value)"
-                                            :checked="vm.format === opt.value"
-                                            :disabled="vm.isLocked"
-                                            @change="() => vm.setFormat(opt.value)"
-                                        />
-                                        {{ i18n(String(opt.text)) }}
-                                    </label>
-                                </nts-radio-box>
+                                />
                             </div>
                         </div>
 

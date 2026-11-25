@@ -1,0 +1,148 @@
+/**
+ * AUTH 001 — A: Xác thực & Đăng nhập
+ * Production styles using uk.vue design tokens (--uk-app-*).
+ */
+
+.auth001-a-page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uk-app-spacing-xl);
+    min-height: 100vh;
+}
+
+.auth001-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uk-app-spacing-lg);
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+.screen-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uk-app-spacing-xs);
+    align-items: center;
+    text-align: center;
+}
+
+.auth001-logo {
+    font-size: var(--uk-app-font-size-xl);
+    font-weight: var(--uk-app-font-weight-bold);
+    color: var(--uk-app-primary);
+    margin: var(--uk-app-spacing-md) 0;
+}
+
+.auth001-work {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uk-app-spacing-lg);
+    flex: 1;
+}
+
+.auth001-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uk-app-spacing-md);
+    padding: var(--uk-app-spacing-lg);
+    background: var(--uk-app-bg-surface);
+    border: 1px solid var(--uk-app-border);
+    border-radius: var(--uk-app-radius-md);
+    box-shadow: var(--uk-app-shadow-sm);
+}
+
+.auth001-title {
+    font-size: var(--uk-app-font-size-2xl);
+    font-weight: var(--uk-app-font-weight-bold);
+    color: var(--uk-app-text-primary);
+    margin: 0 0 var(--uk-app-spacing-sm) 0;
+    text-align: center;
+}
+
+.auth001-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uk-app-spacing-md);
+}
+
+.auth001-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uk-app-spacing-xs);
+}
+
+.auth001-field--checkbox {
+    flex-direction: row;
+    align-items: center;
+}
+
+.auth001-label {
+    font-size: var(--uk-app-font-size-sm);
+    font-weight: var(--uk-app-font-weight-medium);
+    color: var(--uk-app-text-secondary);
+}
+
+.auth001-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: var(--uk-app-spacing-xs);
+}
+
+.auth001-links {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--uk-app-spacing-sm);
+    margin-top: var(--uk-app-spacing-md);
+}
+
+.auth001-link {
+    font-size: var(--uk-app-font-size-sm);
+    color: var(--uk-app-primary);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.auth001-link:hover {
+    text-decoration: underline;
+}
+
+.auth001-error-banner {
+    display: flex;
+    align-items: center;
+    gap: var(--uk-app-spacing-sm);
+    padding: var(--uk-app-spacing-sm) var(--uk-app-spacing-md);
+    background: var(--uk-app-danger-bg);
+    border: 1px solid var(--uk-app-danger);
+    border-radius: var(--uk-app-radius-sm);
+    color: var(--uk-app-danger);
+    font-size: var(--uk-app-font-size-sm);
+}
+
+.auth001-toast-region {
+    position: fixed;
+    top: var(--uk-app-spacing-lg);
+    right: var(--uk-app-spacing-lg);
+    z-index: var(--uk-app-z-index-toast);
+    display: flex;
+    flex-direction: column;
+    gap: var(--uk-app-spacing-xs);
+    pointer-events: none;
+}
+
+.auth001-toast {
+    pointer-events: auto;
+    padding: var(--uk-app-spacing-sm) var(--uk-app-spacing-md);
+    background: var(--uk-app-bg-surface);
+    border: 1px solid var(--uk-app-border);
+    border-radius: var(--uk-app-radius-sm);
+    box-shadow: var(--uk-app-shadow-md);
+    font-size: var(--uk-app-font-size-sm);
+    color: var(--uk-app-text-primary);
+    min-width: 200px;
+}
+
+.auth001-toast--error {
+    border-color: var(--uk-app-danger);
+    color: var(--uk-app-danger);
+    background: var(--uk-app-danger-bg);
+}

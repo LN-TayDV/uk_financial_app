@@ -232,6 +232,16 @@ Không có exception — pattern SDL-A/T1 chuẩn.
 > (cash metric → CAS, hay risk overlay → ACC?). Evidence nghiêng "risk overlay" (ACC giữ breach view) nhưng **giá trị ngưỡng là chính sách**
 > → **user/domain owner quyết**; tới lúc đó ACC/001 **giữ nguyên** `safetyThreshold`/`breachDate` như hiện tại.
 
+### 4.8 IA Review — Alternative considered + why current won
+
+| Phương án | Mô tả | Lý do bác |
+|-----------|-------|-----------|
+| SDL-G / T6 (Export Modal) | CRUD qua modal đơn lẻ, không có tabs phân tích | Task yêu cầu master-detail phân tích với 3 view riêng (Danh sách/Phân bổ/Xu hướng), không phù hợp modal đơn mục đích |
+| SDL-B / T2 (Command Room) | Sliders what-if + multi KPI + heatmap + gợi ý chiến lược | Task là read-only phân tích báo cáo, không có mô phỏng giả định hay heatmap nhạy cảm; over-engineering |
+| Single-page scroll (không tab) | Tất cả nội dung trên một trang cuộn dài | 3 view phân tích có ngữ cảnh khác nhau (bảng chi tiết vs stacked bar vs line chart); tab giữ ngữ cảnh và cho phép chuyển đổi nhanh mà không mất vị trí |
+
+**Chosen:** SDL-A / T1 + FB-07 — zone mapping Z-CMD/Z-SUB/Z-AUX/Z-WORK, 3 tabs, KPI strip, filter bar. Khớp với task drill-down từ HOM-001 và FB-07 Financial Statement pattern.
+
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|
 | KPI: Tiền vào | **ALGO-001 → SoT: CAS/001 ALGO-002 (`get-inflow-outflow`)** | CashFlowResponse.totalInflow *(định nghĩa theo CAS)* |

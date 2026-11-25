@@ -1407,6 +1407,234 @@ class CapitalBudgetingService:
 
 ---
 
+## CONTEXT 10: PORTFOLIO MANAGEMENT
+
+**Bounded Context:** `PortfolioManagement`
+**Subdomain:** Core Domain — Portfolio construction & optimization
+**Primary Sources:**
+- `MODERN_PORTFOLIO.txt` — Elton, Gruber, Brown, Goetzmann (9th ed., Wiley 2014)
+- `portfolio-optimization-book.txt` — Daniel P. Palomar (Cambridge UP 2025)
+- `Active Portfolio Management.txt` — Grinold & Kahn (notes by Zhipeng Yan)
+
+**Evidence Batch:** K1 (Portfolio theory books, extracted to `.claude/knowledge/books/txt-extract/`)
+
+### Domain Logic (from K1 extraction)
+
+The PortfolioManagement context handles optimal portfolio construction:
+- Mean–variance optimization (Markowitz 1952)
+- Maximum Sharpe ratio (tangency portfolio)
+- Utility-based optimization (risk aversion parameterized)
+- CAPM equilibrium pricing
+- Alpha generation and Information Ratio measurement
+- Fundamental Law of Active Management (IR = IC × BR)
+
+### Entities
+
+#### Portfolio (Aggregate Root)
+```python
+class Portfolio:
+    id: PortfolioId
+    benchmark: Benchmark
+    weights: Dict[AssetId, Weight]       # w_i, sum = 1
+    expected_return: Percentage          # w'μ
+    expected_risk: Percentage            # sqrt(w'Σw)
+    sharpe_ratio: SharpeRatio            # (E[R] - Rf) / σ
+    alpha: Percentage                    # residual return vs CAPM
+    beta: Beta                           # systematic risk vs benchmark
+    information_ratio: InformationRatio  # alpha / residual_risk
+    is_efficient: bool                   # on efficient frontier?
+    created_at: Timestamp
+    rebalanced_at: Optional[Timestamp]
+
+    def calculate_expected_return(mu: Dict[AssetId, Percentage]) -> Percentage
+    def calculate_variance(cov: CovarianceMatrix) -> Percentage
+    def calculate_sharpe_ratio(rf: Percentage) -> SharpeRatio
+    def calculate_alpha(capm: CAPMModel) -> Percentage
+    def calculate_information_ratio(alpha: Percentage, residual_risk: Percentage) -> InformationRatio
+    def is_on_efficient_frontier(frontier: EfficientFrontier) -> bool
+```
+
+#### EfficientFrontier
+```python
+class EfficientFrontier:
+    id: FrontierId
+    assets: List[Asset]
+    expected_returns: Dict[AssetId, Percentage]  # μ
+    covariance_matrix: CovarianceMatrix          # Σ
+    risk_free_rate: Percentage                   # Rf
+    portfolios: List[Portfolio]                  # frontier portfolios
+    tangency_portfolio: Portfolio                # max Sharpe ratio
+    min_variance_portfolio: Portfolio            # min risk
+
+    def get_portfolio_for_risk(target_risk: Percentage) -> Portfolio
+    def get_portfolio_for_return(target_return: Percentage) -> Portfolio
+    def is_efficient(portfolio: Portfolio) -> bool
+```
+
+### Value Objects
+
+#### Weight
+```python
+@dataclass(frozen=True)
+class Weight:
+    value: Decimal  # w_i ∈ [0, 1] (or [-1, 1] if shorting allowed)
+    asset_id: AssetId
+
+    def __post_init__(self):
+        if not -1 <= self.value <= 1:
+            raise ValueError("Weight must be in [-1, 1]")
+```
+
+#### SharpeRatio
+```python
+@dataclass(frozen=True)
+class SharpeRatio:
+    value: Decimal  # (E[R] - Rf) / σ
+
+    def is_attractive(self, threshold: Decimal = Decimal("1.0")) -> bool:
+        return self.value >= threshold
+```
+
+#### InformationRatio
+```python
+@dataclass(frozen=True)
+class InformationRatio:
+    value: Decimal  # α / ω (residual return / residual risk)
+    ic: Optional[InformationCoefficient] = None  # forecasting skill
+    breadth: Optional[int] = None  # independent forecasts per year
+
+    @property
+    def fundamental_law_check(self) -> bool:
+        # IR ≈ IC × BR (within approximation tolerance)
+        if self.ic and self.breadth:
+            expected = self.ic.value * self.breadth
+            return abs(self.value - expected) < Decimal("0.1")
+        return True
+```
+
+#### InformationCoefficient
+```python
+@dataclass(frozen=True)
+class InformationCoefficient:
+    value: Decimal  # correlation between forecasts and actual outcomes, [-1, 1]
+
+    def skill_level(self) -> str:
+        if abs(self.value) >= Decimal("0.1"): return "high"
+        if abs(self.value) >= Decimal("0.05"): return "moderate"
+        return "low"
+```
+
+### Domain Services
+
+#### PortfolioOptimizationService
+```python
+class PortfolioOptimizationService:
+    def mean_variance_optimize(
+        self,
+        mu: Dict[AssetId, Percentage],
+        sigma: CovarianceMatrix,
+        target_risk: Optional[Percentage] = None,
+        target_return: Optional[Percentage] = None,
+        no_shorting: bool = True
+    ) -> Portfolio:
+        # Markowitz 1952: max w'μ s.t. w'Σw ≤ σ², w'1 = 1
+        # Source: Palomar Ch.7 §7.1
+
+    def max_sharpe_ratio(
+        self,
+        mu: Dict[AssetId, Percentage],
+        sigma: CovarianceMatrix,
+        rf: Percentage
+    ) -> Portfolio:
+        # max (w'μ - Rf) / sqrt(w'Σw) s.t. w'1 = 1
+        # Source: Palomar Ch.7 §7.2
+
+    def utility_optimize(
+        self,
+        mu: Dict[AssetId, Percentage],
+        sigma: CovarianceMatrix,
+        risk_aversion: Decimal  # λ
+    ) -> Portfolio:
+        # max w'μ - (λ/2) × w'Σw
+        # Closed-form: w* = (1/λ) Σ^(-1) μ
+        # Source: Palomar Ch.7 §7.3
+```
+
+#### CAPMService
+```python
+class CAPMService:
+    def expected_return(
+        self,
+        beta: Beta,
+        rf: Percentage,
+        market_risk_premium: Percentage
+    ) -> Percentage:
+        # E[R] = Rf + β × ERP
+        # Source: Grinold & Kahn Ch.2
+
+    def alpha(
+        self,
+        actual_return: Percentage,
+        expected_return: Percentage
+    ) -> Percentage:
+        # α = R_actual - E[R_CAPM]
+        # Source: Grinold & Kahn Ch.5
+
+    def security_market_line(
+        self,
+        betas: List[Beta]
+    ) -> List[Tuple[Beta, Percentage]]:
+        # Returns (β, E[R]) pairs on the SML
+```
+
+#### FundamentalLawService
+```python
+class FundamentalLawService:
+    def information_ratio(
+        self,
+        ic: InformationCoefficient,
+        breadth: int
+    ) -> InformationRatio:
+        # IR = IC × BR
+        # Source: Grinold & Kahn Ch.6, formula (6.1)
+
+    def optimal_aggressiveness(
+        self,
+        ir: InformationRatio,
+        risk_aversion: Decimal  # λ
+    ) -> Percentage:
+        # ω* = IR / (2λ)
+        # Source: Grinold & Kahn Ch.6
+
+    def optimal_value_added(
+        self,
+        ir: InformationRatio,
+        risk_aversion: Decimal  # λ
+    ) -> Decimal:
+        # VA* = IR² / (4λR)
+        # Source: Grinold & Kahn Ch.6
+
+    def check_additivity(
+        self,
+        components: List[Tuple[int, Decimal]]  # (BR, IC) pairs
+    ) -> Decimal:
+        # IR² = Σ BR_i × IC_i²
+        # Source: Grinold & Kahn Ch.6 §II
+```
+
+### Business Rules (from K1 extraction)
+
+1. **BR-PORT-001** — Portfolio weights must sum to 1 (fully invested constraint)
+2. **BR-PORT-002** — Efficient frontier portfolios are not dominated (no portfolio with higher return at same/lower risk)
+3. **BR-PORT-003** — Sharpe ratio requires risk-free rate input; tangency portfolio is investor-invariant (separation theorem)
+4. **BR-PORT-004** — Alpha is benchmark-relative: alpha of benchmark = 0, alpha of risk-free = 0
+5. **BR-PORT-005** — Information Ratio = IC × BR (Fundamental Law, approximate)
+6. **BR-PORT-006** — Value added increases with square of Information Ratio: VA* ∝ IR²
+7. **BR-PORT-007** — Forecasts must be independent for Fundamental Law to hold (no correlated information sources)
+8. **BR-PORT-008** — Diversification benefit requires correlation < 1 between assets
+
+---
+
 ## CROSS-CONTEXT RELATIONSHIPS
 
 ```

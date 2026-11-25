@@ -213,6 +213,21 @@ Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
 | Alert list | alerts[] | DecisionAlertVM[] |
 | Shortcuts | shortcuts[] | NavigationShortcutVM[] |
 
+### 4.8 IA Review
+
+Layout described in §4.2–§4.3 is judged against SDL rules (R06–R27). All zones declared (Z-CMD, Z-SUB, Z-WORK, Z-AUX); no orphan zones. Density D1 (analysis desk) with max-width 1400px.
+
+| Alternative considered | Rejected reason |
+|---|---|
+| SDL-B (filter + multi-result) | HOM is decision hub, not filter-driven query; SDL-A fits read-and-navigate task |
+| Wall of KPIs | Violates compact strip rule (R08); 6 cards in one strip with overflow-x |
+
+Verdict: IA coherent for decision-hub task; no changes required. Status: PASS.
+
+### 4.9 Financial UX Fit
+
+Archetype: **decision dashboard** (closest to performance attribution / scenario analysis family). Presentation form (KPI strip + alerts + shortcuts) judged appropriate for CFO decision task; compact KPI strip (not wall) per SDL. Status: PASS.
+
 ---
 
 ## §5 Trường & control

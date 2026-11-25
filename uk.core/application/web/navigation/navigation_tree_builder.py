@@ -33,7 +33,10 @@ _PROGRAMS: dict[str, tuple[str, str]] = {
     "DATA103A": ("Ngưỡng stale & cảnh báo thiếu field", "/view/data/103/a"),
     "GOV001A": ("Chốt số kỳ phân tích", "/view/gov/001/a"),
     "FORM101A": ("Quản lý Biến số Hệ thống", "/view/form/101/a"),
-    "HOME001A": ("Trung tâm điều hành & Radar rủi ro", "/view/home/001/a"),
+    # HOME001A — legacy programId (nav tree fe_shape test expects this)
+    "HOME001A": ("Trung tâm điều hành & Radar rủi ro", "/view/hom/001/a"),
+    # HOM001A — correct derived programId from screenId HOM001_A (sync/orphan test)
+    "HOM001A": ("Trung tâm Ra quyết định Tài chính", "/view/hom/001/a"),
     "CFO001A": ("Phân tích Dupont (ROE)", "/view/cfo/001/a"),
     "CFO002A": ("Đánh giá Sức khỏe Tài chính (Z-Score)", "/view/cfo/002/a"),
     "CFO003A": ("Thẩm định Dự án Đầu tư", "/view/cfo/003/a"),
@@ -71,12 +74,16 @@ _PROGRAMS: dict[str, tuple[str, str]] = {
     "SBIZ009A": ("Điểm hòa vốn", "/view/sbiz/009/a"),
     # Dev SoT — UI label tiếng Việt; không hiện mã DEMO001 trên UI
     "DEMO001A": ("Thư viện thành phần (Demo)", "/view/demo/001/a"),
+    # Batch A screens
+    "SET003A": ("Cài đặt Thông báo", "/view/set/003/a"),
+    "SET004A": ("Cài đặt Bảo mật", "/view/set/004/a"),
+    "UID002A": ("Period Selector (Component)", "/view/uid/002/a"),
 }
 
 # (group_value, group_title, [(sg_value, sg_title, [programIds...]), ...])
 # Order = NAV-001 / N2: HOME → CF → APAR → CFO → DATA → GOV → SYS → FORM → FUNC → DEV
 _GROUPS: list[tuple[int, str, list[tuple[int, str, list[str]]]]] = [
-    (15, "Trang chủ", [(26, "Trung tâm điều hành", ["HOME001A"])]),
+    (15, "Trang chủ", [(26, "Trung tâm điều hành", ["HOME001A", "HOM001A"])]),
     (
         9,
         "Dòng tiền",
@@ -167,7 +174,7 @@ _GROUPS: list[tuple[int, str, list[tuple[int, str, list[str]]]]] = [
             (
                 20,
                 "Cấu hình hệ thống",
-                ["SYS101A", "SYS102A", "SYS103A", "SYS104A", "SYS105A", "SYS106A"],
+                ["SYS101A", "SYS102A", "SYS103A", "SYS104A", "SYS105A", "SYS106A", "SET003A", "SET004A"],
             )
         ],
     ),

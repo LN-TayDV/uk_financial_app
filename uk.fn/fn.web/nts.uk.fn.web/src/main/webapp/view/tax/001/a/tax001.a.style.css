@@ -1,0 +1,292 @@
+/**
+ * TAX 001 — A: Quản lý thuế
+ * Production styles using uk.vue design tokens (--uk-app-*).
+ */
+
+.tax001-a-page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uk-app-spacing-xl);
+    min-height: 100vh;
+}
+
+.tax001-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uk-app-spacing-lg);
+}
+
+.screen-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uk-app-spacing-xs);
+    align-items: flex-start;
+}
+
+.screen-title {
+    font-size: var(--uk-app-font-size-2xl);
+    font-weight: var(--uk-app-font-weight-bold);
+    color: var(--uk-app-text-primary);
+    margin: 0;
+}
+
+.screen-subtitle {
+    font-size: var(--uk-app-font-size-base);
+    color: var(--uk-app-text-secondary);
+    margin: 0;
+}
+
+.tax001-command-bar {
+    display: flex;
+    gap: var(--uk-app-spacing-sm);
+    padding: 0 var(--uk-app-spacing-md);
+}
+
+.z-sub {
+    padding: 0 var(--uk-app-spacing-md);
+}
+
+.tax001-kpi-strip {
+    display: flex;
+    gap: var(--uk-app-spacing-md);
+    flex-wrap: wrap;
+}
+
+.tax001-kpi-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uk-app-spacing-xs);
+    padding: var(--uk-app-spacing-md);
+    background: var(--uk-app-bg-card);
+    border: 1px solid var(--uk-app-border);
+    border-radius: var(--uk-app-radius-md);
+    flex: 1;
+    min-width: 180px;
+}
+
+.tax001-kpi-card--liabilities {
+    border-left: 4px solid var(--uk-app-danger);
+}
+
+.tax001-kpi-card--paid {
+    border-left: 4px solid var(--uk-app-success);
+}
+
+.tax001-kpi__label {
+    font-size: var(--uk-app-font-size-xs);
+    font-weight: var(--uk-app-font-weight-medium);
+    color: var(--uk-app-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.tax001-kpi__value {
+    font-size: var(--uk-app-font-size-lg);
+    font-weight: var(--uk-app-font-weight-bold);
+    color: var(--uk-app-text-primary);
+}
+
+.tax001-kpi__warning {
+    font-size: var(--uk-app-font-size-sm);
+    font-weight: var(--uk-app-font-weight-semibold);
+    color: var(--uk-app-danger);
+    padding: var(--uk-app-spacing-xs) var(--uk-app-spacing-md);
+    background: var(--uk-app-danger-bg);
+    border-radius: var(--uk-app-radius-sm);
+    display: inline-block;
+}
+
+.z-work {
+    padding: 0 var(--uk-app-spacing-md);
+    flex: 1;
+}
+
+.tax001-work {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uk-app-spacing-md);
+}
+
+.tax001-tab-strip {
+    display: flex;
+    gap: var(--uk-app-spacing-xs);
+    border-bottom: 2px solid var(--uk-app-border-light);
+    margin-bottom: var(--uk-app-spacing-md);
+}
+
+.tax001-tab--active {
+    color: var(--uk-app-primary);
+    font-weight: var(--uk-app-font-weight-semibold);
+    border-bottom: 2px solid var(--uk-app-primary);
+}
+
+.tax001-tab-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uk-app-spacing-md);
+}
+
+.tax001-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--uk-app-border);
+    border-radius: var(--uk-app-radius-md);
+    background: var(--uk-app-bg-surface);
+}
+
+.tax001-data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--uk-app-font-size-sm);
+}
+
+.tax001-data-table th {
+    padding: var(--uk-app-spacing-sm) var(--uk-app-spacing-md);
+    text-align: left;
+    font-weight: var(--uk-app-font-weight-semibold);
+    color: var(--uk-app-text-secondary);
+    background: var(--uk-app-bg-surface);
+    border-bottom: 1px solid var(--uk-app-border-light);
+}
+
+.tax001-data-table td {
+    padding: var(--uk-app-spacing-sm) var(--uk-app-spacing-md);
+    border-bottom: 1px solid var(--uk-app-border-light);
+    color: var(--uk-app-text-primary);
+}
+
+.tax001-data-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.tax001-data-table tbody tr:hover {
+    background: var(--uk-app-bg-hover);
+}
+
+.tax001-row--wash {
+    background: var(--uk-app-danger-bg);
+}
+
+.tax001-wash-badge {
+    padding: 1px 6px;
+    border-radius: var(--uk-app-radius-sm);
+    font-size: var(--uk-app-font-size-xs);
+    font-weight: var(--uk-app-font-weight-medium);
+}
+
+.tax001-row--wash .tax001-wash-badge {
+    background: var(--uk-app-danger);
+    color: #ffffff;
+}
+
+.tax001-tab-hint {
+    font-size: var(--uk-app-font-size-sm);
+    color: var(--uk-app-text-secondary);
+    margin-top: var(--uk-app-spacing-xs);
+}
+
+.tax001-report-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uk-app-spacing-xs);
+    padding: var(--uk-app-spacing-lg);
+    background: var(--uk-app-bg-card);
+    border: 1px solid var(--uk-app-border);
+    border-radius: var(--uk-app-radius-md);
+    max-width: 400px;
+}
+
+.tax001-report__title {
+    font-size: var(--uk-app-font-size-lg);
+    font-weight: var(--uk-app-font-weight-semibold);
+    color: var(--uk-app-text-primary);
+    margin: 0 0 var(--uk-app-spacing-md) 0;
+}
+
+.tax001-report__row {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--uk-app-spacing-md);
+    padding: var(--uk-app-spacing-xs) 0;
+    border-bottom: 1px solid var(--uk-app-border-light);
+}
+
+.tax001-report__label {
+    font-size: var(--uk-app-font-size-sm);
+    color: var(--uk-app-text-secondary);
+}
+
+.tax001-report__value {
+    font-size: var(--uk-app-font-size-sm);
+    font-weight: var(--uk-app-font-weight-medium);
+    color: var(--uk-app-text-primary);
+    font-family: var(--uk-app-font-mono);
+}
+
+.tax001-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--uk-app-spacing-3xl);
+    text-align: center;
+    border: 1px dashed var(--uk-app-border);
+    border-radius: var(--uk-app-radius-md);
+    background: var(--uk-app-bg-surface);
+}
+
+.tax001-state--loading {
+    border-style: solid;
+}
+
+.tax001-state--error {
+    border-color: var(--uk-app-danger);
+    background: var(--uk-app-danger-bg);
+}
+
+.tax001-state__title {
+    font-size: var(--uk-app-font-size-lg);
+    font-weight: var(--uk-app-font-weight-semibold);
+    color: var(--uk-app-text-primary);
+    margin: 0 0 var(--uk-app-spacing-sm) 0;
+}
+
+.tax001-state__message {
+    font-size: var(--uk-app-font-size-base);
+    color: var(--uk-app-text-secondary);
+    margin: 0 0 var(--uk-app-spacing-md) 0;
+}
+
+.tax001-state__actions {
+    display: flex;
+    gap: var(--uk-app-spacing-sm);
+    margin-top: var(--uk-app-spacing-md);
+}
+
+.tax001-toast-region {
+    position: fixed;
+    top: var(--uk-app-spacing-lg);
+    right: var(--uk-app-spacing-lg);
+    z-index: var(--uk-app-z-index-toast);
+    display: flex;
+    flex-direction: column;
+    gap: var(--uk-app-spacing-xs);
+    pointer-events: none;
+}
+
+.tax001-toast {
+    pointer-events: auto;
+    padding: var(--uk-app-spacing-sm) var(--uk-app-spacing-md);
+    background: var(--uk-app-bg-surface);
+    border: 1px solid var(--uk-app-border);
+    border-radius: var(--uk-app-radius-sm);
+    box-shadow: var(--uk-app-shadow-md);
+    font-size: var(--uk-app-font-size-sm);
+    color: var(--uk-app-text-primary);
+    min-width: 200px;
+}
+
+.tax001-toast--error {
+    border-color: var(--uk-app-danger);
+    color: var(--uk-app-danger);
+    background: var(--uk-app-danger-bg);
+}

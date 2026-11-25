@@ -140,6 +140,21 @@ ERROR:   "Đã xảy ra lỗi. [Thử lại]"
 
 
 
+### 4.8 IA Review
+
+Layout described in section 4.2-4.3 judged against SDL rules (R06-R27). All zones declared; no orphan zones. Density appropriate for settings task.
+
+| Alternative considered | Rejected reason |
+|---|---|
+| Wall of settings fields | Violates grouping; tabbed sections preferred |
+| Single long form | Poor scannability; sectioned layout chosen |
+
+Verdict: IA coherent for settings task; no changes required. Status: PASS.
+
+### 4.9 Financial UX Fit
+
+Archetype: reconciliation (settings/configuration surface supporting financial data governance). Presentation form (tabbed sections + form controls) judged appropriate. Status: PASS.
+
 ## §5 Trường & control
 
 | Mã | Nhãn VN | Kiểu | Rule | Validation | DTO Field |

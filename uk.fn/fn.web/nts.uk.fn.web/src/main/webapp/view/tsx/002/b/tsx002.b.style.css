@@ -1,0 +1,246 @@
+/* TSX 002 — B: Biến động theo kỳ */
+.tsx002b-page {
+    display: flex;
+    flex-direction: column;
+}
+
+.tsx002b-container {
+    width: 100%;
+    padding: 1.5rem;
+}
+
+/* Header */
+.tsx002b-cmd {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.tsx002b-header h1.tsx002b-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--uk-text-primary);
+    margin: 0;
+}
+
+.tsx002b-header p.tsx002b-subtitle {
+    color: var(--uk-text-secondary);
+    margin: 0.25rem 0 0 0;
+    font-size: 0.95rem;
+}
+
+.tsx002b-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* Work section */
+.tsx002b-work {
+    width: 100%;
+}
+
+/* States */
+.tsx002b-state {
+    padding: 2rem;
+    text-align: center;
+    border-radius: 0.5rem;
+}
+
+.tsx002b-state--loading {
+    background: var(--uk-bg-surface);
+    border: 1px solid var(--uk-border-light);
+}
+
+.tsx002b-state--error {
+    background: var(--uk-bg-error-light);
+    border: 1px solid var(--uk-border-error);
+    color: var(--uk-text-error);
+}
+
+.tsx002b-state__title {
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+}
+
+.tsx002b-state__actions {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+/* Content */
+.tsx002b-content-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.tsx002b-section {
+    width: 100%;
+}
+
+.tsx002b-section__title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--uk-text-primary);
+    margin: 0 0 0.75rem 0;
+}
+
+.tsx002b-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--uk-border-light);
+    border-radius: 0.5rem;
+}
+
+.tsx002b-variance-table,
+.tsx002b-top-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.tsx002b-variance-table th,
+.tsx002b-variance-table td,
+.tsx002b-top-table th,
+.tsx002b-top-table td {
+    padding: 0.625rem 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid var(--uk-border-light);
+}
+
+.tsx002b-variance-table th,
+.tsx002b-top-table th {
+    font-weight: 600;
+    color: var(--uk-text-secondary);
+    background: var(--uk-bg-surface);
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.tsx002b-variance-table tr:last-child td,
+.tsx002b-top-table tr:last-child td {
+    border-bottom: none;
+}
+
+.tsx002b-variance-row:hover,
+.tsx002b-top-row:hover {
+    background: var(--uk-bg-hover);
+}
+
+/* Cells */
+.tsx002b-metric-header,
+.tsx002b-metric-cell,
+.tsx002b-unit-header,
+.tsx002b-unit-cell,
+.tsx002b-period-header,
+.tsx002b-period-cell,
+.tsx002b-rank-header,
+.tsx002b-rank-cell {
+    white-space: nowrap;
+}
+
+.tsx002b-metric-label {
+    font-weight: 600;
+    color: var(--uk-text-primary);
+    display: block;
+}
+
+.tsx002b-metric-unit {
+    font-size: 0.8rem;
+    color: var(--uk-text-secondary);
+    display: block;
+}
+
+.tsx002b-delta-cell {
+    text-align: right;
+    min-width: 90px;
+}
+
+.tsx002b-delta {
+    font-family: var(--uk-font-mono);
+    font-weight: 700;
+    color: var(--uk-text-primary);
+}
+
+.tsx002b-dir-badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.125rem 0.4rem;
+    border-radius: 0.25rem;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+}
+
+.tsx002b-dir--up .tsx002b-dir-badge {
+    background: var(--uk-bg-success-light);
+    color: var(--uk-text-success);
+}
+
+.tsx002b-dir--down .tsx002b-dir-badge {
+    background: var(--uk-bg-error-light);
+    color: var(--uk-text-error);
+}
+
+.tsx002b-dir--flat .tsx002b-dir-badge {
+    background: var(--uk-bg-surface);
+    color: var(--uk-text-muted);
+}
+
+/* Note */
+.tsx002b-note {
+    font-size: 0.8rem;
+    color: var(--uk-text-muted);
+    margin-top: 0.5rem;
+}
+
+.tsx002b-empty {
+    padding: 2rem;
+    text-align: center;
+    color: var(--uk-text-muted);
+}
+
+/* Action footer */
+.tsx002b-action {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--uk-border-light);
+    font-size: 0.8rem;
+    color: var(--uk-text-muted);
+}
+
+.tsx002b-hint {
+    display: block;
+}
+
+/* Toasts */
+.tsx002b-toast-region {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    pointer-events: none;
+}
+
+.tsx002b-toast {
+    pointer-events: auto;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    box-shadow: var(--uk-shadow-md);
+    font-size: 0.9rem;
+    background: var(--uk-bg-surface);
+    border: 1px solid var(--uk-border-light);
+    color: var(--uk-text-primary);
+}
+
+.tsx002b-toast--error {
+    background: var(--uk-bg-error-light);
+    border-color: var(--uk-border-error);
+    color: var(--uk-text-error);
+}

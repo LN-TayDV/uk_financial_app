@@ -1,0 +1,351 @@
+/**
+ * APA 001 — A: Phân tích Phải thu & Tuổi nợ
+ * Production styles using uk.vue design tokens (--uk-app-*).
+ */
+
+.apa001-a-page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uk-app-spacing-xl);
+    min-height: 100vh;
+}
+
+.apa001-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uk-app-spacing-lg);
+}
+
+.screen-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uk-app-spacing-xs);
+    align-items: flex-start;
+}
+
+.screen-title {
+    font-size: var(--uk-app-font-size-2xl);
+    font-weight: var(--uk-app-font-weight-bold);
+    color: var(--uk-app-text-primary);
+    margin: 0;
+}
+
+.screen-subtitle {
+    font-size: var(--uk-app-font-size-base);
+    color: var(--uk-app-text-secondary);
+    margin: 0;
+}
+
+.apa001-command-bar {
+    display: flex;
+    gap: var(--uk-app-spacing-sm);
+    flex-wrap: wrap;
+    padding: 0 var(--uk-app-spacing-md);
+}
+
+.z-sub {
+    padding: 0 var(--uk-app-spacing-md);
+}
+
+.apa001-sub {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uk-app-spacing-md);
+    background: var(--uk-app-bg-surface);
+    border: 1px solid var(--uk-app-border);
+    border-radius: var(--uk-app-radius-md);
+    padding: var(--uk-app-spacing-md);
+}
+
+.apa001-context {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uk-app-spacing-sm);
+}
+
+.apa001-context-row {
+    display: flex;
+    gap: var(--uk-app-spacing-md);
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.apa001-label {
+    font-size: var(--uk-app-font-size-sm);
+    font-weight: var(--uk-app-font-weight-medium);
+    color: var(--uk-app-text-secondary);
+    white-space: nowrap;
+}
+
+.apa001-select {
+    font-size: var(--uk-app-font-size-sm);
+    padding: var(--uk-app-spacing-xs) var(--uk-app-spacing-sm);
+    border: 1px solid var(--uk-app-border);
+    border-radius: var(--uk-app-radius-sm);
+    background: var(--uk-app-bg-card);
+    color: var(--uk-app-text-primary);
+    min-width: 120px;
+}
+
+.apa001-badge {
+    font-size: var(--uk-app-font-size-sm);
+    font-weight: var(--uk-app-font-weight-medium);
+    padding: var(--uk-app-spacing-xs) var(--uk-app-spacing-sm);
+    border-radius: var(--uk-app-radius-sm);
+    background: var(--uk-app-bg-card);
+    border: 1px solid var(--uk-app-border);
+    color: var(--uk-app-text-primary);
+    margin-left: var(--uk-app-spacing-sm);
+}
+
+.apa001-badge--stale {
+    color: var(--uk-app-text-warning);
+    border-color: var(--uk-app-text-warning);
+}
+
+.apa001-kpi-strip {
+    display: flex;
+    gap: var(--uk-app-spacing-md);
+    flex-wrap: wrap;
+}
+
+.apa001-kpi-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uk-app-spacing-xs);
+    padding: var(--uk-app-spacing-md);
+    background: var(--uk-app-bg-card);
+    border: 1px solid var(--uk-app-border);
+    border-radius: var(--uk-app-radius-md);
+    flex: 1;
+    min-width: 160px;
+}
+
+.apa001-kpi__label {
+    font-size: var(--uk-app-font-size-xs);
+    font-weight: var(--uk-app-font-weight-medium);
+    color: var(--uk-app-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.apa001-kpi__value {
+    font-size: var(--uk-app-font-size-lg);
+    font-weight: var(--uk-app-font-weight-bold);
+    color: var(--uk-app-text-primary);
+}
+
+.apa001-kpi__unit {
+    font-size: var(--uk-app-font-size-xs);
+    color: var(--uk-app-text-muted);
+}
+
+.apa001-chip-strip {
+    display: flex;
+    gap: var(--uk-app-spacing-xs);
+    flex-wrap: wrap;
+}
+
+.z-work {
+    padding: 0 var(--uk-app-spacing-md);
+    flex: 1;
+}
+
+.apa001-work {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uk-app-spacing-md);
+}
+
+.apa001-content-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uk-app-spacing-lg);
+}
+
+.apa001-grid-section,
+.apa001-secondary {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uk-app-spacing-md);
+}
+
+.apa001-section__title {
+    font-size: var(--uk-app-font-size-lg);
+    font-weight: var(--uk-app-font-weight-semibold);
+    color: var(--uk-app-text-primary);
+    margin: 0 0 var(--uk-app-spacing-sm) 0;
+}
+
+.apa001-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--uk-app-border);
+    border-radius: var(--uk-app-radius-md);
+    background: var(--uk-app-bg-surface);
+}
+
+.apa001-data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--uk-app-font-size-sm);
+}
+
+.apa001-data-table th {
+    padding: var(--uk-app-spacing-sm) var(--uk-app-spacing-md);
+    text-align: left;
+    font-weight: var(--uk-app-font-weight-semibold);
+    color: var(--uk-app-text-secondary);
+    background: var(--uk-app-bg-surface);
+    border-bottom: 1px solid var(--uk-app-border-light);
+    white-space: nowrap;
+}
+
+.apa001-data-table td {
+    padding: var(--uk-app-spacing-sm) var(--uk-app-spacing-md);
+    border-bottom: 1px solid var(--uk-app-border-light);
+    color: var(--uk-app-text-primary);
+}
+
+.apa001-data-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.apa001-row--overlimit {
+    background: var(--uk-app-danger-bg);
+}
+
+.apa001-secondary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--uk-app-spacing-lg);
+}
+
+.apa001-dso-table {
+    border: 1px solid var(--uk-app-border);
+    border-radius: var(--uk-app-radius-md);
+    background: var(--uk-app-bg-surface);
+    padding: var(--uk-app-spacing-md);
+}
+
+.apa001-chart-wrap {
+    border: 1px solid var(--uk-app-border);
+    border-radius: var(--uk-app-radius-md);
+    background: var(--uk-app-bg-surface);
+    padding: var(--uk-app-spacing-md);
+    display: flex;
+    flex-direction: column;
+    gap: var(--uk-app-spacing-md);
+}
+
+.apa001-chart-placeholder {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uk-app-spacing-md);
+}
+
+.apa001-chart-bar {
+    display: flex;
+    height: 24px;
+    border-radius: var(--uk-app-radius-sm);
+    overflow: hidden;
+    border: 1px solid var(--uk-app-border-light);
+}
+
+.apa001-chart-segment {
+    height: 100%;
+}
+
+.apa001-chart-segment--current {
+    background: var(--uk-app-success);
+}
+
+.apa001-chart-segment--pd1_30 {
+    background: var(--uk-app-primary);
+}
+
+.apa001-chart-segment--pd31_60 {
+    background: var(--uk-app-text-warning);
+}
+
+.apa001-chart-segment--pd61_90 {
+    background: var(--uk-app-danger);
+}
+
+.apa001-chart-segment--pd90p {
+    background: var(--uk-app-danger);
+    opacity: 0.7;
+}
+
+.apa001-chart-legend {
+    display: flex;
+    gap: var(--uk-app-spacing-sm);
+    font-size: var(--uk-app-font-size-xs);
+    color: var(--uk-app-text-secondary);
+}
+
+.apa001-legend-item {
+    white-space: nowrap;
+}
+
+.apa001-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--uk-app-spacing-3xl);
+    text-align: center;
+    border: 1px dashed var(--uk-app-border);
+    border-radius: var(--uk-app-radius-md);
+    background: var(--uk-app-bg-surface);
+}
+
+.apa001-state--loading {
+    border-style: solid;
+}
+
+.apa001-state--error {
+    border-color: var(--uk-app-danger);
+    background: var(--uk-app-danger-bg);
+}
+
+.apa001-state__title {
+    font-size: var(--uk-app-font-size-lg);
+    font-weight: var(--uk-app-font-weight-semibold);
+    color: var(--uk-app-text-primary);
+    margin: 0 0 var(--uk-app-spacing-sm) 0;
+}
+
+.apa001-state__actions {
+    display: flex;
+    gap: var(--uk-app-spacing-sm);
+    margin-top: var(--uk-app-spacing-md);
+}
+
+.apa001-toast-region {
+    position: fixed;
+    top: var(--uk-app-spacing-lg);
+    right: var(--uk-app-spacing-lg);
+    z-index: var(--uk-app-z-index-toast);
+    display: flex;
+    flex-direction: column;
+    gap: var(--uk-app-spacing-xs);
+    pointer-events: none;
+}
+
+.apa001-toast {
+    pointer-events: auto;
+    padding: var(--uk-app-spacing-sm) var(--uk-app-spacing-md);
+    background: var(--uk-app-bg-surface);
+    border: 1px solid var(--uk-app-border);
+    border-radius: var(--uk-app-radius-sm);
+    box-shadow: var(--uk-app-shadow-md);
+    font-size: var(--uk-app-font-size-sm);
+    color: var(--uk-app-text-primary);
+    min-width: 200px;
+}
+
+.apa001-toast--error {
+    border-color: var(--uk-app-danger);
+    color: var(--uk-app-danger);
+    background: var(--uk-app-danger-bg);
+}

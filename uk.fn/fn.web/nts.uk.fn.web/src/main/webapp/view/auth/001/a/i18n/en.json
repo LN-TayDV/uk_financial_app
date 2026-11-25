@@ -1,0 +1,17 @@
+{
+  "AUTH001_1": "Login",
+  "AUTH001_2": "Username",
+  "AUTH001_3": "Password",
+  "AUTH001_4": "Remember me",
+  "AUTH001_5": "Login",
+  "AUTH001_6": "Forgot password?",
+  "AUTH001_7": "Create new account",
+  "AUTH001_8": "Invalid username or password.",
+  "AUTH001_9": "Processing...",
+  "AUTH001_10": "Financial Management System",
+  "AUTH001_11": "Enter your username",
+  "AUTH001_12": "Enter your password",
+  "AUTH001_13": "Login successful",
+  "AUTH001_14": "Redirecting...",
+  "AUTH001_15": "Connection error, please try again"
+}

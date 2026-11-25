@@ -1,0 +1,294 @@
+/* GOV 002 — A: Trạng thái Hợp nhất */
+.gov002a-page {
+    display: flex;
+    flex-direction: column;
+}
+
+.gov002a-container {
+    width: 100%;
+    padding: 1.5rem;
+}
+
+/* Header */
+.gov002a-cmd {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.gov002a-header h1.gov002a-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--uk-text-primary);
+    margin: 0;
+}
+
+.gov002a-header p.gov002a-subtitle {
+    color: var(--uk-text-secondary);
+    margin: 0.25rem 0 0 0;
+    font-size: 0.95rem;
+}
+
+.gov002a-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* Work section */
+.gov002a-work {
+    width: 100%;
+}
+
+/* Filter bar */
+.gov002a-filter-bar {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+/* Summary strip */
+.gov002a-summary-strip {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.gov002a-summary-card {
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    background: var(--uk-bg-surface);
+    border: 1px solid var(--uk-border-light);
+    min-width: 110px;
+}
+
+.gov002a-summary__label {
+    font-size: 0.8rem;
+    color: var(--uk-text-secondary);
+    margin-bottom: 0.25rem;
+}
+
+.gov002a-summary__value {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--uk-text-primary);
+}
+
+.gov002a-summary--done .gov002a-summary__value {
+    color: var(--uk-text-success);
+}
+
+.gov002a-summary--processing .gov002a-summary__value {
+    color: var(--uk-text-warning);
+}
+
+.gov002a-summary--pending .gov002a-summary__value {
+    color: var(--uk-text-error);
+}
+
+/* States */
+.gov002a-state {
+    padding: 2rem;
+    text-align: center;
+    border-radius: 0.5rem;
+}
+
+.gov002a-state--loading {
+    background: var(--uk-bg-surface);
+    border: 1px solid var(--uk-border-light);
+}
+
+.gov002a-state--error {
+    background: var(--uk-bg-error-light);
+    border: 1px solid var(--uk-border-error);
+    color: var(--uk-text-error);
+}
+
+.gov002a-state__title {
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+}
+
+.gov002a-state__actions {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+/* Content */
+.gov002a-content-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.gov002a-section {
+    width: 100%;
+}
+
+.gov002a-section__title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--uk-text-primary);
+    margin: 0 0 0.75rem 0;
+}
+
+.gov002a-empty {
+    padding: 2rem;
+    text-align: center;
+    color: var(--uk-text-muted);
+}
+
+/* Table */
+.gov002a-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--uk-border-light);
+    border-radius: 0.5rem;
+}
+
+.gov002a-consolidation-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.gov002a-consolidation-table th,
+.gov002a-consolidation-table td {
+    padding: 0.625rem 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid var(--uk-border-light);
+}
+
+.gov002a-consolidation-table th {
+    font-weight: 600;
+    color: var(--uk-text-secondary);
+    background: var(--uk-bg-surface);
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.gov002a-consolidation-table tr:last-child td {
+    border-bottom: none;
+}
+
+.gov002a-consolidation-row:hover {
+    background: var(--uk-bg-hover);
+}
+
+/* Cells */
+.gov002a-unit-cell {
+    font-weight: 500;
+    color: var(--uk-text-primary);
+    width: 220px;
+}
+
+.gov002a-code-cell {
+    font-family: var(--uk-font-mono);
+    font-weight: 600;
+    width: 80px;
+}
+
+.gov002a-period-cell {
+    width: 100px;
+    color: var(--uk-text-secondary);
+}
+
+.gov002a-status-cell {
+    width: 130px;
+}
+
+.gov002a-progress-cell {
+    width: 160px;
+}
+
+.gov002a-updated-cell {
+    width: 140px;
+    color: var(--uk-text-secondary);
+    font-size: 0.85rem;
+}
+
+/* Status badge */
+.gov002a-status-badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.125rem 0.5rem;
+    border-radius: 0.25rem;
+    display: inline-block;
+}
+
+.gov002a-status--done {
+    background: var(--uk-bg-success-light);
+    color: var(--uk-text-success);
+}
+
+.gov002a-status--processing {
+    background: var(--uk-bg-warning-light);
+    color: var(--uk-text-warning);
+}
+
+.gov002a-status--pending {
+    background: var(--uk-bg-error-light);
+    color: var(--uk-text-error);
+}
+
+/* Progress bar */
+.gov002a-progress-bar {
+    width: 100px;
+    height: 8px;
+    background: var(--uk-bg-surface);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 0.25rem;
+}
+
+.gov002a-progress-fill {
+    height: 100%;
+    background: var(--uk-text-primary);
+    transition: width 0.3s ease;
+}
+
+.gov002a-progress-text {
+    font-size: 0.75rem;
+    color: var(--uk-text-muted);
+}
+
+/* Note */
+.gov002a-note {
+    font-size: 0.8rem;
+    color: var(--uk-text-muted);
+    margin-top: 0.5rem;
+}
+
+/* Toasts */
+.gov002a-toast-region {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    pointer-events: none;
+}
+
+.gov002a-toast {
+    pointer-events: auto;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    box-shadow: var(--uk-shadow-md);
+    font-size: 0.9rem;
+    background: var(--uk-bg-surface);
+    border: 1px solid var(--uk-border-light);
+    color: var(--uk-text-primary);
+}
+
+.gov002a-toast--error {
+    background: var(--uk-bg-error-light);
+    border-color: var(--uk-border-error);
+    color: var(--uk-text-error);
+}

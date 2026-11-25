@@ -8,7 +8,7 @@ const { COMMON_ROOT } = require('../cli/lib/paths.cjs');
 const { listWebappRoots } = require('../config/webapps.cjs');
 const { createViewScreenTsPaths } = require('../paths/view-import-paths.cjs');
 const { loadTsPathsJson } = require('../typescript/load-ts-paths.cjs');
-const { hubIdeIncludesFor } = require('../typescript/ide-tsconfig-shared.cjs');
+const { HUB_IDE_INCLUDES } = require('../typescript/ide-tsconfig-shared.cjs');
 
 const TYPES_DIR = path.join(COMMON_ROOT, 'build/typescript');
 const OUT_FILE = path.join(TYPES_DIR, 'ts-config-product-views.generated.json');
@@ -56,13 +56,15 @@ function generateHubViewTsconfig(commonRoot = COMMON_ROOT) {
             strictTemplates: false,
         },
         include: [
-            ...hubIdeIncludesFor(TYPES_DIR),
+            ...HUB_IDE_INCLUDES,
             ...productIncludes,
         ],
         exclude: [
             '../../runtime/test/**',
-            '../../node_modules/**',
+            '../../**/node_modules/**',
             '../../**/dist/**',
+            '../../**/dist-runtime/**',
+            '../../**/test-dist/**',
             '../../**/.generated/**',
             '../../**/assets/**',
         ],

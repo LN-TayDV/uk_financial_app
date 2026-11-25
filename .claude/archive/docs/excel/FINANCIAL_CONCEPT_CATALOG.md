@@ -1060,10 +1060,312 @@ P/B = (ROE - g) / (Ke - g)
 d1 = [ln(S/X) + (r + σ²/2)T] / (σ√T)
 d2 = d1 - σ√T
 Call = S·N(d1) - X·e^(-rT)·N(d2)
-
 g = ROC × Reinvestment_Rate
 
 ROIC = NOPAT / Invested_Capital
 
 Reinvestment = g / ROC
+
 ```
+
+---
+
+## M. PORTFOLIO THEORY (Batch K1 — Knowledge Ingestion)
+
+> **Source:** 3 portfolio theory books extracted to `.claude/knowledge/books/txt-extract/`:
+> - `MODERN_PORTFOLIO.txt` — Elton, Gruber, Brown, Goetzmann (9th ed., Wiley 2014)
+> - `portfolio-optimization-book.txt` — Daniel P. Palomar (Cambridge UP 2025)
+> - `Active Portfolio Management.txt` — Grinold & Kahn (notes by Zhipeng Yan)
+>
+> **Pipeline:** txt-extract ✅ → chunk & tag → concept map → domain artifacts → evidence audit
+> **Status:** Concepts extracted, mapped to domain below
+
+---
+
+### M.1. Mean–Variance Optimization (Markowitz 1952)
+
+```
+Source: portfolio-optimization-book.txt (Palomar) Ch.7 "Modern Portfolio Theory", §7.1
+Source: MODERN_PORTFOLIO.txt (Elton/Gruber) Part 2, Ch.5-6
+
+Definition: Portfolio optimization that maximizes expected return for a given level of risk,
+or minimizes risk for a given level of expected return.
+
+Formula:
+  max_w  w'μ          (expected portfolio return)
+  s.t.   w'Σw ≤ σ²_max  (risk constraint)
+         w'1 = 1        (weights sum to 1)
+         w ≥ 0          (no shorting, optional)
+
+Where:
+  w = vector of portfolio weights
+  μ = vector of expected asset returns
+  Σ = covariance matrix of asset returns
+  σ²_max = maximum acceptable portfolio variance
+
+Efficient Frontier: Set of portfolios offering highest expected return for each risk level.
+  - Upper portion of minimum-variance frontier
+  - Dominated portfolios (below frontier) are inefficient
+
+Business Rules:
+  - Inputs: expected returns μ, covariance Σ (from historical data or factor models)
+  - Constraint: weights sum to 1 (fully invested)
+  - Short selling: may be allowed (w can be negative) or restricted (w ≥ 0)
+  - Estimation error: sample μ, Σ are noisy → shrinkage estimators recommended
+
+Evidence:
+  - Palomar Ch.7 §7.1 (pp. 175-183): Mean-Variance Portfolio (MVP)
+  - Elton/Gruber Ch.5-6: Portfolio theory foundation
+```
+
+### M.2. Maximum Sharpe Ratio Portfolio (Tangency Portfolio)
+
+```
+Source: portfolio-optimization-book.txt (Palomar) Ch.7 §7.2
+
+Definition: Portfolio on the efficient frontier with the highest Sharpe ratio.
+The tangency portfolio where the capital allocation line is tangent to the frontier.
+
+Formula:
+  max_w  (w'μ - Rf) / sqrt(w'Σw)
+  s.t.   w'1 = 1
+
+Sharpe Ratio:
+  SR = (E[R_p] - Rf) / σ_p
+
+Where:
+  Rf = risk-free rate
+  E[R_p] = w'μ = expected portfolio return
+  σ_p = sqrt(w'Σw) = portfolio standard deviation
+
+Business Rules:
+  - Requires risk-free rate Rf as input
+  - Tangency portfolio is the same for all investors (separation theorem)
+  - Investors differ only in allocation between risk-free asset and tangency portfolio
+
+Evidence:
+  - Palomar Ch.7 §7.2 (pp. 183-187): Maximum Sharpe Ratio Portfolio
+```
+
+### M.3. Utility-Based Portfolios
+
+```
+Source: portfolio-optimization-book.txt (Palomar) Ch.7 §7.3
+
+Definition: Portfolio that maximizes expected utility, incorporating risk aversion.
+
+Formula:
+  max_w  U(w) = w'μ - (λ/2) × w'Σw
+
+Where:
+  λ = risk aversion coefficient (higher λ = more risk averse)
+  w'μ = expected portfolio return
+  w'Σw = portfolio variance
+
+Solution:
+  w* = (1/λ) × Σ^(-1) × (μ - Rf × 1)   (with risk-free asset)
+  w* = (1/λ) × Σ^(-1) × μ               (without risk-free asset, normalized)
+
+Business Rules:
+  - λ parameterizes investor risk tolerance
+  - Closed-form solution available (unlike constrained MV optimization)
+  - Can incorporate constraints via numerical optimization
+
+Evidence:
+  - Palomar Ch.7 §7.3 (pp. 187-191): Utility-Based Portfolios
+```
+
+### M.4. Capital Asset Pricing Model (CAPM)
+
+```
+Source: Active Portfolio Management.txt (Grinold & Kahn) Ch.2
+Source: MODERN_PORTFOLIO.txt (Elton/Gruber) Ch.8
+
+Definition: Equilibrium model relating expected return to systematic risk (beta).
+
+Formula:
+  E[R_i] = Rf + β_i × (E[R_m] - Rf)
+
+Where:
+  E[R_i] = expected return of asset i
+  Rf = risk-free rate
+  β_i = beta of asset i = Cov(R_i, R_m) / Var(R_m)
+  E[R_m] = expected market return
+  (E[R_m] - Rf) = market risk premium (ERP)
+
+Security Market Line (SML):
+  Plots E[R_i] vs β_i — linear relationship
+  Assets above SML are undervalued (positive alpha)
+  Assets below SML are overvalued (negative alpha)
+
+Business Rules:
+  - Beta measures systematic (non-diversifiable) risk only
+  - Unsystematic risk is diversified away and not priced
+  - Market portfolio is the tangency portfolio (efficient)
+  - All investors hold the market portfolio (in equilibrium)
+
+Evidence:
+  - Active Portfolio Management Ch.2 (pp. 2-3): Consensus Expected Returns: CAPM
+  - Elton/Gruber Ch.8: CAPM and asset pricing
+```
+
+### M.5. Alpha (Residual Return)
+
+```
+Source: Active Portfolio Management.txt (Grinold & Kahn) Ch.5
+
+Definition: Excess return not explained by beta (CAPM) — manager's skill.
+
+Formula (single-index model):
+  R_i - Rf = α_i + β_i × (R_m - Rf) + ε_i
+
+Where:
+  α_i = alpha (intercept, residual expected return)
+  ε_i = residual (idiosyncratic) return, E[ε_i] = 0
+  Cov(ε_i, R_m) = 0 (residual uncorrelated with market)
+
+Ex-ante vs Ex-post:
+  - Ex-ante alpha: forecast of residual return (forward-looking)
+  - Ex-post alpha: realized average residual return (backward-looking)
+  - Alpha of benchmark = 0; alpha of risk-free asset = 0
+
+Business Rules:
+  - Alpha is the active manager's value-added source
+  - Positive alpha requires skill (IC > 0) and breadth (BR > 0)
+  - Benchmark-neutral alphas: subtract benchmark average × beta from each alpha
+
+Evidence:
+  - Active Portfolio Management Ch.5 (pp. 5-6): Residual Risk and Return
+```
+
+### M.6. Information Ratio (IR)
+
+```
+Source: Active Portfolio Management.txt (Grinold & Kahn) Ch.5-6
+
+Definition: Ratio of expected residual return to residual risk (tracking error).
+
+Formula:
+  IR = E[α_p] / ω_p
+
+Where:
+  E[α_p] = expected annual residual return (alpha)
+  ω_p = annual residual risk (volatility of residual returns, tracking error)
+
+Ex-ante vs Ex-post:
+  - Ex-ante IR: expected IR (opportunity measure)
+  - Ex-post IR: realized IR (achievement measure ≈ alpha t-statistic)
+  - Reasonable ex-ante IR: 0.5 to 1.0
+
+Business Rules:
+  - IR measures active management opportunity
+  - Higher IR = more value added potential
+  - IR is independent of manager's aggressiveness (risk aversion)
+  - IR is the key input to the Fundamental Law
+
+Evidence:
+  - Active Portfolio Management Ch.5 (pp. 5-6): Information Ratio definition
+  - Active Portfolio Management Ch.6 (pp. 9): IR = IC × BR
+```
+
+### M.7. Fundamental Law of Active Management
+
+```
+Source: Active Portfolio Management.txt (Grinold & Kahn) Ch.6
+
+Definition: Connects skill (IC), breadth (BR), and information ratio (IR).
+
+Formula:
+  IR = IC × BR
+
+Where:
+  IC = Information Coefficient = correlation between forecasts and actual outcomes
+       (measure of forecasting skill, -1 to +1)
+  BR = Breadth = number of independent forecasts per year
+       (number of active bets / transferable opportunities)
+  IR = Information Ratio (expected residual return / residual risk)
+
+Derived Formulas:
+  - Optimal aggressiveness: ω* = IR / (2λ)   (residual risk to take)
+  - Optimal value added: VA* = IR² / (4λR)   (risk-adjusted return)
+  - Additivity: IR² = BR₁×IC₁² + BR₂×IC₂²   (across asset classes/managers)
+
+Assumptions:
+  - Forecasts must be independent (no correlated information sources)
+  - IC is constant across forecasts
+  - Broad-based diversification reduces residual risk
+
+Business Rules:
+  - Two ways to increase IR: improve skill (IC) or increase breadth (BR)
+  - IC improvements are harder; BR is easier (more stocks, shorter horizons)
+  - Value added increases with square of IR
+
+Evidence:
+  - Active Portfolio Management Ch.6 (pp. 9): Fundamental Law, IR = IC × BR
+  - Active Portfolio Management Ch.6 §II: Additivity in squared IR
+```
+
+### M.8. Diversification
+
+```
+Source: MODERN_PORTFOLIO.txt (Elton/Gruber) Part 2
+Source: portfolio-optimization-book.txt (Palomar) Ch.7
+
+Definition: Combining multiple assets to reduce portfolio risk without sacrificing return.
+
+Key Insight:
+  - Portfolio risk ≠ weighted average of individual risks
+  - Covariance between assets determines diversification benefit
+  - Perfect correlation (ρ = 1): no diversification benefit
+  - Zero correlation (ρ = 0): partial diversification
+  - Negative correlation (ρ < 0): maximum diversification benefit
+
+Formula (2-asset portfolio variance):
+  σ_p² = w₁²σ₁² + w₂²σ₂² + 2×w₁×w₂×ρ₁₂×σ₁×σ₂
+
+Business Rules:
+  - Adding uncorrelated assets reduces portfolio variance
+  - International diversification adds benefit (low cross-market correlation)
+  - Factor-based investing: diversify across factors, not just securities
+  - "Free lunch" in economics: diversification reduces risk without reducing expected return
+
+Evidence:
+  - Elton/Gruber Part 2: Portfolio theory and diversification
+  - Palomar Ch.7: Modern Portfolio Theory foundations
+```
+
+### M.9. Residual Frontier
+
+```
+Source: Active Portfolio Management.txt (Grinold & Kahn) Ch.5
+
+Definition: The manager's opportunity set — tradeoff between alpha and residual risk.
+
+Formula:
+  Max α subject to ω ≤ ω_max
+  Or: Max (α - λ×ω²/2)   (utility with residual risk penalty)
+
+Business Rules:
+  - Describes achievable (alpha, residual risk) combinations
+  - Manager chooses point on frontier based on risk aversion λ
+  - Higher skill (IC) shifts frontier outward
+  - Higher breadth (BR) allows more bets at same residual risk
+
+Evidence:
+  - Active Portfolio Management Ch.5 (pp. 5-6): Residual Frontier
+```
+
+### M.10. Evidence Summary — Batch K1 Books
+
+| Book | Key Concepts | Chapters | Evidence Location |
+|------|-------------|----------|-------------------|
+| Modern Portfolio Theory (Elton/Gruber) | Diversification, CAPM, portfolio selection, efficient frontier | Part 2, Ch.5-9 | MODERN_PORTFOLIO.txt |
+| Portfolio Optimization (Palomar) | Mean-variance, Sharpe ratio, utility-based, drawdown portfolios | Ch.7 | portfolio-optimization-book.txt |
+| Active Portfolio Management (Grinold/Kahn) | Information ratio, Fundamental Law, alpha, residual risk, active return | Ch.2-6 | Active Portfolio Management.txt |
+
+**Total concepts extracted: 10 (M.1 through M.10)**
+**Cross-referenced with Damodaran extraction: CAPM (Section A.4), Beta (Section A.3)**
+**Status: Ready for domain model mapping (DDD_DOMAIN_MAP.md)**
+
+```
+

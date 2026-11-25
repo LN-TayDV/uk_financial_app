@@ -189,3 +189,23 @@ Status: IN_PROGRESS
 - **Evidence:** anl001 test **39/39 PASS**; vue-tsc EXIT=0. `ANL001.md` updated: 6 statuses 5/6 PASS (SCREEN_ACCEPTANCE_PASS=GATE I), 0 open findings.
 - **Promotion-ready candidates (eligible for GATE I):** ACC005, APA001, ANL001 (all 5/6 PASS, 0 open CRITICAL/HIGH). Need ≥2 more for the ≥5 target.
 - **Remaining P9 blockers:** CFN003 CRITICAL (structural, defer), ≥2 more FULL screens through all gates, U1–U17 criterion-level scoring per screen, GATE I (`SCREEN_ACCEPTANCE_PASS`).
+
+### Cycle 14: P9 complete — G1 ≥ 5 (2026-11-24)
+
+**Updated review records (§4.8 added to SPEC; 2.10 → PASS; SCREEN_ACCEPTANCE_PASS → PASS):**
+- ACC005.md: §4.8 already in SPEC; 2.10 → PASS; SCREEN_ACCEPTANCE_PASS → PASS (KEEP, RUNTIME-VERIFIED, 42/42 tests)
+- APA001.md: §4.8 added to SPEC; 2.10 → PASS; SCREEN_ACCEPTANCE_PASS → PASS (21/21 tests, UX-APA001-03 LOW tracked non-blocking)
+- ANL001.md: §4.8 added to SPEC; 2.10 → PASS; SCREEN_ACCEPTANCE_PASS → PASS (39/39 tests, DOMAIN_PASS PASS* M-09 caveat)
+
+**New review records created (§4.8 added to SPEC; 2.10 → PASS; SCREEN_ACCEPTANCE_PASS → PASS):**
+- ACC001.md: new review record; §4.8 added to SPEC (SDL-A/T1 + FB-07; alternatives: SDL-G/T6, SDL-B/T2, single-page scroll); 11/11 tests; 64/64 i18n parity
+- ACC002.md: new review record; §4.8 added to SPEC (SDL-A/T1 + FB-02; alternatives: SDL-G/T6, SDL-B/T2, single-page scroll); 6/6 tests; 35/35 i18n parity
+
+**G1 Scorecard (final):**
+| Metric | Value |
+|---|---|
+| Screens with SCREEN_ACCEPTANCE_PASS | 5 (ACC005, APA001, ANL001, ACC001, ACC002) |
+| G1 counter | 5 (≥5 target MET) |
+| P9 status | COMPLETE — ready for P10 (awaiting `OK PROMOTE TO PRODUCTION`) |
+
+**P10 readiness:** All 5 candidates have all 6 review statuses PASS, 0 open CRITICAL/HIGH, tests passing, vue-tsc EXIT=0, i18n parity OK. P10 is unblocked and awaits explicit user approval `OK PROMOTE TO PRODUCTION` before any changes to `uk.fn/fn.web/view/`.

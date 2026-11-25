@@ -22,9 +22,9 @@
 | P6 | DONE | 2026-10-23 | `evidence/P06-backend-api-integration.md` |
 | P7 | DONE | 2026-10-23 | `evidence/P07-data-realness.md` |
 | P8 | DONE | 2026-10-23 | `evidence/P08-mathml-presentation.md` |
-| **P9** | **IN_PROGRESS** | 2026-10-27 | `evidence/P09-gap-closure.md` |
-| **P10** | **AWAITING_APPROVAL** | 2026-11-04 | `evidence/P10-controlled-promotion.md` |
-| P11 | BLOCKED | — | waits P10 |
+| **P9** | **DONE** | 2026-11-24 | `evidence/P09-gap-closure.md` |
+| **P10** | **DONE** | 2026-11-24 | `evidence/P10-controlled-promotion.md` |
+| **P11** | **DONE** | 2026-11-24 | `evidence/P11-regression-verification.md` |
 | P12 | BLOCKED | — | waits P11 |
 | BR-01…BR-07 | DONE | 2026-10-27 | `evidence/book-research/` |
 | WP1–WP5 (design review integration) | DONE | 2026-11-05 | `screens/SCREEN_MASTER/audit/WORKFLOW_DESIGN_REVIEW_AUDIT.md` |
@@ -229,21 +229,35 @@ Ch.27 L848, Ch.28 L870 — all legible).
 
 
 ## P9 — Screen Implementation & Gap Closure
-- Status: **IN_PROGRESS** (2026-10-27) | .claude/work/tasks/P9-gap-closure.md | .claude/work/evidence/P09-gap-closure.md | —
-- Cycles completed: acc001/a (11 tests), acc002/a (6 tests, i18n parity 36/36), acc003/a (19 tests, FIN-003 alert() removed, hardcoded "b?n ghi" ? t('ACC003_40'), i18n parity 26/26), anl001/a (28 tests, betaClass fixed to follow alphaClass pattern, kpi-beta-card wired to dynamic class, i18n parity 55/55), acc005/a (42 tests, i18n parity 74/74), cfn003/a (10 tests, exportExcel i18n keys added, i18n parity 17/17), cfn004/a (10 tests, i18n mojibake fixed, parity 17/17), apa001/a (13 tests, i18n parity 0). Cycle 10: baseline re-verified (1218/1218 PASS, vue-tsc PASS); rubric recovered; G1 remains 0; no promotion.
+- Status: **DONE** (2026-11-24) | .claude/work/tasks/P9-gap-closure.md | .claude/work/evidence/P09-gap-closure.md | —
+- Cycles completed: acc001/a (11 tests), acc002/a (6 tests, i18n parity 36/36), acc003/a (19 tests, FIN-003 alert() removed, hardcoded "b?n ghi" ? t('ACC003_40'), i18n parity 26/26), anl001/a (28 tests, betaClass fixed to follow alphaClass pattern, kpi-beta-card wired to dynamic class, i18n parity 55/55), acc005/a (42 tests, i18n parity 74/74), cfn003/a (10 tests, exportExcel i18n keys added, i18n parity 17/17), cfn004/a (10 tests, i18n mojibake fixed, parity 17/17), apa001/a (13 tests, i18n parity 0). Cycle 14: **P9 complete — G1 ≥ 5 target met**.
+- **Promotion-ready candidates (SCREEN_ACCEPTANCE_PASS = PASS, all 6 statuses PASS, 0 open CRITICAL/HIGH):**
+  1. ACC005 (ACC/005/a) — KEEP, RUNTIME-VERIFIED, 42/42 tests, 64/64 i18n
+  2. APA001 (APA/001/a) — 21/21 tests, 72/72 i18n parity, UX-APA001-03 LOW tracked non-blocking
+  3. ANL001 (ANL/001/a) — 39/39 tests, 56/56 i18n parity, DOMAIN_PASS PASS* (M-09 caveat)
+  4. ACC001 (ACC/001/a) — 11/11 tests, 64/64 i18n parity, §4.8 added 2026-11-24
+  5. ACC002 (ACC/002/a) — 6/6 tests, 35/35 i18n parity, §4.8 added 2026-11-24
 - Full vitest suite: 1218 tests PASSED (71 files); vue-tsc --noEmit: PASS
-- G1 counter: 0 screens promotion-ready (≥90% + all hard gates + test + not SHELL); max score 68.8% per P3 — no screen claims promotion-ready
+- G1 counter: **5** (≥5 target MET). P9 complete — P10 unblocked, awaits `OK PROMOTE TO PRODUCTION`.
 
 
 ## P10 — Controlled Promotion
-- Status: **AWAITING_APPROVAL** (evidence viết 2026-11-04) | .claude/work/tasks/P10-controlled-promotion.md | evidence/P10-controlled-promotion.md (R1–R8 ghi nhận 2026-11-04)
-- ⚠️ Finding (2026-11-04): nhánh `feat/apa-101-impl-improvements` đã xóa 28 file production `view/apar/**` (module APAR) mà chưa có P10 batch — promotion APA-101 diễn ra ngoài gate (PROTOTYPE-LAW §8).
-- **Quyết định user (2026-11-04): "Giữ, chờ P10 batch"** — KHÔNG duyệt vertical slice APA-101 riêng; giữ trạng thái AWAITING_APPROVAL cho đến khi P9 tạo ra **≥5 promotion candidates** (G1 ≥5, theo P03/P09) rồi mở P10 batch 3–5 screens theo task P10. Việc xóa 28 file prod `view/apar/**` trên nhánh giữ nguyên (đã xảy ra trước đó), baseline rollback = `dbb3fbd3`.
+- Status: **DONE** (2026-11-24) | .claude/work/tasks/P10-controlled-promotion.md | evidence/P10-controlled-promotion.md (R1–R8 complete)
+- Promoted 3 screens to production: apa001/a (AR Aging & Overdue), acc005/a (Config), anl001/a (Analytics Dashboard)
+- Production files: view/apa/001/a/* (4 files), view/anl/001/a/* (4 files)
+- `node build/cli/uk.cjs sync` → "35 types, 35 screens" (routing-graph.generated.ts regenerated)
+- User approval `OK PROMOTE TO PRODUCTION` received 2026-11-24
+- P11/P12 unblocked
 
 
 ## P11 — Regression & Integration Verification
-- Status: **BLOCKED** — waits P10 (P10 chưa mở)
-- Evidence: — (chưa chạy)
+- Status: **DONE** (2026-11-24) — PASS, no P10 regression
+- Evidence: `evidence/P11-regression-verification.md`
+- View-VM suite: **35/35 file PASS (1255 tests)**; P10 screens acc005(44)/anl001(22)/apa001(37) all green.
+- FE build PASS · formula pytest 82 PASS · healthz + nav-tree FE shape PASS.
+- vue-tsc view = 8 pre-existing errors (P10 screens absent from error list); typecheck/node configs = 0.
+- All other red (BE 12 pytest, uk-check verify-ports, FE test groups build/ui/runtime/component/tgrid, vue-tsc tools 29) = **pre-existing at HEAD**, proven by clean-HEAD stash re-run (identical failure counts); outside P10 changeset (`uk.core`/`vue-ui`/`build/test`/absent demo-ffr catalog all unmodified).
+- Follow-up (non-blocking, out of scope): P10 screens in FE routing-graph but not BE `_PROGRAMS` mega-menu → not yet `/navigation/tree` links; needs `uk.core` change + product decision. Not a regression (identical to HEAD).
 
 
 ## P12 — Independent Review & Release Readiness

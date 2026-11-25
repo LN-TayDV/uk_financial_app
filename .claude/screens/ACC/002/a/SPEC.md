@@ -227,6 +227,16 @@ Không có exception — pattern SDL-A/T1 chuẩn.
 | Balance Card | ALGO-001 | AccountSummary (all balances) |
 | Daily Limits | ALGO-001 | AccountSummary.dailyDepositLimit / dailyWithdrawLimit |
 
+### 4.8 IA Review — Alternative considered + why current won
+
+| Phương án | Mô tả | Lý do bác |
+|-----------|-------|-----------|
+| SDL-G / T6 (Modal-based CRUD) | CRUD qua modal đơn lẻ, không có balance card hay tabs | Task yêu cầu master-detail tài khoản với balance card (Z-SUB) + 4 tab giao dịch (Tất cả/Nạp/Rút/Lịch sử), không phù hợp modal đơn mục đích |
+| SDL-B / T2 (Command Room) | Sliders what-if + multi KPI + heatmap | Task là xem chi tiết tài khoản và lịch sử giao dịch, không có mô phỏng giả định hay heatmap nhạy cảm; over-engineering |
+| Single-page scroll (không tab) | Tất cả nội dung trên một trang cuộn dài | 4 view giao dịch có ngữ cảnh khác nhau (tất cả vs chỉ nạp vs chỉ rút vs lịch sử đầy đủ); tab giữ ngữ cảnh và filter độc lập per tab |
+
+**Chosen:** SDL-A / T1 + FB-02 — zone mapping Z-CMD/Z-SUB/Z-AUX/Z-WORK, 4 tabs, balance card, filter bar. Khớp với task drill-down từ ACC-001a và FB-02 Master-Detail pattern.
+
 ---
 
 ## §5 Trường & control
