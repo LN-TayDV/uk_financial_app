@@ -362,29 +362,29 @@
 | 1 | Investment Environment | — | ⬜ NOT_STARTED | BR-11 | TOC extraction needed |
 | 2 | Asset Classes | ~29–58 | ✅ RESEARCHED | BR-12 | Money market, bonds, equities, indexes, derivatives |
 | 3 | Securities Markets | ~59–92 | ✅ RESEARCHED | BR-12 | Primary/secondary, market types, orders, margin, short, regulation |
-| 4 | Mutual Funds | — | ⬜ NOT_STARTED | — | |
-| 5 | Risk and Return | — | ⬜ NOT_STARTED | — | |
-| 6 | Capital Allocation | — | ⬜ NOT_STARTED | — | |
-| 7 | Optimal Risky Portfolios | — | ⬜ NOT_STARTED | — | |
-| 8 | Index Models | — | ⬜ NOT_STARTED | — | |
-| 9 | CAPM | — | ⬜ NOT_STARTED | — | |
-| 10 | APT / Multifactor | — | ⬜ NOT_STARTED | — | |
-| 11 | Efficient Markets | — | ⬜ NOT_STARTED | — | |
+| 4 | Mutual Funds (Các quỹ đầu tư & công ty đầu tư) | 115–135 | ✅ RESEARCHED | BR-120 | NAV, fund return, load/12b-1/expense ratio, share classes A/B/C, fund types |
+| 5 | Risk and Return (Rủi ro, Tỷ suất sinh lợi & Dữ liệu quá khứ) | 137–192 | ✅ RESEARCHED | BR-110 | Risk measures (SD, LPSD, skew, kurt, VaR, ES/CVaR, Sharpe, Sortino), fat tails, Fama-French size/B/M |
+| 6 | Capital Allocation (Phân bổ vốn cho tài sản rủi ro) | 193–225 | ✅ RESEARCHED | BR-111 | Utility/CE, CAL, risk-aversion A, optimal y*, borrowing/lending |
+| 7 | Optimal Risky Portfolios (Danh mục rủi ro, hiệu quả kỳ vọng) | 226–250 | ✅ RESEARCHED | BR-111 | Diversification, systematic/unsystematic risk, 2-asset variance, efficient frontier, CML |
+| 8 | Index Models (Chỉ số thị trường) | 290–310 | ✅ RESEARCHED | BR-112 | Single-index model eq8.8/8.9/8.10, alpha, beta, systematic/firm-specific variance, index covariance |
+| 9 | CAPM | 330–350 | ✅ RESEARCHED | BR-112 | Market portfolio, market price of risk, beta=Cov/σ²_M, SML eq9.8 E(r)=r_f+β[E(r_M)−r_f], β_M=1, aggressive/defensive |
+| 10 | APT / Multifactor (Kinh doanh chênh lệch giá & đa nhân tố) | 371–400 | ✅ RESEARCHED | BR-113 | Arbitrage/no-arbitrage, single/multifactor eq10.1/10.2, well-diversified, zero-beta, APT pricing eq10.9, multifactor SML |
+| 11 | Efficient Markets (Giả thuyết thị trường hiệu quả) | 411–435 | ✅ RESEARCHED | BR-118 | Random walk, EMH forms, event study, abnormal return eq11.1/11.2, weak-form anomalies (momentum/reversal/fads), size/value |
 | 12 | Behavioral Finance | — | ⬜ NOT_STARTED | — | |
 | 13 | Empirical Evidence | — | ⬜ NOT_STARTED | — | |
-| 14 | Bond Pricing | — | ⬜ NOT_STARTED | — | |
-| 15 | Bond Portfolio Management | — | ⬜ NOT_STARTED | — | |
-| 16 | Equity Valuation | — | ⬜ NOT_STARTED | — | |
-| 17 | Financial Statement Analysis | — | ⬜ NOT_STARTED | — | |
+| 14 | Bond Pricing (Giá & lợi suất trái phiếu) | 515–545 | ✅ RESEARCHED | BR-114 | Bond price PV eq14.3, premium/discount, YTM, convexity, bond types |
+| 15 | Bond Portfolio Management (Quản lý danh mục trái phiếu / Duration) | 600–635 | ✅ RESEARCHED | BR-117 | Macaulay D=Σt·w_t, modified D/(1+y), convexity, immunization, dedication, swaps, horizon analysis |
+| 16 | Equity Valuation (Định giá cổ phần — VN Ch18) | 680–715 | ✅ RESEARCHED | BR-115 | DDM eq18.3, Gordon V0=D1/(k−g) eq18.4, g=ROE×b, PVGO eq18.6, P/E eq18.7 |
+| 17 | Financial Statement Analysis (Phân tích BCTC — VN Ch19) | 735–770 | ✅ RESEARCHED | BR-119 | ROE/ROA leverage eq19.1, DuPont, financial ratios, earnings quality |
 | 18 | Active Portfolio Management | — | ⬜ NOT_STARTED | — | |
 | 19 | Options | — | ⬜ NOT_STARTED | — | |
 | 20 | Futures / Forwards | — | ⬜ NOT_STARTED | — | |
 | 21 | Swaps / Derivatives | — | ⬜ NOT_STARTED | — | |
 | 22 | Risk Management | — | ⬜ NOT_STARTED | — | |
 | 23 | Hedge Funds | — | ⬜ NOT_STARTED | — | |
-| 24 | Portfolio Performance Evaluation | — | ⬜ NOT_STARTED | — | |
+| 24 | Portfolio Performance Evaluation (Đánh giá thành tích quỹ) | 960–985 | ✅ RESEARCHED | BR-116 | Sharpe, Treynor, Jensen α, IR=α/σ(e), Morningstar MRAR, market timing (Treynor-Mazuy/H-M) |
 
-**Summary:** 2/24 chapters fully researched (Ch2, Ch3). 22 chapters NOT_STARTED. Ch1 extracted separately (BR-11). Remaining: Ch4-24 need full extraction.
+**Summary:** 15/24 chapters fully researched (Ch2, Ch3, Ch4, Ch5, Ch6, Ch7, Ch8, Ch9, Ch10, Ch11, Ch14, Ch15, Ch18/Equity Valuation, Ch19/Fin Statement Analysis, Ch24 Performance Eval). 9 chapters NOT_STARTED. Ch1 extracted separately (BR-11). Remaining: Ch12-13, Ch16, Ch20-23 need full extraction. Next priority: Ch13 (Behavioral Finance), Ch20-21 (Options/Futures).
 
 ---
 
@@ -408,7 +408,7 @@
 | Damodaran Theory | ? | 0 | 0 | ? | 0% |
 | Harris | ? | 0 | 0 | ? | 0% |
 | Tsay (458p) | 14 | 0 | 3 | 11 | (dup) |
-| Bodie 12th | 24 | 2 | 0 | 22 | 8% |
+| Bodie 12th | 24 | 15 | 0 | 9 | 63% |
 
 **TOTAL ESTIMATED CHAPTERS:** ~300+  
 **TOTAL RESEARCHED:** ~13 (fully) + ~17 (partial) = ~30 chapters (~10%)

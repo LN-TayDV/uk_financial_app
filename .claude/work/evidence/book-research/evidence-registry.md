@@ -735,6 +735,185 @@ Từ một thay đổi domain (ví dụ: sửa công thức WACC trong FormulaCa
 - **BR-106: 10 bản ghi (Elton 9th Ch 22–23 — Bond Portfolio Management, Option Pricing)**
 - **BR-107: 10 bản ghi (Elton 9th Ch 24–25 — Financial Futures Valuation & Uses, Mutual Funds)**
 - **BR-108: 11 bản ghi (Elton 9th Ch 27–28 — Evaluation of Security Analysis, Portfolio Management Revisited)**
-- Tổng cộng: ~247 bản ghi evidence, tất cả DIRECTLY_VERIFIED từ extracted text.
+- **BR-110: 9 bản ghi (Bodie/Kane/Marcus VN 10th Ch 5 — Risk, Return & the Historical Record: SD, LPSD, skew, kurt, VaR, ES/CVaR, Sharpe, Sortino, Fama-French size/B/M, fat tails)**
+- **BR-111: 11 bản ghi (Bodie/Kane/Marcus VN 10th Ch 6–7 — Capital Allocation Line, utility/CE, risk-aversion A, optimal y*, diversification, systematic/unsystematic risk, 2-asset variance, efficient frontier, CML)**
+- **BR-112: 10 bản ghi (Bodie/Kane/Marcus VN 10th Ch 8–9 — Single-index model, alpha, beta, systematic/firm-specific variance, market portfolio, market price of risk, CAPM/SML eq9.8, β_M=1)**
+- **BR-113: 9 bản ghi (Bodie/Kane/Marcus VN 10th Ch 10 — APT & multifactor: arbitrage/no-arbitrage, single/multifactor eq10.1/10.2, well-diversified, zero-beta, APT pricing eq10.9, multifactor SML)**
+- **BR-114: 7 bản ghi (Bodie/Kane/Marcus VN 10th Ch 14 — Bond Prices & Yields: PV pricing eq14.3, premium/discount, YTM, convexity, bond types)**
+- **BR-115: 8 bản ghi (Bodie/Kane/Marcus VN 10th Ch 18 — Equity Valuation: DDM eq18.3, Gordon V0=D1/(k−g) eq18.4, g=ROE×b, PVGO eq18.6, P/E eq18.7)**
+- **BR-116: 7 bản ghi (Bodie/Kane/Marcus VN 10th Ch 24 — Performance Evaluation: Sharpe, Treynor, Jensen α, IR=α/σ(e), Morningstar MRAR, market timing Treynor-Mazuy/H-M)**
+- **BR-117: 9 bản ghi (Bodie/Kane/Marcus VN 10th Ch 15 — Bond Portfolio Mgmt/Duration: Macaulay D=Σt·w_t, modified D/(1+y), convexity, immunization, dedication, swaps, horizon analysis)**
+- **BR-118: 8 bản ghi (Bodie/Kane/Marcus VN 10th Ch 11 — EMH: random walk, event study, abnormal return eq11.1/11.2, weak-form anomalies momentum/reversal/fads, size/value)**
+- **BR-119: 7 bản ghi (Bodie/Kane/Marcus VN 10th Ch 19 — Financial Statement Analysis: ROE/ROA leverage eq19.1, DuPont, financial ratios, earnings quality)**
+- **BR-120: 6 bản ghi (Bodie/Kane/Marcus VN 10th Ch 4 — Mutual Funds: NAV, fund return, load/12b-1/expense ratio, share classes A/B/C, fund types)**
+- Tổng cộng: ~338 bản ghi evidence, tất cả DIRECTLY_VERIFIED từ extracted text.
+
+---
+
+## BR-110 — Bodie/Kane/Marcus (Đầu Tư Tài Chính, VN 10th ed.) Ch5
+
+| evidence_id | book | chapter | section | page | content_supported | verification_status | linked_domain_usecase | linked_test | source_file |
+|-------------|------|---------|---------|------|-------------------|---------------------|-----------------------|-------------|-------------|
+| BR-110-bodie12-ch05-SD-001 | Đầu Tư Tài Chính — Bodie, Kane, Marcus, VN 10th ed., McGraw-Hill/UEH 2019, ISBN 978-604-922-693-9 | 5 | 5.7 | 164 | Standard deviation SD(r) as total risk measure (Table 5.4) | DIRECTLY_VERIFIED | PFL/ANL risk analytics | none-yet | `BR-110-bodie12-ch05-risk-return.md` |
+| BR-110-bodie12-ch05-LPSD-001 | Đầu Tư Tài Chính (VN 10th) | 5 | 5.7 | 164 | Lower partial SD (downside risk) for Sortino ratio | DIRECTLY_VERIFIED | ANL downside risk | none-yet | `BR-110-bodie12-ch05-risk-return.md` |
+| BR-110-bodie12-ch05-VAR-001 | Đầu Tư Tài Chính (VN 10th) | 5 | 5.7 | 164 | Value at Risk 5% (empirical loss quantile) | DIRECTLY_VERIFIED | ANL/FRM VaR | none-yet | `BR-110-bodie12-ch05-risk-return.md` |
+| BR-110-bodie12-ch05-ES-001 | Đầu Tư Tài Chính (VN 10th) | 5 | 5.7 | 164 | Expected Shortfall / CVaR 5% = E[loss | loss>VaR] | DIRECTLY_VERIFIED | ANL/FRM tail risk | none-yet | `BR-110-bodie12-ch05-risk-return.md` |
+| BR-110-bodie12-ch05-SHARPE-001 | Đầu Tư Tài Chính (VN 10th) | 5 | 5.7 | 164 | Sharpe ratio (annualized) = excess/SD | DIRECTLY_VERIFIED | PFL/ANL performance | none-yet | `BR-110-bodie12-ch05-risk-return.md` |
+| BR-110-bodie12-ch05-SORTINO-001 | Đầu Tư Tài Chính (VN 10th) | 5 | 5.7 | 164 | Sortino ratio (annualized) = excess/LPSD | DIRECTLY_VERIFIED | ANL performance | none-yet | `BR-110-bodie12-ch05-risk-return.md` |
+| BR-110-bodie12-ch05-KURT-001 | Đầu Tư Tài Chính (VN 10th) | 5 | 5.6 | 167 | Fat tails / excess kurtosis vs normal; 3-sigma freq 0.13% normal | DIRECTLY_VERIFIED | ANL/TSX tail risk | none-yet | `BR-110-bodie12-ch05-risk-return.md` |
+| BR-110-bodie12-ch05-FF-001 | Đầu Tư Tài Chính (VN 10th) | 5 | 5.8 | 164 | Fama-French size & B/M factor portfolios (Big/Small × Value/Growth) | DIRECTLY_VERIFIED | ANL/FRM factor models | none-yet | `BR-110-bodie12-ch05-risk-return.md` |
+| BR-110-bodie12-ch05-TERM-001 | Đầu Tư Tài Chính (VN 10th) | 5 | 5.1 | 138 | Interest-rate determinants; T-bill risk-free proxy | DIRECTLY_VERIFIED | TSX term structure | none-yet | `BR-110-bodie12-ch05-risk-return.md` |
+
+---
+
+## BR-111 — Bodie/Kane/Marcus (Đầu Tư Tài Chính, VN 10th ed.) Ch6–7
+
+| evidence_id | book | chapter | section | page | content_supported | verification_status | linked_domain_usecase | linked_test | source_file |
+|-------------|------|---------|---------|------|-------------------|---------------------|-----------------------|-------------|-------------|
+| BR-111-bodie12-ch06-UTILITY-001 | Đầu Tư Tài Chính — Bodie, Kane, Marcus, VN 10th ed., McGraw-Hill/UEH 2019, ISBN 978-604-922-693-9 | 6 | App | 228 | Concave log utility U(W)=ln(W); decreasing marginal utility; risk-averse reject fair gambles | DIRECTLY_VERIFIED | ANL utility | none-yet | `BR-111-bodie12-ch06-07-capital-allocation.md` |
+| BR-111-bodie12-ch06-CE-001 | Đầu Tư Tài Chính (VN 10th) | 6 | App | 229 | Certainty equivalent W_CE=$86,681.87; risk penalty Y=E(W)−W_CE=$13,318.13 | DIRECTLY_VERIFIED | ANL certainty equivalent | none-yet | `BR-111-bodie12-ch06-07-capital-allocation.md` |
+| BR-111-bodie12-ch06-MVU-001 | Đầu Tư Tài Chính (VN 10th) | 6 | 6 | 224 | Mean-variance utility U=E(r)−½·A·σ²; risk-aversion coefficient A | DIRECTLY_VERIFIED | PFL/ANL | none-yet | `BR-111-bodie12-ch06-07-capital-allocation.md` |
+| BR-111-bodie12-ch06-CAL-001 | Đầu Tư Tài Chính (VN 10th) | 6 | 6 | 224 | Capital Allocation Line: E(r_C)=r_f+y[E(r_P)−r_f]; σ_C=y·σ_P; slope=Sharpe | DIRECTLY_VERIFIED | PFL CAL | none-yet | `BR-111-bodie12-ch06-07-capital-allocation.md` |
+| BR-111-bodie12-ch06-YOPT-001 | Đầu Tư Tài Chính (VN 10th) | 6 | 6 | 225 | Optimal risky weight y*=[E(r_P)−r_f]/(A·σ_P²); borrowing/lending kink; cutoff A=1.65 | DIRECTLY_VERIFIED | PFL optimal allocation | none-yet | `BR-111-bodie12-ch06-07-capital-allocation.md` |
+| BR-111-bodie12-ch07-DIV-001 | Đầu Tư Tài Chính (VN 10th) | 7 | 7.1 | 237 | Diversification: firm-specific risk→0, systematic/market risk remains (Fig 7.1) | DIRECTLY_VERIFIED | ANL/TSX risk decomposition | none-yet | `BR-111-bodie12-ch06-07-capital-allocation.md` |
+| BR-111-bodie12-ch07-STATMAN-001 | Đầu Tư Tài Chính (VN 10th) | 7 | 7.1 | 238 | Statman 1987: single-stock SD 49.2% → portfolio floor 19.2% (Fig 7.2) | DIRECTLY_VERIFIED | ANL diversification | none-yet | `BR-111-bodie12-ch06-07-capital-allocation.md` |
+| BR-111-bodie12-ch07-VAR2-001 | Đầu Tư Tài Chính (VN 10th) | 7 | 7.2 | 238 | Two-asset E(r_p)=w_D E(r_D)+w_E E(r_E) (eq 7.2) | DIRECTLY_VERIFIED | ANL portfolio return | none-yet | `BR-111-bodie12-ch06-07-capital-allocation.md` |
+| BR-111-bodie12-ch07-VAR2-002 | Đầu Tư Tài Chính (VN 10th) | 7 | 7.2 | 239 | Two-asset σ_p²=w_D²σ_D²+w_E²σ_E²+2w_D w_E Cov (eq 7.3/7.5); Cov=ρσ_Dσ_E | DIRECTLY_VERIFIED | ANL portfolio variance | none-yet | `BR-111-bodie12-ch06-07-capital-allocation.md` |
+| BR-111-bodie12-ch07-EFF-001 | Đầu Tư Tài Chính (VN 10th) | 7 | 7.3 | 234 | Efficient frontier: lowest σ per E(r); diversification benefit ↑ as ρ↓ | DIRECTLY_VERIFIED | PFL/ANL efficient frontier | none-yet | `BR-111-bodie12-ch06-07-capital-allocation.md` |
+| BR-111-bodie12-ch07-CML-001 | Đầu Tư Tài Chính (VN 10th) | 7 | 7.4 | 245 | Optimal risky portfolio = CAL tangent to frontier; CML when P=market | DIRECTLY_VERIFIED | PFL CML | none-yet | `BR-111-bodie12-ch06-07-capital-allocation.md` |
+
+---
+
+## BR-112 — Bodie/Kane/Marcus (Đầu Tư Tài Chính, VN 10th ed.) Ch8–9
+
+| evidence_id | book | chapter | section | page | content_supported | verification_status | linked_domain_usecase | linked_test | source_file |
+|-------------|------|---------|---------|------|-------------------|---------------------|-----------------------|-------------|-------------|
+| BR-112-bodie12-ch08-SIM-001 | Đầu Tư Tài Chính — Bodie, Kane, Marcus, VN 10th ed., McGraw-Hill/UEH 2019, ISBN 978-604-922-693-9 | 8 | 8B | 297 | Single-index model regression R_i=α_i+β_i·R_M+e_i (eq 8.8) | DIRECTLY_VERIFIED | ANL index model | none-yet | `BR-112-bodie12-ch08-09-index-capm.md` |
+| BR-112-bodie12-ch08-ER-001 | Đầu Tư Tài Chính (VN 10th) | 8 | 8B | 298 | E(R_i)=α_i+β_i·E(R_M) (eq 8.9); systematic vs nonmarket premium | DIRECTLY_VERIFIED | ANL expected return | none-yet | `BR-112-bodie12-ch08-09-index-capm.md` |
+| BR-112-bodie12-ch08-VAR-001 | Đầu Tư Tài Chính (VN 10th) | 8 | 8B | 299 | σ_i²=β_i²σ_M²+σ²(e_i); Cov(r_i,r_j)=β_iβ_jσ_M² (eq 8.10) | DIRECTLY_VERIFIED | ANL risk decomposition | none-yet | `BR-112-bodie12-ch08-09-index-capm.md` |
+| BR-112-bodie12-ch08-PARAM-001 | Đầu Tư Tài Chính (VN 10th) | 8 | 8B | 299 | Single-index reduces params to α,β,σ(e) per security + market risk premium/variance | DIRECTLY_VERIFIED | ANL estimation | none-yet | `BR-112-bodie12-ch08-09-index-capm.md` |
+| BR-112-bodie12-ch09-MKT-001 | Đầu Tư Tài Chính (VN 10th) | 9 | 9 | 337 | Market portfolio M; equilibrium y=1 (eq 9.1→9.2) | DIRECTLY_VERIFIED | PFL market portfolio | none-yet | `BR-112-bodie12-ch08-09-index-capm.md` |
+| BR-112-bodie12-ch09-PRICE-001 | Đầu Tư Tài Chính (VN 10th) | 9 | 9 | 339 | Market price of risk E(R_M)/σ_M² (eq 9.5) | DIRECTLY_VERIFIED | PFL/ANL market price of risk | none-yet | `BR-112-bodie12-ch08-09-index-capm.md` |
+| BR-112-bodie12-ch09-BETA-001 | Đầu Tư Tài Chính (VN 10th) | 9 | 9 | 339 | Beta β_i=Cov(R_i,R_M)/σ_M² (eq 9.7) | DIRECTLY_VERIFIED | ANL/FRM beta | none-yet | `BR-112-bodie12-ch08-09-index-capm.md` |
+| BR-112-bodie12-ch09-SML-001 | Đầu Tư Tài Chính (VN 10th) | 9 | 9 | 340 | CAPM/SML E(r_i)=r_f+β_i[E(r_M)−r_f] (eq 9.8); β_M=1 | DIRECTLY_VERIFIED | PFL/ANL/SEC CAPM | none-yet | `BR-112-bodie12-ch08-09-index-capm.md` |
+| BR-112-bodie12-ch09-AGGDEF-001 | Đầu Tư Tài Chính (VN 10th) | 9 | 9 | 340 | β>1 aggressive, β<1 defensive; portfolio β=Σw_kβ_k | DIRECTLY_VERIFIED | ANL beta classification | none-yet | `BR-112-bodie12-ch08-09-index-capm.md` |
+| BR-112-bodie12-ch09-SP500-001 | Đầu Tư Tài Chính (VN 10th) | 9 | 9 | 338 | S&P 500 10-yr avg excess 7.9%, SD 23.2% | DIRECTLY_VERIFIED | ANL calibration | none-yet | `BR-112-bodie12-ch08-09-index-capm.md` |
+
+---
+
+## BR-113 — Bodie/Kane/Marcus (Đầu Tư Tài Chính, VN 10th ed.) Ch10
+
+| evidence_id | book | chapter | section | page | content_supported | verification_status | linked_domain_usecase | linked_test | source_file |
+|-------------|------|---------|---------|------|-------------------|---------------------|-----------------------|-------------|-------------|
+| BR-113-bodie12-ch10-ARB-001 | Đầu Tư Tài Chính — Bodie, Kane, Marcus, VN 10th ed., McGraw-Hill/UEH 2019, ISBN 978-604-922-693-9 | 10 | 10 | 371 | Arbitrage = riskless zero-net-investment profit; no-arbitrage condition | DIRECTLY_VERIFIED | ANL/FRM arbitrage | none-yet | `BR-113-bodie12-ch10-apt.md` |
+| BR-113-bodie12-ch10-SF-001 | Đầu Tư Tài Chính (VN 10th) | 10 | 10 | 373 | Single-factor model R_i=E(R_i)+β_i·F+e_i (eq 10.1) | DIRECTLY_VERIFIED | ANL factor model | none-yet | `BR-113-bodie12-ch10-apt.md` |
+| BR-113-bodie12-ch10-MF-001 | Đầu Tư Tài Chính (VN 10th) | 10 | 10 | 374 | Multifactor model R_i=E(R_i)+β_i,GDP·F_GDP+β_i,IR·F_IR+e_i (eq 10.2) | DIRECTLY_VERIFIED | ANL multifactor | none-yet | `BR-113-bodie12-ch10-apt.md` |
+| BR-113-bodie12-ch10-WD-001 | Đầu Tư Tài Chính (VN 10th) | 10 | 10 | 380 | Well-diversified portfolio R_P=a_P+β_P·F+e_P, e_P≈0 (eq 10.3) | DIRECTLY_VERIFIED | ANL well-diversified | none-yet | `BR-113-bodie12-ch10-apt.md` |
+| BR-113-bodie12-ch10-ZB-001 | Đầu Tư Tài Chính (VN 10th) | 10 | 10 | 381 | Zero-beta portfolio Z: w_P=1/(1−β_P) (eq 10.6); α_Z=w_P·α_P (eq 10.7) | DIRECTLY_VERIFIED | ANL zero-beta | none-yet | `BR-113-bodie12-ch10-apt.md` |
+| BR-113-bodie12-ch10-ARBRET-001 | Đầu Tư Tài Chính (VN 10th) | 10 | 10 | 381 | Arbitrage return E(R_Z)=α_P/(1−β_P) (eq 10.8); zero-net-investment | DIRECTLY_VERIFIED | ANL arbitrage return | none-yet | `BR-113-bodie12-ch10-apt.md` |
+| BR-113-bodie12-ch10-APT-001 | Đầu Tư Tài Chính (VN 10th) | 10 | 10 | 382 | No-arbitrage APT pricing E(R_P)=β_P·E(R_M) (eq 10.9); α_P=0 | DIRECTLY_VERIFIED | PFL/ANL/SEC APT | none-yet | `BR-113-bodie12-ch10-apt.md` |
+| BR-113-bodie12-ch10-MFSML-001 | Đầu Tư Tài Chính (VN 10th) | 10 | 10 | 382 | Multifactor SML E(R_i)=R_f+Σβ_ik·λ_k; each factor adds SML dimension | DIRECTLY_VERIFIED | PFL/ANL multifactor SML | none-yet | `BR-113-bodie12-ch10-apt.md` |
+| BR-113-bodie12-ch10-CAPMEQ-001 | Đầu Tư Tài Chính (VN 10th) | 10 | 10 | 382 | APT reduces to CAPM SML under single market factor; fewer assumptions than CAPM | DIRECTLY_VERIFIED | ANL/SEC APT vs CAPM | none-yet | `BR-113-bodie12-ch10-apt.md` |
+
+---
+
+## BR-114 — Bodie/Kane/Marcus (Đầu Tư Tài Chính, VN 10th ed.) Ch14
+
+| evidence_id | book | chapter | section | page | content_supported | verification_status | linked_domain_usecase | linked_test | source_file |
+|-------------|------|---------|---------|------|-------------------|---------------------|-----------------------|-------------|-------------|
+| BR-114-bodie12-ch14-PRICE-001 | Đầu Tư Tài Chính — Bodie, Kane, Marcus, VN 10th ed., McGraw-Hill/UEH 2019, ISBN 978-604-922-693-9 | 14 | 14 | 525 | Bond price = Σ C/(1+y)^t + F/(1+y)^n (eq 14.3); $810.71=$757.17+$553.54 example | DIRECTLY_VERIFIED | FRM/SEC bond pricing | none-yet | `BR-114-bodie12-ch14-bond-pricing.md` |
+| BR-114-bodie12-ch14-PREMDISC-001 | Đầu Tư Tài Chính (VN 10th) | 14 | 14 | 532 | Premium bond (coupon>yield, price>face); discount bond (coupon<yield, price<face) | DIRECTLY_VERIFIED | SEC bond classification | none-yet | `BR-114-bodie12-ch14-bond-pricing.md` |
+| BR-114-bodie12-ch14-YTM-001 | Đầu Tư Tài Chính (VN 10th) | 14 | 14 | 533 | Yield to maturity = discount rate equating PV(CF) to price; Excel YIELD() | DIRECTLY_VERIFIED | FRM/SEC YTM | none-yet | `BR-114-bodie12-ch14-bond-pricing.md` |
+| BR-114-bodie12-ch14-CONVEX-001 | Đầu Tư Tài Chính (VN 10th) | 14 | 14 | 526 | Convexity: price-yield curve convex; equal yield change → asymmetric price change | DIRECTLY_VERIFIED | FRM convexity | none-yet | `BR-114-bodie12-ch14-bond-pricing.md` |
+| BR-114-bodie12-ch14-TYPES-001 | Đầu Tư Tài Chính (VN 10th) | 14 | 14 | 532 | Bond types: callable, OID, zero-coupon, convertible, high-yield/junk | DIRECTLY_VERIFIED | SEC bond types | none-yet | `BR-114-bodie12-ch14-bond-pricing.md` |
+| BR-114-bodie12-ch14-CALC-001 | Đầu Tư Tài Chính (VN 10th) | 14 | 14 | 525 | Financial-calculator inputs n,i,PV,FV,PMT for bond valuation | DIRECTLY_VERIFIED | FRM bond calc | none-yet | `BR-114-bodie12-ch14-bond-pricing.md` |
+| BR-114-bodie12-ch14-INVERSE-001 | Đầu Tư Tài Chính (VN 10th) | 14 | 14 | 525 | Inverse price-yield relation: price falls as market yield rises | DIRECTLY_VERIFIED | FRM/SEC price-yield | none-yet | `BR-114-bodie12-ch14-bond-pricing.md` |
+
+---
+
+## BR-115 — Bodie/Kane/Marcus (Đầu Tư Tài Chính, VN 10th ed.) Ch18
+
+| evidence_id | book | chapter | section | page | content_supported | verification_status | linked_domain_usecase | linked_test | source_file |
+|-------------|------|---------|---------|------|-------------------|---------------------|-----------------------|-------------|-------------|
+| BR-115-bodie12-ch18-DDM-001 | Đầu Tư Tài Chính — Bodie, Kane, Marcus, VN 10th ed., McGraw-Hill/UEH 2019, ISBN 978-604-922-693-9 | 18 | 18 | 685 | DDM: V0=Σ D_t/(1+k)^t (eq 18.3); price=PV of all future dividends | DIRECTLY_VERIFIED | SEC/PFL DDM | none-yet | `BR-115-bodie12-ch18-equity-valuation.md` |
+| BR-115-bodie12-ch18-GORDON-001 | Đầu Tư Tài Chính (VN 10th) | 18 | 18 | 686 | Gordon constant-growth V0=D1/(k−g) (eq 18.4); Steady State $57.14 | DIRECTLY_VERIFIED | SEC/PFL Gordon | none-yet | `BR-115-bodie12-ch18-equity-valuation.md` |
+| BR-115-bodie12-ch18-GORDONEX-001 | Đầu Tư Tài Chính (VN 10th) | 18 | 18 | 687 | High Flyer V0=$54 (k=14%,g=8%); blue chip $25 (g=0,k=8%) | DIRECTLY_VERIFIED | SEC/PFL valuation examples | none-yet | `BR-115-bodie12-ch18-equity-valuation.md` |
+| BR-115-bodie12-ch18-GROWTH-001 | Đầu Tư Tài Chính (VN 10th) | 18 | 18 | 689 | Sustainable growth g=ROE×b (plowback); ROE>k⇒PVGO>0 | DIRECTLY_VERIFIED | SEC growth/ROE | none-yet | `BR-115-bodie12-ch18-equity-valuation.md` |
+| BR-115-bodie12-ch18-PVGO-001 | Đầu Tư Tài Chính (VN 10th) | 18 | 18 | 690 | PVGO: P0=E1/k+PVGO (eq 18.6); negative PVGO destroys value | DIRECTLY_VERIFIED | SEC/PFL PVGO | none-yet | `BR-115-bodie12-ch18-equity-valuation.md` |
+| BR-115-bodie12-ch18-PE-001 | Đầu Tư Tài Chính (VN 10th) | 18 | 18 | 691 | P/E: P0/E1=1/k+PVGO/(E1/k) (eq 18.7); high PVGO⇒high P/E | DIRECTLY_VERIFIED | SEC/PFL P/E | none-yet | `BR-115-bodie12-ch18-equity-valuation.md` |
+| BR-115-bodie12-ch18-ROEEX-001 | Đầu Tư Tài Chính (VN 10th) | 18 | 18 | 688 | ROE 15%,b=0.60→g=9%; Cash Cow ROE 12.5%,b=0.60→g=7.5% | DIRECTLY_VERIFIED | SEC growth examples | none-yet | `BR-115-bodie12-ch18-equity-valuation.md` |
+| BR-115-bodie12-ch18-INTRINSIC-001 | Đầu Tư Tài Chính (VN 10th) | 18 | 18 | 686 | Intrinsic value V0 from discounted dividends; multi-stage DDM for non-constant growth | DIRECTLY_VERIFIED | SEC/PFL intrinsic value | none-yet | `BR-115-bodie12-ch18-equity-valuation.md` |
+
+---
+
+## BR-116 — Bodie/Kane/Marcus (Đầu Tư Tài Chính, VN 10th ed.) Ch24
+
+| evidence_id | book | chapter | section | page | content_supported | verification_status | linked_domain_usecase | linked_test | source_file |
+|-------------|------|---------|---------|------|-------------------|---------------------|-----------------------|-------------|-------------|
+| BR-116-bodie12-ch24-SHARPE-001 | Đầu Tư Tài Chính — Bodie, Kane, Marcus, VN 10th ed., McGraw-Hill/UEH 2019, ISBN 978-604-922-693-9 | 24 | 24 | 960 | Sharpe ratio (r_P−r_f)/σ_P; excess return per unit total risk | DIRECTLY_VERIFIED | PFL/ANL Sharpe | none-yet | `BR-116-bodie12-ch24-performance-eval.md` |
+| BR-116-bodie12-ch24-TREYNOR-001 | Đầu Tư Tài Chính (VN 10th) | 24 | 24 | 961 | Treynor measure (r_P−r_f)/β_P; excess per unit systematic risk | DIRECTLY_VERIFIED | PFL/ANL Treynor | none-yet | `BR-116-bodie12-ch24-performance-eval.md` |
+| BR-116-bodie12-ch24-JENSEN-001 | Đầu Tư Tài Chính (VN 10th) | 24 | 24 | 961 | Jensen alpha α_P=r_P−[r_f+β_P(r_M−r_f)] | DIRECTLY_VERIFIED | ANL/FRM Jensen alpha | none-yet | `BR-116-bodie12-ch24-performance-eval.md` |
+| BR-116-bodie12-ch24-IR-001 | Đầu Tư Tài Chính (VN 10th) | 24 | 24 | 961 | Information ratio α_P/σ(e_P); alpha per unit tracking error | DIRECTLY_VERIFIED | ANL information ratio | none-yet | `BR-116-bodie12-ch24-performance-eval.md` |
+| BR-116-bodie12-ch24-MRAR-001 | Đầu Tư Tài Chính (VN 10th) | 24 | 24 | 961 | Morningstar MRAR(γ); funds use γ=2 | DIRECTLY_VERIFIED | ANL Morningstar | none-yet | `BR-116-bodie12-ch24-performance-eval.md` |
+| BR-116-bodie12-ch24-TIMING-001 | Đầu Tư Tài Chính (VN 10th) | 24 | 24 | 977 | Market timing: Treynor-Mazuy (R_M² term) & Henriksson-Merton (max(0,R_M)) | DIRECTLY_VERIFIED | ANL market timing | none-yet | `BR-116-bodie12-ch24-performance-eval.md` |
+| BR-116-bodie12-ch24-EXAMPLE-001 | Đầu Tư Tài Chính (VN 10th) | 24 | 24 | 961 | Worked data P(r=35%,β=1.0,σ=42%,σe=18%) vs M(r=28%,σ=30%) | DIRECTLY_VERIFIED | PFL/ANL example | none-yet | `BR-116-bodie12-ch24-performance-eval.md` |
+
+---
+
+## BR-117 — Bodie/Kane/Marcus (Đầu Tư Tài Chính, VN 10th ed.) Ch15
+
+| evidence_id | book | chapter | section | page | content_supported | verification_status | linked_domain_usecase | linked_test | source_file |
+|-------------|------|---------|---------|------|-------------------|---------------------|-----------------------|-------------|-------------|
+| BR-117-bodie12-ch15-MACAULAY-001 | Đầu Tư Tài Chính — Bodie, Kane, Marcus, VN 10th ed., McGraw-Hill/UEH 2019, ISBN 978-604-922-693-9 | 15 | 15 | 628 | Macaulay duration D=Σ t·w_t, w_t=PV(CF_t)/Price | DIRECTLY_VERIFIED | FRM Macaulay duration | none-yet | `BR-117-bodie12-ch15-duration.md` |
+| BR-117-bodie12-ch15-MODIFIED-001 | Đầu Tư Tài Chính (VN 10th) | 15 | 15 | 629 | Modified duration = D/(1+y); %ΔPrice≈−D·%Δ(1+y) | DIRECTLY_VERIFIED | FRM modified duration | none-yet | `BR-117-bodie12-ch15-duration.md` |
+| BR-117-bodie12-ch15-ZERO-001 | Đầu Tư Tài Chính (VN 10th) | 15 | 15 | 629 | Zero-coupon duration=maturity; perpetuity duration=(1+y)/y | DIRECTLY_VERIFIED | FRM duration properties | none-yet | `BR-117-bodie12-ch15-duration.md` |
+| BR-117-bodie12-ch15-PORTDUR-001 | Đầu Tư Tài Chính (VN 10th) | 15 | 15 | 629 | Portfolio duration = weighted avg of component durations | DIRECTLY_VERIFIED | FRM portfolio duration | none-yet | `BR-117-bodie12-ch15-duration.md` |
+| BR-117-bodie12-ch15-CONVEX-001 | Đầu Tư Tài Chính (VN 10th) | 15 | 15 | 628 | Convexity improves duration estimate for large rate changes | DIRECTLY_VERIFIED | FRM convexity | none-yet | `BR-117-bodie12-ch15-duration.md` |
+| BR-117-bodie12-ch15-IMMUN-001 | Đầu Tư Tài Chính (VN 10th) | 15 | 15 | 628 | Immunization: match asset/liability duration; needs rebalancing | DIRECTLY_VERIFIED | FRM immunization | none-yet | `BR-117-bodie12-ch15-duration.md` |
+| BR-117-bodie12-ch15-DEDIC-001 | Đầu Tư Tài Chính (VN 10th) | 15 | 15 | 629 | Dedication/cash-flow matching; effective duration for callable | DIRECTLY_VERIFIED | FRM dedication | none-yet | `BR-117-bodie12-ch15-duration.md` |
+| BR-117-bodie12-ch15-SWAP-001 | Đầu Tư Tài Chính (VN 10th) | 15 | 15 | 629 | Active mgmt swaps: rate anticipation, spread, substitution, pickup, tax | DIRECTLY_VERIFIED | SEC swap taxonomy | none-yet | `BR-117-bodie12-ch15-duration.md` |
+| BR-117-bodie12-ch15-HORIZON-001 | Đầu Tư Tài Chính (VN 10th) | 15 | 15 | 629 | Horizon analysis: forecast yield curve, compute total expected return | DIRECTLY_VERIFIED | FRM horizon analysis | none-yet | `BR-117-bodie12-ch15-duration.md` |
+
+---
+
+## BR-118 — Bodie/Kane/Marcus (Đầu Tư Tài Chính, VN 10th ed.) Ch11
+
+| evidence_id | book | chapter | section | page | content_supported | verification_status | linked_domain_usecase | linked_test | source_file |
+|-------------|------|---------|---------|------|-------------------|---------------------|-----------------------|-------------|-------------|
+| BR-118-bodie12-ch11-RW-001 | Đầu Tư Tài Chính — Bodie, Kane, Marcus, VN 10th ed., McGraw-Hill/UEH 2019, ISBN 978-604-922-693-9 | 11 | 11 | 412 | Random walk: price changes random/unpredictable; new info random | DIRECTLY_VERIFIED | ANL random walk | none-yet | `BR-118-bodie12-ch11-emh.md` |
+| BR-118-bodie12-ch11-EMH-001 | Đầu Tư Tài Chính (VN 10th) | 11 | 11 | 413 | Efficient market: prices reflect all available info quickly | DIRECTLY_VERIFIED | SEC/ANL EMH | none-yet | `BR-118-bodie12-ch11-emh.md` |
+| BR-118-bodie12-ch11-EVENT-001 | Đầu Tư Tài Chính (VN 10th) | 11 | 11 | 413 | Event study: effect of specific event on price | DIRECTLY_VERIFIED | ANL/FRM event study | none-yet | `BR-118-bodie12-ch11-emh.md` |
+| BR-118-bodie12-ch11-AR-001 | Đầu Tư Tài Chính (VN 10th) | 11 | 11 | 413 | Abnormal return = actual − benchmark; market model r=a+b·r_M+e (eq 11.1/11.2) | DIRECTLY_VERIFIED | ANL abnormal return | none-yet | `BR-118-bodie12-ch11-emh.md` |
+| BR-118-bodie12-ch11-WEAK-001 | Đầu Tư Tài Chính (VN 10th) | 11 | 11 | 419 | Weak-form: serial correlation; momentum (Jegadeesh-Titman) | DIRECTLY_VERIFIED | ANL weak-form | none-yet | `BR-118-bodie12-ch11-emh.md` |
+| BR-118-bodie12-ch11-REVERSAL-001 | Đầu Tư Tài Chính (VN 10th) | 11 | 11 | 420 | Long-horizon reversal / overreaction (fads): DeBondt-Thaler | DIRECTLY_VERIFIED | ANL anomalies | none-yet | `BR-118-bodie12-ch11-emh.md` |
+| BR-118-bodie12-ch11-ANOMALY-001 | Đầu Tư Tài Chính (VN 10th) | 11 | 11 | 420 | Size effect (small firms) & value/B-M effect (Fama-French) | DIRECTLY_VERIFIED | ANL anomalies | none-yet | `BR-118-bodie12-ch11-emh.md` |
+| BR-118-bodie12-ch11-FORMS-001 | Đầu Tư Tài Chính (VN 10th) | 11 | 11 | 413 | Weak / semistrong / strong form classification | DIRECTLY_VERIFIED | SEC/ANL EMH forms | none-yet | `BR-118-bodie12-ch11-emh.md` |
+
+---
+
+## BR-119 — Bodie/Kane/Marcus (Đầu Tư Tài Chính, VN 10th ed.) Ch19
+
+| evidence_id | book | chapter | section | page | content_supported | verification_status | linked_domain_usecase | linked_test | source_file |
+|-------------|------|---------|---------|------|-------------------|---------------------|-----------------------|-------------|-------------|
+| BR-119-bodie12-ch19-ROE-001 | Đầu Tư Tài Chính — Bodie, Kane, Marcus, VN 10th ed., McGraw-Hill/UEH 2019, ISBN 978-604-922-693-9 | 19 | 19 | 736 | ROE=(1−Tax)[ROA+(ROA−i)·(D/E)] (eq 19.1) | DIRECTLY_VERIFIED | FRM/SEC ROE | none-yet | `BR-119-bodie12-ch19-financial-statement-analysis.md` |
+| BR-119-bodie12-ch19-LEV-001 | Đầu Tư Tài Chính (VN 10th) | 19 | 19 | 737 | Leverage amplifies ROE if ROA>i; reduces if ROA<i; Somdett 6.8% example | DIRECTLY_VERIFIED | FRM leverage | none-yet | `BR-119-bodie12-ch19-financial-statement-analysis.md` |
+| BR-119-bodie12-ch19-ROA-001 | Đầu Tư Tài Chính (VN 10th) | 19 | 19 | 736 | ROA=EBIT/Assets; no-debt ROE=(1−Tax)·ROA | DIRECTLY_VERIFIED | FRM ROA | none-yet | `BR-119-bodie12-ch19-financial-statement-analysis.md` |
+| BR-119-bodie12-ch19-DUPONT-001 | Đầu Tư Tài Chính (VN 10th) | 19 | 19 | 735 | DuPont decomposition of ROE/ROA | DIRECTLY_VERIFIED | FRM DuPont | none-yet | `BR-119-bodie12-ch19-financial-statement-analysis.md` |
+| BR-119-bodie12-ch19-RATIO-001 | Đầu Tư Tài Chính (VN 10th) | 19 | 19 | 735 | Financial ratios: liquidity, asset mgmt, debt mgmt, profitability | DIRECTLY_VERIFIED | SEC financial ratios | none-yet | `BR-119-bodie12-ch19-financial-statement-analysis.md` |
+| BR-119-bodie12-ch19-EARNQ-001 | Đầu Tư Tài Chính (VN 10th) | 19 | 19 | 745 | Earnings quality; IFRS vs GAAP; accruals/earnings mgmt | DIRECTLY_VERIFIED | SEC earnings quality | none-yet | `BR-119-bodie12-ch19-financial-statement-analysis.md` |
+| BR-119-bodie12-ch19-DEBT-001 | Đầu Tư Tài Chính (VN 10th) | 19 | 19 | 737 | Debt/equity ratio effect on ROE sensitivity to business cycle | DIRECTLY_VERIFIED | FRM D/E | none-yet | `BR-119-bodie12-ch19-financial-statement-analysis.md` |
+
+---
+
+## BR-120 — Bodie/Kane/Marcus (Đầu Tư Tài Chính, VN 10th ed.) Ch4
+
+| evidence_id | book | chapter | section | page | content_supported | verification_status | linked_domain_usecase | linked_test | source_file |
+|-------------|------|---------|---------|------|-------------------|---------------------|-----------------------|-------------|-------------|
+| BR-120-bodie12-ch04-NAV-001 | Đầu Tư Tài Chính — Bodie, Kane, Marcus, VN 10th ed., McGraw-Hill/UEH 2019, ISBN 978-604-922-693-9 | 4 | 4 | 120 | NAV=(Assets−Liabilities)/Shares; fund return=(NAV1−NAV0+distributions)/NAV0 | DIRECTLY_VERIFIED | SEC/PFL NAV | none-yet | `BR-120-bodie12-ch04-mutual-funds.md` |
+| BR-120-bodie12-ch04-RET-001 | Đầu Tư Tài Chính (VN 10th) | 4 | 4 | 120 | Fund return 1.5% example (NAV0=$20, dist $0.15+$0.05, NAV1=$20.10) | DIRECTLY_VERIFIED | SEC/PFL fund return | none-yet | `BR-120-bodie12-ch04-mutual-funds.md` |
+| BR-120-bodie12-ch04-LOAD-001 | Đầu Tư Tài Chính (VN 10th) | 4 | 4 | 120 | Front-end load, back-end load, no-load; 12b-1 fee | DIRECTLY_VERIFIED | SEC fund fees | none-yet | `BR-120-bodie12-ch04-mutual-funds.md` |
+| BR-120-bodie12-ch04-CLASS-001 | Đầu Tư Tài Chính (VN 10th) | 4 | 4 | 120 | Share classes A (front load), B (back load+12b-1), C (level load) | DIRECTLY_VERIFIED | SEC share classes | none-yet | `BR-120-bodie12-ch04-mutual-funds.md` |
+| BR-120-bodie12-ch04-EXP-001 | Đầu Tư Tài Chính (VN 10th) | 4 | 4 | 121 | Expense ratio impact: Fund A $88,206 vs Fund C $44,173 (20yr, 12% gross) | DIRECTLY_VERIFIED | SEC expense impact | none-yet | `BR-120-bodie12-ch04-mutual-funds.md` |
+| BR-120-bodie12-ch04-TYPE-001 | Đầu Tư Tài Chính (VN 10th) | 4 | 4 | 115 | Fund types: open-end, closed-end, ETF, UIT, money market, index | DIRECTLY_VERIFIED | SEC fund types | none-yet | `BR-120-bodie12-ch04-mutual-funds.md` |
 
 

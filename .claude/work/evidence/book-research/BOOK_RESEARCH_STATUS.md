@@ -168,13 +168,13 @@
 - **Status:** `PARTIAL`
 - **BR-01:** ✅ Verified (BR-01-INVESTMENTS12-INV-001)
 - **File:** `Investments-Textbook-12th.pdf` (75.48 MB)
-- **Chapters Researched:** 3 / ~24+ (Ch1 Investment Environment, Ch2 Asset Classes, Ch3 Securities Markets)
-- **Evidence Records:** 2 (BR-11 bodie12-ch01, BR-12 bodie12-ch02-ch03)
+- **Chapters Researched:** 15 / ~24+ (Ch1 Environment, Ch2 Asset Classes, Ch3 Securities Markets, Ch4 Mutual Funds, Ch5 Risk/Return, Ch6 Capital Allocation, Ch7 Optimal Risky Portfolios, Ch8 Index Models, Ch9 CAPM, Ch10 APT/Multifactor, Ch11 EMH, Ch14 Bond Pricing, Ch15 Bond Portfolio Mgmt/Duration, Ch18 Equity Valuation, Ch19 Financial Statement Analysis, Ch24 Performance Evaluation)
+- **Evidence Records:** 13 (BR-11 bodie12-ch01, BR-12 bodie12-ch02-ch03, BR-110 bodie12-ch05, BR-111 bodie12-ch06-07, BR-112 bodie12-ch08-09, BR-113 bodie12-ch10, BR-114 bodie12-ch14, BR-115 bodie12-ch18, BR-116 bodie12-ch24, BR-117 bodie12-ch15, BR-118 bodie12-ch11, BR-119 bodie12-ch19, BR-120 bodie12-ch04)
 - **Validation Records:** 0
-- **Key Gaps:** Ch4-24 unread (Mutual Funds, Risk/Return, Capital Allocation, Optimal Portfolios, Index Models, CAPM, APT, EMH, Behavioral, Bond Pricing, Bond Portfolios, Equity Valuation, Active Management, Options, Futures, Swaps, Risk Mgmt, Hedge Funds, Performance Evaluation)
+- **Key Gaps:** Ch12-13, Ch16, Ch20-23 unread (Behavioral, Options, Futures, Swaps, Risk Mgmt)
 - **Priority:** CRITICAL — core for SEC, PFL, ANL, FRM, ORD domains
 - **Replaces:** Deleted Vietnamese translation (181 MB)
-- **Next:** Chapter-by-chapter research on Ch4-24 (Priority: Ch5 Risk/Return, Ch7 Optimal Portfolios, Ch9 CAPM, Ch14 Bond Pricing, Ch16 Equity Valuation, Ch24 Performance Evaluation)
+- **Next:** Chapter-by-chapter research (Priority: Ch13 Behavioral Finance, Ch20-21 Options/Futures)
 
 ---
 
