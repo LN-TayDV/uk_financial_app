@@ -74,21 +74,21 @@
 | Ch | Title | Pages | Status | Evidence | Notes |
 |----|-------|-------|--------|----------|-------|
 | 1 | Financial Time Series | — | ⬜ NOT_STARTED | — | |
-| 2 | Basic Concepts | — | ⬜ NOT_STARTED | — | |
-| 3 | ARMA Models | — | ⬜ NOT_STARTED | — | |
-| 4 | Model Checking | — | ⬜ NOT_STARTED | — | |
-| 5 | Conditional Heteroscedasticity | — | 🔄 PARTIAL | BR-02-tsay-GARCH-001 | GARCH volatility referenced |
-| 6 | Risk Management | — | 🔄 PARTIAL | BR-02-tsay-empVaR-001 | Empirical VaR (p298-299) |
+| 2 | Basic Concepts (AR/MA/ARMA) | 44–79 | ✅ RESEARCHED | BR-133 | MA(q) ACF cutoff, AR PACF cutoff, Box-Jenkins, Ljung-Box Q(m) |
+| 3 | Conditional Heteroscedasticity (ARCH/GARCH) | 80–127 | ✅ RESEARCHED | BR-133, BR-02-tsay-GARCH-001 | ARCH eq3.5 fat tails, GARCH eq3.13, IGARCH, GARCH-M, EGARCH eq3.22/3.23 (Nelson, leverage) |
+| 4 | Nonlinear Models | — | ⬜ NOT_STARTED | — | |
+| 5 | Risk Management | — | 🔄 PARTIAL | BR-02-tsay-empVaR-001 | Empirical VaR (p298-299) |
+| 6 | Extreme Values / VaR | 270–284 | ✅ RESEARCHED | BR-133 | EVT-VaR GEV pdf eq7.17, MLE/regression, fat tails |
 | 7 | High-Frequency Data | — | ⬜ NOT_STARTED | — | |
-| 8 | Multivariate Time Series | — | ⬜ NOT_STARTED | — | |
+| 8 | Multivariate Time Series | — | ⬜ NOT_STARTED | — | (Vector ARMA p322) |
 | 9 | State Space Models | — | ⬜ NOT_STARTED | — | |
 | 10 | Markov Switching | — | ⬜ NOT_STARTED | — | |
 | 11 | Missing Values | — | 🔄 PARTIAL | BR-02-wp5-tsay-MissOut-001 | Additive outlier, MCMC (p583-589) |
-| 12 | Extreme Values | — | ⬜ NOT_STARTED | — | |
-| 13 | Duration Models | — | ⬜ NOT_STARTED | — | |
+| 12 | Duration Models | — | ⬜ NOT_STARTED | — | |
+| 13 | Nonlinear Models | — | ⬜ NOT_STARTED | — | |
 | 14 | Nonlinear Models | — | ⬜ NOT_STARTED | — | |
 
-**Summary:** 3/14 chapters partially researched (Volatility, VaR, Missing values). 11 chapters NOT_STARTED.
+**Summary:** 3/14 chapters fully researched (Ch2 ARMA, Ch3 GARCH, Ch6 EVT-VaR via BR-133), 2 partial (Ch5 VaR, Ch11 Missing). 9 chapters NOT_STARTED. (1st ed 2002 = Book 16; 2nd ed 638p = Book 3, same core content.)
 
 ---
 
@@ -145,9 +145,13 @@
 
 | Ch | Title | Pages | Status | Evidence | Notes |
 |----|-------|-------|--------|----------|-------|
-| — | Learning DDD chapters | — | ❓ UNKNOWN | — | Not Eric Evans' DDD; need TOC extraction |
+| 1–3 | Strategic: subdomains, bounded context, ubiquitous language | 3–48 | ✅ RESEARCHED | BR-135 | Core/supporting/generic subdomains; BC = model+language consistency boundary |
+| 4 | Integrating Bounded Contexts | 49–62 | ✅ RESEARCHED | BR-135 | Partnership, anticorruption layer, open-host service, conformist |
+| 5 | Simple Business Logic (transaction script/active record) | 63–74 | ✅ RESEARCHED | BR-135 | (context for Ch6) |
+| 6 | Complex Business Logic (domain model) | 75–98 | ✅ RESEARCHED | BR-135 | Value object, aggregate (1-per-tx, invariants), repository Load/Save, domain service (stateless) |
+| 7–16 | Time, Architecture, Communication, Heuristics, EventStorming, Microservices, Event-Driven, Data Mesh | 99–end | 📋 INVENTORIED | — | Advanced patterns INVENTORIED |
 
-**Summary:** Not inventoried. Different from canonical DDD book.
+**Summary:** K5 DDD methodology researched via BR-135 (strategic Ch1–4 + tactical Ch5–6); Ch7–16 INVENTORIED. Directly implements Finora dom/infra architecture (BC, VO, aggregate, repository ABC+impl, domain service).
 
 ---
 
@@ -190,49 +194,49 @@
 | Ch | Title | Pages | Status | Evidence | Notes |
 |----|-------|-------|--------|----------|-------|
 | 0 | Before All Else (Getformula) | 1–10 | ⬜ NOT_STARTED | — | Excel setup |
-| 1 | Basic Financial Calculations | 13–45 | ⬜ NOT_STARTED | — | PV, IRR, loan tables, continuous compounding |
-| 2 | Corporate Valuation Overview | 53–70 | ⬜ NOT_STARTED | — | 4 EV methods, DCF top-down |
+| 1 | Basic Financial Calculations | 13–45 | ✅ RESEARCHED | BR-02-benninga-ch01-PVNPV/Annuity/IRR | PV/NPV/IRR, annuity, Gordon, multiple IRR |
+| 2 | Corporate Valuation Overview | 53–70 | ✅ RESEARCHED | BR-02-benninga-ch02-EV/Accounting/DCF/CSCF | 4 EV methods, DCF, FCF, CSCF |
 | 3 | Calculating WACC | 63–113 | ✅ RESEARCHED | BR-02-benninga-ch03-WACC-001/002, BR-03-wacc-001/002, BR-04-wacc-impact-001/002/003 | Method 1/2 rD, CAPM, sensitivity |
-| 4 | Valuation (CSCF) | 102–126 | ⬜ NOT_STARTED | — | FCF from CSCF, reverse engineering |
-| 5 | Pro Forma Financial Statements | 127–160 | ⬜ NOT_STARTED | — | FCF, sensitivity, debt plug, target D/E |
-| 6 | Pro Forma: Caterpillar Case | 161–178 | ⬜ NOT_STARTED | — | Full case study |
-| 7 | Financial Analysis of Leasing | 179–193 | ⬜ NOT_STARTED | — | Equivalent-loan, leveraged leasing |
+| 4 | Valuation (CSCF) | 102–126 | ✅ RESEARCHED | BR-02-benninga-ch04-Template/ABC/Merck | CSCF valuation, terminal value, Merck reverse-eng |
+| 5 | Pro Forma Financial Statements | 127–160 | ✅ RESEARCHED | BR-02-benninga-ch05-Plug/FCF/DebtPlug | Pro forma, plug, debt-as-plug |
+| 6 | Pro Forma: Caterpillar Case | 161–178 | ✅ RESEARCHED | BR-02-benninga-ch06-Model/Valuation/DataTable | WACC 10.84%, EV 75,515, $44.74 vs $90.60 |
+| 7 | Financial Analysis of Leasing | 179–193 | ✅ RESEARCHED | BR-02-benninga-ch07-Misleading/EquivLoan/Leveraged | Equivalent-loan IRR 8.30% vs 7.20%, residual, leveraged lease |
 | 8 | Portfolio Models—Introduction | 197–213 | ✅ RESEARCHED | BR-02-benninga-ch08-Portfolio-001/002/003 | 2-asset, N-asset matrix, envelope portfolio |
 | 9 | Calculating Efficient Portfolios | 221–250 | ✅ RESEARCHED | BR-02-benninga-ch09-Efficient-001/002/003 | 5 propositions, CML, SML, market portfolio |
 | 10 | Calculating Variance-Covariance Matrix | 251–267 | ✅ RESEARCHED | BR-02-benninga-ch10-VarCov-001/002/003, BR-03-portfolio-varcov-001/002/003, BR-04-portfolio-varcov-impact-001/002/003 | Sample S, GMVP, SIM, constant correlation, shrinkage |
-| 11 | Estimating Betas and SML | 266–288 | ⬜ NOT_STARTED | — | SML testing, non-efficiency |
-| 12 | Efficient Portfolios Without Short Sales | 291–303 | ⬜ NOT_STARTED | — | Short-sale constraints, VBA |
-| 13 | Black-Litterman Approach | 305–329 | ⬜ NOT_STARTED | — | BL steps, international allocation |
-| 14 | Event Studies | 331–357 | ⬜ NOT_STARTED | — | P&G/Gillette, earnings announcements |
-| 15 | Introduction to Options | 361–380 | ⬜ NOT_STARTED | — | Definitions, payoffs, strategies |
-| 16 | Binomial Option Pricing | 383–419 | ⬜ NOT_STARTED | — | Multi-period, American, VBA, convergence |
-| 17 | Black-Scholes Model | 425–465 | ⬜ NOT_STARTED | — | B-S formula, VBA, implied vol, dividends |
-| 18 | Option Greeks | 467–486 | ⬜ NOT_STARTED | — | Delta, gamma, theta, vega, hedging |
-| 19 | Real Options | 493–511 | ⬜ NOT_STARTED | — | Expand, abandon, biotech |
-| 20 | Duration | 517–536 | ⬜ NOT_STARTED | — | Duration patterns, uneven payments |
-| 21 | Immunization Strategies | 539–551 | ⬜ NOT_STARTED | — | Basic model, convexity |
-| 22 | Modeling Term Structure | 553–575 | ⬜ NOT_STARTED | — | Nelson-Siegel, Svensson, VBA |
-| 23 | Default-Adjusted Bond Returns | 579–603 | ⬜ NOT_STARTED | — | Transition matrices, bond beta |
-| 24 | Random Numbers | 607–651 | ⬜ NOT_STARTED | — | Correlation, Cholesky |
-| 25 | Monte Carlo Introduction | 655–671 | ⬜ NOT_STARTED | — | π, investment simulation |
-| 26 | Simulating Stock Prices | 675–696 | ⬜ NOT_STARTED | — | Lognormal, technical analysis |
-| 27 | Monte Carlo for Investments | 699–720 | ⬜ NOT_STARTED | — | Portfolios, pensions, beta |
-| 28 | Value at Risk (VaR) | 723–736 | ⬜ NOT_STARTED | — | Quantiles, bootstrapping |
-| 29 | Simulating Options | 745–771 | ⬜ NOT_STARTED | — | Replication, portfolio insurance |
-| 30 | Monte Carlo Option Pricing | 775–820 | ⬜ NOT_STARTED | — | Asian, barrier, binomial MC |
-| 31 | Data Tables | 823–835 | ⬜ NOT_STARTED | — | 1D/2D tables, arrays |
-| 32 | Matrices | 839–851 | ⬜ NOT_STARTED | — | Inverses, linear systems |
-| 33 | Excel Functions | 855–896 | ⬜ NOT_STARTED | — | Financial, statistical, XIRR, regression |
-| 34 | Array Functions | 899–911 | ⬜ NOT_STARTED | — | Built-in and homemade |
-| 35 | Excel Hints | 913–940 | ⬜ NOT_STARTED | — | Tips and tricks |
-| 36 | User-Defined Functions (VBA) | 945–988 | ⬜ NOT_STARTED | — | VBA UDFs |
-| 37 | Variables and Arrays (VBA) | 989–1017 | ⬜ NOT_STARTED | — | VBA arrays |
-| 38 | Subroutines (VBA) | 1023–1040 | ⬜ NOT_STARTED | — | User interaction, modules |
-| 39 | Objects and Add-Ins (VBA) | 1047–1068 | ⬜ NOT_STARTED | — | Range, collections, add-ins |
+| 11 | Estimating Betas and SML | 266–288 | ✅ RESEARCHED | BR-02-benninga-ch11-SML/Test/Learn | CAPM/SML, first/second-pass, SML test fail γ0=0.0036 |
+| 12 | Efficient Portfolios Without Short Sales | 291–303 | ✅ RESEARCHED | BR-02-benninga-ch12-Overview/Constrained | Solver xi≥0, unconstrained x4=−0.0565 θ=28.99%, constrained x4=0 θ=28.21% |
+| 13 | Black-Litterman Approach | 305–329 | ✅ RESEARCHED | BR-02-benninga-ch13-Overview/Step1/Step2 | MPT critique, reverse opt norm=2.12, views |
+| 14 | Event Studies | 331–357 | ✅ RESEARCHED | BR-02-benninga-ch14-Method/Gillette/Earnings | AR/CAR, market model r=0.0007+0.6364·rNYSE, P&G/Gillette, Safeway earnings, Steyx sig 1.96/2.58 |
+| 15 | Introduction to Options | 361–380 | ✅ RESEARCHED | BR-02-benninga-ch15-Defs/Prop/Parity | Definitions, arbitrage Prop1-4, put-call parity |
+| 16 | Binomial Option Pricing | 383–419 | ✅ RESEARCHED | BR-02-benninga-ch16-Multi/ESO/Param | State prices, backward induction 5.749, ESO 13.5275 |
+| 17 | Black-Scholes Model | 425–465 | ✅ RESEARCHED | BR-02-benninga-ch17-BS/Div/Struct | Merton C=S·e^{−kT}N(d1)−X·e^{−rT}N(d2), currency, dividends |
+| 18 | Option Greeks | 467–486 | ✅ RESEARCHED | BR-02-benninga-ch18-Greeks/DeltaHedge/Collar | Delta/gamma/vega/theta/rho, delta hedge BS=5.44 |
+| 19 | Real Options | 493–511 | ✅ RESEARCHED | BR-02-benninga-ch19-Expand/BS/Abandon | Option to expand 143.98, BS-not-appropriate, abandonment |
+| 20 | Duration | 517–536 | ✅ RESEARCHED | BR-02-benninga-ch20-Macaulay/Examples/Excel | Macaulay D=(1/P)Σ t·Ct/(1+r)^t, Bond A 7.5152/B 6.7535 |
+| 21 | Immunization Strategies | 539–551 | ✅ RESEARCHED | BR-02-benninga-ch21-Def/Example/Convexity | Duration match, 3-bond example, convexity, Redington rule |
+| 22 | Modeling Term Structure | 553–575 | ✅ RESEARCHED | BR-02-benninga-ch22-NSForm/NSProps/Svensson | Nelson-Siegel 4 params, 4 properties, Svensson 6 params |
+| 23 | Default-Adjusted Bond Returns | 579–603 | ✅ RESEARCHED | BR-02-benninga-ch23-Markov/Example/Beta | Markov Π, IRR 4.61%, AMR 2.49%, recovery 41%, bond beta 0.119 |
+| 24 | Random Numbers | 607–651 | ✅ RESEARCHED | BR-02-benninga-ch24-PRNG/Cholesky/Jacob | PRNG Rand/Rnd, Box-Muller, Cholesky S=L·LT, correlated z3=ρz1+z2√(1−ρ²) |
+| 25 | Monte Carlo Introduction | 655–671 | ✅ RESEARCHED | BR-02-benninga-ch25-Pi/Retirement | MC π≈4·(inside/total), retirement $1M 65→75, VBA |
+| 26 | Simulating Stock Prices | 675–696 | ✅ RESEARCHED | BR-02-benninga-ch26-Lognormal/Params | Lognormal S_{t+Δt}=S_t·exp[μΔt+σZ√Δt], geometric diffusion, param estimation μ/σ |
+| 27 | Monte Carlo for Investments | 699–720 | ✅ RESEARCHED | BR-02-benninga-ch27-SingleStock/Pension/Beta | Single/2 stocks, risk-free, pension $29,386.55, beta βi=ρσi/σM=0.44 |
+| 28 | Value at Risk (VaR) | 723–736 | ✅ RESEARCHED | BR-02-benninga-ch28-VaR/Bootstrap | VaR quantile NORM.INV=50.210 VaR=49.790, 3-asset varcov, bootstrapping ruble bond |
+| 29 | Simulating Options | 745–771 | ✅ RESEARCHED | BR-02-benninga-ch29-Replication/Insurance/Butterfly | Dynamic replication call 4.6952, portfolio insurance protective put, butterfly 3 calls 22d |
+| 30 | Monte Carlo Option Pricing | 775–820 | ✅ RESEARCHED | BR-02-benninga-ch30-RiskNeutral/Asian/VBA | Risk-neutral 2 meanings, Asian 2 kinds, barrier, VBA MCAsian piup=(I−D)/(U−D) |
+| 31 | Data Tables | 823–835 | ✅ RESEARCHED | BR-02-benninga-ch31-DataTables-001 | 1D/2D array, NPV/IRR 101.46/17.6%, Column B2 + Row B3 |
+| 32 | Matrices | 839–851 | ✅ RESEARCHED | BR-02-benninga-ch32-Matrices-001 | Scalar/add/transpose, MMULT AB≠BA, MINVERSE A⁻¹A=I |
+| 33 | Excel Functions | 855–896 | ✅ RESEARCHED | BR-02-benninga-ch33-ExcelFunctions-001 | Excel NPV≠finance+bug, IRR multiple guess 1.86%/135.99%, DATEDIF, XIRR 21.97% |
+| 34 | Array Functions | 899–911 | ✅ RESEARCHED | BR-02-benninga-ch34-ArrayFunctions-001 | Ctrl+Shift+Enter, Transpose/MMULT/MINVERSE, FREQUENCY, SUMPRODUCT conditional |
+| 35 | Excel Hints | 913–940 | ✅ RESEARCHED | BR-02-benninga-ch35-39-HintsVBA-001 | TEXT, formula auditing, record macro Personal.xlsb Alt+F11 |
+| 36 | User-Defined Functions (VBA) | 945–988 | ✅ RESEARCHED | BR-02-benninga-ch35-39-HintsVBA-001 | UDF Function plus(p1,p2), Insert\|Module |
+| 37 | Variables and Arrays (VBA) | 989–1017 | ✅ INVENTORIED | BR-02-benninga-ch35-39-HintsVBA-001 | VBA tooling (low value) |
+| 38 | Subroutines (VBA) | 1023–1040 | ✅ INVENTORIED | BR-02-benninga-ch35-39-HintsVBA-001 | VBA tooling (low value) |
+| 39 | Objects and Add-Ins (VBA) | 1047–1068 | ✅ INVENTORIED | BR-02-benninga-ch35-39-HintsVBA-001 | Add-ins (low value) |
 | — | Selected References | 1073 | — | — | |
 | — | Index | 1085 | — | — | |
 
-**Summary:** 4/39 chapters fully researched (Ch3,8,9,10). 35 chapters NOT_STARTED. Critical gaps: Ch1-2 (DCF basics), Ch4-7 (corporate finance), Ch11-14 (portfolio advanced), Ch15-19 (options), Ch20-23 (bonds), Ch24-30 (Monte Carlo), Ch31-39 (Excel/VBA).
+**Summary:** 39/39 chapters covered (Ch1–39 except Ch0) — RESEARCH_COMPLETE. Ch1–34 full quantitative finance/options/MC; Ch35/36 Excel hints + VBA UDF verified; Ch37–39 VBA tooling inventoried (low value). Benninga book DONE.
 
 ---
 
@@ -339,9 +343,13 @@
 
 | Ch | Title | Pages | Status | Evidence | Notes |
 |----|-------|-------|--------|----------|-------|
-| — | Market microstructure | — | ⬜ NOT_STARTED | BR-02-harris-Micro-001 | OUT_OF_SCOPE per validation |
+| 1 | Market Microstructure (overview, quality) | — | ✅ RESEARCHED | BR-134 | Quote/order-driven/brokered, market quality, regulatory questions |
+| 2 | Orders & Order Properties | — | ✅ RESEARCHED | BR-134 | Limit/market/stop, LOB/display, decimal, call auctions, brokers vs dealers |
+| 3/6 | Market Structures / Order-Driven & Precedence | — | ✅ RESEARCHED | BR-134 | Price priority, time precedence, public order precedence, tick-size, leapfrog |
+| 23 | Index & Portfolio Markets | — | ✅ RESEARCHED | BR-134 | Index products/funds, index leads cash, price index computation |
+| 7/10 | Informed Traders / Bid-Ask Spreads (full ed.) | — | 📋 INVENTORIED | — | Not in abridged 113pp draft |
 
-**Summary:** Only microstructure reference noted. Not deeply researched.
+**Summary:** K4 core microstructure researched via BR-134 (4 topics); spreads/informed INVENTORIED (abridged draft). Covers SEC/TSX/ORD.
 
 ---
 
@@ -397,10 +405,10 @@
 |------|---------------|------------|---------|-------------|------------|
 | AFML | 22 | 0 | 0 | 22 (N/A) | 0% |
 | Chan | 8 | 5 | 2 | 1 | 75% |
-| Tsay (638p) | 14 | 0 | 3 | 11 | 21% |
+| Tsay (638p) | 14 | 3 | 2 | 9 | 36% |
 | Ross 13th | 30 | 0 | 0 | 30 | 0% |
 | Corp Fin & Inv | ? | 0 | 0 | ? | 0% |
-| DDD Khononov | ? | 0 | 0 | ? | 0% |
+| DDD Khononov | 16 | 6 | 0 | 10 | 38% |
 | Excel eBook | ? | 0 | 0 | ? | 0% |
 | Excel Analysis 7th | 15 | 4 | 2 | 9 | 40% |
 | Benninga 4th | 39 | 4 | 0 | 35 | 10% |
@@ -409,8 +417,8 @@
 | Palomar | 15+ | 1 | 1 | 13+ | 13% |
 | Holden | ? | 0 | 0 | ? | 0% |
 | Damodaran Theory | ? | 0 | 0 | ? | 0% |
-| Harris | ? | 0 | 0 | ? | 0% |
-| Tsay (458p) | 14 | 0 | 3 | 11 | (dup) |
+| Harris | 6 | 4 | 0 | 2 | 67% |
+| Tsay (458p) | 14 | 3 | 2 | 9 | (same source as 638p; BR-133) |
 | Bodie 12th | 24 | 24 | 0 | 0 | 100% |
 
 **TOTAL ESTIMATED CHAPTERS:** ~300+  

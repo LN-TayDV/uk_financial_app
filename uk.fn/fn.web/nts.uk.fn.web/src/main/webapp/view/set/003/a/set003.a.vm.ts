@@ -4,9 +4,8 @@
  * Port từ `.claude/screens/prototype/src/views/set/003/a/set003.vm.ts` sang
  * contract `uk.vue` MVVM (`@Bean` + `ScreenModel` + `getModel('SET003_A')`).
  *
- * Nguồn dữ liệu: mock — CHƯA có BE. SPEC §7 yêu cầu `GET /api/preferences` +
- * `PUT /api/preferences/:key` nhưng router này không tồn tại trong `fn.ctx`.
- * Khi có BE thật, thay `loadPreferences()` / `savePreferences()` bằng `fetch()`.
+ * Backend: THẬT — `GET /api/preferences` + `PUT /api/preferences/:key`
+ * qua ffr.ws.preference.preference_api.
  *
  * Business rule: 6 toggle độc lập, lưu tất cả trong 1 lần bấm [Lưu].
  */
@@ -204,21 +203,48 @@ export class Set003A extends ScreenModel {
     }
 
     /**
-     * Mock — prototype dùng `setTimeout(300)`.
-     * TODO(BE): thay bằng `GET /api/preferences`.
+     * Lấy cài đặt thông báo — `GET /api/preferences`.
      */
     private async fetchPreferences(): Promise<NotificationPreferences> {
-        await new Promise((resolve) => setTimeout(resolve, 300));
-        return {...BASE_PREFERENCES};
+        const res = await fetch('/api/preferences', {
+            method: 'GET',
+            headers: {'Content-Type': 'application/json'},
+            credentials: 'same-origin',
+        });
+        if (!res.ok) {
+            throw new Error(`[SET003] ${res.status} ${res.statusText}`);
+        }
+        const data = await res.json();
+        const prefs = (data?.data ?? data) as Record<string, boolean>;
+        return {
+            emailEnabled: !!prefs.emailEnabled,
+            smsEnabled: !!prefs.smsEnabled,
+            pushEnabled: !!prefs.pushEnabled,
+            reportAlert: !!prefs.reportAlert,
+            periodLockReminder: !!prefs.periodLockReminder,
+            reconciliationReminder: !!prefs.reconciliationReminder,
+        };
     }
 
     /**
-     * Mock — prototype dùng `setTimeout(400)`.
-     * TODO(BE): thay bằng `PUT /api/preferences/{key}` cho từng phần tử.
+     * Lưu các cài đặt đã đổi — `PUT /api/preferences/:key` cho từng phần tử.
      */
     private async savePreferences(
-        _changes: Array<{key: PreferenceKey; value: boolean}>,
+        changes: Array<{key: PreferenceKey; value: boolean}>,
     ): Promise<void> {
-        await new Promise((resolve) => setTimeout(resolve, 400));
+        await Promise.all(
+            changes.map(({key, value}) =>
+                fetch(`/api/preferences/${key}`, {
+                    method: 'PUT',
+                    headers: {'Content-Type': 'application/json'},
+                    credentials: 'same-origin',
+                    body: JSON.stringify({value}),
+                }).then((res) => {
+                    if (!res.ok) {
+                        throw new Error(`[SET003] PUT ${key} ${res.status} ${res.statusText}`);
+                    }
+                }),
+            ),
+        );
     }
 }

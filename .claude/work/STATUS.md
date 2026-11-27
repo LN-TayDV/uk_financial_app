@@ -261,6 +261,10 @@ Ch.27 L848, Ch.28 L870 — all legible).
 
 
 ## P12 — Independent Review & Release Readiness
-- Status: **BLOCKED** — waits P11
-- Evidence: — (chưa chạy)
-- Task file: `tasks/P12-independent-review.md` (đã cập nhật ref: bỏ `00-shared-contract.md`, dùng `work/README.md` §Hard Gates)
+- Status: **DONE** (2026-11-27) — unblocked (P11 DONE 2026-11-24, P10 confirmed "P11/P12 unblocked")
+- Evidence: `evidence/P12-independent-review.md`, `evidence/P12-remediation-prompts.md`
+- Decision: **RELEASE_READY** (có điều kiện)
+  - 3 màn promoted đạt Q9 (ACC005 = ACCEPT clean benchmark; APA001/ANL001 = conditional với finding đã track)
+  - ACC001/ACC002 thiếu Q9 review record → Q9 FAIL → không được promote thêm
+  - 13 BE pytest + 22 FE test + verify-ports = pre-existing failures (không regression P10/P11), tạo issue riêng
+- Task file: `tasks/P12-independent-review.md` (WORKFLOW COMPLETE — Final report delivered)

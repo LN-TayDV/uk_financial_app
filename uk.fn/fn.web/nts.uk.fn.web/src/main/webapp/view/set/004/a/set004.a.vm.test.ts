@@ -3,7 +3,7 @@
  * Scope: lifecycle, load, validation (timeout/expiry/IP), save/cancel.
  */
 import assert from 'node:assert/strict';
-import {afterEach, describe, it} from 'node:test';
+import {afterEach, beforeEach, describe, it} from 'node:test';
 
 import {runScreenModelLifecycle} from '@common/screen';
 import {setDialogService} from 'nts.uk.vue.web';
@@ -19,9 +19,32 @@ setDialogService({
 });
 
 const realSetTimeout = globalThis.setTimeout;
+const realFetch = globalThis.fetch;
+
+const MOCK_SECURITY = {
+    twoFactorEnabled: false,
+    activityLogging: true,
+    sessionTimeout: 30,
+    passwordExpiry: 90,
+    ipWhitelist: '',
+};
+
+beforeEach(() => {
+    globalThis.fetch = async (input: any): Promise<Response> => {
+        const url = typeof input === 'string' ? input : String(input);
+        if (url.includes('/api/security')) {
+            return new Response(JSON.stringify({data: MOCK_SECURITY}), {
+                status: 200,
+                headers: {'content-type': 'application/json'},
+            });
+        }
+        return realFetch(input);
+    };
+});
 
 afterEach(() => {
     globalThis.setTimeout = realSetTimeout;
+    globalThis.fetch = realFetch;
 });
 
 const flush = () => new Promise((r) => realSetTimeout(r, 400));

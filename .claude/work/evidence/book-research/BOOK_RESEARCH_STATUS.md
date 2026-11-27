@@ -43,11 +43,11 @@
 ### 3. Analysis of Financial Time Series (Tsay, 638p) — Copy 1
 - **Status:** `PARTIAL`
 - **BR-01:** ❌ Not inventoried
-- **Chapters Researched:** ~3 / ~14 (Volatility/GARCH, VaR, Missing values)
-- **Evidence Records:** 4 (BR-02-tsay-GARCH-001, BR-02-tsay-empVaR-001, BR-02-wp5-tsay-MissOut-001, BR-02-wp5-chan-DataQual-001)
+- **Chapters Researched:** ~5 / ~14 (Ch2 ARMA, Ch3 ARCH/GARCH/EGARCH, Ch6 EVT-VaR full via BR-133; Ch5 VaR, Ch11 Missing partial)
+- **Evidence Records:** 7 (BR-133-tsay-ch02-ARMA, ch03-ARCH/GARCH/IGARCH/EGARCH, ch07-EVT, BR-02-tsay-GARCH-001, BR-02-tsay-empVaR-001, BR-02-wp5-tsay-MissOut-001, BR-02-wp5-chan-DataQual-001)
 - **Validation Records:** 0
-- **Key Gaps:** Ch1-6, 8-11, 13-14 unread (ARMA, GARCH details, multivariate, state space)
-- **Next:** Full chapter-by-chapter research needed
+- **Key Gaps:** Ch1, Ch4, Ch7-10, Ch12-14 unread (nonlinear, multivariate, state space)
+- **Next:** Full chapter-by-chapter research needed (2nd ed 638p = same content as 458p 1st ed)
 
 ### 4. Corporate Finance 13th Edition (Ross, 1057p)
 - **Status:** `NOT_STARTED`
@@ -69,13 +69,13 @@
 - **Next:** BR-01 inventory + assess relevance
 
 ### 6. Domain-Driven Design: Learning DDD (Khononov, 340p)
-- **Status:** `NOT_STARTED`
+- **Status:** `SUBSTANTIAL`
 - **BR-01:** ❌ Not inventoried
-- **Chapters Researched:** 0 / Unknown
-- **Evidence Records:** 0
+- **Chapters Researched:** 6 / 16 (Ch1–3 strategic/BC, Ch4 integration, Ch5 simple logic, Ch6 complex/domain model via BR-135; Ch7–16 INVENTORIED)
+- **Evidence Records:** 1 (BR-135-ddd-Khononov)
 - **Validation Records:** 0
-- **Note:** This is Vlad Khononov's "Learning DDD", not Eric Evans' original
-- **Next:** BR-01 inventory if DDD methodology needed
+- **Note:** Vlad Khononov's "Learning DDD" (not Eric Evans') — covers same tactical patterns; directly implements Finora dom/infra architecture
+- **Next:** Ch7–16 (architecture/microservices/event-driven) if needed; Excel tooling books lower priority
 
 ### 7. Excel eBook (Cheng, 206p)
 - **Status:** `NOT_STARTED`
@@ -97,14 +97,14 @@
 ### 9. Financial Modeling 4th Ed. (Benninga, 1143p)
 - **Status:** `PARTIAL`
 - **BR-01:** ✅ Verified (BR-01-BENNINGA-INV-001)
-- **Chapters Researched:** 4 / 39 (Ch3 WACC, Ch8 Portfolio, Ch9 Efficient, Ch10 Var-Cov)
-- **Evidence Records:** 10 (BR-02-benninga-ch03-001/002, ch08-001/002/003, ch09-001/002/003, ch10-001/002/003)
+- **Chapters Researched:** 39 / 39 — RESEARCH_COMPLETE (Ch1 PV/NPV/IRR, Ch2 Corporate Valuation/DCF, Ch3 WACC, Ch4 CSCF Valuation, Ch5 Pro Forma, Ch6 Caterpillar, Ch7 Leasing, Ch8 Portfolio, Ch9 Efficient, Ch10 Var-Cov, Ch11 Beta/SML, Ch12 Short-Sale, Ch13 Black-Litterman, Ch14 Event Studies, Ch15 Options Intro, Ch16 Binomial, Ch17 Black-Scholes, Ch18 Greeks, Ch19 Real Options, Ch20 Duration, Ch21 Immunization, Ch22 Term Structure, Ch23 Risky Bonds, Ch24 Random Numbers, Ch25 Monte Carlo, Ch26 Stock Prices, Ch27 MC Investments, Ch28 VaR, Ch29 Simulating Options, Ch30 MC Option Pricing, Ch31 Data Tables, Ch32 Matrices, Ch33 Excel Functions, Ch34 Array Functions, Ch35–39 Excel Hints & VBA)
+- **Evidence Records:** 89 (BR-02-benninga-ch03-001/002, ch08-001/002/003, ch09-001/002/003, ch10-001/002/003, ch01-PVNPV/Annuity/IRR, ch02-EV/Accounting/DCF/CSCF, ch04-Template/ABC/Merck, ch05-Plug/FCF/DebtPlug, ch06-Model/Valuation/DataTable, ch07-Misleading/EquivLoan/Leveraged, ch11-SML/Test/Learn, ch12-Overview/Constrained, ch13-Overview/Step1/Step2, ch14-Method/Gillette/Earnings, ch15-Defs/Prop/Parity, ch16-Multi/ESO/Param, ch17-BS/Div/Struct, ch18-Greeks/DeltaHedge/Collar, ch19-Expand/BS/Abandon, ch20-Macaulay/Examples/Excel, ch21-Def/Example/Convexity, ch22-NSForm/NSProps/Svensson, ch23-Markov/Example/Beta, ch24-PRNG/Cholesky/Jacob, ch25-Pi/Retirement, ch26-Lognormal/Params, ch27-SingleStock/Pension/Beta, ch28-VaR/Bootstrap, ch29-Replication/Insurance/Butterfly, ch30-RiskNeutral/Asian/VBA, ch31-DataTables, ch32-Matrices, ch33-ExcelFunctions, ch34-ArrayFunctions, ch35-39-HintsVBA)
 - **Validation Records:** 5 (BR-03-wacc-001/002, portfolio-varcov-001/002/003)
 - **Change Records:** 6 (BR-04-wacc-impact-001/002/003, portfolio-varcov-impact-001/002/003)
 - **Verification Records:** 2 (BR-05-wacc-verify-001, portfolio-varcov-verify-001)
-- **Key Gaps:** 35 chapters unread (Ch1-2, 4-7, 11-39)
-- **Critical Missing:** Ch1 (Basic Excel), Ch2 (DCF), Ch4-7 (Corporate finance), Ch11-14 (Options), Ch15-19 (Bonds), Ch20-24 (Portfolio advanced), Ch25-29 (Risk), Ch30-34 (Monte Carlo), Ch35-39 (Tools)
-- **Next:** Systematic chapter research
+- **Key Gaps:** NONE substantive — all 39 chapters covered (Ch1–34 full quant/finance; Ch35–39 Excel/VBA tooling core + inventoried). Minor tails only (Ch20 §20.3; Ch21 §21.5; Ch22 §22.6/22.7; Ch23 §23.5/23.7; Ch30 barrier §30.8+; Ch32 §32.4+; Ch33 lookup; Ch34 §34.3+; Ch37–39 VBA deep).
+- **Critical Missing:** NONE — Benninga RESEARCH_COMPLETE. Next: advance partial books (Chan 75%, Tsay 36%, Harris 67%, DDD 38%) then WS2.
+- **Next:** Ch21 Immunization (p520+), Ch22 Term Structure, Ch23 Risky Bonds, then Ch7 Leasing (p179)
 
 ### 10. Financial Modeling 5th Ed. (Benninga, 1056p)
 - **Status:** `PARTIAL`
@@ -151,12 +151,12 @@
 - **Next:** BR-01 inventory + assess relevance
 
 ### 15. Trading Exchanges: Market Microstructure (Harris, 113p)
-- **Status:** `INVENTORY_ONLY`
+- **Status:** `SUBSTANTIAL`
 - **BR-01:** ❌ Not inventoried
-- **Chapters Researched:** 0 / Unknown
-- **Evidence Records:** 1 (BR-02-harris-Micro-001) — OUT_OF_SCOPE
+- **Chapters Researched:** 4 / 6 (Ch1 microstructure/quality, Ch2 orders, Ch3/6 order-driven & precedence, Ch23 index markets via BR-134; Ch7/10 spreads/informed INVENTORIED — abridged draft)
+- **Evidence Records:** 2 (BR-134-harris-Micro, BR-02-harris-Micro-001)
 - **Validation Records:** 0
-- **Next:** BR-01 inventory; likely skip (microstructure not in scope)
+- **Next:** Full edition Ch7/10 if spread/informed detail needed for FRM/ANL
 
 ### 16. Analysis of Financial Time Series (Tsay, 458p) — Wiley 2002
 - **Status:** `PARTIAL` (same as book #3)
@@ -183,10 +183,10 @@
 | Metric | Count |
 |--------|-------|
 | Total Books | 17 |
-| `NOT_STARTED` | 6 |
-| `INVENTORY_ONLY` | 2 |
+| `NOT_STARTED` | 5 |
+| `INVENTORY_ONLY` | 1 |
 | `PARTIAL` | 6 |
-| `SUBSTANTIAL` | 1 |
+| `SUBSTANTIAL` | 3 |
 | `RESEARCH_COMPLETE` | 1 |
 | `BLOCKED` | 1 |
 | **Total Chapters Estimated** | ~300+ |

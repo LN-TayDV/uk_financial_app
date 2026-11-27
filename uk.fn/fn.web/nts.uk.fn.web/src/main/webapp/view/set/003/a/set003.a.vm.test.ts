@@ -3,7 +3,7 @@
  * Scope: lifecycle, load, toggle, dirty-tracking, save/cancel.
  */
 import assert from 'node:assert/strict';
-import {afterEach, describe, it} from 'node:test';
+import {afterEach, beforeEach, describe, it} from 'node:test';
 
 import {runScreenModelLifecycle} from '@common/screen';
 import {setDialogService} from 'nts.uk.vue.web';
@@ -19,9 +19,33 @@ setDialogService({
 });
 
 const realSetTimeout = globalThis.setTimeout;
+const realFetch = globalThis.fetch;
+
+const MOCK_PREFERENCES = {
+    emailEnabled: true,
+    smsEnabled: false,
+    pushEnabled: true,
+    reportAlert: true,
+    periodLockReminder: true,
+    reconciliationReminder: true,
+};
+
+beforeEach(() => {
+    globalThis.fetch = async (input: any): Promise<Response> => {
+        const url = typeof input === 'string' ? input : String(input);
+        if (url.includes('/api/preferences')) {
+            return new Response(JSON.stringify({data: MOCK_PREFERENCES}), {
+                status: 200,
+                headers: {'content-type': 'application/json'},
+            });
+        }
+        return realFetch(input);
+    };
+});
 
 afterEach(() => {
     globalThis.setTimeout = realSetTimeout;
+    globalThis.fetch = realFetch;
 });
 
 /** `loadData()` có delay 300ms (mock prototype). */

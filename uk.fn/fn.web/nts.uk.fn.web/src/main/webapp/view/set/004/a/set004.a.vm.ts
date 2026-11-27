@@ -4,8 +4,8 @@
  * Port từ `.claude/screens/prototype/src/views/set/004/a/set004.vm.ts` sang
  * contract `uk.vue` MVVM (`@Bean` + `ScreenModel` + `getModel('SET004_A')`).
  *
- * Nguồn dữ liệu: mock — CHƯA có BE. SPEC §7 yêu cầu `SecuritySettingDTO`
- * (`GET`/`PUT /api/security-settings`) nhưng router này không tồn tại trong `fn.ctx`.
+ * Backend: THẬT — `GET /api/security` + `PUT /api/security/:key`
+ * qua ffr.ws.security.security_api.
  *
  * Business rule (SPEC §5): `sessionTimeout` và `passwordExpiry` là số nguyên dương;
  * `ipWhitelist` là danh sách IPv4 phân tách bởi dấu phẩy (để trống = không giới hạn).
@@ -277,19 +277,52 @@ export class Set004A extends ScreenModel {
     }
 
     /**
-     * Mock — prototype dùng `setTimeout(300)`.
-     * TODO(BE): thay bằng `GET /api/security-settings`.
+     * Lấy cài đặt bảo mật — `GET /api/security`.
      */
     private async fetchSettings(): Promise<SecuritySettings> {
-        await new Promise((resolve) => setTimeout(resolve, 300));
-        return {...BASE_SECURITY};
+        const res = await fetch('/api/security', {
+            method: 'GET',
+            headers: {'Content-Type': 'application/json'},
+            credentials: 'same-origin',
+        });
+        if (!res.ok) {
+            throw new Error(`[SET004] ${res.status} ${res.statusText}`);
+        }
+        const data = await res.json();
+        const settings = (data?.data ?? data) as Record<string, unknown>;
+        return {
+            twoFactorEnabled: Boolean(settings.twoFactorEnabled),
+            activityLogging: Boolean(settings.activityLogging),
+            sessionTimeout: Number(settings.sessionTimeout ?? 30),
+            passwordExpiry: Number(settings.passwordExpiry ?? 90),
+            ipWhitelist: String(settings.ipWhitelist ?? ''),
+        };
     }
 
     /**
-     * Mock — prototype dùng `setTimeout(400)`.
-     * TODO(BE): thay bằng `PUT /api/security-settings`.
+     * Lưu cài đặt bảo mật — `PUT /api/security/:key` cho từng phần tử đã đổi.
      */
-    private async saveSettings(_payload: SecuritySettings): Promise<void> {
-        await new Promise((resolve) => setTimeout(resolve, 400));
+    private async saveSettings(payload: SecuritySettings): Promise<void> {
+        const changes: Array<{key: string; value: boolean | number | string}> = [
+            {key: 'twoFactorEnabled', value: payload.twoFactorEnabled},
+            {key: 'activityLogging', value: payload.activityLogging},
+            {key: 'sessionTimeout', value: payload.sessionTimeout},
+            {key: 'passwordExpiry', value: payload.passwordExpiry},
+            {key: 'ipWhitelist', value: payload.ipWhitelist},
+        ];
+        await Promise.all(
+            changes.map(({key, value}) =>
+                fetch(`/api/security/${key}`, {
+                    method: 'PUT',
+                    headers: {'Content-Type': 'application/json'},
+                    credentials: 'same-origin',
+                    body: JSON.stringify({value}),
+                }).then((res) => {
+                    if (!res.ok) {
+                        throw new Error(`[SET004] PUT ${key} ${res.status} ${res.statusText}`);
+                    }
+                }),
+            ),
+        );
     }
 }

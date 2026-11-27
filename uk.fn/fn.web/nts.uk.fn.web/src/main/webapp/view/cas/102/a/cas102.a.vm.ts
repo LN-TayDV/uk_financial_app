@@ -7,10 +7,8 @@
  * batch save (PUT full list). Phù hợp vì task = chỉnh sửa nhiều dòng kịch bản cùng lúc +
  * lưu hàng loạt (`UpdateScenariosCommand` = full list replace).
  *
- * Backend: mock — SPEC §7 cần `GET /settings/cf/scenarios`,
- * `PUT /settings/cf/scenarios`, `POST /settings/cf/scenarios`,
- * `DELETE /settings/cf/scenarios/{id}`,
- * `POST /settings/cf/scenarios/{id}/default`; chưa có endpoint (GAP-CAS102-01).
+ * Backend: THẬT — `GET/POST/PUT/DELETE /api/settings/cf/scenarios`,
+ * `POST /api/settings/cf/scenarios/{id}/default` qua ffr.ws.cashflow_scenario.scenario_api.
  *
  * Fixture lấy từ SPEC §4.3 wireframe (3 kịch bản: Cơ sở / Thận trọng / Lạc quan) —
  * giữ nguyên giá trị, chỉ đổi sang class ScreenModel.
@@ -205,109 +203,70 @@ export function validateFullList(scenarios: ForecastScenarioDTO[]): DomainError 
     return null;
 }
 
-// ============ Mock Data Store (LOCKED_V2 fixture from SPEC §4.3) ============
-
-let scenarios: ForecastScenarioDTO[] = [
-    {
-        scenarioId: 'scenario-base',
-        tenKichBan: 'Cơ sở',
-        heSoGiamDoanhThu: 0,
-        soNgayTreThu: 0,
-        bienDongLaiSuat: 0,
-        nguongTienMatAnToan: 5_000_000_000,
-        heSoThanCao: 1.0,
-        macDinh: true,
-        createdAt: '2026-01-01T09:00:00Z',
-        updatedAt: '2026-01-01T09:00:00Z',
-    },
-    {
-        scenarioId: 'scenario-conservative',
-        tenKichBan: 'Thận trọng',
-        heSoGiamDoanhThu: 20,
-        soNgayTreThu: 15,
-        bienDongLaiSuat: 2,
-        nguongTienMatAnToan: 8_000_000_000,
-        heSoThanCao: 1.2,
-        macDinh: false,
-        createdAt: '2026-01-01T09:00:00Z',
-        updatedAt: '2026-01-01T09:00:00Z',
-    },
-    {
-        scenarioId: 'scenario-optimistic',
-        tenKichBan: 'Lạc quan',
-        heSoGiamDoanhThu: -10,
-        soNgayTreThu: -7,
-        bienDongLaiSuat: -1,
-        nguongTienMatAnToan: 3_000_000_000,
-        heSoThanCao: 1.0,
-        macDinh: false,
-        createdAt: '2026-01-01T09:00:00Z',
-        updatedAt: '2026-01-01T09:00:00Z',
-    },
-];
-
-function generateId(): string {
-    return 'scenario-' + Date.now().toString(36) + Math.random().toString(36).substr(2, 5);
-}
-
 // ============ Domain Operations ============
 
+const SCENARIOS_API = '/api/settings/cf/scenarios';
+
+async function fetchJson(
+    url: string,
+    options?: RequestInit,
+): Promise<any> {
+    const res = await fetch(url, {
+        headers: {'Content-Type': 'application/json'},
+        credentials: 'same-origin',
+        ...options,
+    });
+    if (!res.ok) {
+        throw new Error(`[CAS102] ${res.status} ${res.statusText}`);
+    }
+    return res.json();
+}
+
 function listScenarios(): Promise<ForecastScenarioDTO[]> {
-    return Promise.resolve([...scenarios].sort((a, b) => {
-        if (a.macDinh && !b.macDinh) return -1;
-        if (!a.macDinh && b.macDinh) return 1;
-        return a.tenKichBan.localeCompare(b.tenKichBan);
-    }));
+    return fetchJson(SCENARIOS_API).then((data) => {
+        const list = (data?.scenarios ?? data ?? []) as ForecastScenarioDTO[];
+        return [...list].sort((a, b) => {
+            if (a.macDinh && !b.macDinh) return -1;
+            if (!a.macDinh && b.macDinh) return 1;
+            return a.tenKichBan.localeCompare(b.tenKichBan);
+        });
+    });
 }
 
 function upsertScenarios(command: UpdateScenariosCommand): Promise<ForecastScenarioDTO[]> {
-    const validationError = validateFullList(command.scenarios);
-    if (validationError) {
-        return Promise.reject(validationError);
-    }
-    scenarios = command.scenarios.map(s => ({
-        ...s,
-        updatedAt: new Date().toISOString(),
-    }));
-    return Promise.resolve([...scenarios]);
+    return fetchJson(SCENARIOS_API, {
+        method: 'PUT',
+        body: JSON.stringify({scenarios: command.scenarios}),
+    }).then((data) => {
+        const list = (data?.scenarios ?? data ?? []) as ForecastScenarioDTO[];
+        return [...list];
+    });
 }
 
 function createScenario(command: CreateScenarioCommand): Promise<ForecastScenarioDTO> {
-    const newScenario: ForecastScenarioDTO = {
-        scenarioId: generateId(),
-        tenKichBan: command.tenKichBan,
-        heSoGiamDoanhThu: command.heSoGiamDoanhThu ?? 0,
-        soNgayTreThu: command.soNgayTreThu ?? 0,
-        bienDongLaiSuat: command.bienDongLaiSuat ?? 0,
-        nguongTienMatAnToan: command.nguongTienMatAnToan,
-        heSoThanCao: command.heSoThanCao ?? 1.0,
-        macDinh: command.macDinh ?? false,
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-    };
-    const error = validateScenario(newScenario, scenarios);
-    if (error) {
-        return Promise.reject(error);
-    }
-    scenarios.push(newScenario);
-    return Promise.resolve(newScenario);
+    return fetchJson(SCENARIOS_API, {
+        method: 'POST',
+        body: JSON.stringify(command),
+    }).then((data) => data?.data ?? data);
 }
 
 function deleteScenario(scenarioId: string): Promise<void> {
-    scenarios = scenarios.filter(s => s.scenarioId !== scenarioId);
-    return Promise.resolve();
+    return fetchJson(`${SCENARIOS_API}/${scenarioId}`, {
+        method: 'DELETE',
+    }).then(() => undefined);
 }
 
 function setDefaultScenario(scenarioId: string): Promise<ForecastScenarioDTO> {
-    const scenario = scenarios.find(s => s.scenarioId === scenarioId);
-    if (!scenario) {
-        return Promise.reject(fail('scenarioId', 'CAS102_16'));
-    }
-    // Clear other defaults
-    scenarios.forEach(s => s.macDinh = false);
-    scenario.macDinh = true;
-    scenario.updatedAt = new Date().toISOString();
-    return Promise.resolve(scenario);
+    return fetchJson(`${SCENARIOS_API}/${scenarioId}/default`, {
+        method: 'POST',
+    }).then((data) => {
+        const list = (data?.scenarios ?? data ?? []) as ForecastScenarioDTO[];
+        const found = list.find(s => s.scenarioId === scenarioId);
+        if (!found) {
+            throw new Error(`[CAS102] scenario ${scenarioId} not found in default response`);
+        }
+        return found;
+    });
 }
 
 // ============ Screen Registration ============

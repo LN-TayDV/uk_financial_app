@@ -7,9 +7,8 @@
  * KPI Strip + Decision Alerts (PRIMARY anchor) + Navigation Shortcuts.
  * Read-only dashboard: no CRUD, emits navigate actions to target screens.
  *
- * Backend: mock — SPEC §7 cần `GET /api/decision-center/home?periodId=`;
- * chưa có endpoint (GAP-HOM001-01). Fixture từ domain/design.md §9 (DATA lineage)
- * với giá trị đồng nhất cross-screen (ABC-INVEST, 2026-Q3, liquidity 154.23 tỷ, shortfall 2.3 tỷ).
+ * Backend: real — `GET /home/decision-center?periodId=` via ffr.ws.decision.decision_api;
+ * DecisionSupportService + DecisionRepository in ffr.dom/infra/decision.
  *
  * Business rule (SPEC domain/design.md §3, BR-HOM-001…009):
  *   - BR-HOM-001 — Cash position phải ≥ ngưỡng an toàn (120 tỷ) — CRITICAL
@@ -26,7 +25,7 @@
  */
 
 import {Bean, defineScreenRegistration, ScreenModel} from '@common/screen';
-import {computed, ref, reactive} from 'vue';
+import {computed, ref} from 'vue';
 
 // ============ Types (SPEC §7.2, §7.3) ============
 
@@ -357,182 +356,122 @@ export function formatTemplate(str: string, vars: Record<string, string | number
     return out;
 }
 
-// ============ Mock Data Store (LOCKED_V2 fixture, domain/design.md §9) ============
+// ============ API Response DTOs (SPEC §7.3) ============
 
-const COMPANY: CompanyVM = {
-    name: 'ABC-INVEST',
-    displayName: 'ABC',
-    industry: 'Đầu tư và Thương mại',
-};
-
-const CURRENT_PERIOD: ReportingPeriodVM = {
-    label: 'Q3 2026',
-    fiscalQuarter: 3,
-    fiscalYear: 2026,
-    startDate: new Date('2026-07-01T00:00:00Z'),
-    endDate: new Date('2026-09-30T23:59:59Z'),
-    isForecast: false,
-};
-
-const CERTIFICATION: CertificationVM = {
-    status: 'certified',
-    certDate: new Date('2026-09-22T00:00:00Z'),
-    label: '✓ Đã chốt (22/09)',
-};
-
-const CASH_POSITION: CashPositionVM = {
-    liquidityAmount: 154.23,
-    safetyThreshold: 120.0,
-    isSafe: true,
-};
-
-const CASH_SHORTFALL: CashShortfallVM = {
-    shortfallAmount: 2.3,
-    breachDate: new Date('2026-08-25T00:00:00Z'),
-    scenario: 'Đã khóa v2',
-    cfLocked: true,
-};
-
-const KPIS: FinancialKPIStripVM[] = [
-    {
-        id: 'kpi-cash',
-        label: 'Tiền mặt',
-        value: '154.23',
-        detail: 'Đủ tiền cho các nợ cần trả',
-        trend: [145.3, 148.1, 152.1, 154.23],
-        status: 'ok',
-        tooltip: 'Tiền mặt khả dụng hôm nay. Cần giữ ít nhất 120 tỷ để an toàn.',
-        domainField: 'cashPosition.liquidityAmount',
-    },
-    {
-        id: 'kpi-ar-overdue',
-        label: 'Khách chưa trả tiền',
-        value: '25',
-        detail: 'ngày để thu được một khoản, cao hơn mục tiêu 20 ngày.',
-        trend: [22, 24, 25, 25],
-        status: 'warn',
-        tooltip: 'Khách chưa trả tiền. Trung bình 25 ngày để thu được một khoản, cao hơn mục tiêu 20 ngày.',
-        domainField: 'kpis[1]',
-    },
-    {
-        id: 'kpi-ap-7d',
-        label: 'Công nợ cần trả trong 7 ngày',
-        value: '89%',
-        detail: 'Phải trả trong 7 ngày tới. Chiếm 89% ngân sách, vẫn trong phạm vi an toàn.',
-        trend: [75, 82, 86, 89],
-        status: 'ok',
-        tooltip: 'Công nợ cần trả trong 7 ngày tới. Chiếm 89% ngân sách, vẫn trong phạm vi an toàn.',
-        domainField: 'kpis[2]',
-    },
-    {
-        id: 'kpi-current-ratio',
-        label: 'Khả năng trả nợ',
-        value: '1.82',
-        detail: 'Đo lường khả năng trả các nợ ngắn hạn. Tài sản lưu động / Nợ phải trả = 1.82',
-        trend: [1.75, 1.78, 1.80, 1.82],
-        status: 'ok',
-        tooltip: 'Đo lường khả năng trả các nợ ngắn hạn. Tài sản lưu động / Nợ phải trả =',
-        domainField: 'kpis[3]',
-    },
-    {
-        id: 'kpi-ccc',
-        label: 'Vòng quay tiền',
-        value: '45',
-        detail: 'ngày. Mục tiêu ≤ 60 ngày.',
-        trend: [48, 46, 45, 45],
-        status: 'ok',
-        tooltip: 'Vòng quay tiền hoạt động: Thời gian thu tiền - thời gian trả tiền =',
-        domainField: 'kpis[4]',
-    },
-    {
-        id: 'kpi-headroom',
-        label: 'Dòng bảo đảm vay',
-        value: '22%',
-        detail: '10–25% (Cần theo dõi)',
-        trend: [28, 25, 22, 22],
-        status: 'warn',
-        tooltip: 'Khoảng trống còn lại trước khi vi phạm điều khoản vay. Cảnh báo khi dưới 25%.',
-        domainField: 'kpis[5]',
-    },
-];
-
-const QUARTERLY_METRICS: QuarterlyMetricVM[] = [
-    {period: '2025-Q4', roePercentage: 12.5, dsoDays: 22, cccDays: 45, cashAmount: 145.3, isCurrent: false},
-    {period: '2026-Q1', roePercentage: 13.1, dsoDays: 20, cccDays: 42, cashAmount: 152.1, isCurrent: false},
-    {period: '2026-Q2', roePercentage: 12.8, dsoDays: 24, cccDays: 44, cashAmount: 150.5, isCurrent: false},
-    {period: '2026-Q3', roePercentage: 12.8, dsoDays: 25, cccDays: 45, cashAmount: 154.23, isCurrent: true},
-];
-
-const CASH_TREND: CashTrendVM = {
-    portfolio: [
-        {period: "Q4'25", value: 145.3},
-        {period: "Q1'26", value: 152.1},
-        {period: "Q2'26", value: 150.5},
-        {period: "Q3'26", value: 154.23},
-    ],
-    benchmark: [
-        {period: "Q4'25", value: 140.0},
-        {period: "Q1'26", value: 145.0},
-        {period: "Q2'26", value: 148.0},
-        {period: "Q3'26", value: 152.0},
-    ],
-};
-
-const ALERTS: DecisionAlertVM[] = [
-    {
-        id: 'alert-cash-shortfall',
-        severity: 'critical',
-        title: '⚠ Thiếu tiền mặt',
-        detail: 'Ngày 25/08 đã vi phạm ngưỡng — công ty cần thêm 2,3 tỷ để trả hết nợ.',
-        targetScreen: 'CF002_A',
-        feedSource: 'Hệ thống cảnh báo nợ phải thu',
-        actionLabel: 'Xử lý thiếu hụt tiền 25/08 → CF-02',
-    },
-    {
-        id: 'alert-covenant-headroom',
-        severity: 'warn',
-        title: '⚠ Dòng bảo đảm vay còn thấp',
-        detail: 'Khoản bảo đảm vay còn 22% (cảnh báo ở 25%). Hãy hành động trước khi vi phạm cam kết vay.',
-        targetScreen: 'CFO002_A',
-        feedSource: 'CFO-002 covenant monitoring',
-        actionLabel: 'Xem chi tiết',
-    },
-    {
-        id: 'alert-ap-aging',
-        severity: 'info',
-        title: 'Khách chưa trả tiền',
-        detail: '3 đối tác quá hạn > 30 ngày.',
-        targetScreen: 'APAR001_A',
-        feedSource: 'Hệ thống cảnh báo nợ phải thu',
-        actionLabel: 'Xem aging',
-    },
-];
-
-const SHORTCUTS: NavigationShortcutVM[] = [
-    {id: 'shortcut-cf-01', label: '💰 Quản lý tiền mặt', icon: '💰', targetScreen: 'CF001_A'},
-    {id: 'shortcut-cf-02', label: '📈 Dự báo dòng tiền', icon: '📈', targetScreen: 'CF002_A'},
-    {id: 'shortcut-cfo-01', label: '🔍 Lợi nhuận / Chi phí', icon: '🔍', targetScreen: 'CFO001_A'},
-    {id: 'shortcut-cfo-02', label: '⚖ Covenant', icon: '⚖', targetScreen: 'CFO002_A'},
-    {id: 'shortcut-tsx-01', label: '📊 Theo dõi nhiều kỳ', icon: '📊', targetScreen: 'TSX001_A'},
-    {id: 'shortcut-frm-01', label: 'ƒ Công thức tài chính', icon: 'ƒ', targetScreen: 'FRM001_A'},
-    {id: 'shortcut-dat-01', label: '📁 Nguồn số liệu', icon: '📁', targetScreen: 'DAT001_A'},
-];
+interface HomeDecisionCenterResponseDTO {
+    company: CompanyVM;
+    currentPeriod: ReportingPeriodVM;
+    certification: CertificationVM;
+    cashPosition: CashPositionVM;
+    cashShortfall: CashShortfallVM | null;
+    kpis: FinancialKPIStripVM[];
+    quarterlyMetrics: QuarterlyMetricVM[];
+    cashTrend: CashTrendVM;
+    alerts: DecisionAlertVM[];
+    shortcuts: NavigationShortcutVM[];
+}
 
 // ============ Domain Operations ============
 
-export function buildVM(): HomeDecisionCenterVM {
+async function fetchHomeDecisionCenter(periodId: string): Promise<HomeDecisionCenterResponseDTO> {
+    const url = `/home/decision-center?periodId=${encodeURIComponent(periodId)}`;
+    const res = await fetch(url, {credentials: 'same-origin'});
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return (await res.json()) as HomeDecisionCenterResponseDTO;
+}
+
+function buildVMFromDTO(dto: HomeDecisionCenterResponseDTO): HomeDecisionCenterVM {
     return {
-        company: {...COMPANY},
-        currentPeriod: {...CURRENT_PERIOD},
-        certification: {...CERTIFICATION},
-        cashPosition: {...CASH_POSITION},
-        cashShortfall: CASH_SHORTFALL ? {...CASH_SHORTFALL} : null,
-        kpis: [...KPIS],
-        quarterlyMetrics: [...QUARTERLY_METRICS],
-        cashTrend: {...CASH_TREND},
-        alerts: [...ALERTS],
-        shortcuts: [...SHORTCUTS],
+        company: {...dto.company},
+        currentPeriod: {...dto.currentPeriod},
+        certification: {...dto.certification},
+        cashPosition: {...dto.cashPosition},
+        cashShortfall: dto.cashShortfall ? {...dto.cashShortfall} : null,
+        kpis: [...dto.kpis],
+        quarterlyMetrics: [...dto.quarterlyMetrics],
+        cashTrend: {...dto.cashTrend},
+        alerts: [...dto.alerts],
+        shortcuts: [...dto.shortcuts],
     };
+}
+
+/** Mock LOCKED_V2 fixture for unit tests (domain/design.md §9). */
+export function buildVM(): HomeDecisionCenterVM {
+    return buildVMFromDTO({
+        company: {name: 'ABC-INVEST', displayName: 'ABC', industry: 'Đầu tư và Thương mại'},
+        currentPeriod: {
+            label: 'Q3 2026', fiscalQuarter: 3, fiscalYear: 2026,
+            startDate: new Date('2026-07-01T00:00:00Z'),
+            endDate: new Date('2026-09-30T23:59:59Z'), isForecast: false,
+        },
+        certification: {status: 'certified', certDate: new Date('2026-09-22T00:00:00Z'), label: '✓ Đã chốt (22/09)'},
+        cashPosition: {liquidityAmount: 154.23, safetyThreshold: 120.0, isSafe: true},
+        cashShortfall: {
+            shortfallAmount: 2.3, breachDate: new Date('2026-08-25T00:00:00Z'),
+            scenario: 'Đã khóa v2', cfLocked: true,
+        },
+        kpis: [
+            {id: 'kpi-cash', label: 'Tiền mặt', value: '154.23', detail: 'Đủ tiền cho các nợ cần trả',
+             trend: [145.3, 148.1, 152.1, 154.23], status: 'ok',
+             tooltip: 'Tiền mặt khả dụng hôm nay.', domainField: 'cashPosition.liquidityAmount'},
+            {id: 'kpi-ar-overdue', label: 'Khách chưa trả tiền', value: '25', detail: '25 ngày, cao hơn mục tiêu 20.',
+             trend: [22, 24, 25, 25], status: 'warn', tooltip: 'DSO cao hơn mục tiêu.', domainField: 'kpis[1]'},
+            {id: 'kpi-ap-7d', label: 'Công nợ 7 ngày', value: '89%', detail: 'Phải trả trong 7 ngày.',
+             trend: [75, 82, 86, 89], status: 'ok', tooltip: 'Công nợ sớm nhất.', domainField: 'kpis[2]'},
+            {id: 'kpi-current-ratio', label: 'Khả năng trả nợ', value: '1.82', detail: 'Tài sản lưu động / Nợ phải trả.',
+             trend: [1.75, 1.78, 1.80, 1.82], status: 'ok', tooltip: 'Current ratio.', domainField: 'kpis[3]'},
+            {id: 'kpi-ccc', label: 'Vòng quay tiền', value: '45', detail: 'ngày. Mục tiêu ≤ 60.',
+             trend: [48, 46, 45, 45], status: 'ok', tooltip: 'CCC.', domainField: 'kpis[4]'},
+            {id: 'kpi-headroom', label: 'Dòng bảo đảm vay', value: '22%', detail: '10–25% (Cần theo dõi).',
+             trend: [28, 25, 22, 22], status: 'warn', tooltip: 'Headroom dưới 25%.', domainField: 'kpis[5]'},
+        ],
+        quarterlyMetrics: [
+            {period: '2025-Q4', roePercentage: 12.5, dsoDays: 22, cccDays: 45, cashAmount: 145.3, isCurrent: false},
+            {period: '2026-Q1', roePercentage: 13.1, dsoDays: 20, cccDays: 42, cashAmount: 152.1, isCurrent: false},
+            {period: '2026-Q2', roePercentage: 12.8, dsoDays: 24, cccDays: 44, cashAmount: 150.5, isCurrent: false},
+            {period: '2026-Q3', roePercentage: 12.8, dsoDays: 25, cccDays: 45, cashAmount: 154.23, isCurrent: true},
+        ],
+        cashTrend: {
+            portfolio: [
+                {period: "Q4'25", value: 145.3},
+                {period: "Q1'26", value: 152.1},
+                {period: "Q2'26", value: 150.5},
+                {period: "Q3'26", value: 154.23},
+            ],
+            benchmark: [
+                {period: "Q4'25", value: 140.0},
+                {period: "Q1'26", value: 145.0},
+                {period: "Q2'26", value: 148.0},
+                {period: "Q3'26", value: 152.0},
+            ],
+        },
+        alerts: [
+            {
+                id: 'alert-cash-shortfall', severity: 'critical', title: '⚠ Thiếu tiền mặt',
+                detail: 'Ngày 25/08 đã vi phạm ngưỡng.', targetScreen: 'CF002_A',
+                feedSource: 'CAS-002', actionLabel: 'Xử lý ngay',
+            },
+            {
+                id: 'alert-covenant-headroom', severity: 'warn', title: '⚠ Dòng bảo đảm vay còn thấp',
+                detail: 'Headroom 22%, ngưỡng cảnh báo 25%.', targetScreen: 'CFO002_A',
+                feedSource: 'CFN-002', actionLabel: 'Xem chi tiết',
+            },
+            {
+                id: 'alert-ap-aging', severity: 'info', title: 'Khách chưa trả tiền',
+                detail: '3 đối tác quá hạn > 30 ngày.', targetScreen: 'APAR001_A',
+                feedSource: 'ACC-001', actionLabel: 'Xem aging',
+            },
+        ],
+        shortcuts: [
+            {id: 'shortcut-cf-01', label: '💰 Quản lý tiền mặt', icon: '💰', targetScreen: 'CF001_A'},
+            {id: 'shortcut-cf-02', label: '📈 Dự báo dòng tiền', icon: '📈', targetScreen: 'CF002_A'},
+            {id: 'shortcut-cfo-01', label: '🔍 Lợi nhuận / Chi phí', icon: '🔍', targetScreen: 'CFO001_A'},
+            {id: 'shortcut-cfo-02', label: '⚖ Covenant', icon: '⚖', targetScreen: 'CFO002_A'},
+            {id: 'shortcut-tsx-01', label: '📊 Theo dõi nhiều kỳ', icon: '📊', targetScreen: 'TSX001_A'},
+            {id: 'shortcut-frm-01', label: 'ƒ Công thức tài chính', icon: 'ƒ', targetScreen: 'FRM001_A'},
+            {id: 'shortcut-dat-01', label: '📁 Nguồn số liệu', icon: '📁', targetScreen: 'DAT001_A'},
+        ],
+    });
 }
 
 export function hasCashShortfall(vm: HomeDecisionCenterVM): boolean {
@@ -598,10 +537,10 @@ export class Hom001A extends ScreenModel {
     // ---- data ----
     async load(): Promise<void> {
         this.screenState.value = 'LOADING';
-        await new Promise((resolve) => setTimeout(resolve, 200));
 
         try {
-            const vm = buildVM();
+            const dto = await fetchHomeDecisionCenter(this.selectedPeriodId.value);
+            const vm = buildVMFromDTO(dto);
             this.company.value = vm.company;
             this.currentPeriod.value = vm.currentPeriod;
             this.certification.value = vm.certification;
