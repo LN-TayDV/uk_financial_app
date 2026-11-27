@@ -746,6 +746,13 @@ Từ một thay đổi domain (ví dụ: sửa công thức WACC trong FormulaCa
 - **BR-118: 8 bản ghi (Bodie/Kane/Marcus VN 10th Ch 11 — EMH: random walk, event study, abnormal return eq11.1/11.2, weak-form anomalies momentum/reversal/fads, size/value)**
 - **BR-119: 7 bản ghi (Bodie/Kane/Marcus VN 10th Ch 19 — Financial Statement Analysis: ROE/ROA leverage eq19.1, DuPont, financial ratios, earnings quality)**
 - **BR-120: 6 bản ghi (Bodie/Kane/Marcus VN 10th Ch 4 — Mutual Funds: NAV, fund return, load/12b-1/expense ratio, share classes A/B/C, fund types)**
+- **BR-121: 8 bản ghi (Bodie/Kane/Marcus VN 10th Ch 12 — Behavioral Finance & Technical Analysis: info-processing errors, framing/mental accounting, prospect theory, limits to arbitrage, closed-end fund puzzle, bubbles, technical analysis)**
+- **BR-122: 4 bản ghi (Bodie/Kane/Marcus VN 10th Ch 20 — Options Markets: call/put, OCC margin, index/futures/currency/IR options, intrinsic value, put-call parity)**
+- **BR-123: 4 bản ghi (Bodie/Kane/Marcus VN 10th Ch 21 — Option Valuation: intrinsic/time value, determinants Table21.1, Black-Scholes eq21.1, risk-neutral N(d2))**
+- **BR-124: 5 bản ghi (Bodie/Kane/Marcus VN 10th Ch 22 — Futures Markets: clearinghouse, margin/marking-to-market, convergence F_r=P_r, cash settlement, CFTC/price limits, tax 60/40, hedging vs speculation, leverage)**
+- **BR-125: 5 bản ghi (Bodie/Kane/Marcus VN 10th Ch 23 — Swaps & Risk Mgmt: index arbitrage, hedge ratio, IR/currency swap, swap dealer, swap pricing IRP, credit risk, CDS, commodity cost-of-carry F0=P0(1+r)+C)**
+- **BR-126: 4 bản ghi (Bodie/Kane/Marcus VN 10th Ch 13 — Empirical Evidence: two-stage regression, Roll critique, benchmark error, zero-beta eq13.1, errors-in-variables, Miller-Scholes, portfolio grouping)**
+- **BR-127: 4 bản ghi (Bodie/Kane/Marcus VN 10th Ch 17 — Macro & Industry Analysis: business cycle peak/trough, cyclical vs defensive industries (beta), leading/coincident/lagging indicators Table17.2, Conference Board composite)**
 - Tổng cộng: ~338 bản ghi evidence, tất cả DIRECTLY_VERIFIED từ extracted text.
 
 ---
@@ -915,5 +922,146 @@ Từ một thay đổi domain (ví dụ: sửa công thức WACC trong FormulaCa
 | BR-120-bodie12-ch04-CLASS-001 | Đầu Tư Tài Chính (VN 10th) | 4 | 4 | 120 | Share classes A (front load), B (back load+12b-1), C (level load) | DIRECTLY_VERIFIED | SEC share classes | none-yet | `BR-120-bodie12-ch04-mutual-funds.md` |
 | BR-120-bodie12-ch04-EXP-001 | Đầu Tư Tài Chính (VN 10th) | 4 | 4 | 121 | Expense ratio impact: Fund A $88,206 vs Fund C $44,173 (20yr, 12% gross) | DIRECTLY_VERIFIED | SEC expense impact | none-yet | `BR-120-bodie12-ch04-mutual-funds.md` |
 | BR-120-bodie12-ch04-TYPE-001 | Đầu Tư Tài Chính (VN 10th) | 4 | 4 | 115 | Fund types: open-end, closed-end, ETF, UIT, money market, index | DIRECTLY_VERIFIED | SEC fund types | none-yet | `BR-120-bodie12-ch04-mutual-funds.md` |
+
+---
+
+## BR-121 — Bodie/Kane/Marcus (Đầu Tư Tài Chính, VN 10th ed.) Ch12
+
+| evidence_id | book | chapter | section | page | content_supported | verification_status | linked_domain_usecase | linked_test | source_file |
+|-------------|------|---------|---------|------|-------------------|---------------------|-----------------------|-------------|-------------|
+| BR-121-bodie12-ch12-INFOERR-001 | Đầu Tư Tài Chính — Bodie, Kane, Marcus, VN 10th ed., McGraw-Hill/UEH 2019, ISBN 978-604-922-693-9 | 12 | 12 | 449 | Information-processing errors: forecasting/memory bias (Kahneman-Tversky), P/E over-optimism (DeBondt-Thaler), overconfidence, conservatism, sample-size neglect/representativeness | DIRECTLY_VERIFIED | ANL behavioral | none-yet | `BR-121-bodie12-ch12-behavioral-finance.md` |
+| BR-121-bodie12-ch12-OVERCONF-001 | Đầu Tư Tài Chính (VN 10th) | 12 | 12 | 450 | Overconfidence: Barber-Odean men trade more; top turnover quintile ~7pp lower return; "trading hazardous to wealth" | DIRECTLY_VERIFIED | ANL behavioral | none-yet | `BR-121-bodie12-ch12-behavioral-finance.md` |
+| BR-121-bodie12-ch12-BIAS-001 | Đầu Tư Tài Chính (VN 10th) | 12 | 12 | 451 | Framing, mental accounting (Statman pyramid), house-money effect, regret avoidance (DeBondt-Thaler value/small-firm) | DIRECTLY_VERIFIED | ANL behavioral | none-yet | `BR-121-bodie12-ch12-behavioral-finance.md` |
+| BR-121-bodie12-ch12-PROSPECT-001 | Đầu Tư Tài Chính (VN 10th) | 12 | 12 | 453 | Prospect theory value function (concave gains/convex losses, loss aversion) vs conventional utility (Fig 12.1) | DIRECTLY_VERIFIED | ANL/FRM prospect | none-yet | `BR-121-bodie12-ch12-behavioral-finance.md` |
+| BR-121-bodie12-ch12-ARB-001 | Đầu Tư Tài Chính (VN 10th) | 12 | 12 | 456 | Limits to arbitrage: Law of One Price violations; Royal-Dutch/Shell 60/40 (Ex 12.2), 3Com/Palm spinoff stub<0 short-sale constraint | DIRECTLY_VERIFIED | SEC/ANL limits-arb | none-yet | `BR-121-bodie12-ch12-behavioral-finance.md` |
+| BR-121-bodie12-ch12-CEF-001 | Đầu Tư Tài Chính (VN 10th) | 12 | 12 | 458 | Closed-end fund puzzle (Lee-Shleifer-Thaler sentiment); Pontiff costly arbitrage; Ross premium (a−t)/(r+α−a) | DIRECTLY_VERIFIED | ANL sentiment | none-yet | `BR-121-bodie12-ch12-behavioral-finance.md` |
+| BR-121-bodie12-ch12-BUBBLE-001 | Đầu Tư Tài Chính (VN 10th) | 12 | 12 | 459 | Bubbles: dot-com 1995–2002, housing bubble; Ex 12.3 S&P500 DDM P=D/(k−g) sensitivity g 8%→7.4% ($12.883M→$8.589M) | DIRECTLY_VERIFIED | SEC/ANL bubble | none-yet | `BR-121-bodie12-ch12-behavioral-finance.md` |
+| BR-121-bodie12-ch12-TECH-001 | Đầu Tư Tài Chính (VN 10th) | 12 | 12 | 461 | Technical analysis: disposition effect (Grinblatt-Han), 50-day moving average signals, relative strength | DIRECTLY_VERIFIED | ANL/FRM technical | none-yet | `BR-121-bodie12-ch12-behavioral-finance.md` |
+
+---
+
+## BR-122 — Bodie/Kane/Marcus (Đầu Tư Tài Chính, VN 10th ed.) Ch20 (Options Markets)
+
+| evidence_id | book | chapter | section | page | content_supported | verification_status | linked_domain_usecase | linked_test | source_file |
+|-------------|------|---------|---------|------|-------------------|---------------------|-----------------------|-------------|-------------|
+| BR-122-bodie12-ch20-BASIC-001 | Đầu Tư Tài Chính — Bodie, Kane, Marcus, VN 10th ed., McGraw-Hill/UEH 2019, ISBN 978-604-922-693-9 | 20 | 20 | 783 | Call/put; OCC guarantee; writer margin; holder no margin; covered/naked writer | DIRECTLY_VERIFIED | ORD option basics | none-yet | `BR-122-bodie12-ch20-options-markets.md` |
+| BR-122-bodie12-ch20-TYPE-001 | Đầu Tư Tài Chính (VN 10th) | 20 | 20 | 783 | Index options (S&P/NASDAQ, cash-settled), futures options, currency options, interest-rate options (LIBOR/Euribor) | DIRECTLY_VERIFIED | ORD option types | none-yet | `BR-122-bodie12-ch20-options-markets.md` |
+| BR-122-bodie12-ch20-INTRINSIC-001 | Đầu Tư Tài Chính (VN 10th) | 20 | 20 | 785 | Call intrinsic value at expiry max(S_T−X,0); FinCorp X=100 S=110 net $10; put max(X−S_T,0) | DIRECTLY_VERIFIED | ORD/FRM intrinsic | none-yet | `BR-122-bodie12-ch20-options-markets.md` |
+| BR-122-bodie12-ch20-PCPARITY-001 | Đầu Tư Tài Chính (VN 10th) | 20 | 20 | 805 | Put-call parity P=C−S0+PV(X)+PV(dividends); no-arbitrage linkage | DIRECTLY_VERIFIED | ORD/FRM parity | none-yet | `BR-122-bodie12-ch20-options-markets.md` |
+
+---
+
+## BR-123 — Bodie/Kane/Marcus (Đầu Tư Tài Chính, VN 10th ed.) Ch21 (Option Valuation)
+
+| evidence_id | book | chapter | section | page | content_supported | verification_status | linked_domain_usecase | linked_test | source_file |
+|-------------|------|---------|---------|------|-------------------|---------------------|-----------------------|-------------|-------------|
+| BR-123-bodie12-ch21-TIMEVAL-001 | Đầu Tư Tài Chính — Bodie, Kane, Marcus, VN 10th ed., McGraw-Hill/UEH 2019, ISBN 978-604-922-693-9 | 21 | 21 | 828 | Intrinsic vs time value (volatility value); adjusted intrinsic S0−PV(X)−PV(D) | DIRECTLY_VERIFIED | ORD/FRM time value | none-yet | `BR-123-bodie12-ch21-option-valuation.md` |
+| BR-123-bodie12-ch21-DETERM-001 | Đầu Tư Tài Chính (VN 10th) | 21 | 21 | 831 | Option value determinants Table 21.1: increases S0,T,σ,r; decreases X,dividends | DIRECTLY_VERIFIED | ORD/FRM determinants | none-yet | `BR-123-bodie12-ch21-option-valuation.md` |
+| BR-123-bodie12-ch21-BS-001 | Đầu Tư Tài Chính (VN 10th) | 21 | 21 | 828 | Black-Scholes eq21.1 C0=S0·N(d1)−X·e^−rT·N(d2); d1=[ln(S0/X)+(r+σ²/2)T]/(σ√T), d2=d1−σ√T; NORMSDIST/EXP/LN | DIRECTLY_VERIFIED | ORD/FRM Black-Scholes | none-yet | `BR-123-bodie12-ch21-option-valuation.md` |
+| BR-123-bodie12-ch21-RNEUTRAL-001 | Đầu Tư Tài Chính (VN 10th) | 21 | 21 | 829 | Option value independent of expected stock return; N(d2)=risk-neutral prob in-the-money; Black-Scholes/Merton 1973, Nobel 1997 | DIRECTLY_VERIFIED | FRM risk-neutral | none-yet | `BR-123-bodie12-ch21-option-valuation.md` |
+
+---
+
+## BR-124 — Bodie/Kane/Marcus (Đầu Tư Tài Chính, VN 10th ed.) Ch22 (Futures Markets)
+
+| evidence_id | book | chapter | section | page | content_supported | verification_status | linked_domain_usecase | linked_test | source_file |
+|-------------|------|---------|---------|------|-------------------|---------------------|-----------------------|-------------|-------------|
+| BR-124-bodie12-ch22-CLEAR-001 | Đầu Tư Tài Chính — Bodie, Kane, Marcus, VN 10th ed., McGraw-Hill/UEH 2019, ISBN 978-604-922-693-9 | 22 | 22 | 889 | Clearinghouse counterparty (net 0); Globex; CBOT+CME 2007; reversing trade; open interest; 1-3% delivery | DIRECTLY_VERIFIED | ORD futures mechanics | none-yet | `BR-124-bodie12-ch22-futures-markets.md` |
+| BR-124-bodie12-ch22-MARGIN-001 | Đầu Tư Tài Chính (VN 10th) | 22 | 22 | 890 | Margin account; initial 5-15%; marking to market (pay-as-you-go); maintenance margin/call; long P&L=F_t−F_0 | DIRECTLY_VERIFIED | ORD/FRM margin | none-yet | `BR-124-bodie12-ch22-futures-markets.md` |
+| BR-124-bodie12-ch22-CONVERG-001 | Đầu Tư Tài Chính (VN 10th) | 22 | 22 | 892 | Convergence property F_r=P_r (tinh chat hoi tu); total long profit=P_r−F_0; ex22.2 silver $550 | DIRECTLY_VERIFIED | FRM convergence | none-yet | `BR-124-bodie12-ch22-futures-markets.md` |
+| BR-124-bodie12-ch22-CASH-001 | Đầu Tư Tài Chính (VN 10th) | 22 | 22 | 893 | Cash settlement index futures $250×index; S&P 500 1200→$300,000; CFTC; price limits copper $1 | DIRECTLY_VERIFIED | ORD cash settlement | none-yet | `BR-124-bodie12-ch22-futures-markets.md` |
+| BR-124-bodie12-ch22-HEDGE-001 | Đầu Tư Tài Chính (VN 10th) | 22 | 22 | 894 | Hedging vs speculation; leverage ex22.4 21.8% (10×); ex22.5 distributor sells 100 contracts locks F0=$91.86; tax 60/40 | DIRECTLY_VERIFIED | ORD/FRM hedging | none-yet | `BR-124-bodie12-ch22-futures-markets.md` |
+
+---
+
+## BR-125 — Bodie/Kane/Marcus (Đầu Tư Tài Chính, VN 10th ed.) Ch23 (Swaps & Risk Mgmt)
+
+| evidence_id | book | chapter | section | page | content_supported | verification_status | linked_domain_usecase | linked_test | source_file |
+|-------------|------|---------|---------|------|-------------------|---------------------|-----------------------|-------------|-------------|
+| BR-125-bodie12-ch23-ARB-001 | Đầu Tư Tài Chính — Bodie, Kane, Marcus, VN 10th ed., McGraw-Hill/UEH 2019, ISBN 978-604-922-693-9 | 23 | 23 | 927 | Index arbitrage; program trading; hedge ratio H=Δport/Δfutures; ex23.4 $30M β0.8 → 96 contracts short | DIRECTLY_VERIFIED | ORD/ANL index arb | none-yet | `BR-125-bodie12-ch23-swaps.md` |
+| BR-125-bodie12-ch23-SWAP-001 | Đầu Tư Tài Chính (VN 10th) | 23 | 23 | 933 | Swap = multiperiod forward; IR swap fixed↔LIBOR; ex23.6 $100M 7% → (LIBOR−7%)×$100M; notional khai toan; $500tn market | DIRECTLY_VERIFIED | ORD/FRM IR swap | none-yet | `BR-125-bodie12-ch23-swaps.md` |
+| BR-125-bodie12-ch23-DEALER-001 | Đầu Tư Tài Chính (VN 10th) | 23 | 23 | 936 | Swap dealer intermediary; Fig23.6 Co A LIBOR+0.05%, Co B 7.05%, dealer 0.10% spread; currency swap | DIRECTLY_VERIFIED | ORD swap dealer | none-yet | `BR-125-bodie12-ch23-swaps.md` |
+| BR-125-bodie12-ch23-PRICE-001 | Đầu Tư Tài Chính (VN 10th) | 23 | 23 | 937 | Swap pricing via interest-rate parity; F1=E0(1+rUS)/(1+rUK); ex E0=2.03, 5%/7% → F1=1.992 F2=1.955 F*=1.974; credit risk <notional | DIRECTLY_VERIFIED | FRM swap pricing | none-yet | `BR-125-bodie12-ch23-swaps.md` |
+| BR-125-bodie12-ch23-CDS-001 | Đầu Tư Tài Chính (VN 10th) | 23 | 23 | 941 | Credit default swap (CDS): protection on credit event, premium, par−market; commodity cost-of-carry F0=P0(1+r)+C eq23.3 | DIRECTLY_VERIFIED | ORD/FRM CDS/carry | none-yet | `BR-125-bodie12-ch23-swaps.md` |
+
+---
+
+## BR-126 — Bodie/Kane/Marcus (Đầu Tư Tài Chính, VN 10th ed.) Ch13 (Empirical Evidence)
+
+| evidence_id | book | chapter | section | page | content_supported | verification_status | linked_domain_usecase | linked_test | source_file |
+|-------------|------|---------|---------|------|-------------------|---------------------|-----------------------|-------------|-------------|
+| BR-126-bodie12-ch13-2STAGE-001 | Đầu Tư Tài Chính — Bodie, Kane, Marcus, VN 10th ed., McGraw-Hill/UEH 2019, ISBN 978-604-922-693-9 | 13 | 13 | 482 | Two-stage regression CAPM test; volatile returns (S&P SD~40%); index≠market; beta sampling error; no rf borrowing | DIRECTLY_VERIFIED | ANL/FRM CAPM test | none-yet | `BR-126-bodie12-ch13-empirical-evidence.md` |
+| BR-126-bodie12-ch13-ROLL-001 | Đầu Tư Tài Chính (VN 10th) | 13 | 13 | 482 | Roll critique: market efficiency testable iff; ex-post efficient always fits SML; untestable w/o true market; benchmark error | DIRECTLY_VERIFIED | ANL Roll critique | none-yet | `BR-126-bodie12-ch13-empirical-evidence.md` |
+| BR-126-bodie12-ch13-ZEROBETA-001 | Đầu Tư Tài Chính (VN 10th) | 13 | 13 | 483 | Zero-beta CAPM eq13.1 r_i−r_z=β_i(r_M−r_z); proxy M bias; Roll-Ross/Kandel-Stambaugh | DIRECTLY_VERIFIED | ANL/FRM zero-beta | none-yet | `BR-126-bodie12-ch13-empirical-evidence.md` |
+| BR-126-bodie12-ch13-EIV-001 | Đầu Tư Tài Chính (VN 10th) | 13 | 13 | 484 | Errors-in-variables: slope↓ intercept↑; Miller-Scholes simulation; portfolio grouping Black-Jensen-Scholes (100→5×20, var 1/20) | DIRECTLY_VERIFIED | ANL/FRM EIV | none-yet | `BR-126-bodie12-ch13-empirical-evidence.md` |
+
+---
+
+## BR-127 — Bodie/Kane/Marcus (Đầu Tư Tài Chính, VN 10th ed.) Ch17 (Macro & Industry Analysis)
+
+| evidence_id | book | chapter | section | page | content_supported | verification_status | linked_domain_usecase | linked_test | source_file |
+|-------------|------|---------|---------|------|-------------------|---------------------|-----------------------|-------------|-------------|
+| BR-127-bodie12-ch17-CYCLE-001 | Đầu Tư Tài Chính — Bodie, Kane, Marcus, VN 10th ed., McGraw-Hill/UEH 2019, ISBN 978-604-922-693-9 | 17 | 17 | 651 | Business cycle: peak/trough, expansion/contraction; output/capacity utilization cyclical | DIRECTLY_VERIFIED | SEC/ANL business cycle | none-yet | `BR-127-bodie12-ch17-macro-industry.md` |
+| BR-127-bodie12-ch17-IND-001 | Đầu Tư Tài Chính (VN 10th) | 17 | 17 | 651 | Cyclical industries (high beta, durable/capital goods) vs defensive (low beta, food/utilities); rotation strategy | DIRECTLY_VERIFIED | SEC/ANL industry | none-yet | `BR-127-bodie12-ch17-macro-industry.md` |
+| BR-127-bodie12-ch17-LEAD-001 | Đầu Tư Tài Chính (VN 10th) | 17 | 17 | 652 | Leading indicators (10: hours, claims, orders, permits, yield curve, S&P500, M2, expectations); Table 17.2 | DIRECTLY_VERIFIED | ANL leading indicators | none-yet | `BR-127-bodie12-ch17-macro-industry.md` |
+| BR-127-bodie12-ch17-COINC-001 | Đầu Tư Tài Chính (VN 10th) | 17 | 17 | 653 | Coincident (4: employment, income, IP, sales); lagging (7: unemployment duration, inventory/sales, prime rate, CPI services); Conference Board composite | DIRECTLY_VERIFIED | ANL coincident/lagging | none-yet | `BR-127-bodie12-ch17-macro-industry.md` |
+
+---
+
+## BR-128 — Bodie/Kane/Marcus (Đầu Tư Tài Chính, VN 10th ed.) Ch26 (Hedge Funds)
+
+| evidence_id | book | chapter | section | page | content_supported | verification_status | linked_domain_usecase | linked_test | source_file |
+|-------------|------|---------|---------|------|-------------------|---------------------|-----------------------|-------------|-------------|
+| BR-128-bodie12-ch26-HFMF-001 | Đầu Tư Tài Chính — Bodie, Kane, Marcus, VN 10th ed., McGraw-Hill/UEH 2019, ISBN 978-604-922-693-9 | 26 | 26 | 1058 | Hedge fund vs mutual fund: HF less liquidity restriction, can short & use derivatives, lower transparency; MF long-only/transparent; HF broad spectrum (derivatives, distressed, currency, convertible, M&A, arb) | DIRECTLY_VERIFIED | PFL/SEC hedge fund | none-yet | `BR-128-bodie12-ch26-hedge-funds.md` |
+| BR-128-bodie12-ch26-LIQUID-001 | Đầu Tư Tài Chính (VN 10th) | 26 | 26 | 1058 | Lock-up period (khoa von, cannot withdraw initial capital up to several years); redemption notice (weeks/months before withdrawal); enables illiquid higher-return investment | DIRECTLY_VERIFIED | PFL lock-up/redemption | none-yet | `BR-128-bodie12-ch26-hedge-funds.md` |
+| BR-128-bodie12-ch26-FEE-001 | Đầu Tư Tài Chính (VN 10th) | 26 | 26 | 1058 | Fee structure 2%+20%: MF mgmt 0.5–1.5%; HF mgmt 1–2% + incentive ~20% of profits above benchmark (hurdle = money-market/LIBOR) | DIRECTLY_VERIFIED | PFL fee structure | none-yet | `BR-128-bodie12-ch26-hedge-funds.md` |
+| BR-128-bodie12-ch26-STRAT-001 | Đầu Tư Tài Chính (VN 10th) | 26 | 26 | 1059 | Directional (bet sector/market outperforms) vs nondirectional/market-neutral (long one, short another, e.g. long corp + short Treasuries); Table 26.1 CS/Tremont 11 styles; convergence vs relative value | DIRECTLY_VERIFIED | PFL/ANL strategy | none-yet | `BR-128-bodie12-ch26-hedge-funds.md` |
+| BR-128-bodie12-ch26-LS-001 | Đầu Tư Tài Chính (VN 10th) | 26 | 26 | 1060 | Long-short/market-neutral isolate mispricing, hedge market risk; ex26.1 30yr vs 29½yr Treasury spread; fund of funds allocates across other hedge funds | DIRECTLY_VERIFIED | PFL/ORD long-short | none-yet | `BR-128-bodie12-ch26-hedge-funds.md` |
+
+---
+
+## BR-129 — Bodie/Kane/Marcus (Đầu Tư Tài Chính, VN 10th ed.) Ch25 (Global Investing / Đa dạng hóa toàn cầu)
+
+| evidence_id | book | chapter | section | page | content_supported | verification_status | linked_domain_usecase | linked_test | source_file |
+|-------------|------|---------|---------|------|-------------------|---------------------|-----------------------|-------------|-------------|
+| BR-129-bodie12-ch25-MKTCAP-001 | Đầu Tư Tài Chính — Bodie, Kane, Marcus, VN 10th ed., McGraw-Hill/UEH 2019, ISBN 978-604-922-693-9 | 25 | 25 | 1010 | Global market cap Table 25.1: world $38.2tn (2011), US $13.9tn=36.4%; 52 countries >$1tn; developed=68% GDP/85% mktcap; FTSE 14 criteria, 25 developed | DIRECTLY_VERIFIED | SEC/ANL global market | none-yet | `BR-129-bodie12-ch25-global-diversification.md` |
+| BR-129-bodie12-ch25-EM-001 | Đầu Tư Tài Chính (VN 10th) | 25 | 25 | 1011 | Passive 3-country=64% world value; emerging markets China/Russia >33%/yr; Table 25.2 20 EM=24% GDP; BRICS mktcap/GDP<70%; de Soto legal/property-rights thesis | DIRECTLY_VERIFIED | SEC/ANL emerging markets | none-yet | `BR-129-bodie12-ch25-global-diversification.md` |
+| BR-129-bodie12-ch25-FX-001 | Đầu Tư Tài Chính (VN 10th) | 25 | 25 | 1012 | Exchange rate risk: ex25.1 $20k UK stock E0=$2/£→E1=$1.80/£=$200 loss; $ret=(1+r_UK)(E1/E0)−1; Table 25.3A SD 9.13%(yen)–13.87%(AUD); Solnik 1999 | DIRECTLY_VERIFIED | PFL/FRM FX risk | none-yet | `BR-129-bodie12-ch25-global-diversification.md` |
+| BR-129-bodie12-ch25-HEDGE-001 | Đầu Tư Tài Chính (VN 10th) | 25 | 25 | 1014 | Hedge FX via forward/futures at F0; ex F0=$1.93/£ locks 6.15% risk-free; covered interest parity eq25.2 [1+r1(UK)]f0/E0=1+r1(US); FX risk largely diversifiable | DIRECTLY_VERIFIED | FRM/ORD currency hedge | none-yet | `BR-129-bodie12-ch25-global-diversification.md` |
+| BR-129-bodie12-ch25-POL-001 | Đầu Tư Tài Chính (VN 10th) | 25 | 25 | 1016 | Political risk (PRS): external conflict, corruption, military/religion/ethnic tensions, law&order, democracy, bureaucracy; Table 25.8 scores Norway 90/Canada 82.75/US 77.25/China 76.25 | DIRECTLY_VERIFIED | SEC/ANL political risk | none-yet | `BR-129-bodie12-ch25-global-diversification.md` |
+
+---
+
+## BR-130 — Bodie/Kane/Marcus (Đầu Tư Tài Chính, VN 10th ed.) Ch27 (Active Portfolio Management)
+
+| evidence_id | book | chapter | section | page | content_supported | verification_status | linked_domain_usecase | linked_test | source_file |
+|-------------|------|---------|---------|------|-------------------|---------------------|-----------------------|-------------|-------------|
+| BR-130-bodie12-ch27-TB-001 | Đầu Tư Tài Chính — Bodie, Kane, Marcus, VN 10th ed., McGraw-Hill/UEH 2019, ISBN 978-604-922-693-9 | 27 | 27 | 1090 | Treynor-Black model: optimal risky = passive market-index + active mispriced; diagonal model (off-diagonal cov=0); Table 27.1 8 steps w_i=α_i/σ²(e_i), α_A=Σw_iα_i, β_A=Σw_iβ_i | DIRECTLY_VERIFIED | PFL/ANL Treynor-Black | none-yet | `BR-130-bodie12-ch27-active-portfolio.md` |
+| BR-130-bodie12-ch27-ALPHA-001 | Đầu Tư Tài Chính (VN 10th) | 27 | 27 | 1112 | TB weights sensitive to large α → extreme positions; shrink α toward zero for forecast quality; regression prior vs actual forecast; even R²=0.001 has value | DIRECTLY_VERIFIED | ANL/FRM forecast quality | none-yet | `BR-130-bodie12-ch27-active-portfolio.md` |
+| BR-130-bodie12-ch27-BL-001 | Đầu Tư Tài Chính (VN 10th) | 27 | 27 | 1111 | Black-Litterman combines manager views + market data; BL generalizes TB; expresses relative views; eq27.15 representation; suits asset allocation vs TB security analysis | DIRECTLY_VERIFIED | PFL/ANL Black-Litterman | none-yet | `BR-130-bodie12-ch27-active-portfolio.md` |
+| BR-130-bodie12-ch27-APPLY-001 | Đầu Tư Tài Chính (VN 10th) | 27 | 27 | 1113 | TB/BL (1973/1992) not widely adopted (unadjusted α → unrealistic); CFA Institute narrowed theory-practice gap; quality active mgmt improves pricing efficiency | DIRECTLY_VERIFIED | PFL/SEC active mgmt | none-yet | `BR-130-bodie12-ch27-active-portfolio.md` |
+
+---
+
+## BR-131 — Bodie/Kane/Marcus (Đầu Tư Tài Chính, VN 10th ed.) Ch28 (Ethics & CFA Standards)
+
+| evidence_id | book | chapter | section | page | content_supported | verification_status | linked_domain_usecase | linked_test | source_file |
+|-------------|------|---------|---------|------|-------------------|---------------------|-----------------------|-------------|-------------|
+| BR-131-bodie12-ch28-PROC-001 | Đầu Tư Tài Chính — Bodie, Kane, Marcus, VN 10th ed., McGraw-Hill/UEH 2019, ISBN 978-604-922-693-9 | 28 | 28 | 1118 | CFA 3-step process (Fig28.1): planning (client+market inputs→asset allocation), execution (allocation+security selection), feedback (adjust); output = IPS | DIRECTLY_VERIFIED | SEC/PFL investment process | none-yet | `BR-131-bodie12-ch28-ethics-cfa.md` |
+| BR-131-bodie12-ch28-IPS-001 | Đầu Tư Tài Chính (VN 10th) | 28 | 28 | 1130 | IPS = strategic guidance doc; covers program mgmt, asset allocation, internal/external managers, monitoring, risk, reporting; governance roles 2a–2d (designate/review/hire-fire/asset-alloc) | DIRECTLY_VERIFIED | SEC/PFL IPS governance | none-yet | `BR-131-bodie12-ch28-ethics-cfa.md` |
+| BR-131-bodie12-ch28-FID-001 | Đầu Tư Tài Chính (VN 10th) | 28 | 28 | 1132 | Fiduciary standard: advisor places client interest FIRST; suitability standard: only suitable recommendations; Fuji Advisors complies with CFA Asset Manager Code of Professional Conduct | DIRECTLY_VERIFIED | SEC fiduciary/suitability | none-yet | `BR-131-bodie12-ch28-ethics-cfa.md` |
+| BR-131-bodie12-ch28-ETHIC-001 | Đầu Tư Tài Chính (VN 10th) | 28 | 28 | 1122 | Madoff Ponzi scheme ($20B→$65B reported, 2008 $7B redemptions); Fairfield Greenwich feeder; ethics breach of fiduciary/Code; IPS must state allowed/prohibited (ESG restrictions) | DIRECTLY_VERIFIED | SEC ethics/compliance | none-yet | `BR-131-bodie12-ch28-ethics-cfa.md` |
+
+---
+
+## BR-132 — Chan, Algorithmic Trading (Ch2–Ch7: Mean Reversion, Cointegration & Momentum)
+
+| evidence_id | book | chapter | section | page | content_supported | verification_status | linked_domain_usecase | linked_test | source_file |
+|-------------|------|---------|---------|------|-------------------|---------------------|-----------------------|-------------|-------------|
+| BR-132-chan-ch02-MR-001 | Algorithmic Trading — Ernest P. Chan, Wiley 2013, 225p, ISBN 978-1-118-46014-6 | 2 | 2 | 41 | Mean reversion & stationarity: Δprice ∝ (mean−current)→ADF; stationary variance sublinear τ^2H; H<0.5 mean-revert, H=0.5 random walk, H>0.5 trend; Variance Ratio test (Lo 2001) | DIRECTLY_VERIFIED | TSX/ANL mean reversion | none-yet | `BR-132-chan-ch02-07-meanrev-momentum.md` |
+| BR-132-chan-ch02-ADF-001 | Algorithmic Trading (Chan) | 2 | 2 | 42 | ADF eq2.1 Δy(t)=λy(t−1)+μ+βt+Σα_iΔy(t−i)+ε; stat=λ/SE(λ) must be negative & beyond critical; ex2.1 USD.CAD −1.84 vs −2.594 → not stationary | DIRECTLY_VERIFIED | TSX/ANL ADF test | none-yet | `BR-132-chan-ch02-07-meanrev-momentum.md` |
+| BR-132-chan-ch02-OU-001 | Algorithmic Trading (Chan) | 2 | 2 | 44 | Ornstein-Uhlenbeck dy=(λy+μ)dt+dε; half-life=−log(2)/λ; λ>0 not MR, λ≈0 long half-life unprofitable; lookback≈small multiple of half-life | DIRECTLY_VERIFIED | TSX/FRM half-life | none-yet | `BR-132-chan-ch02-07-meanrev-momentum.md` |
+| BR-132-chan-ch02-COINT-001 | Algorithmic Trading (Chan) | 2–3 | 2–3 | 46 | Cointegration: stationary linear combo of nonstationary series; CADF (pair only, try both orders, most-neg t); Johansen (>2, matrix Λ rank r, trace/eigen stats, eigenvectors=hedge ratios); ex2.6 EWA/EWC cointegrating 95% | DIRECTLY_VERIFIED | TSX/ORD pairs trading | none-yet | `BR-132-chan-ch02-07-meanrev-momentum.md` |
+| BR-132-chan-ch06-MOM-001 | Algorithmic Trading (Chan) | 6 | 6 | 133 | 4 causes of momentum: futures roll-return persistence, slow info diffusion, forced fund flows, HFT manipulation; time-series (past↔future return corr) vs cross-sectional momentum (Moskowitz-Yao-Pedersen 2010); test via corr/p-value, sign corr, Hurst+VR | DIRECTLY_VERIFIED | TSX/ANL momentum | none-yet | `BR-132-chan-ch02-07-meanrev-momentum.md` |
 
 

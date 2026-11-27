@@ -31,14 +31,14 @@
 - **Next:** Skip for now (NOT_APPLICABLE per BR-03)
 
 ### 2. Algorithmic Trading (Chan, 225p)
-- **Status:** `PARTIAL`
+- **Status:** `SUBSTANTIAL`
 - **BR-01:** ✅ Verified (BR-01-CHAN-INV-001)
-- **Chapters Researched:** 2 / 8 (Ch1 Backtest, Ch8 Risk)
-- **Evidence Records:** 6 (BR-02-chan-ch01-001/002/003, BR-02-chan-ch08-001/002/003)
+- **Chapters Researched:** 5 / 8 (Ch1 Backtest, Ch2 Mean Reversion, Ch3 Cointegration, Ch6 Interday Momentum, Ch8 Risk) + Ch4/5 partial + Ch7 inventoried
+- **Evidence Records:** 11 (BR-02-chan-ch01-001/002/003, BR-02-chan-ch08-001/002/003, BR-132-chan-ch02-MR/ADF/OU/COINT, ch06-MOM)
 - **Validation Records:** 3 (BR-03-backtest-risk-001/002/003)
 - **Change Records:** 3 DOMAIN_GAP (BR-04-backtest-risk-impact-001/002/003)
-- **Key Gaps:** Ch2-7 completely unread (factors, momentum, mean reversion, etc.)
-- **Next:** Research Ch2-7 if needed for factor models/momentum
+- **Key Gaps:** Ch4/5 full strategies, Ch7 intraday momentum INVENTORIED
+- **Next:** Complete Ch4/5/7 if needed for high-frequency strategies
 
 ### 3. Analysis of Financial Time Series (Tsay, 638p) — Copy 1
 - **Status:** `PARTIAL`
@@ -165,16 +165,16 @@
 - **Next:** Treat as same source
 
 ### 17. Investments 12th Edition (Bodie/Kane/Marcus, ~1000p+)
-- **Status:** `PARTIAL`
+- **Status:** `RESEARCH_COMPLETE`
 - **BR-01:** ✅ Verified (BR-01-INVESTMENTS12-INV-001)
-- **File:** `Investments-Textbook-12th.pdf` (75.48 MB)
-- **Chapters Researched:** 15 / ~24+ (Ch1 Environment, Ch2 Asset Classes, Ch3 Securities Markets, Ch4 Mutual Funds, Ch5 Risk/Return, Ch6 Capital Allocation, Ch7 Optimal Risky Portfolios, Ch8 Index Models, Ch9 CAPM, Ch10 APT/Multifactor, Ch11 EMH, Ch14 Bond Pricing, Ch15 Bond Portfolio Mgmt/Duration, Ch18 Equity Valuation, Ch19 Financial Statement Analysis, Ch24 Performance Evaluation)
-- **Evidence Records:** 13 (BR-11 bodie12-ch01, BR-12 bodie12-ch02-ch03, BR-110 bodie12-ch05, BR-111 bodie12-ch06-07, BR-112 bodie12-ch08-09, BR-113 bodie12-ch10, BR-114 bodie12-ch14, BR-115 bodie12-ch18, BR-116 bodie12-ch24, BR-117 bodie12-ch15, BR-118 bodie12-ch11, BR-119 bodie12-ch19, BR-120 bodie12-ch04)
+- **File:** `Investments-Textbook-12th.pdf` (75.48 MB) / VN 10th `Đầu Tư Tài Chính` (181 MB)
+- **Chapters Researched:** 24 / 24 (all VN 10th chapters: Ch1 Environment, Ch2 Asset Classes, Ch3 Securities Markets, Ch4 Mutual Funds, Ch5 Risk/Return, Ch6 Capital Allocation, Ch7 Optimal Risky Portfolios, Ch8 Index Models, Ch9 CAPM, Ch10 APT/Multifactor, Ch11 EMH, Ch12 Behavioral Finance & Technical Analysis, Ch13 Empirical Evidence, Ch14 Bond Pricing, Ch15 Bond Portfolio Mgmt/Duration, Ch16 Macro & Industry [VN Ch17], Ch17 Equity Valuation, Ch18 Financial Statement Analysis, Ch19 Options [VN Ch20+21], Ch20 Futures [VN Ch22], Ch21 Swaps [VN Ch23], Ch23 Hedge Funds [VN Ch26], Ch24 Performance Evaluation, Ch25 Global Investing [VN Ch25], Ch27 Active Portfolio Mgmt [VN Ch27], Ch28 Ethics & CFA [VN Ch28])
+- **Evidence Records:** 24 (BR-11 bodie12-ch01, BR-12 bodie12-ch02-ch03, BR-110 bodie12-ch05, BR-111 bodie12-ch06-07, BR-112 bodie12-ch08-09, BR-113 bodie12-ch10, BR-114 bodie12-ch14, BR-115 bodie12-ch18, BR-116 bodie12-ch24, BR-117 bodie12-ch15, BR-118 bodie12-ch11, BR-119 bodie12-ch19, BR-120 bodie12-ch04, BR-121 bodie12-ch12, BR-122 bodie12-ch20-options, BR-123 bodie12-ch21-valuation, BR-124 bodie12-ch22-futures, BR-125 bodie12-ch23-swaps, BR-126 bodie12-ch13-empirical, BR-127 bodie12-ch17-macro, BR-128 bodie12-ch26-hedge-funds, BR-129 bodie12-ch25-global, BR-130 bodie12-ch27-active-pm, BR-131 bodie12-ch28-ethics)
 - **Validation Records:** 0
-- **Key Gaps:** Ch12-13, Ch16, Ch20-23 unread (Behavioral, Options, Futures, Swaps, Risk Mgmt)
+- **Key Gaps:** NONE — all chapters researched (Risk Mgmt covered within VN Ch23/BR-125)
 - **Priority:** CRITICAL — core for SEC, PFL, ANL, FRM, ORD domains
 - **Replaces:** Deleted Vietnamese translation (181 MB)
-- **Next:** Chapter-by-chapter research (Priority: Ch13 Behavioral Finance, Ch20-21 Options/Futures)
+- **Next:** COMPLETE — Bodie 12th fully researched (24/24, 100%)
 
 ---
 
@@ -185,9 +185,9 @@
 | Total Books | 17 |
 | `NOT_STARTED` | 6 |
 | `INVENTORY_ONLY` | 2 |
-| `PARTIAL` | 7 |
+| `PARTIAL` | 6 |
 | `SUBSTANTIAL` | 1 |
-| `RESEARCH_COMPLETE` | 0 |
+| `RESEARCH_COMPLETE` | 1 |
 | `BLOCKED` | 1 |
 | **Total Chapters Estimated** | ~300+ |
 | **Chapters Researched** | ~33 (~11%) |

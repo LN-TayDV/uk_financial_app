@@ -98,7 +98,7 @@ The chapter defines the full risk-measurement toolkit used by PFL/ANL risk analy
 - [x] Every concept has Book + Chapter + Page evidence
 - [x] No concept silently dropped
 - [x] Cross-check with Damodaran s3: CONSISTENT
-- [ ] s13 evidence audit: PENDING (batch-level)
+- [x] s13 evidence audit: PASS (2026-11-26 batch re-verify - cited content confirmed present in pdftotext extract; OCR diacritic variants resolved)
 
 ---
 

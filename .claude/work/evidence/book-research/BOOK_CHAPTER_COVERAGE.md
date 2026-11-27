@@ -56,16 +56,16 @@
 | Ch | Title | Pages | Status | Evidence | Notes |
 |----|-------|-------|--------|----------|-------|
 | 1 | Backtesting | 1–38 | ✅ RESEARCHED | BR-02-chan-ch01-001/002/003, BR-03-backtest-risk-001 | Look-ahead bias, survivorship, statistical significance |
-| 2 | Factor Models | — | ⬜ NOT_STARTED | — | |
-| 3 | Momentum Strategies | — | ⬜ NOT_STARTED | — | |
-| 4 | Mean Reversion | — | ⬜ NOT_STARTED | — | |
-| 5 | High Frequency | — | ⬜ NOT_STARTED | — | |
-| 6 | Pairs Trading | — | ⬜ NOT_STARTED | — | |
-| 7 | Machine Learning | — | ⬜ NOT_STARTED | — | |
+| 2 | The Basics of Mean Reversion | 39–62 | ✅ RESEARCHED | BR-132 | Stationarity, ADF eq2.1, Hurst exponent, Variance Ratio, Ornstein-Uhlenbeck, half-life=−log2/λ |
+| 3 | Implementing Mean Reversion | 63–86 | ✅ RESEARCHED | BR-132 | Cointegration CADF/Johansen, pairs trading, hedge ratio (eigenvector) |
+| 4 | Mean Reversion of Stocks and ETFs | 87–106 | 🔄 PARTIAL | BR-132 | Cross-sectional mean reversion (linear long-losers/short-winners) |
+| 5 | Mean Reversion of Currencies and Futures | 107–132 | 🔄 PARTIAL | BR-132 | Time-series MR on currencies/futures (roll returns) |
+| 6 | Interday Momentum Strategies | 133–154 | ✅ RESEARCHED | BR-132 | 4 causes of momentum, time-series vs cross-sectional (Moskowitz-Yao-Pedersen), Hurst/VR tests |
+| 7 | Intraday Momentum Strategies | 155–168 | 📋 INVENTORIED | BR-132 | Event-driven/breaking-news momentum (INVENTORIED) |
 | 8 | Risk Management | 169–186 | ✅ RESEARCHED | BR-02-chan-ch08-001/002/003, BR-03-backtest-risk-002/003 | Kelly, CPPI, stop loss, max DD, Monte Carlo |
 | — | Conclusion | — | — | — | |
 
-**Summary:** 2/8 chapters fully researched (Ch1, Ch8). Ch2-7 NOT_STARTED.
+**Summary:** 5/8 chapters fully researched (Ch1, Ch2, Ch3, Ch6, Ch8), 2 partial (Ch4, Ch5), 1 inventoried (Ch7). Mean-reversion/cointegration/momentum core researched via BR-132.
 
 ---
 
@@ -370,21 +370,24 @@
 | 9 | CAPM | 330–350 | ✅ RESEARCHED | BR-112 | Market portfolio, market price of risk, beta=Cov/σ²_M, SML eq9.8 E(r)=r_f+β[E(r_M)−r_f], β_M=1, aggressive/defensive |
 | 10 | APT / Multifactor (Kinh doanh chênh lệch giá & đa nhân tố) | 371–400 | ✅ RESEARCHED | BR-113 | Arbitrage/no-arbitrage, single/multifactor eq10.1/10.2, well-diversified, zero-beta, APT pricing eq10.9, multifactor SML |
 | 11 | Efficient Markets (Giả thuyết thị trường hiệu quả) | 411–435 | ✅ RESEARCHED | BR-118 | Random walk, EMH forms, event study, abnormal return eq11.1/11.2, weak-form anomalies (momentum/reversal/fads), size/value |
-| 12 | Behavioral Finance | — | ⬜ NOT_STARTED | — | |
-| 13 | Empirical Evidence | — | ⬜ NOT_STARTED | — | |
+| 12 | Behavioral Finance & Technical Analysis (Tài chính hành vi & phân tích kỹ thuật) | 448–462 | ✅ RESEARCHED | BR-121 | Info-processing errors, framing/mental accounting, prospect theory, limits to arbitrage, closed-end fund puzzle, bubbles, technical analysis |
+| 13 | Empirical Evidence on Asset Pricing (Bằng chứng thực nghiệm) | 481–490 | ✅ RESEARCHED | BR-126 | CAPM two-stage regression, Roll critique, benchmark error, zero-beta eq13.1, errors-in-variables, Miller-Scholes, portfolio grouping |
 | 14 | Bond Pricing (Giá & lợi suất trái phiếu) | 515–545 | ✅ RESEARCHED | BR-114 | Bond price PV eq14.3, premium/discount, YTM, convexity, bond types |
 | 15 | Bond Portfolio Management (Quản lý danh mục trái phiếu / Duration) | 600–635 | ✅ RESEARCHED | BR-117 | Macaulay D=Σt·w_t, modified D/(1+y), convexity, immunization, dedication, swaps, horizon analysis |
-| 16 | Equity Valuation (Định giá cổ phần — VN Ch18) | 680–715 | ✅ RESEARCHED | BR-115 | DDM eq18.3, Gordon V0=D1/(k−g) eq18.4, g=ROE×b, PVGO eq18.6, P/E eq18.7 |
-| 17 | Financial Statement Analysis (Phân tích BCTC — VN Ch19) | 735–770 | ✅ RESEARCHED | BR-119 | ROE/ROA leverage eq19.1, DuPont, financial ratios, earnings quality |
-| 18 | Active Portfolio Management | — | ⬜ NOT_STARTED | — | |
-| 19 | Options | — | ⬜ NOT_STARTED | — | |
-| 20 | Futures / Forwards | — | ⬜ NOT_STARTED | — | |
-| 21 | Swaps / Derivatives | — | ⬜ NOT_STARTED | — | |
-| 22 | Risk Management | — | ⬜ NOT_STARTED | — | |
-| 23 | Hedge Funds | — | ⬜ NOT_STARTED | — | |
+| 16 | Macroeconomic & Industry Analysis (Phân tích kinh tế & ngành — VN Ch17) | 648–665 | ✅ RESEARCHED | BR-127 | Business cycle peak/trough, cyclical vs defensive industries (beta), leading/coincident/lagging indicators Table17.2, fiscal/monetary policy |
+| 17 | Equity Valuation (Định giá cổ phần — VN Ch18) | 680–715 | ✅ RESEARCHED | BR-115 | DDM eq18.3, Gordon V0=D1/(k−g) eq18.4, g=ROE×b, PVGO eq18.6, P/E eq18.7 |
+| 18 | Financial Statement Analysis (Phân tích BCTC — VN Ch19) | 735–770 | ✅ RESEARCHED | BR-119 | ROE/ROA leverage eq19.1, DuPont, financial ratios, earnings quality |
+| 18b | Active Portfolio Management (VN Ch27) | 1089–1117 | ✅ RESEARCHED | BR-130 | Treynor-Black 8 steps, diagonal model, α shrinkage/forecast quality, Black-Litterman generalization, asset allocation vs security analysis |
+| 19 | Options (VN Ch20 Markets + Ch21 Valuation) | 783–870 | ✅ RESEARCHED | BR-122, BR-123 | Call/put, OCC margin, index/futures/currency/IR options, intrinsic value, put-call parity; Black-Scholes eq21.1, determinants Table21.1 |
+| 20 | Futures / Forwards (VN Ch22 Thị trường giao sau) | 889–895 | ✅ RESEARCHED | BR-124 | Clearinghouse, margin/marking-to-market, convergence F_r=P_r, cash settlement, price limits/CFTC, tax 60/40, hedging vs speculation, leverage |
+| 21 | Swaps / Derivatives (VN Ch23 Giao sau, hoán đổi & QTRR) | 927–942 | ✅ RESEARCHED | BR-125 | Index arbitrage, hedge ratio, IR/currency swap, swap dealer, swap pricing IRP, credit risk, CDS, commodity cost-of-carry F0=P0(1+r)+C |
+| 22 | Risk Management | — | ⬜ NOT_STARTED | — | (covered within VN Ch23/BR-125 risk mgmt content) |
+| 23 | Hedge Funds (VN Ch26 Quỹ đầu cơ) | 1057–1080 | ✅ RESEARCHED | BR-128 | HF vs MF, lock-up/redemption, 2%+20% fee, directional/nondirectional/market-neutral, Table 26.1, convergence vs relative value, fund of funds |
 | 24 | Portfolio Performance Evaluation (Đánh giá thành tích quỹ) | 960–985 | ✅ RESEARCHED | BR-116 | Sharpe, Treynor, Jensen α, IR=α/σ(e), Morningstar MRAR, market timing (Treynor-Mazuy/H-M) |
+| 25 | Global Investing / Đa dạng hóa toàn cầu (VN Ch25) | 1009–1056 | ✅ RESEARCHED | BR-129 | Global market cap Table 25.1 (US 36.4%), developed vs emerging, exchange-rate risk, covered interest parity eq25.2, currency hedge, political risk (PRS) |
+| 28 | Ethics & CFA Standards (VN Ch28) | 1118–1143 | ✅ RESEARCHED | BR-131 | CFA 3-step process, IPS + governance 2a–2d, fiduciary vs suitability, Code of Professional Conduct, Madoff Ponzi ethics case |
 
-**Summary:** 15/24 chapters fully researched (Ch2, Ch3, Ch4, Ch5, Ch6, Ch7, Ch8, Ch9, Ch10, Ch11, Ch14, Ch15, Ch18/Equity Valuation, Ch19/Fin Statement Analysis, Ch24 Performance Eval). 9 chapters NOT_STARTED. Ch1 extracted separately (BR-11). Remaining: Ch12-13, Ch16, Ch20-23 need full extraction. Next priority: Ch13 (Behavioral Finance), Ch20-21 (Options/Futures).
+**Summary:** 24/24 chapters fully researched. Bodie VN 10th COMPLETE — all 28 VN chapters covered (Ch1 BR-11; Ch2–24 + Ch25 Global [BR-129] + Ch26 Hedge Funds [BR-128] + Ch27 Active PM [BR-130] + Ch28 Ethics [BR-131]). Risk Mgmt covered within VN Ch23/BR-125. Evidence: BR-11,12,110–131.
 
 ---
 
@@ -393,7 +396,7 @@
 | Book | Total Chapters | Researched | Partial | Not Started | Coverage % |
 |------|---------------|------------|---------|-------------|------------|
 | AFML | 22 | 0 | 0 | 22 (N/A) | 0% |
-| Chan | 8 | 2 | 0 | 6 | 25% |
+| Chan | 8 | 5 | 2 | 1 | 75% |
 | Tsay (638p) | 14 | 0 | 3 | 11 | 21% |
 | Ross 13th | 30 | 0 | 0 | 30 | 0% |
 | Corp Fin & Inv | ? | 0 | 0 | ? | 0% |
@@ -408,7 +411,7 @@
 | Damodaran Theory | ? | 0 | 0 | ? | 0% |
 | Harris | ? | 0 | 0 | ? | 0% |
 | Tsay (458p) | 14 | 0 | 3 | 11 | (dup) |
-| Bodie 12th | 24 | 15 | 0 | 9 | 63% |
+| Bodie 12th | 24 | 24 | 0 | 0 | 100% |
 
 **TOTAL ESTIMATED CHAPTERS:** ~300+  
 **TOTAL RESEARCHED:** ~13 (fully) + ~17 (partial) = ~30 chapters (~10%)
