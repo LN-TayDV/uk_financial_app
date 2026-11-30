@@ -16,6 +16,12 @@ from ffr.ws.apar import router as apar_router
 from ffr.ws.cashflow import compat_router as cf_compat_router
 from ffr.ws.cashflow import router as cashflow_router
 from ffr.ws.datahub import router as datahub_router
+from ffr.ws.setting import router as setting_router
+from ffr.ws.decision import router as decision_router
+from ffr.ws.cash_position import router as cash_position_router
+from ffr.ws.bank_account import router as bank_account_router
+from ffr.ws.cash_forecast import router as cash_forecast_router
+from ffr.ws.b03_report import router as b03_report_router
 from fml.ws.ai import router as ai_router
 from fml.ws.cbm import router as cbm_router
 from fml.ws.cfo import router as cfo_router
@@ -78,6 +84,12 @@ api.add_router("/api/v1", core_router)
 api.add_router("/api/v1/auth", accounts_router)
 api.add_router("/api/v1/sys", sys_router)
 api.add_router("/api/v1/cf", cashflow_router)
+api.add_router("/api/v1/settings", setting_router)
+api.add_router("/api/v1/home", decision_router)
+api.add_router("/api/v1/cashposition", cash_position_router)
+api.add_router("/api/v1/bankaccount", bank_account_router)
+api.add_router("/api/v1/cashforecast", cash_forecast_router)
+api.add_router("/api/v1/b03report", b03_report_router)
 api.add_router("/api/v1/data", datahub_router)
 api.add_router("/api/v1/data", dat_readiness_router)
 api.add_router("/api/v1/apar", apar_router)

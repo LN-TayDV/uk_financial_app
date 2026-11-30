@@ -1,0 +1,6 @@
+{
+    "ACC102A_1": "Transaction Detail", "ACC102A_2": "Transaction ID", "ACC102A_3": "Date", "ACC102A_4": "Type",
+    "ACC102A_5": "Amount", "ACC102A_6": "Fee", "ACC102A_7": "Net Amount", "ACC102A_8": "Reference",
+    "ACC102A_9": "Description", "ACC102A_10": "Status", "ACC102A_11": "Loading…", "ACC102A_12": "An error occurred",
+    "ACC102A_13": "Retry", "ACC102A_14": "No transactions"
+}
